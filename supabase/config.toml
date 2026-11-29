@@ -1,0 +1,114 @@
+project_id = "uwuayuurjugtwyqdylrd"
+
+[functions.session-composer]
+verify_jwt = false
+
+[functions.memory-engine]
+verify_jwt = false
+
+[functions.ai-composer]
+verify_jwt = false
+
+[functions.assessment-engine]
+verify_jwt = false
+
+[functions.knowledge-retrieval]
+verify_jwt = false
+
+[functions.practice-engine]
+verify_jwt = false
+
+[functions.user-profile]
+verify_jwt = false
+
+[functions.thread-observation]
+verify_jwt = false
+
+[functions.signal-ingestion]
+verify_jwt = false
+
+[functions.notification-engine]
+verify_jwt = false
+
+[functions.admin-panel]
+verify_jwt = false
+
+[functions.payments]
+verify_jwt = false
+
+[functions.voice-audio]
+verify_jwt = false
+
+[functions.integrations]
+verify_jwt = false
+
+[functions.specialized-practices]
+verify_jwt = false
+
+[functions.system-utils]
+verify_jwt = false
+
+[functions.complete-task]
+verify_jwt = false
+
+[functions.manager-coaching]
+verify_jwt = false
+
+[functions.generate-personal-program]
+verify_jwt = false
+
+[functions.generate-personal-rhythm]
+verify_jwt = false
+
+[functions.suggest-next-program]
+verify_jwt = false
+
+[functions.detect]
+verify_jwt = false
+
+[functions.live-detect]
+verify_jwt = false
+
+[functions.pattern-window-detector]
+verify_jwt = false
+
+[functions.tone-watcher]
+verify_jwt = false
+
+[functions.always-open-prompts]
+verify_jwt = false
+
+[functions.extract-commitment]
+verify_jwt = false
+
+[functions.graduation-deep-analysis]
+verify_jwt = false
+
+[functions.verify-breakthrough]
+verify_jwt = false
+
+[functions.wearable]
+verify_jwt = false
+
+[functions.predictive-insights]
+verify_jwt = false
+
+[functions.enterprise-insights]
+verify_jwt = false
+
+[functions.enterprise-people-intelligence]
+verify_jwt = false
+
+[functions.assign-curriculum-arc]
+verify_jwt = false
+
+[functions.recalibrate-constellation]
+verify_jwt = false
+
+[functions.recalibration-intelligence]
+verify_jwt = false
+
+[functions.correlate-session-outcome]
+verify_jwt = false
+[functions.team-chat]
+verify_jwt = false
