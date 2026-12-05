@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/design-system";
 import { Textarea } from "@/design-system";
 
 interface IntentionSetterProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** The shared SealDock owns the CTA; the engine registers its completion. */
+  externalSeal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
   prompt?: string;
   placeholder?: string;
   maxLength?: number;
@@ -14,11 +20,26 @@ export function IntentionSetter({
   placeholder = "I intend to...",
   maxLength = 200,
   onComplete,
+  bare = false,
+  externalSeal = false,
+  onReadyChange,
+  registerSeal,
 }: IntentionSetterProps) {
   const [text, setText] = useState("");
+  const ready = text.trim().length > 0;
+
+  useEffect(() => {
+    onReadyChange?.(ready);
+  }, [ready, onReadyChange]);
+
+  useEffect(() => {
+    if (!externalSeal) return;
+    registerSeal?.(ready ? () => onComplete?.({ text: text.trim() }) : null);
+    return () => registerSeal?.(null);
+  }, [externalSeal, ready, text, onComplete, registerSeal]);
 
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       <p className="text-center text-sm text-muted-foreground">{prompt}</p>
       <Textarea
         value={text}
@@ -29,13 +50,15 @@ export function IntentionSetter({
       <div className="w-full text-right text-[10px] uppercase tracking-[0.24em] text-muted-foreground/60">
         {text.length} / {maxLength}
       </div>
-      <Button
-        disabled={!text.trim()}
-        onClick={() => onComplete?.({ text: text.trim() })}
-        className="rounded-full px-6"
-      >
-        Set intention
-      </Button>
+      {!externalSeal && (
+        <Button
+          disabled={!text.trim()}
+          onClick={() => onComplete?.({ text: text.trim() })}
+          className="rounded-full px-6"
+        >
+          Set intention
+        </Button>
+      )}
     </div>
   );
 }

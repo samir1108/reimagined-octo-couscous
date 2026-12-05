@@ -10,6 +10,10 @@ interface ObservationScreenProps {
   showTimer?: boolean;
   showCounter?: boolean;
   onComplete?: (payload: { count: number; durationSec: number; categories?: Record<string, number> }) => void;
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** A concrete visual anchor: a dot, a flame, or open sky. */
+  anchor?: "dot" | "flame" | "sky" | "none";
 }
 
 export function ObservationScreen({
@@ -20,6 +24,8 @@ export function ObservationScreen({
   showTimer = true,
   showCounter = true,
   onComplete,
+  bare = false,
+  anchor = "dot",
 }: ObservationScreenProps) {
   const [remaining, setRemaining] = useState(durationSeconds);
   const [count, setCount] = useState(0);
@@ -63,10 +69,22 @@ export function ObservationScreen({
   };
 
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       <p className="text-center text-lg leading-relaxed text-foreground/90">
         {focusLabels[focus]}
       </p>
+
+      {anchor !== "none" && (
+        <div className="flex items-center justify-center py-2" aria-hidden>
+          {anchor === "dot" && <span className="h-3 w-3 rounded-full bg-primary/70 shadow-[0_0_24px_hsl(var(--primary)/0.45)]" />}
+          {anchor === "flame" && (
+            <span className="h-12 w-6 rounded-[50%_50%_45%_45%/60%_60%_40%_40%] bg-gradient-to-t from-primary/80 via-primary/50 to-transparent blur-[0.5px]" />
+          )}
+          {anchor === "sky" && (
+            <span className="h-10 w-24 rounded-full bg-[linear-gradient(180deg,hsl(var(--primary)/0.35),transparent)]" />
+          )}
+        </div>
+      )}
 
       <div className="relative flex h-40 w-40 items-center justify-center">
         <svg className="absolute inset-0 -rotate-90" viewBox="0 0 100 100">

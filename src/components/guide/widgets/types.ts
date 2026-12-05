@@ -12,7 +12,27 @@ export type WidgetKind =
   | "journal"
   | "micro_act"
   | "reflection_card"
-  | "reading";
+  | "reading"
+  | "body_scan"
+  | "gratitude"
+  | "loving_kindness"
+  | "forgiveness"
+  | "movement"
+  | "walking"
+  | "yoga_asana"
+  | "sound_bath"
+  | "mantra"
+  | "visualization"
+  | "scripture"
+  | "affirmation"
+  | "contemplation"
+  | "noticing"
+  | "stretching"
+  | "tai_chi"
+  | "balance"
+  | "free_write"
+  | "silent_sit"
+  | "plan";
 
 export interface BaseWidgetSpec {
   kind: WidgetKind;

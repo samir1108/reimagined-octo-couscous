@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { AmbientLayer } from "./AmbientLayer";
+import SessionAmbient from "./SessionAmbient";
 import { CinematicStage } from "./CinematicStage";
 import HomeOrb from "@/components/orb/HomeOrb";
-import { useAudioContext } from "@/contexts/SoundContext";
 
 /**
  * SessionWeavingScreen
@@ -21,8 +20,6 @@ const LINES = [
 
 export function SessionWeavingScreen() {
   const [i, setI] = useState(0);
-  const getAudioContext = useAudioContext();
-  const audioContext = getAudioContext?.();
   const reduce = useReducedMotion();
   useEffect(() => {
     const id = setInterval(() => setI((n) => (n + 1) % LINES.length), 2600);
@@ -30,7 +27,7 @@ export function SessionWeavingScreen() {
   }, []);
   return (
     <div className="dark fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-background text-foreground">
-      <AmbientLayer audioContext={audioContext} showControls={false} />
+      <SessionAmbient />
       <CinematicStage kind="reflection" slot="evening" />
 
       {/* Letterbox — the sitting is being cut together */}

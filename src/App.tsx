@@ -37,7 +37,24 @@ const lazyImporters = {
   Practice:                  () => import("./pages/Practice"),
   Guide:                     () => import("./pages/Guide"),
   AppGuide:                  () => import("./pages/AppGuide"),
-  Journal:                   () => import("./pages/Journal"),
+  LifeHome:                  () => import("./pages/life/LifeHome"),
+  LifeLayout:                () => import("./pages/life/LifeLayout"),
+  LifeCalendar:              () => import("./pages/life/LifeCalendar"),
+  LifeCapture:               () => import("./pages/life/LifeCapture"),
+  LifeDiary:                 () => import("./pages/life/LifeDiary"),
+  LifeDiscoveries:           () => import("./pages/life/LifeDiscoveries"),
+  LifeMap:                   () => import("./pages/life/LifeMap"),
+  LifeTimeline:              () => import("./pages/life/LifeTimeline"),
+  LifeExplore:               () => import("./pages/life/LifeExplore"),
+  JournalEntryDetail:        () => import("./pages/journal/JournalEntryDetail"),
+  JournalAllEntries:         () => import("./pages/journal/JournalAllEntries"),
+  JournalInnerExplorer:      () => import("./pages/journal/JournalInnerExplorer"),
+  JournalEmotionalLandscape: () => import("./pages/journal/JournalEmotionalLandscape"),
+  JournalThoughtPatterns:    () => import("./pages/journal/JournalThoughtPatterns"),
+  JournalMemories:           () => import("./pages/journal/JournalMemories"),
+  JournalDiscoveries:        () => import("./pages/journal/JournalDiscoveries"),
+  JournalKnowledgeGraph:     () => import("./pages/journal/JournalKnowledgeGraph"),
+  JournalInsights:           () => import("./pages/journal/JournalInsights"),
   Analytics:                 () => import("./pages/Analytics"),
   OpsDashboard:              () => import("./pages/OpsDashboard"),
   Settings:                  () => import("./pages/Settings"),
@@ -145,7 +162,24 @@ const LifePlanPage              = lazy(() => import("./pages/LifePlanPage"));
 const ContentReviewPage         = lazy(() => import("./pages/ContentReviewPage"));
 const Guide                     = lazy(lazyImporters.Guide);
 const AppGuide                  = lazy(lazyImporters.AppGuide);
-const Journal                   = lazy(lazyImporters.Journal);
+const LifeHome                     = lazy(lazyImporters.LifeHome);
+const LifeLayout                   = lazy(lazyImporters.LifeLayout);
+const LifeCapture                 = lazy(lazyImporters.LifeCapture);
+const LifeCalendar                = lazy(lazyImporters.LifeCalendar);
+const LifeDiary                   = lazy(lazyImporters.LifeDiary);
+const LifeDiscoveries             = lazy(lazyImporters.LifeDiscoveries);
+const LifeMap                     = lazy(lazyImporters.LifeMap);
+const LifeTimeline                = lazy(lazyImporters.LifeTimeline);
+const LifeExplore                 = lazy(lazyImporters.LifeExplore);
+const JournalEntryDetail        = lazy(lazyImporters.JournalEntryDetail);
+const JournalAllEntries         = lazy(lazyImporters.JournalAllEntries);
+const JournalInnerExplorer      = lazy(lazyImporters.JournalInnerExplorer);
+const JournalEmotionalLandscape = lazy(lazyImporters.JournalEmotionalLandscape);
+const JournalThoughtPatterns    = lazy(lazyImporters.JournalThoughtPatterns);
+const JournalMemories           = lazy(lazyImporters.JournalMemories);
+const JournalDiscoveries        = lazy(lazyImporters.JournalDiscoveries);
+const JournalKnowledgeGraph     = lazy(lazyImporters.JournalKnowledgeGraph);
+const JournalInsights           = lazy(lazyImporters.JournalInsights);
 const Analytics                 = lazy(lazyImporters.Analytics);
 const OpsDashboard              = lazy(lazyImporters.OpsDashboard);
 const Settings                  = lazy(lazyImporters.Settings);
@@ -302,7 +336,7 @@ if (typeof window !== "undefined") {
     (window as any).requestIdleCallback?.(cb, { timeout: 3000 }) ?? setTimeout(cb, 300);
 
   const PRIORITY_KEYS: Array<keyof typeof lazyImporters> = [
-    "HopeLanding", "Practice", "Guide", "Journal", "Settings",
+    "HopeLanding", "Practice", "Guide", "LifeHome", "Settings",
   ];
 
   setTimeout(() => {
@@ -472,7 +506,27 @@ const App = () => (
                     <Route path="guide/voice" element={<AppGuide />} />
                     <Route path="team-chat" element={<TeamChat />} />
                     <Route path="support" element={<TeamChat />} />
-                    <Route path="journal" element={<Journal />} />
+                    <Route path="journal" element={<LifeLayout />}>
+                      <Route index element={<LifeHome />} />
+                      <Route path="capture" element={<LifeCapture />} />
+                      <Route path="diary" element={<LifeDiary />} />
+                      <Route path="entries" element={<LifeDiary />} />
+                      <Route path="calendar" element={<LifeCalendar />} />
+                      <Route path="discoveries" element={<LifeDiscoveries />} />
+                      <Route path="graph" element={<LifeMap />} />
+                      <Route path="timeline" element={<LifeTimeline />} />
+                      <Route path="explore-life" element={<LifeExplore />} />
+                      <Route path="entry/:entryId" element={<JournalEntryDetail />} />
+                      <Route path="all-entries" element={<JournalAllEntries />} />
+                      <Route path="explore" element={<JournalInnerExplorer />} />
+                      <Route path="explore/:methodId" element={<JournalInnerExplorer />} />
+                      <Route path="observation" element={<JournalInnerExplorer />} />
+                      <Route path="self-inquiry" element={<JournalInnerExplorer />} />
+                      <Route path="emotions" element={<JournalEmotionalLandscape />} />
+                      <Route path="thoughts" element={<JournalThoughtPatterns />} />
+                      <Route path="memories" element={<JournalMemories />} />
+                      <Route path="insights" element={<JournalInsights />} />
+                    </Route>
                     <Route path="analytics" element={<Analytics />} />
                     <Route path="gates" element={<Gates />} />
                     <Route path="settings" element={<Settings />} />

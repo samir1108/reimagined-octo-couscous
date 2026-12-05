@@ -5,6 +5,8 @@ import { Play, Square } from "lucide-react";
 type ToneKind = "bowl" | "drone" | "binaural" | "noise" | "rain";
 
 interface AmbientToneWidgetProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
   tone?: ToneKind;
   durationSeconds?: number;
   volume?: number;
@@ -20,6 +22,7 @@ export function AmbientToneWidget({
   carrierHz = 200,
   beatHz = 10,
   onComplete,
+  bare = false,
 }: AmbientToneWidgetProps) {
   const [playing, setPlaying] = useState(false);
   const [level, setLevel] = useState(volume);
@@ -146,7 +149,7 @@ export function AmbientToneWidget({
   const ss = String(remaining % 60).padStart(2, "0");
 
   return (
-    <div className="flex flex-col items-center gap-5 py-2">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-5 py-2"}>
       <div className="flex h-32 w-32 items-center justify-center rounded-full border border-border/40 bg-gradient-to-br from-fuchsia-500/20 via-violet-400/10 to-transparent">
         <span className="text-3xl font-extralight tabular-nums tracking-tight">{mm}:{ss}</span>
       </div>

@@ -4,6 +4,8 @@ import { Play, Pause, RotateCcw } from "lucide-react";
 import HomeOrb from "@/components/orb/HomeOrb";
 
 interface TimerWidgetProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
   durationSeconds: number;
   mode?: "countdown" | "stopwatch" | "interval";
   intervalSeconds?: number;
@@ -29,6 +31,7 @@ export function TimerWidget({
   gentleBell = true,
   onComplete,
   onTick,
+  bare = false,
 }: TimerWidgetProps) {
   const [running, setRunning] = useState(autoStart);
   const [elapsed, setElapsed] = useState(0);
@@ -91,52 +94,52 @@ export function TimerWidget({
   const secs = displayTime % 60;
 
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-7 py-6"}>
       {showOrb && (
-        <div className="relative flex h-32 w-32 items-center justify-center">
+        <div className="relative flex h-40 w-40 items-center justify-center">
           <HomeOrb className="absolute inset-0" />
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1" className="text-border/40" />
             <circle
               cx="50" cy="50" r="46" fill="none"
-              stroke="currentColor" strokeWidth="2"
-              className="text-primary/70 transition-all duration-1000"
+              stroke="currentColor" strokeWidth="2.5"
+              className="text-primary/80 transition-all duration-1000 ease-out"
               strokeDasharray={2 * Math.PI * 46}
               strokeDashoffset={2 * Math.PI * 46 * (1 - pct)}
               strokeLinecap="round"
             />
           </svg>
-          <span className="z-10 text-2xl font-light tabular-nums text-gold-50 drop-shadow-[0_0_10px_hsl(var(--gold-500)/0.5)]">
+          <span className="z-10 text-3xl font-light tabular-nums text-gold-50 drop-shadow-[0_0_12px_hsl(var(--gold-500)/0.55)]">
             {mins}:{secs.toString().padStart(2, "0")}
           </span>
         </div>
       )}
       {!showOrb && (
-        <span className="text-5xl font-light tabular-nums">
+        <span className="text-6xl font-light tabular-nums tracking-tight">
           {mins}:{secs.toString().padStart(2, "0")}
         </span>
       )}
       {showPhase && currentPhase && (
         <p className="text-sm uppercase tracking-[0.28em] text-muted-foreground">{currentPhase.name}</p>
       )}
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-3">
         {!running && elapsed < total && (
-          <Button onClick={() => setRunning(true)} size="sm" className="rounded-full px-5">
-            <Play className="mr-1 h-3.5 w-3.5" /> {elapsed > 0 ? "Resume" : "Begin"}
+          <Button onClick={() => setRunning(true)} size="sm" className="rounded-full px-6">
+            <Play className="mr-1.5 h-4 w-4" /> {elapsed > 0 ? "Resume" : "Begin"}
           </Button>
         )}
         {running && (
-          <Button onClick={() => setRunning(false)} size="sm" variant="outline" className="rounded-full px-5">
-            <Pause className="mr-1 h-3.5 w-3.5" /> Pause
+          <Button onClick={() => setRunning(false)} size="sm" variant="outline" className="rounded-full px-6">
+            <Pause className="mr-1.5 h-4 w-4" /> Pause
           </Button>
         )}
         {elapsed > 0 && !running && (
-          <Button onClick={reset} size="sm" variant="ghost" className="rounded-full px-5">
-            <RotateCcw className="mr-1 h-3.5 w-3.5" /> Reset
+          <Button onClick={reset} size="sm" variant="ghost" className="rounded-full px-6">
+            <RotateCcw className="mr-1.5 h-4 w-4" /> Reset
           </Button>
         )}
         {elapsed >= total && onComplete && (
-          <Button onClick={() => onComplete({ elapsedSeconds: elapsed })} size="sm" className="rounded-full px-5">
+          <Button onClick={() => onComplete({ elapsedSeconds: elapsed })} size="sm" className="rounded-full px-6">
             Continue
           </Button>
         )}

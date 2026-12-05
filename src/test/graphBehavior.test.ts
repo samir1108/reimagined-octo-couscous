@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { buildConsciousnessGraph, resetGraphCache } from '@/data/graph';
+import { buildConsciousnessGraph } from '@/data/graph';
 import { resetMarkerCache } from '@/data/graph/behaviorMap';
 import { GraphEngine } from '@/lib/graph/engine';
 import { findGraphGaps } from '@/lib/graph/gaps';
@@ -12,7 +12,6 @@ import { ENERGY_MARKERS } from '@/data/energyMarkers';
 
 describe('Stage-Behavior Knowledge Graph', () => {
   beforeEach(() => {
-    resetGraphCache();
     resetMarkerCache();
   });
 
@@ -192,7 +191,6 @@ describe('Stage-Behavior Knowledge Graph', () => {
 
 describe('Marker polarity', () => {
   beforeEach(() => {
-    resetGraphCache();
     resetMarkerCache();
   });
 
@@ -245,7 +243,6 @@ describe('Marker polarity', () => {
 
 describe('Loop band affinity', () => {
   beforeEach(() => {
-    resetGraphCache();
     resetMarkerCache();
   });
 
@@ -270,7 +267,6 @@ describe('Loop band affinity', () => {
 
 describe('Energy markers (prana / nadi)', () => {
   beforeEach(() => {
-    resetGraphCache();
     resetMarkerCache();
   });
 
@@ -348,7 +344,6 @@ describe('Sign matcher', () => {
 
 describe('AI stage context', () => {
   beforeEach(() => {
-    resetGraphCache();
     resetMarkerCache();
   });
 

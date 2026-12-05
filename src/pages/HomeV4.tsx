@@ -366,7 +366,7 @@ export default function HomeV4() {
       navigate("/app/before");
       return;
     }
-    const choice: TimeAskChoice = { minutes: 12, energy: "medium" };
+    const choice: TimeAskChoice = { minutes: 12, energy: "medium", mode: "sequence" };
     try {
       const raw = localStorage.getItem("time-ask:last");
       if (raw) {
@@ -393,6 +393,9 @@ export default function HomeV4() {
           : undefined,
         themeId: (theme as any)?.id || null,
         timeBudgetMin: choice.minutes,
+        budgetSeconds: choice.minutes * 60,
+        mode: choice.mode,
+        ambient: choice.ambient,
         energy: choice.energy,
         gate: sessionGate ?? getCurrentGateForSchedule(new Date(), userTimeProfile?.wakeTime, userTimeProfile?.sleepTime),
         depth: "deep",

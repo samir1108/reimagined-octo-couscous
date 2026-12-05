@@ -3,6 +3,7 @@ import { useMachine } from "@xstate/react";
 import { toast } from "@/hooks/use-toast";
 import { conscious } from "@/lib/consciousToast";
 import { voiceMachine } from "@/machines/voiceMachine";
+import { duckAmbient } from "@/lib/session-shell/ambientPresets";
 
 export function useVoiceChat() {
   const [state, send] = useMachine(voiceMachine);
@@ -75,6 +76,7 @@ export function useVoiceChat() {
     window.speechSynthesis.cancel();
 
     send({ type: "SPEAK" });
+    duckAmbient(true);
 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
@@ -91,11 +93,13 @@ export function useVoiceChat() {
     currentUtteranceRef.current = utterance;
 
     utterance.onend = () => {
+      duckAmbient(false);
       send({ type: "SPEAK_DONE" });
       currentUtteranceRef.current = null;
     };
 
     utterance.onerror = () => {
+      duckAmbient(false);
       send({ type: "SPEAK_ERROR" });
       currentUtteranceRef.current = null;
     };

@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/design-system";
 
 const DEFAULT_EMOTIONS = ["calm","anxious","sad","angry","joyful","tired","hopeful","overwhelmed"];
 
 interface EmotionWheelProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** The shared SealDock owns the CTA; the engine registers its completion. */
+  externalSeal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
   emotions?: string[];
   allowIntensity?: boolean;
   prompt?: string;
@@ -15,12 +21,27 @@ export function EmotionWheel({
   allowIntensity = true,
   prompt,
   onComplete,
+  bare = false,
+  externalSeal = false,
+  onReadyChange,
+  registerSeal,
 }: EmotionWheelProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const [intensity, setIntensity] = useState(5);
+  const ready = Boolean(selected);
+
+  useEffect(() => {
+    onReadyChange?.(ready);
+  }, [ready, onReadyChange]);
+
+  useEffect(() => {
+    if (!externalSeal) return;
+    registerSeal?.(ready ? () => onComplete?.({ emotion: selected!, intensity }) : null);
+    return () => registerSeal?.(null);
+  }, [externalSeal, ready, selected, intensity, onComplete, registerSeal]);
 
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       {prompt && <p className="text-center text-sm text-muted-foreground">{prompt}</p>}
       <div className="flex flex-wrap justify-center gap-2">
         {emotions.map((e) => (
@@ -50,13 +71,15 @@ export function EmotionWheel({
           />
         </div>
       )}
-      <Button
-        disabled={!selected}
-        onClick={() => selected && onComplete?.({ emotion: selected, intensity })}
-        className="rounded-full px-6"
-      >
-        Continue
-      </Button>
+      {!externalSeal && (
+        <Button
+          disabled={!selected}
+          onClick={() => selected && onComplete?.({ emotion: selected, intensity })}
+          className="rounded-full px-6"
+        >
+          Continue
+        </Button>
+      )}
     </div>
   );
 }

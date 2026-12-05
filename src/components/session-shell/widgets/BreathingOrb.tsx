@@ -3,6 +3,8 @@ import { Button } from "@/design-system";
 import HomeOrb from "@/components/orb/HomeOrb";
 
 interface BreathingOrbProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
   durationSeconds: number;
   pattern?: "natural" | "box" | "4-7-8" | "coherent";
   inhaleSeconds?: number;
@@ -33,6 +35,7 @@ export function BreathingOrb({
   showOrb = true,
   soundEnabled = false,
   onComplete,
+  bare = false,
 }: BreathingOrbProps) {
   const p = PATTERNS[pattern] ?? PATTERNS.natural;
   const inh = inhaleSeconds ?? p.inhale;
@@ -92,7 +95,7 @@ export function BreathingOrb({
   const phaseLabel = phase === "inhale" ? "Inhale" : phase === "hold" ? "Hold" : phase === "exhale" ? "Exhale" : "Pause";
 
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       {showOrb && (
         <div className="relative flex h-48 w-48 items-center justify-center">
           <div

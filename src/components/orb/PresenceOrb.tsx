@@ -152,12 +152,11 @@ export default function PresenceOrb() {
   );
 
   /**
-   * Hold opens the same pre-session card Home uses: how much time, how much
-   * energy, and what is on the mind — then the sitting composes itself.
+   * Hold now opens the sitting directly: the agenda card is the first thing the
+   * reader sees. No intake form between the gesture and the practice.
    */
   const openSitting = useCallback(() => {
     setOpen(false);
-    setTimeAskOpen(true);
     voiceRef.current = false;
     stopVoice();
     chime("threshold");
@@ -198,6 +197,9 @@ export default function PresenceOrb() {
           intent: choice.intent,
           themeId: null,
           timeBudgetMin: effectiveMinutes,
+          budgetSeconds: effectiveMinutes * 60,
+          mode: choice.mode,
+          ambient: choice.ambient,
           energy: choice.energy,
           gate: getCurrentGateForSchedule(new Date()),
           depth: "deep",
@@ -229,6 +231,16 @@ export default function PresenceOrb() {
     },
     [navigate],
   );
+
+  // Both the button's label and the orb's own aria-label promise "choose your
+  // time", so this gesture opens the time card. Composing with invented
+  // defaults here silently discarded the reader's minutes — the one number a
+  // sitting cannot decide for them.
+  const beginSitting = useCallback(() => {
+    openSitting();
+    chime("threshold");
+    setTimeAskOpen(true);
+  }, [openSitting, chime]);
 
   // A route change means the user has moved on — drop the overlay with it.
   useEffect(() => {
@@ -273,7 +285,7 @@ export default function PresenceOrb() {
               onActivate={() => openOrb("witness")}
               onDouble={() => openOrb("neti")}
               onTriple={() => openOrb("inquiry", true)}
-              onHold={openSitting}
+              onHold={beginSitting}
             >
             {({ charge, holding }) => (
               <>
@@ -358,7 +370,7 @@ export default function PresenceOrb() {
                           onActivate={advance}
                           onDouble={() => switchMode("neti")}
                           onTriple={() => switchMode("inquiry")}
-                          onHold={openSitting}
+                          onHold={beginSitting}
                         />
                       </Suspense>
                     </div>
@@ -408,7 +420,7 @@ export default function PresenceOrb() {
 
                     <button
                       type="button"
-                      onClick={openSitting}
+                      onClick={beginSitting}
                       className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/12 px-6 py-3 font-display text-sm text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                       Begin a sitting · choose your time
@@ -439,3 +451,4 @@ export default function PresenceOrb() {
     </>
   );
 }
+

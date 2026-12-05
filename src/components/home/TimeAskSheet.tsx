@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/design-system";
 import { Button } from "@/design-system";
+import { Slider } from "@/design-system";
 import { cn } from "@/lib/utils";
 import { MessageCircle, Send, Loader2, ArrowLeft, Feather } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -10,8 +11,23 @@ import { Textarea } from "@/design-system";
 import { toast } from "sonner";
 import { consumeWhisper, type FutureWhisper } from "@/lib/whisperChain";
 import { BottomSheet } from "@/design-system";
+import { MODE_LIMITS } from "@/lib/session-shell/sessionMode";
+import {
+  AMBIENT_PRESETS,
+  DEFAULT_AMBIENT_VOLUME,
+  isAmbientPreset,
+  resolveAmbientPreset,
+} from "@/lib/session-shell/ambientPresets";
+import type { SessionMode } from "@/lib/session-shell/types";
 
-export type TimeAskChoice = { minutes: number; energy: "low" | "medium" | "high"; guruId?: string; intent?: string };
+export type TimeAskChoice = {
+  minutes: number;
+  energy: "low" | "medium" | "high";
+  guruId?: string;
+  intent?: string;
+  mode: SessionMode;
+  ambient?: { preset: string; volume: number; muted: boolean };
+};
 
 const TIME_PRESETS = [
   { minutes: 5,  label: "5 min",  hint: "Micro"   },
@@ -51,6 +67,10 @@ export function TimeAskSheet({
   const [isMobile, setIsMobile] = useState(false);
   const [minutes, setMinutes] = useState<number>(12);
   const [energy, setEnergy] = useState<"low" | "medium" | "high">("medium");
+  const [mode, setMode] = useState<SessionMode>("sequence");
+  const [ambientOn, setAmbientOn] = useState(true);
+  const [ambientPreset, setAmbientPreset] = useState<string>("forest");
+  const [ambientVolume, setAmbientVolume] = useState<number>(DEFAULT_AMBIENT_VOLUME);
   const [guruId, setGuruId] = useState<string | undefined>(undefined);
   const [chatOpen, setChatOpen] = useState(false);
   const [messages, setMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([]);
@@ -75,6 +95,12 @@ export function TimeAskSheet({
         if (parsed.minutes) setMinutes(parsed.minutes);
         if (parsed.energy) setEnergy(parsed.energy);
         if (parsed.guruId) setGuruId(parsed.guruId);
+        if (parsed.mode) setMode(parsed.mode);
+        if (parsed.ambient) {
+          setAmbientOn(parsed.ambient.muted === false);
+          if (isAmbientPreset(parsed.ambient.preset)) setAmbientPreset(parsed.ambient.preset);
+          if (typeof parsed.ambient.volume === "number") setAmbientVolume(parsed.ambient.volume);
+        }
       }
     } catch { /* ignore */ }
     setChatOpen(false);
@@ -95,6 +121,12 @@ export function TimeAskSheet({
       minutes,
       energy,
       guruId,
+      mode,
+      ambient: {
+        preset: ambientPreset,
+        volume: ambientVolume,
+        muted: !ambientOn,
+      },
       intent: (userIntent.trim() || intentText.trim() || undefined),
     };
     if (whisper?.id) void consumeWhisper(whisper.id);
@@ -196,6 +228,33 @@ export function TimeAskSheet({
               </div>
             )}
 
+            {/* Shape: one practice, a sequence, or let it unfold */}
+            <div className="mb-5">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">How much shape?</p>
+              <div className="grid grid-cols-3 gap-2">
+                {(Object.keys(MODE_LIMITS) as SessionMode[]).map((id) => {
+                  const active = mode === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setMode(id)}
+                      aria-pressed={active}
+                      className={cn(
+                        "flex flex-col items-center justify-center rounded-2xl border px-2 py-2.5 transition-all",
+                        active
+                          ? "border-primary bg-primary/10 text-foreground"
+                          : "border-border/40 bg-muted/20 text-muted-foreground hover:border-border/60",
+                      )}
+                    >
+                      <span className="text-[11px] font-medium leading-tight text-center">{MODE_LIMITS[id].label}</span>
+                      <span className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70 text-center">{MODE_LIMITS[id].hint}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Time presets */}
             <div className="grid grid-cols-4 gap-2 mb-6">
               {TIME_PRESETS.map((p) => {
@@ -243,6 +302,66 @@ export function TimeAskSheet({
                   );
                 })}
               </div>
+            </div>
+
+            {/* The room — ambient is part of the sitting, on by default */}
+            <div className="mb-6">
+              <div className="mb-2 flex items-center justify-between">
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">The room</p>
+                <button
+                  type="button"
+                  onClick={() => setAmbientOn((v) => !v)}
+                  aria-pressed={ambientOn}
+                  className={cn(
+                    "rounded-full border px-3 py-1 text-[11px] transition",
+                    ambientOn
+                      ? "border-primary/40 bg-primary/10 text-primary"
+                      : "border-border/40 text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {ambientOn ? "Ambient on" : "Ambient off"}
+                </button>
+              </div>
+              {ambientOn && (
+                <>
+                  <div className="flex flex-wrap gap-1.5">
+                    {AMBIENT_PRESETS.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setAmbientPreset(p.id)}
+                        aria-pressed={ambientPreset === p.id}
+                        className={cn(
+                          "rounded-full border px-2.5 py-1 text-[11px] transition",
+                          ambientPreset === p.id
+                            ? "border-primary/50 bg-primary/15 text-primary"
+                            : "border-border/35 text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-2 flex items-center gap-3">
+                    <Slider
+                      value={[Math.round(ambientVolume * 100)]}
+                      min={0}
+                      max={100}
+                      step={1}
+                      onValueChange={(v) => setAmbientVolume((v[0] ?? 0) / 100)}
+                      className="flex-1"
+                    />
+                    <span className="w-8 text-right text-[10px] tabular-nums text-muted-foreground/70">
+                      {Math.round(ambientVolume * 100)}%
+                    </span>
+                  </div>
+                  {!isAmbientPreset(ambientPreset) && (
+                    <p className="mt-1 text-[10px] text-muted-foreground/60">
+                      The room will open in {resolveAmbientPreset(null)}.
+                    </p>
+                  )}
+                </>
+              )}
             </div>
 
             {/* Personalization */}

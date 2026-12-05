@@ -27,7 +27,7 @@ import RecalibrationStatus from "@/components/settings/RecalibrationStatus";
 import FutureLetterRequest from "@/components/settings/FutureLetterRequest";
 import NotificationHistory from "@/components/settings/NotificationHistory";
 import GoalsSettingsCard from "@/components/settings/GoalsSettingsCard";
-import PersonalizationSettingsSection from "@/components/settings/PersonalizationSettingsSection";
+import LifeSettingsCard from "@/components/life/LifeSettingsCard";
 import FoundationCourseSettings from "@/components/settings/FoundationCourseSettings";
 import TeamChatSettings from "@/components/settings/TeamChatSettings";
 import { NudgeSettingsCard } from "@/components/settings/NudgeSettingsCard";
@@ -299,8 +299,8 @@ export default function Settings() {
       {/* Goals — engine prioritization */}
       <GoalsSettingsCard />
 
-      {/* Session personalization — studio, deep profile and AI designer */}
-      <PersonalizationSettingsSection />
+      {/* LIFE — capture intelligence privacy controls */}
+      <LifeSettingsCard />
       <motion.div
         className="glass-card rounded-2xl p-6 cursor-pointer hover:scale-[1.01] transition-transform"
         initial={{ opacity: 0, y: 10 }}

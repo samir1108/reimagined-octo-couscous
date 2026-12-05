@@ -27,6 +27,7 @@ export type WidgetEngine =
   | "checklist"
   | "guided"
   | "ambient"
+  | "custom"
   | "chat";
 
 export type WidgetFamily =

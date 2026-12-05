@@ -3,6 +3,12 @@ import { Button } from "@/design-system";
 import { Textarea } from "@/design-system";
 
 interface InquiryScreenProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** The shared SealDock owns the CTA; the engine registers its completion. */
+  externalSeal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
   question: string;
   durationSeconds?: number;
   contemplationSeconds?: number;
@@ -20,11 +26,19 @@ export function InquiryScreen({
   reflectionPrompt,
   showTimer = true,
   onComplete,
+  bare = false,
+  externalSeal = false,
+  onReadyChange,
+  registerSeal,
 }: InquiryScreenProps) {
   const [phase, setPhase] = useState<"contemplation" | "reflection">("contemplation");
   const [remaining, setRemaining] = useState(contemplationSeconds);
   const [text, setText] = useState("");
   const [contemplated, setContemplated] = useState(false);
+
+  useEffect(() => {
+    onReadyChange?.(true);
+  }, [onReadyChange]);
   const intervalRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -54,8 +68,15 @@ export function InquiryScreen({
     onComplete?.({ reflected: text.trim().length > 0, response: text.trim(), durationSec: durationSeconds });
   }
 
+  useEffect(() => {
+    if (!externalSeal) return;
+    registerSeal?.(() => finish());
+    return () => registerSeal?.(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalSeal, text, durationSeconds, registerSeal]);
+
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       <h3 className="text-center font-serif text-2xl leading-tight sm:text-3xl">
         {question}
       </h3>
@@ -88,9 +109,11 @@ export function InquiryScreen({
             className="min-h-[120px] rounded-2xl border-border/40 bg-background/40"
           />
           <div className="flex justify-end">
-            <Button onClick={finish} className="rounded-full px-6">
-              Continue
-            </Button>
+            {!externalSeal && (
+              <Button onClick={finish} className="rounded-full px-6">
+                Continue
+              </Button>
+            )}
           </div>
         </div>
       )}

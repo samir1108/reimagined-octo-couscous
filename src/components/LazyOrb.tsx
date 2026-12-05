@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import type { OrbMood, OrbVariant } from '@/components/OversoulOrb.heavy';
-import { useOrbPersonalization } from '@/hooks/useOrbPersonalization';
+import { isAmbientScene, type AmbientSceneKey } from '@/lib/session-shell/scenes';
 
 const LazyOversoulOrbEmbed = lazy(() => 
   import('@/components/OversoulOrb.heavy').then(module => ({
@@ -42,16 +42,13 @@ export function OversoulOrbEmbedWrapper({
   onHaptic,
   className,
 }: OversoulOrbEmbedProps) {
-  // Saved practice/energy preferences tint the real WebGL orb when the caller
-  // has not pinned a mood explicitly. Defaults keep the original palette.
-  const { mood: personalizationMood } = useOrbPersonalization();
   return (
     <Suspense fallback={<OrbSkeleton />}>
       <div className={className}>
         <LazyOversoulOrbEmbed
           currentGate={currentGate}
           variant={variant}
-          mood={mood ?? personalizationMood ?? undefined}
+          mood={mood ?? undefined}
           onActivate={onActivate}
           onHold={onHold}
           onTriple={onTriple}

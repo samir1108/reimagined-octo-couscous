@@ -1,13 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/design-system";
 
 interface JapCounterProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** The shared SealDock owns the CTA; the engine registers its completion. */
+  externalSeal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
   targetCount?: number;
   mantra?: string;
   showMala?: boolean;
   soundEnabled?: boolean;
   vibrationEnabled?: boolean;
   showProgress?: boolean;
+  /** Let the reader replace the phrase before counting. */
+  allowCustomMantra?: boolean;
   onComplete?: (payload: { count: number; targetCount: number }) => void;
 }
 
@@ -18,10 +26,20 @@ export function JapCounter({
   soundEnabled = false,
   vibrationEnabled = false,
   showProgress = true,
+  allowCustomMantra = false,
   onComplete,
+  bare = false,
+  externalSeal = false,
+  onReadyChange,
+  registerSeal,
 }: JapCounterProps) {
   const [count, setCount] = useState(0);
   const [rounds, setRounds] = useState(0);
+  const [phrase, setPhrase] = useState(mantra);
+
+  useEffect(() => {
+    onReadyChange?.(true);
+  }, [onReadyChange]);
 
   const circumference = 2 * Math.PI * 56;
   const pct = count / targetCount;
@@ -57,10 +75,28 @@ export function JapCounter({
 
   const totalRepetitions = rounds * targetCount + count;
 
+  useEffect(() => {
+    if (!externalSeal) return;
+    registerSeal?.(() => onComplete?.({ count: totalRepetitions, targetCount }));
+    return () => registerSeal?.(null);
+  }, [externalSeal, totalRepetitions, targetCount, onComplete, registerSeal]);
+
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       <div className="text-center">
-        <p className="font-serif text-4xl text-primary">{mantra}</p>
+        {allowCustomMantra ? (
+          <input
+            type="text"
+            value={phrase}
+            onChange={(event) => setPhrase(event.target.value)}
+            maxLength={60}
+            aria-label="Your phrase"
+            placeholder="Your phrase"
+            className="w-full max-w-xs border-b border-border/40 bg-transparent pb-2 text-center font-serif text-2xl text-primary focus:border-primary/50 focus:outline-none"
+          />
+        ) : (
+          <p className="font-serif text-4xl text-primary">{phrase}</p>
+        )}
       </div>
 
       {showMala && (
@@ -112,12 +148,14 @@ export function JapCounter({
         >
           Reset
         </Button>
-        <Button
-          onClick={() => onComplete?.({ count: totalRepetitions, targetCount })}
-          className="rounded-full px-6"
-        >
-          Continue
-        </Button>
+        {!externalSeal && (
+          <Button
+            onClick={() => onComplete?.({ count: totalRepetitions, targetCount })}
+            className="rounded-full px-6"
+          >
+            Continue
+          </Button>
+        )}
       </div>
     </div>
   );

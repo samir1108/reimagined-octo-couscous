@@ -79,6 +79,10 @@ export function applyDesignTokens(root: HTMLElement, tokens: DesignTokens): void
     "--font-display": tokens.typography.fontDisplay,
     "--font-body": tokens.typography.fontBody,
     "--font-sacred": tokens.typography.fontSacred,
+    // Headings and sacred prose are one voice. `font-editorial` is what the
+    // design-system primitives use, so it must be live too — without it a
+    // theme switch changes one and not the other.
+    "--font-editorial": tokens.typography.fontSacred,
     "--radius": tokens.radius,
   };
 

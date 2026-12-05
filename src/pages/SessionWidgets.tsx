@@ -14,6 +14,8 @@ export default function SessionWidgets() {
       <div className="mx-auto w-full max-w-6xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
+import { WidgetTuningPanel } from "@/components/session-shell/widgets/WidgetTuningPanel";
+import { WidgetPlayground } from "@/components/session-shell/widgets/WidgetPlayground";
             <Button
               variant="ghost"
               size="sm"
@@ -35,6 +37,10 @@ export default function SessionWidgets() {
             <Stat label="Engines" value={String(engines.size)} />
           </div>
         </div>
+
+        <WidgetTuningPanel />
+
+        <WidgetPlayground />
 
         <StepWidgetLibrary />
       </div>

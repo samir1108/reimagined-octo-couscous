@@ -24,7 +24,7 @@ describe("theme token map", () => {
 
   it("applies the selected palette and glass surface tokens to the document root", () => {
     const root = document.createElement("html");
-    const tokens = THEME_TOKEN_MAP.sacred.light;
+    const tokens = THEME_TOKEN_MAP.gold.light;
     applyDesignTokens(root, tokens);
 
     expect(root.style.getPropertyValue("--background")).toBe(tokens.colors.background);

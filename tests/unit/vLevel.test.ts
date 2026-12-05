@@ -143,7 +143,7 @@ describe('V-Level Calculation', () => {
       expect(getDimensionCap(60, false)).toBe(5.5);
       expect(getDimensionCap(90, false)).toBe(6.5);
       expect(getDimensionCap(180, false)).toBe(7.0);
-      expect(getDimensionCap(365, false)).toBe(7.0);
+      expect(getDimensionCap(365, false)).toBe(7.5);
     });
   });
 

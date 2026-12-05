@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/design-system";
 
 const REGIONS = [
@@ -16,6 +16,12 @@ const REGIONS = [
 ];
 
 interface BodyMapWidgetProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** The shared SealDock owns the CTA; the engine registers its completion. */
+  externalSeal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
   regions?: string[];
   selectedRegion?: string | null;
   onSelectRegion?: (region: string) => void;
@@ -33,9 +39,25 @@ export function BodyMapWidget({
   showLabels = true,
   interactive = true,
   onComplete,
+  bare = false,
+  externalSeal = false,
+  onReadyChange,
+  registerSeal,
 }: BodyMapWidgetProps) {
   const [internalSelected, setInternalSelected] = useState<string | null>(null);
   const selected = controlledSelected !== undefined ? controlledSelected : internalSelected;
+
+  useEffect(() => {
+    onReadyChange?.(true);
+  }, [onReadyChange]);
+
+  useEffect(() => {
+    if (!externalSeal) return;
+    registerSeal?.(() =>
+      onComplete?.({ selectedRegion: selected, regions: visibleRegions.map((r) => r.id) }),
+    );
+    return () => registerSeal?.(null);
+  }, [externalSeal, selected, onComplete, registerSeal]);
 
   function handleSelect(id: string) {
     if (!interactive) return;
@@ -46,7 +68,7 @@ export function BodyMapWidget({
   const visibleRegions = REGIONS.filter((r) => regions.includes(r.id));
 
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       <div className="relative mx-auto h-64 w-32">
         <svg viewBox="0 0 100 100" className="h-full w-full">
           {visibleRegions.map((r) => {
@@ -93,7 +115,7 @@ export function BodyMapWidget({
         </p>
       )}
 
-      {onComplete && (
+      {onComplete && !externalSeal && (
         <Button
           onClick={() => onComplete({ selectedRegion: selected, regions: visibleRegions.map((r) => r.id) })}
           className="rounded-full px-6"

@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/design-system";
 
-interface SelectionOption {
+export interface SelectionOption {
   id: string;
   label: string;
   description?: string;
@@ -14,6 +14,12 @@ interface SelectionCardsProps {
   prompt?: string;
   showAsCards?: boolean;
   onComplete?: (payload: { selection: string | string[] }) => void;
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** The shared SealDock owns the CTA; the engine registers its completion. */
+  externalSeal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
 }
 
 export function SelectionCards({
@@ -22,6 +28,10 @@ export function SelectionCards({
   prompt,
   showAsCards = true,
   onComplete,
+  bare = false,
+  externalSeal = false,
+  onReadyChange,
+  registerSeal,
 }: SelectionCardsProps) {
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -37,8 +47,22 @@ export function SelectionCards({
 
   const canContinue = selected.length > 0;
 
+  useEffect(() => {
+    onReadyChange?.(canContinue);
+  }, [canContinue, onReadyChange]);
+
+  useEffect(() => {
+    if (!externalSeal) return;
+    registerSeal?.(
+      canContinue
+        ? () => onComplete?.({ selection: allowMultiple ? selected : selected[0] })
+        : null,
+    );
+    return () => registerSeal?.(null);
+  }, [externalSeal, canContinue, selected, allowMultiple, onComplete, registerSeal]);
+
   return (
-    <div className="flex flex-col gap-4 py-4">
+    <div className={bare ? "contents" : "flex flex-col gap-4 py-4"}>
       {prompt && <p className="text-center text-sm text-muted-foreground">{prompt}</p>}
       <div className={showAsCards ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "flex flex-wrap gap-2"}>
         {options.map((opt) => {
@@ -62,17 +86,19 @@ export function SelectionCards({
           );
         })}
       </div>
-      <div className="flex justify-end">
-        <Button
-          disabled={!canContinue}
-          onClick={() =>
-            onComplete?.({ selection: allowMultiple ? selected : selected[0] })
-          }
-          className="rounded-full px-6"
-        >
-          Continue
-        </Button>
-      </div>
+      {!externalSeal && (
+        <div className="flex justify-end">
+          <Button
+            disabled={!canContinue}
+            onClick={() =>
+              onComplete?.({ selection: allowMultiple ? selected : selected[0] })
+            }
+            className="rounded-full px-6"
+          >
+            Continue
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

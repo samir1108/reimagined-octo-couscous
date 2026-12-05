@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { loadGenerativeSession } from "@/lib/session-shell/api";
+import { loadGenerativeSession, startGenerativeSession } from "@/lib/session-shell/api";
 import { SessionShellProvider } from "@/lib/session-shell/SessionShellContext";
 import { GuidedFlowShell } from "@/components/session-shell/GuidedFlowShell";
+import { PreflightCard } from "@/components/session-shell/PreflightCard";
+import { applyPreflightRepair, preflightSessionPlan, type PreflightRepair } from "@/lib/session-shell/preflight";
 import HomeOrb from "@/components/orb/HomeOrb";
 import { Button } from "@/design-system";
+import { toast } from "sonner";
 import type { SessionPlan } from "@/lib/session-shell/types";
 
 export default function GenerativeSessionPage() {
@@ -13,6 +16,7 @@ export default function GenerativeSessionPage() {
   const [plan, setPlan] = useState<SessionPlan | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [repairing, setRepairing] = useState(false);
 
   useEffect(() => {
     if (!sessionId) return;
@@ -33,6 +37,56 @@ export default function GenerativeSessionPage() {
   }, [sessionId, attempt]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
+
+  // Validate before the sitting can be held. A failing plan is shown, not
+  // silently swapped for a different practice.
+  const preflight = useMemo(
+    () =>
+      preflightSessionPlan(plan, {
+        mode: plan?._meta?.mode,
+        budgetSeconds: plan?._meta?.budgetSeconds,
+      }),
+    [plan],
+  );
+
+  const handleRepair = useCallback(
+    async (repair: PreflightRepair) => {
+      if (!plan) return;
+      setRepairing(true);
+      try {
+        const shaped = applyPreflightRepair(plan, repair.id, {
+          mode: plan._meta?.mode,
+          budgetSeconds: plan._meta?.budgetSeconds,
+        });
+        const budgetSeconds = plan._meta?.budgetSeconds ?? preflight.totalSeconds;
+        const { sessionId: nextId } = await startGenerativeSession({
+          intent: shaped.plan.intent,
+          mode: shaped.mode,
+          budgetSeconds,
+          timeBudgetMin: Math.max(1, Math.round(budgetSeconds / 60)),
+          energy: "medium",
+        });
+        navigate(`/app/session/${nextId}`, { replace: true });
+      } catch (e) {
+        toast.error((e as Error)?.message || "Could not recompose this sitting");
+      } finally {
+        setRepairing(false);
+      }
+    },
+    [plan, preflight.totalSeconds, navigate],
+  );
+
+  if (plan && !preflight.ok) {
+    return (
+      <PreflightCard
+        issues={preflight.issues}
+        repairs={preflight.repairs}
+        onRepair={handleRepair}
+        onHome={() => navigate("/app")}
+        busy={repairing}
+      />
+    );
+  }
 
   if (error) {
     return (
@@ -73,8 +127,14 @@ export default function GenerativeSessionPage() {
     );
   }
 
+  // The agenda card is an opt-in frame. It earns its place only when it tells
+  // the reader something real: a multi-step sitting whose shape, length and
+  // master they have not yet seen. A single practice opens directly into the
+  // practice — showing a menu for one step would be a click for nothing.
+  const wantsAgenda = (plan.steps?.length ?? 0) > 1;
+
   return (
-    <SessionShellProvider sessionId={sessionId} plan={plan}>
+    <SessionShellProvider sessionId={sessionId} plan={plan} startAtAgenda={wantsAgenda}>
       <GuidedFlowShell />
     </SessionShellProvider>
   );

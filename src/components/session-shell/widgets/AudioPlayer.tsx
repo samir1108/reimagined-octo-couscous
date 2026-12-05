@@ -3,6 +3,8 @@ import { Button } from "@/design-system";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 
 interface AudioPlayerProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
   src: string;
   title?: string;
   loop?: boolean;
@@ -24,6 +26,7 @@ export function AudioPlayer({
   fadeIn = 0,
   fadeOut = 0,
   onComplete,
+  bare = false,
 }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -85,7 +88,7 @@ export function AudioPlayer({
   const pct = duration > 0 ? currentTime / duration : 0;
 
   return (
-    <div className="flex flex-col gap-4 py-4">
+    <div className={bare ? "contents" : "flex flex-col gap-4 py-4"}>
       {title && <p className="text-center font-medium">{title}</p>}
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
         <div

@@ -57,12 +57,25 @@ const GROQ_BY_TIER: Record<Tier, string> = {
 
 // OpenRouter models for PREMIUM users (free/cheap models available)
 const OPENROUTER_BY_TIER: Record<Tier, string> = {
-  nano: "nvidia/nemotron-3-ultra:free",      // Nemotron 3 Ultra free
-  fast: "nvidia/nemotron-3-ultra:free",      // Nemotron 3 Ultra free
-  main: "nvidia/nemotron-3-ultra:free",      // Nemotron 3 Ultra free
-  deep: "nvidia/nemotron-3-ultra:free",      // Nemotron 3 Ultra free
-  pro:  "nvidia/nemotron-3-ultra:free",      // Nemotron 3 Ultra free
+  nano: "nvidia/nemotron-3-ultra-550b-a55b:free",
+  fast: "nvidia/nemotron-3-ultra-550b-a55b:free",
+  main: "nvidia/nemotron-3-ultra-550b-a55b:free",
+  deep: "nvidia/nemotron-3-ultra-550b-a55b:free",
+  pro:  "nvidia/nemotron-3-ultra-550b-a55b:free",
 };
+
+/**
+ * OpenRouter retires and renames free models without warning, and a rejected
+ * model id is a hard failure rather than a fallback. Keep a short ordered list
+ * of currently-live free models so one stale id can never close the composer.
+ * Free-only on purpose: a fallback must never bill the reader unexpectedly.
+ */
+const OPENROUTER_FALLBACK_MODELS = [
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3.5-lightning:free",
+  "google/gemma-4-31b-it:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+];
 
 // Gemini fallback models
 const GEMINI_BY_TIER: Record<Tier, string> = {
@@ -78,8 +91,8 @@ const MODEL_TO_TIER: Record<string, Tier> = {
   "openai/gpt-oss-20b": "fast",
   "llama-3.3-70b-versatile": "main",
   "llama-3.1-8b-instant": "nano",
-  "nvidia/nemotron-3-ultra:free": "main",
-  "nvidia/nemotron-3-ultra": "deep",
+  "nvidia/nemotron-3-ultra-550b-a55b:free": "main",
+  "nvidia/nemotron-3-ultra-550b-a55b": "deep",
   "google/gemini-2.5-pro": "deep",
   "google/gemini-2.5-flash": "main",
   "google/gemini-2.5-flash-lite": "fast",
@@ -271,8 +284,9 @@ export async function aiGatewayFetch(
   const buildProviderBody = (
     provider: { name: ProviderName; model: string },
     withJsonMode: boolean,
+    modelOverride?: string,
   ): Record<string, unknown> => {
-    const remapped: Record<string, unknown> = { ...sanitizedBody, model: provider.model };
+    const remapped: Record<string, unknown> = { ...sanitizedBody, model: modelOverride ?? provider.model };
     // gpt-oss spends output budget on reasoning before it emits JSON. JSON mode
     // then rejects the empty generation (`json_validate_failed` with an empty
     // `failed_generation`), so pin reasoning effort and give it room to answer.
@@ -305,24 +319,36 @@ export async function aiGatewayFetch(
 
   let lastResponse: Response | null = null;
   for (const provider of providers) {
-    try {
-      let resp = await postProvider(provider, buildProviderBody(provider, true));
-      let errText = resp.ok ? "" : await resp.clone().text().catch(() => "");
-      // A JSON-mode rejection is a provider-side validation failure, not a
-      // real answer: retry the same provider with the caller's own "return
-      // only JSON" instruction and parse the text ourselves.
-      if (!resp.ok && /json_validate_failed/i.test(errText)) {
-        console.warn(`[ai-config] ${provider.name} rejected JSON mode; retrying without response_format`);
-        resp = await postProvider(provider, buildProviderBody(provider, false));
-        errText = resp.ok ? "" : await resp.clone().text().catch(() => "");
+    const modelCandidates =
+      provider.name === "openrouter"
+        ? [provider.model, ...OPENROUTER_FALLBACK_MODELS.filter((m) => m !== provider.model)]
+        : [provider.model];
+
+    for (const model of modelCandidates) {
+      try {
+        let resp = await postProvider(provider, buildProviderBody(provider, true, model));
+        let errText = resp.ok ? "" : await resp.clone().text().catch(() => "");
+        // A JSON-mode rejection is a provider-side validation failure, not a
+        // real answer: retry the same provider with the caller's own "return
+        // only JSON" instruction and parse the text ourselves.
+        if (!resp.ok && /json_validate_failed/i.test(errText)) {
+          console.warn(`[ai-config] ${provider.name} rejected JSON mode; retrying without response_format`);
+          resp = await postProvider(provider, buildProviderBody(provider, false, model));
+          errText = resp.ok ? "" : await resp.clone().text().catch(() => "");
+        }
+        if (resp.ok) return await maybeMeter(resp, provider.name, model);
+        lastResponse = resp;
+        console.warn(
+          `[ai-config] ${provider.name} ${resp.status} (model=${model}): ${errText.slice(0, 400)}`,
+        );
+        // A retired or unknown model id is a config failure, not an answer:
+        // try the next live free model instead of closing the composer.
+        if (/not a valid model ID|No endpoints found|model[_ ]not[_ ]found/i.test(errText)) continue;
+        break;
+      } catch (e) {
+        console.warn(`[ai-config] ${provider.name} network error (model=${model}):`, (e as Error).message);
+        break;
       }
-      if (resp.ok) return await maybeMeter(resp, provider.name, provider.model);
-      lastResponse = resp;
-      console.warn(
-        `[ai-config] ${provider.name} ${resp.status} (model=${provider.model}): ${errText.slice(0, 400)}`,
-      );
-    } catch (e) {
-      console.warn(`[ai-config] ${provider.name} network error; trying next provider:`, (e as Error).message);
     }
   }
 

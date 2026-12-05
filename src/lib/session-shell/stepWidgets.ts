@@ -3,21 +3,20 @@
  *
  * Priority:
  *   1. `step.params.widgetId` — the composer named a catalog widget explicitly.
- *   2. Kind default — every step kind that has no bespoke renderer maps to a
- *      catalog practice (body scan, gratitude, mantra, movement, ...).
- *   3. Practice family default — `practice` steps resolve by their
- *      (family × level) cell, e.g. `bhakti` → japa, `tantra` → chakra scan.
+ *   2. Kind default — session steps map to an authored catalog widget.
+ *   3. Practice family default — `practice` steps resolve by their family,
+ *      e.g. `bhakti` → japa and `tantra` → body inquiry.
  *
- * Steps that already run a bespoke widget (breath orb, witness timer, journal,
- * micro-act, reading, chat) return null so GuidedFlowShell keeps its existing
- * path.
+ * All step kinds use the same widget runtime; former chat steps map to
+ * structured, non-chat widgets.
  */
 
 import { getStepWidget } from "./widgets/catalog";
-import type { StepWidgetDefinition } from "./widgets/types";
+import { parseWidgetSpec, specSummary } from "./widgets/spec";
+import type { StepWidgetDefinition, WidgetFamily } from "./widgets/types";
 import type { SessionStep, StepKind } from "./types";
 
-export type StepWidgetSource = "explicit" | "kind" | "family";
+export type StepWidgetSource = "explicit" | "kind" | "family" | "fallback";
 
 export interface ResolvedStepWidget {
   definition: StepWidgetDefinition;
@@ -26,60 +25,69 @@ export interface ResolvedStepWidget {
   source: StepWidgetSource;
 }
 
-/** Kinds whose current renderer is a non-interactive card — give them a widget. */
-const KIND_DEFAULT_WIDGET: Partial<Record<StepKind, string>> = {
-  silent_sit: "just_sitting",
-  body_scan: "body_scan_full",
-  gratitude: "gratitude_three",
-  loving_kindness: "metta_self",
-  forgiveness: "forgiveness_self",
-  movement: "gentle_stretch",
-  walking: "walking_meditation",
-  yoga_asana: "sun_salutation",
-  stretching: "gentle_stretch",
-  tai_chi: "tai_chi_flow",
-  balance: "balance_tree",
-  sound_bath: "sound_bath_10",
-  mantra: "japa_108",
-  affirmation: "affirmation_loop",
-  visualization: "inner_imagery",
-  scripture: "scripture_lectio",
-  contemplation: "contemplation_sit",
-  noticing: "mental_noting",
-  free_write: "free_page",
-  plan: "daily_plan",
+/** Every session kind resolves to a structured, non-chat step widget. */
+const KIND_DEFAULT_WIDGET: Record<Exclude<StepKind, "practice">, string> = {
+  "wisdom-read": "session_reflection_choice",
+  breathwork: "breath_natural",
+  journal: "write_free_page",
+  "micro-act": "action_micro_act",
+  reflection: "session_reflection_choice",
+  "guide-chat": "conversation_listen",
+  "temple-chat": "conversation_listen",
+  witness: "open_observation_attention",
+  silent_sit: "open_observation_attention",
+  body_scan: "body_scan_sensation",
+  gratitude: "gratitude_detail_effort",
+  loving_kindness: "emotion_self_metta",
+  forgiveness: "emotion_self_forgiveness",
+  movement: "move_weight_shift",
+  walking: "move_mindful_walk",
+  yoga_asana: "body_scan_sensation",
+  sound_bath: "sound_observation_sound",
+  mantra: "japa_count_effort",
+  visualization: "sense_imagery_place",
+  scripture: "session_reflection_choice",
+  affirmation: "japa_custom",
+  contemplation: "self_inquiry_thought",
+  noticing: "thought_label_thought",
+  stretching: "body_stretch",
+  tai_chi: "move_tai_chi_shift",
+  balance: "move_balance_option",
+  free_write: "write_free_page",
+  plan: "action_if_then",
 };
 
 /** Practice families emitted by the composer → catalog widget. */
 const FAMILY_DEFAULT_WIDGET: Record<string, string> = {
-  observation: "open_awareness",
-  witnessing: "witness_count",
-  breath_awareness: "coherent_breath",
-  body_awareness: "body_scan_full",
-  bhakti: "japa_108",
-  karma: "connection_call",
-  jnana: "neti_neti",
-  raja: "just_sitting",
-  kriya: "kapalbhati",
-  tantra: "chakra_scan",
+  observation: "open_observation_attention",
+  witnessing: "open_observation_attention",
+  breath_awareness: "breath_natural",
+  body_awareness: "body_scan_sensation",
+  bhakti: "japa_count_effort",
+  karma: "action_micro_act",
+  jnana: "neti_neti_attention",
+  raja: "open_observation_attention",
+  kriya: "breath_count_to_ten",
+  tantra: "inquiry_body_sensation",
   // The deterministic ingredient bank names its families differently. These
   // aliases are what stop every local practice step from falling through to
   // the generic witness timer.
-  breath: "coherent_breath",
-  body: "body_scan_full",
-  witness: "witness_count",
-  inquiry: "neti_neti",
-  self_inquiry: "neti_neti",
-  mantra: "japa_108",
-  devotion: "japa_108",
-  loving_kindness: "metta_self",
-  gratitude: "gratitude_three",
-  contemplation: "contemplation_sit",
-  selfless_action: "connection_call",
-  movement: "gentle_stretch",
-  walking: "walking_meditation",
-  trataka: "open_awareness",
-  kapalbhati: "bellows_breath",
+  breath: "breath_natural",
+  body: "body_scan_sensation",
+  witness: "open_observation_attention",
+  inquiry: "self_inquiry_thought",
+  self_inquiry: "self_inquiry_thought",
+  neti_neti: "neti_neti_attention",
+  mantra: "japa_count_effort",
+  devotion: "japa_custom",
+  loving_kindness: "emotion_self_metta",
+  gratitude: "gratitude_detail_effort",
+  contemplation: "self_inquiry_thought",
+  selfless_action: "action_micro_act",
+  movement: "move_weight_shift",
+  walking: "move_mindful_walk",
+  trataka: "sense_soft_gaze",
+  kapalbhati: "breath_count_to_ten",
 };
 
 /** "Breath Awareness" / "self-inquiry" → "breath_awareness" / "self_inquiry". */
@@ -116,12 +124,8 @@ const COPY_KEYS = [
   "showTimer",
   "showPhaseText",
   "autoStart",
-  "opener",
-  "probes",
-  "maxTurns",
   "tallyLabel",
   "closingLine",
-  "voice",
 ] as const;
 
 function stepDurationSeconds(step: SessionStep): number {
@@ -195,27 +199,44 @@ function buildOverrides(
     if (questions.length) overrides.guidedQuestions = questions;
   }
 
-  if (definition.engine === "chat") {
-    const opener = params.exercise || step.prompt || step.title;
-    if (overrides.opener === undefined && typeof opener === "string" && opener.trim()) {
-      overrides.opener = opener.trim();
-    }
-    if (overrides.probes === undefined) {
-      const probes = Array.isArray(params.questions)
-        ? (params.questions as unknown[]).map(String)
-        : (step.script ?? []).slice(0, 3);
-      if (probes.length) overrides.probes = probes;
-    }
-  }
-
   return overrides;
 }
 
-export function resolveStepWidget(step: SessionStep): ResolvedStepWidget | null {
-  // Conversational steps always run inside the Guide chat surface.
-  if (step.kind === "guide-chat" || step.kind === "temple-chat") return null;
-
+export function resolveStepWidget(step: SessionStep, forcedWidgetId?: string | null): ResolvedStepWidget | null {
   const params = (step.params ?? {}) as Record<string, unknown>;
+
+  // An AI-composed declarative spec outranks everything: it is the step's own
+  // shape, validated before it can render. This is what makes steps unbounded —
+  // the composer can describe a practice the catalog has never seen.
+  const spec = parseWidgetSpec(params.widgetSpec ?? params.spec);
+  if (spec) {
+    const family = (familyKey(params.family) || "stillness") as WidgetFamily;
+    return {
+      definition: {
+        id: "custom_spec",
+        label: spec.title,
+        family,
+        engine: "custom",
+        description: specSummary(spec),
+        durationSeconds: spec.seconds,
+        intensity: spec.intensity ?? 1,
+        tags: ["spec", family, "custom"],
+        config: { spec, durationSeconds: spec.seconds },
+        note: spec.safety,
+      },
+      overrides: { durationSeconds: spec.seconds },
+      source: "explicit",
+    };
+  }
+
+  // The reader's own choice wins over the plan: if they picked a practice for
+  // this step in the chooser, that is the practice they get.
+  if (forcedWidgetId) {
+    const forced = getStepWidget(forcedWidgetId);
+    if (forced) {
+      return { definition: forced, overrides: buildOverrides(step, forced), source: "explicit" };
+    }
+  }
 
   const explicitId = typeof params.widgetId === "string" ? params.widgetId : null;
   if (explicitId) {
@@ -244,5 +265,8 @@ export function resolveStepWidget(step: SessionStep): ResolvedStepWidget | null 
     }
   }
 
-  return null;
+  const fallback = getStepWidget("session_reflection_choice");
+  return fallback
+    ? { definition: fallback, overrides: buildOverrides(step, fallback), source: "fallback" }
+    : null;
 }

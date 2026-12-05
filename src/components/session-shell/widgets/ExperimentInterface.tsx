@@ -11,6 +11,8 @@ interface ExperimentStep {
 }
 
 interface ExperimentInterfaceProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
   durationSeconds?: number;
   instruction?: string;
   steps?: ExperimentStep[];
@@ -24,6 +26,7 @@ export function ExperimentInterface({
   steps = [],
   showTimer = true,
   onComplete,
+  bare = false,
 }: ExperimentInterfaceProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [responses, setResponses] = useState<unknown[]>([]);
@@ -48,7 +51,7 @@ export function ExperimentInterface({
 
   if (steps.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-4 py-4">
+      <div className={bare ? "contents" : "flex flex-col items-center gap-4 py-4"}>
         <p className="text-center text-muted-foreground">{instruction ?? "Follow the instructions."}</p>
         <Button onClick={() => onComplete?.({ completedSteps: 1, responses: [] })} className="rounded-full px-6">
           Continue

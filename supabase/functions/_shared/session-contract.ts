@@ -198,6 +198,10 @@ export const PROVENANCE_PARAMS = [
   "archetypeId",
   "plannedMinutes",
   "widgetId",
+  // Which composition engine wrote the step. Without it, attribution is blind:
+  // a sitting built by inquiry and one built by observation are filed under
+  // the same kind and never told apart.
+  "engine",
 ] as const;
 
 const PROVENANCE_KEYS = new Set<string>(PROVENANCE_PARAMS);

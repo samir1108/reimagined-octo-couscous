@@ -17,6 +17,10 @@ export {
   computeLoopPenalty,
   computeIntegrationScoreV2,
   applyTimeDecay,
+  applyCalibrationCap,
+  getDimensionCap,
+  getBandInfo,
+  CALIBRATION,
 } from '../shared/vLevel';
 
 export type { VLevel, SpeedProfileType } from '../shared/vLevel';

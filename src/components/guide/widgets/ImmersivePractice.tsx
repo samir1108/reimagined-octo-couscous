@@ -25,6 +25,9 @@ export function ImmersivePractice({ open, title, prompt, onClose, children }: Im
       {open && (
         <motion.div
           key="immersive-practice"
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
           className="fixed inset-0 z-[70] flex flex-col items-center justify-center overflow-hidden"
           style={{
             background:

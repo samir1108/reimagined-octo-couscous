@@ -6,6 +6,7 @@ import {
   type WidgetFamily,
 } from "./types";
 import { EXTRA_WIDGET_ROWS } from "./extra";
+import { CORE_STEP_WIDGETS, CORE_WIDGET_DEFAULTS } from "./authoredCatalog";
 
 type Intensity = 1 | 2 | 3 | 4 | 5;
 
@@ -250,13 +251,27 @@ function toDefinition(row: Row): StepWidgetDefinition {
   };
 }
 
-export const STEP_WIDGETS: StepWidgetDefinition[] = rows.map(toDefinition);
+const legacyDefinitions = rows.map(toDefinition);
+const legacyById = new Map(legacyDefinitions.map((definition) => [definition.id, definition]));
+
+/**
+ * The live catalog is the authored core.
+ *
+ * `authoredCatalog` is the curated set of 300 practices: reader-facing copy,
+ * one engine each, and specific behaviour from `authoredRich`. The legacy rows
+ * above stay only as a name lookup, so an old step id routes to the curated
+ * widget of its family instead of rendering an unmaintained definition.
+ */
+export const STEP_WIDGETS: StepWidgetDefinition[] = CORE_STEP_WIDGETS;
 
 const byId = new Map(STEP_WIDGETS.map((definition) => [definition.id, definition]));
 
 export function getStepWidget(id: string | null | undefined): StepWidgetDefinition | undefined {
   if (!id) return undefined;
-  return byId.get(id);
+  const current = byId.get(id);
+  if (current) return current;
+  const legacy = legacyById.get(id);
+  return legacy ? byId.get(CORE_WIDGET_DEFAULTS[legacy.family]) : undefined;
 }
 
 export function widgetsByFamily(family: WidgetFamily): StepWidgetDefinition[] {

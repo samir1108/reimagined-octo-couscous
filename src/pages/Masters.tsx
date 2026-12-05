@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { GURUS as MASTERS, MASTER_CATEGORIES, type Guru, type MasterCategory } from "@/lib/guru-data";
 import GuruCard from "@/components/temple/GuruCard";
 import MasterProfile from "@/components/temple/MasterProfile";
@@ -81,7 +81,16 @@ const SECTION_GROUPS: SectionGroup[] = [
 
 export default function Masters() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedMaster, setSelectedMaster] = useState<Guru | null>(null);
+
+  // Deep link: /app/masters?guru=<id> opens that master directly (from Guide).
+  useEffect(() => {
+    const guruId = searchParams.get("guru");
+    if (!guruId || selectedMaster) return;
+    const found = MASTERS.find((master) => master.id === guruId);
+    if (found) setSelectedMaster(found);
+  }, [searchParams, selectedMaster]);
 
   const handleTalk = (guru: Guru) => {
     navigate("/app/temple", { state: { guruId: guru.id, action: "talk" } });
@@ -199,7 +208,16 @@ export default function Masters() {
         {selectedMaster && (
           <MasterProfile
             guru={selectedMaster}
-            onBack={() => setSelectedMaster(null)}
+            onBack={() => {
+              setSelectedMaster(null);
+              if (searchParams.get("guru")) {
+                setSearchParams((prev) => {
+                  const next = new URLSearchParams(prev);
+                  next.delete("guru");
+                  return next;
+                });
+              }
+            }}
             onTalk={(guru) => {
               setSelectedMaster(null);
               handleTalk(guru);

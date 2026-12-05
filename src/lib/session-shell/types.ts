@@ -134,10 +134,14 @@ export interface SessionStep {
 
 export type CouncilVoice = "head" | "heart" | "gut";
 
+export type SessionMode = "single" | "sequence" | "open";
+
 export interface SessionPlanMeta {
   vLevelStart?: number | null;
   dimensionBandsStart?: Record<string, number> | null;
   composedBy?: string;
+  /** Curated widget catalog size this plan was composed against. */
+  catalogVersion?: number;
   /** Server-owned session name produced by the composer (edge), when present. */
   invocation?: string | null;
   /** "Evening Threshold · Sitting III" */
@@ -158,6 +162,8 @@ export interface SessionPlanMeta {
   } | null;
   /** Safety verdict at composition time. */
   safety?: "clear" | "adapt" | "rest_only" | "hold" | "refer" | null;
+  /** The room this sitting is held in: always present in-session unless muted. */
+  ambient?: { preset: string; volume: number; muted: boolean } | null;
   /** Which brain policy produced this plan — see `lib/session/brain`. */
   brainMode?: "local" | "hybrid" | "cloud";
   /** User-safe reason the brain policy picked this path. */
@@ -174,6 +180,23 @@ export interface SessionPlanMeta {
   contractVetoed?: boolean;
   /** True when invalid steps were dropped and the rest shipped. */
   contractRepaired?: boolean;
+  /** One practice, a short sequence, or an open unfolding. */
+  mode?: SessionMode;
+  /** Exact time contract in seconds: the sitting closes inside ±10%. */
+  budgetSeconds?: number;
+  /** What preflight found at composition time. */
+  preflight?: { code: string; message: string; stepIndex?: number; severity: "info" | "warn" | "error" }[];
+  /** Session arc chosen by the engine. */
+  framework?: string;
+  /** Ordered arc phases from the framework. */
+  arc?: string[];
+  /** How many steps the engine asked for. */
+  stepTarget?: number;
+  /** Planned seconds per step inside the arc. */
+  secondsPerStep?: number;
+  /** Canonical library session this sitting was personalized from. */
+  librarySessionId?: string | null;
+  libraryTitle?: string | null;
   languageRefinedBy?: string;
   archetype?: string;
   archetypeReason?: string;
@@ -218,6 +241,10 @@ export interface SessionPlanMeta {
   contentQualityBreakdown?: Record<string, number> | null;
   /** True when the plan came from the banker fallback rather than the composer. */
   banker?: boolean;
+  /** The engine-built skeleton this sitting was composed inside. */
+  draft?: unknown;
+  /** False when the local skeleton failed its own contract checks. */
+  draftValid?: boolean;
 }
 
 export interface SessionPlan {
@@ -257,3 +284,4 @@ export interface SessionCompleteResult {
   qualityScore?: number;
   primaryPractice?: string | null;
 }
+

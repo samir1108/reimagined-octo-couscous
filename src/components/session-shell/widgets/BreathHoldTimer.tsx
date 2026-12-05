@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/design-system";
 
 interface BreathHoldTimerProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
   rounds?: number;
   inhaleSeconds?: number;
   holdSeconds?: number;
@@ -20,6 +22,7 @@ export function BreathHoldTimer({
   exhaleSeconds = 4,
   restSeconds = 2,
   onComplete,
+  bare = false,
 }: BreathHoldTimerProps) {
   const [phase, setPhase] = useState<Phase>("inhale");
   const [remaining, setRemaining] = useState(inhaleSeconds);
@@ -54,7 +57,7 @@ export function BreathHoldTimer({
   };
 
   return (
-    <div className="flex flex-col items-center gap-6 py-4">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-6 py-4"}>
       <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
         Round {Math.min(round, rounds)} / {rounds}
       </p>

@@ -1,12 +1,28 @@
 import { supabase } from "@/lib/supabase";
 import { triggerInsufficientCredits } from "@/lib/handleCreditError";
-import { type SessionPlan, type CompletedStepRecord, type SessionCompleteResult, type SessionStep, type StepKind } from "./types";
+import { type SessionPlan, type CompletedStepRecord, type SessionCompleteResult, type SessionStep, type StepKind, type SessionMode } from "./types";
 import { completeUnifiedSession } from "@/lib/unifiedSessionCompletion";
 import { getCurrentTimeSlot } from "@/lib/timeSlots";
 import { isOnline, type BrainDepth } from "@/lib/session/brain";
 import { flushCompletionQueue } from "@/lib/session/offlineQueue";
 import type { Prescription, SuitabilityInput } from "@/lib/prescription";
 import { recordSessionToHumanModel } from "@/lib/humanModel/ledger";
+import { decideSession, decisionContract } from "./sessionEngine";
+import { retrieveSession } from "@/lib/session/library/retrieval";
+import {
+  composeSessionDraft,
+  validateDraft,
+  type SessionDraft,
+} from "@/lib/session/compose";
+import { applySkeleton, parseSkeleton } from "@/supabase/_shared/skeleton-lock";
+import { WIDGET_CATALOG_VERSION, isCurrentPlan, stampPlan } from "./planVersion";
+import { clampStepsToMode, deriveSessionMode } from "./sessionMode";
+import { applyPreflightRepair, preflightSessionPlan } from "./preflight";
+import {
+  DEFAULT_AMBIENT_VOLUME,
+  isAmbientPreset,
+  resolveAmbientPreset,
+} from "./ambientPresets";
 import {
   buildBankerPlan,
   normalizeContractStep,
@@ -167,6 +183,42 @@ function guardPlan(plan: SessionPlan, budgetMin: number, gate?: string): { plan:
   };
 }
 
+/**
+ * The skeleton the server composer receives: exactly the shape the engines
+ * built, with the widget ids and durations it must respect. The composer is
+ * free to rewrite titles, scripts and prompts — never the order, the engines,
+ * or the seconds.
+ */
+function draftToWire(draft: SessionDraft) {
+  return {
+    id: draft.id,
+    title: draft.title,
+    objective: draft.objective,
+    intro: draft.intro,
+    universe: draft.universe,
+    framework: draft.framework,
+    groundingOnly: draft.groundingOnly,
+    mode: draft.mode,
+    safety: draft.safety ?? null,
+    totalSeconds: draft.totalSeconds,
+    steps: draft.steps.map((step, index) => ({
+      order: index + 1,
+      role: step.role,
+      engine: step.engine,
+      widgetId: step.widgetId,
+      kind: step.kind,
+      title: step.title,
+      script: step.script,
+      prompt: step.prompt,
+      whyForYou: step.whyForYou,
+      seconds: step.seconds,
+      intensity: step.intensity,
+      keystone: step.keystone ?? null,
+      safety: step.safety ?? null,
+    })),
+  };
+}
+
 /** "0h ago" reads like a bug. Speak in human time instead. */
 function relativeSittingAge(hoursAgo: number): string {
   if (hoursAgo < 1) return "moments ago";
@@ -283,12 +335,18 @@ export async function startGenerativeSession(args: {
   prescription?: Prescription;
   /** Body/state facts the server needs to decide suitability itself. */
   suitability?: SuitabilityInput;
-  /**
-   * Explicit resume only. A fresh sitting always composes a fresh plan Ã¢â‚¬â€ the
+  /** Explicit resume only. A fresh sitting always composes a fresh plan — the
    * old "reuse anything under 3h" path silently replayed the same steps with a
-   * new time budget and gate.
-   */
+   * new time budget and gate. */
   resumeActive?: boolean;
+  /** One practice, a short sequence, or an open unfolding. */
+  mode?: SessionMode;
+  /** Exact time contract in seconds (±10%). */
+  budgetSeconds?: number;
+  /** Engine-owned framework id (optional). */
+  framework?: string;
+  /** The room for this sitting. Defaults from gate + energy, on by default. */
+  ambient?: { preset?: string; volume?: number; muted?: boolean };
   /**
    * `deep` asks the server composer for a richer paid sitting. Omitted means
    * the standard server sitting. In both cases the session is composed online;
@@ -314,7 +372,9 @@ export async function startGenerativeSession(args: {
     if (args.resumeActive) {
       try {
         const existingPlan = normalizePlan(JSON.parse(existingActive.summary || "{}") as SessionPlan);
-        if (existingPlan?.steps?.length) {
+        // A sitting composed against an older widget catalog is closed, not
+        // resumed: its steps may name widgets that no longer exist.
+        if (existingPlan?.steps?.length && isCurrentPlan(existingPlan)) {
           return { sessionId: existingActive.id, plan: existingPlan };
         }
       } catch { /* malformed - abandon below */ }
@@ -326,6 +386,49 @@ export async function startGenerativeSession(args: {
   }
 
   const gate = args.gate || getCurrentTimeSlot();
+  const decision = decideSession({
+    intent: args.intent ?? null,
+    minutes: args.timeBudgetMin ?? 8,
+    energy: args.energy ?? null,
+    gate,
+    mode: args.mode ?? null,
+    preferredFramework: args.framework ?? null,
+  });
+
+  const library = retrieveSession({
+    intent: args.intent ?? null,
+    minutes: args.timeBudgetMin ?? 8,
+    gate,
+  });
+
+  // The brain builds the sitting locally: arc, engines, widgets, durations.
+  // The composer may rewrite this copy; it may not change the shape. If the
+  // local build is somehow invalid the composer is free to compose from
+  // scratch, and the reason is logged for the draft it fell back to.
+  const draftInput = {
+    intent: args.intent ?? null,
+    gate,
+    energy: args.energy ?? null,
+    minutes: args.timeBudgetMin ?? 8,
+    budgetSeconds: args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined),
+    // The engine's own decision governs the shape. The architect's heuristic
+    // is only a fallback for when the engine is silent.
+    mode: decision.mode,
+    steps: decision.steps,
+    universe: library.session?.universe ?? null,
+    framework: decision.framework.id,
+    phases: decision.arc,
+    seed: [gate, decision.mode, args.intent ?? ""].join("|"),
+  };
+  const draft = composeSessionDraft(draftInput);
+  const draftValidation = validateDraft(draft, draftInput);
+  if (!draftValidation.ok) {
+    console.warn("[session] local draft failed validation; composer may rebuild:", draftValidation.issues.slice(0, 5));
+  }
+  // The skeleton is parsed once here so both the composer and the local shape
+  // lock work from exactly the same object.
+  const skeletonWire = draftToWire(draft);
+  const parsedSkeleton = parseSkeleton(skeletonWire);
 
   // Composition lives on the server. Offline is a hard stop: no session is
   // composed locally, and the caller shows a retry toast.
@@ -348,8 +451,28 @@ export async function startGenerativeSession(args: {
       themeId: args.themeId ?? null,
       need: args.need ?? null,
       prescription: args.prescription ?? null,
+      /**
+       * Body/state facts the server screens safety against. Without these the
+       * server cannot hold a verdict it was never given, so an elevated reading
+       * from the intake would be silently dropped here.
+       */
+      suitability: args.suitability ?? null,
       /** Ask for a richer sitting when the caller requested one. */
       depth: args.depth ?? null,
+      /** Engine-owned arc: the composer writes inside this, not around it. */
+      framework: decision.framework.id,
+      frameworkLabel: decision.framework.label,
+      stepTarget: decision.steps,
+      secondsPerStep: decision.secondsPerStep,
+      arc: decision.arc,
+      frameworkContract: decisionContract(decision),
+      librarySessionId: library.session?.id ?? null,
+      libraryTitle: library.session?.title ?? null,
+      librarySteps: library.session?.steps ?? null,
+      libraryUniverse: library.session?.universe ?? null,
+      mode: decision.mode,
+      /** Engine-owned skeleton. The composer writes inside this, not around it. */
+      skeleton: skeletonWire,
     };
 
     // The composer was merged from `compose-session-v3` into the
@@ -398,13 +521,32 @@ export async function startGenerativeSession(args: {
       const loopName = meta.namedLoops?.[0]?.name;
       const lastArch = data.memoryCallback?.archetype;
       const hoursAgo = data.memoryCallback?.hoursAgo;
+      // The server holds the same lock, but a sitting must never depend on the
+      // server having it: the shape is restored here too, from the same
+      // skeleton, so what ships is what the engines decided even when the
+      // composer answered with its own shape.
+      const composerSteps = normalizePlan({
+        id: String(data.spineId || data.plan.id),
+        intent: data.plan.intent,
+        intro: data.plan.intro,
+        steps: data.plan.steps,
+      }).steps;
+      const shapedSteps = parsedSkeleton
+        ? applySkeleton(parsedSkeleton, composerSteps as never).steps
+        : composerSteps;
+      if (parsedSkeleton && shapedSteps.length !== composerSteps.length) {
+        console.warn(
+          `[session] composer returned ${composerSteps.length} step(s); restored the engine's ${shapedSteps.length}`,
+        );
+      }
       const built: SessionPlan = normalizePlan({
         id: sessionId,
         intent: data.plan.intent,
         intro: data.plan.intro,
-        steps: data.plan.steps,
+        steps: shapedSteps as SessionStep[],
         _meta: {
           composedBy: "compose-session-v3",
+          catalogVersion: WIDGET_CATALOG_VERSION,
           languageRefinedBy: "ai",
           spineId: sessionId,
           prescription: (data.prescription ?? args.prescription) as Prescription | undefined,
@@ -460,12 +602,53 @@ export async function startGenerativeSession(args: {
 
       // Contract score is telemetry Ã¢â‚¬â€ the composer's plan still ships.
       const guard = guardPlan(built, args.timeBudgetMin ?? 8, gate);
-      const plan = guard.plan;
+      const mode = args.mode ?? deriveSessionMode(guard.plan.steps.length);
+      const budgetSeconds =
+        args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined);
+
+      // Shape to the chosen mode, preflight it, then take the least invasive
+      // repair. A sitting that cannot be repaired still ships nothing.
+      let plan: SessionPlan = { ...guard.plan, steps: clampStepsToMode(guard.plan.steps, mode) };
+      let preflight = preflightSessionPlan(plan, { mode, budgetSeconds });
+      for (let attempt = 0; !preflight.ok && attempt < 3; attempt += 1) {
+        const repair = preflight.repairs[0];
+        if (!repair) break;
+        plan = applyPreflightRepair(plan, repair.id, { mode, budgetSeconds }).plan;
+        preflight = preflightSessionPlan(plan, { mode, budgetSeconds });
+      }
       if (plan._meta) {
         plan._meta.contentQuality = guard.quality;
+        plan._meta.framework = decision.framework.id;
+        plan._meta.arc = decision.arc;
+        // The skeleton the engines built, before any copy was rewritten.
+        plan._meta.draft = draftToWire(draft);
+        plan._meta.draftValid = draftValidation.ok;
+        plan._meta.stepTarget = decision.steps;
+        plan._meta.secondsPerStep = decision.secondsPerStep;
+        plan._meta.librarySessionId = library.session?.id ?? null;
+        plan._meta.libraryTitle = library.session?.title ?? null;
+        // The mode the sitting was actually built in. The engine's intent and
+        // the shipped plan can only disagree if the shape lock was bypassed,
+        // and preflight reads this — a lying mode is what produced
+        // "A sequence asks for at least 2 steps" on a one-step sitting.
+        plan._meta.mode = deriveSessionMode(plan.steps.length);
+        plan._meta.ambient = {
+          preset: isAmbientPreset(args.ambient?.preset)
+            ? args.ambient!.preset
+            : resolveAmbientPreset(gate ?? null, args.energy),
+          volume:
+            typeof args.ambient?.volume === "number"
+              ? Math.min(1, Math.max(0, args.ambient.volume))
+              : DEFAULT_AMBIENT_VOLUME,
+          muted: args.ambient?.muted ?? false,
+        };
       }
       if (guard.errors.length) {
         console.warn("[session] composer plan below contract quality:", guard.errors.slice(0, 5));
+      }
+      if (!preflight.ok) {
+        console.warn("[session] sitting failed preflight; nothing composed:", preflight.issues.slice(0, 5));
+        throw new Error("session_compose_failed: preflight");
       }
       if (plan.steps.length) {
         await persistActiveSession({ sessionId, userId: user.id, plan, gate, themeId: args.themeId });
@@ -519,7 +702,7 @@ export async function createSessionWithPlan(plan: SessionPlan): Promise<{ sessio
     .insert({
       id: sessionId,
       status: "active",
-      summary: JSON.stringify(plan),
+      summary: JSON.stringify(stampPlan(plan)),
       user_id: user?.id,
       created_at: new Date().toISOString(),
     });
@@ -540,6 +723,23 @@ export async function loadGenerativeSession(
   try {
     const plan = JSON.parse(data.summary || "{}") as SessionPlan;
     if (!plan?.steps?.length) return null;
+    // A snapshot from an older widget catalog can name widgets that no longer
+    // exist. Refuse it here so the sitting recomposes instead of rendering old
+    // copy against the current engines.
+    if (!isCurrentPlan(plan)) {
+      console.warn("[session] plan is from an older widget catalog; not resuming:", {
+        sessionId,
+        planCatalogVersion: plan._meta?.catalogVersion ?? null,
+        liveCatalogVersion: WIDGET_CATALOG_VERSION,
+      });
+      // Close the row so Home stops offering it as a resumable sitting.
+      void supabase
+        .from("sessions")
+        .update({ status: "completed", ended_at: new Date().toISOString() })
+        .eq("id", sessionId)
+        .then(() => undefined, () => undefined);
+      return null;
+    }
     return { plan: normalizePlan(plan), status: data.status };
   } catch {
     return null;
@@ -731,3 +931,6 @@ export async function scoreSessionSpine(args: {
     return null;
   }
 }
+
+
+

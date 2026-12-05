@@ -8,6 +8,8 @@ interface VisualizationStep {
 }
 
 interface VisualizationCanvasProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
   durationSeconds?: number;
   script?: VisualizationStep[];
   prompt?: string;
@@ -23,6 +25,7 @@ export function VisualizationCanvas({
   showTimer = true,
   background = "black",
   onComplete,
+  bare = false,
 }: VisualizationCanvasProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [remaining, setRemaining] = useState(script?.[0]?.durationSeconds ?? durationSeconds);
@@ -44,9 +47,8 @@ export function VisualizationCanvas({
             return steps[nextIndex].durationSeconds;
           }
           setDone(true);
-          if (window) {
-            // notify completion
-          }
+          // Completion is reported by the Continue affordance below, so the
+          // reader controls when the image ends for them.
           return 0;
         }
         return r - 1;
@@ -67,7 +69,7 @@ export function VisualizationCanvas({
   };
 
   return (
-    <div className={`flex flex-col items-center gap-6 rounded-2xl p-6 ${bgClasses[background]}`}>
+    <div className={bare ? "contents" : `flex flex-col items-center gap-6 rounded-2xl p-6 ${bgClasses[background]}`}>
       {showTimer && !done && (
         <div className="text-3xl font-light tabular-nums text-white/70">
           {Math.floor(remaining / 60)}:{(remaining % 60).toString().padStart(2, "0")}
@@ -98,3 +100,4 @@ export function VisualizationCanvas({
     </div>
   );
 }
+

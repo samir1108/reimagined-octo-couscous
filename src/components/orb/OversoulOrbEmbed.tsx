@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { GateId } from "@/lib/consciousness/dailyGates";
-import { useOrbPersonalization } from "@/hooks/useOrbPersonalization";
 import ConsciousnessOrb from "./ConsciousnessOrb";
 import {
   DEFAULT_ORB_PALETTE,
@@ -53,25 +52,13 @@ export default function OversoulOrbEmbed({
   onTriple,
 }: OversoulOrbEmbedProps) {
   const band = orbState?.band ?? null;
-  const { hue: personalizationHue } = useOrbPersonalization();
 
   const palette = useMemo(() => {
-    // A saved practice focus recolours the orb around its family hue while the
-    // consciousness band keeps the middle stop, so both readings stay visible.
-    if (typeof personalizationHue === "number") {
-      const focused = orbPaletteFromHue(personalizationHue);
-      if (typeof band === "number") {
-        const bandPalette = orbPaletteForBand(band, orbState?.weakestDimension ?? null);
-        const blended: OrbPalette = [focused[0], bandPalette[1], focused[2], focused[3]];
-        return blended;
-      }
-      return focused;
-    }
     if (typeof band === "number") {
       return orbPaletteForBand(band, orbState?.weakestDimension ?? null);
     }
     return currentGate ? orbPaletteForGate(currentGate) : DEFAULT_ORB_PALETTE;
-  }, [band, orbState?.weakestDimension, currentGate, personalizationHue]);
+  }, [band, orbState?.weakestDimension, currentGate]);
 
   const stateCharge = useMemo(() => {
     if (band == null && orbState?.vLevel == null) return undefined;

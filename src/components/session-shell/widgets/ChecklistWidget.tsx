@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/design-system";
 import { Check } from "lucide-react";
 
 interface ChecklistWidgetProps {
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
+  /** The shared SealDock owns the CTA; the engine registers its completion. */
+  externalSeal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
   items?: string[];
   minSelections?: number;
   prompt?: string;
@@ -14,6 +20,10 @@ export function ChecklistWidget({
   minSelections = 1,
   prompt,
   onComplete,
+  bare = false,
+  externalSeal = false,
+  onReadyChange,
+  registerSeal,
 }: ChecklistWidgetProps) {
   const [checked, setChecked] = useState<Set<number>>(new Set());
 
@@ -29,8 +39,18 @@ export function ChecklistWidget({
   const selected = items.filter((_, index) => checked.has(index));
   const ready = selected.length >= Math.min(minSelections, items.length);
 
+  useEffect(() => {
+    onReadyChange?.(ready);
+  }, [ready, onReadyChange]);
+
+  useEffect(() => {
+    if (!externalSeal) return;
+    registerSeal?.(ready ? () => onComplete?.({ checked: selected, count: selected.length }) : null);
+    return () => registerSeal?.(null);
+  }, [externalSeal, ready, selected, onComplete, registerSeal]);
+
   return (
-    <div className="flex flex-col gap-4 py-2">
+    <div className={bare ? "contents" : "flex flex-col gap-4 py-2"}>
       {prompt && <p className="text-center text-sm text-muted-foreground">{prompt}</p>}
       <div className="flex flex-col gap-2" role="group" aria-label="Checklist">
         {items.map((item, index) => {
@@ -63,13 +83,15 @@ export function ChecklistWidget({
         <span className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/60">
           {selected.length} / {items.length}
         </span>
-        <Button
-          disabled={!ready}
-          onClick={() => onComplete?.({ checked: selected, count: selected.length })}
-          className="rounded-full px-6"
-        >
-          Continue
-        </Button>
+        {!externalSeal && (
+          <Button
+            disabled={!ready}
+            onClick={() => onComplete?.({ checked: selected, count: selected.length })}
+            className="rounded-full px-6"
+          >
+            Continue
+          </Button>
+        )}
       </div>
     </div>
   );

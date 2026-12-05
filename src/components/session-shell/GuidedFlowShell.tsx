@@ -29,15 +29,19 @@ import SessionOrbStage from "@/components/home/SessionOrbStage";
 import { useImmersiveSession } from "@/hooks/useImmersiveSession";
 
 import { Button } from "@/design-system";
-import { useSound, useAudioContext } from "@/contexts/SoundContext";
+import { useSound } from "@/contexts/SoundContext";
 import { useSessionShell, clearPersistedShell } from "@/lib/session-shell/SessionShellContext";
+import { useAddObservation } from "@/hooks/journal";
 import { completeGenerativeSession } from "@/lib/session-shell/api";
+import { WidgetChooser } from "./widgets/WidgetChooser";
+import { HoldOrb } from "./widgets/HoldOrb";
+import { orb } from "@/lib/session-shell/orb";
+import type { StepWidgetDefinition } from "@/lib/session-shell/widgets/types";
 import { SessionCompleteScreen } from "./SessionCompleteScreen";
 import { SessionWeavingScreen } from "./SessionWeavingScreen";
-import { SessionGuideChat } from "./SessionGuideChat";
 import { SessionProgressRail } from "./SessionProgressRail";
-import { AmbientLayer } from "./AmbientLayer";
-import { renderWidget } from "@/components/guide/widgets";
+import SessionAmbient from "./SessionAmbient";
+import { SessionPresence, sceneForFamily } from "./SessionPresence";
 import { StepWidget } from "./widgets/StepWidget";
 import { resolveStepWidget, type ResolvedStepWidget } from "@/lib/session-shell/stepWidgets";
 import { CouncilHeader } from "./CouncilHeader";
@@ -58,10 +62,6 @@ import { persistStepNote } from "@/lib/session-shell/journalPersist";
 import { readRailVariant, logRailExposure } from "@/lib/session-shell/railVariant";
 import { hapticTick } from "@/lib/haptics";
 import type {
-  WidgetSpec,
-  WidgetResult,
-} from "@/components/guide/widgets/types";
-import type {
   SessionPlan,
   SessionStep,
   StepKind,
@@ -79,6 +79,26 @@ const STEP_ICONS: Record<StepKind, React.ComponentType<{ className?: string }>> 
   practice: Activity,
   "temple-chat": Flame,
   witness: Eye,
+  silent_sit: Eye,
+  body_scan: Activity,
+  gratitude: Heart,
+  loving_kindness: HandHeart,
+  forgiveness: Feather,
+  movement: Activity,
+  walking: Compass,
+  yoga_asana: Activity,
+  sound_bath: Volume2,
+  mantra: Flame,
+  visualization: Sparkles,
+  scripture: BookOpen,
+  affirmation: Sparkles,
+  contemplation: Eye,
+  noticing: Eye,
+  stretching: Activity,
+  tai_chi: Compass,
+  balance: Compass,
+  free_write: PencilLine,
+  plan: ArrowRight,
 };
 
 // ── kind → widget mapping ────────────────────────────────────────────────────
@@ -89,104 +109,6 @@ function stepSeconds(step: SessionStep): number {
   return Math.max(60, Math.round((Number(step.est_minutes) || 1) * 60));
 }
 
-function widgetForStep(step: SessionStep): WidgetSpec | null {
-  const title = step.title;
-  const prompt = (step.script || []).join(" ") || step.prompt;
-  const params = (step.params || {}) as Record<string, any>;
-  const seconds = stepSeconds(step);
-  const minutes = Math.max(1, Math.round(seconds / 60));
-
-  switch (step.kind) {
-    case "breathwork":
-      return {
-        kind: "breath_orb",
-        title,
-        prompt,
-        script: step.script,
-        pattern: params.pattern || "natural",
-        duration: seconds,
-        breaths: params.breaths,
-        description: params.description || step.script?.[0] || undefined,
-        why: params.why || step.whyForYou,
-      };
-    case "witness":
-      return {
-        kind: "witness_timer",
-        title,
-        prompt,
-        script: step.script,
-        duration: seconds,
-        object: params.object,
-        level: params.level,
-      };
-    case "practice": {
-      const family = String(params.family || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_+|_+$/g, "");
-      if (family === "self_inquiry" || family === "jnana" || family === "neti_neti") {
-        return {
-          kind: "self_inquiry",
-          title,
-          prompt,
-          script: step.script,
-          question: params.exercise || prompt || "Who is aware of this?",
-        };
-      }
-      return {
-        kind: "witness_timer",
-        title,
-        prompt,
-        script: step.script,
-        duration: seconds,
-        object: params.exercise || params.object || family || "the practice",
-        level: params.level != null ? String(params.level) : undefined,
-      };
-    }
-    case "journal":
-      return {
-        kind: "journal",
-        title,
-        prompt,
-        script: step.script,
-        minChars: params.minChars ?? (minutes >= 3 ? 40 : 20),
-        questions: Array.isArray(params.questions)
-          ? (params.questions as unknown[]).map(String).slice(0, 3)
-          : undefined,
-      };
-    case "reflection":
-      return {
-        kind: "reflection_card",
-        title,
-        prompt,
-        script: step.script,
-        summary: params.summary || step.whyForYou,
-        minChars: 3,
-      };
-    case "micro-act":
-      return {
-        kind: "micro_act",
-        title,
-        prompt,
-        script: step.script,
-        act: params.act || prompt || title,
-        window: params.window,
-      };
-    case "wisdom-read":
-      return {
-        kind: "reading",
-        title,
-        prompt,
-        script: step.script,
-        passage: params.passage || prompt || title,
-        source: params.source,
-        highlightPrompt: params.highlightPrompt,
-      };
-    default:
-      // guide-chat / temple-chat run inside the Guide chat surface.
-      return null;
-  }
-}
 
 // ── Step Card ────────────────────────────────────────────────────────────────
 interface StepCardProps {
@@ -306,9 +228,12 @@ function StepCard({ step, index, state, prevKind, seed, meta, onBegin, onSkip }:
 
       {state === "active" && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button size="sm" onClick={onBegin} className="rounded-full">
-            Begin <ArrowRight className="ml-1 h-3.5 w-3.5" />
-          </Button>
+          <HoldOrb
+            label="Begin"
+            holdMs={1600}
+            onComplete={onBegin}
+            className="h-11 px-5 font-medium"
+          />
           <Button size="sm" variant="ghost" onClick={onSkip} className="rounded-full text-muted-foreground">
             <SkipForward className="mr-1 h-3.5 w-3.5" /> Not now
           </Button>
@@ -366,7 +291,6 @@ type FeedItem =
   | { kind: "intro" }
   | { kind: "step-card"; stepIndex: number }
   | { kind: "widget"; stepIndex: number }
-  | { kind: "wisdom"; stepIndex: number }
   | { kind: "step-done"; stepIndex: number; summary?: string }
   | { kind: "breath-pause"; seq: number };
 
@@ -561,25 +485,44 @@ export function GuidedFlowShell() {
     setCompletedWidgetIndices,
   } = useSessionShell();
   const navigate = useNavigate();
+  const addObservation = useAddObservation();
   const queryClient = useQueryClient();
   const { data: themeData } = useThemeOfDay();
   const currentSlot = getCurrentTimeSlot();
   const { data: engineData } = useConsciousnessEngine(currentSlot);
   const themeDescription = themeData?.theme?.description as string | undefined;
   const vLevel = (engineData as any)?.vLevel ?? null;
-  const getAudioContext = useAudioContext();
-  const audioContext = getAudioContext?.();
   // Chrome recedes once the sitter stops moving so the frame becomes the subject.
   const { chromeVisible } = useIdleChrome(5200);
   // Full-screen sitting: hides chrome and asks the browser for true fullscreen.
   const { immersive, toggle: toggleImmersive, exit: exitImmersive } = useImmersiveSession();
 
   const [feed, setFeed] = useState<FeedItem[]>([{ kind: "intro" }]);
+  // The curated catalog is the only widget layer: a step resolves to one of its
+  // 300 practices, or to nothing. There is no second engine to opt into.
   const [activeWidget, setActiveWidget] = useState<
-    | { stepIndex: number; spec: WidgetSpec }
-    | { stepIndex: number; catalog: ResolvedStepWidget }
-    | null
+    { stepIndex: number; catalog: ResolvedStepWidget | null } | null
   >(null);
+  // Reader-chosen practices, per step. A choice outranks the plan's pick and is
+  // stored per sitting so pause/resume and a reload keep it.
+  const widgetChoiceKey = `session-shell:${sessionId}:widgets`;
+  const [chosenWidgets, setChosenWidgets] = useState<Record<number, string>>(() => {
+    if (typeof window === "undefined") return {};
+    try {
+      const raw = localStorage.getItem(widgetChoiceKey);
+      return raw ? (JSON.parse(raw) as Record<number, string>) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [chooserStep, setChooserStep] = useState<number | null>(null);
+
+  // Persist the reading list of choices alongside the sitting snapshot.
+  useEffect(() => {
+    try {
+      localStorage.setItem(widgetChoiceKey, JSON.stringify(chosenWidgets));
+    } catch { /* ignore quota errors */ }
+  }, [widgetChoiceKey, chosenWidgets]);
   const [ending, setEnding] = useState(false);
   const [result, setResult] = useState<SessionCompleteResult | null>(null);
   const [syncFailed, setSyncFailed] = useState(false);
@@ -599,6 +542,22 @@ export function GuidedFlowShell() {
   const closingRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const lastPushedCursor = useRef<number>(-2);
+
+  // Orb lifecycle — the sitting's visual spine: breathe at rest, mirror the
+  // active engine, hold when paused, exhale at the seal.
+  useEffect(() => {
+    orb.breathe(String(currentSlot));
+    return () => orb.reset();
+  }, [currentSlot]);
+
+  useEffect(() => {
+    if (paused) orb.pause();
+    else orb.resume();
+  }, [paused]);
+
+  useEffect(() => {
+    if (result) orb.exhale();
+  }, [result]);
 
   // Which progress surface this sitting wears (pipeline vs legacy dots).
   const railVariant = useMemo(readRailVariant, []);
@@ -746,6 +705,8 @@ export function GuidedFlowShell() {
       });
       // Real completion → drop the resume snapshot.
       try { clearPersistedShell(sessionId); } catch { /* ignore */ }
+      // Completion also forgets any swapped practices for this sitting.
+      try { localStorage.removeItem(`session-shell:${sessionId}:widgets`); } catch { /* ignore */ }
       setSyncFailed(false);
       // Completion now writes karma + the day gate server-side; refresh every
       // surface that reads them so Home reflects the session immediately.
@@ -819,31 +780,41 @@ export function GuidedFlowShell() {
     void endNow();
   }
 
+  /**
+   * The reader's choice. A picked practice replaces the plan's pick for that
+   * step; if the step is already open, it swaps live without touching the feed.
+   */
+  function handlePickWidget(widget: StepWidgetDefinition) {
+    const stepIndex = chooserStep;
+    setChooserStep(null);
+    if (stepIndex == null || !plan.steps[stepIndex]) return;
+    setChosenWidgets((prev) => ({ ...prev, [stepIndex]: widget.id }));
+    setActiveWidget((prev) => {
+      if (!prev || prev.stepIndex !== stepIndex) return prev;
+      const next = resolveStepWidget(plan.steps[stepIndex], widget.id);
+      return next ? { stepIndex, catalog: next } : prev;
+    });
+    toast.success(`Practice changed: ${widget.label}`);
+  }
+
   function handleBegin(stepIndex: number) {
     const step = plan.steps[stepIndex];
-    if (!step) return;
+    if (!step) return;    // The curated catalog: a step names a widget id, or it resolves by kind and
+    // family. Either way it lands on one of the 300 authored practices, and a
+    // choice the reader made outranks the plan's pick.
+    const catalog = resolveStepWidget(step, chosenWidgets[stepIndex]);
+    if (!catalog) {
+      toast.error(`No session widget is registered for "${step.kind}".`);
+      return;
+    }
+    orb.wake();
+    orb.mirror(catalog.definition.engine, catalog.definition.intensity);
     // Guard: double-click / re-click on Begin must not push duplicate cards.
     setFeed((f) => {
-      const already = f.some(
-        (it) =>
-          (it.kind === "widget" || it.kind === "wisdom") &&
-          it.stepIndex === stepIndex,
-      );
+      const already = f.some((it) => it.kind === "widget" && it.stepIndex === stepIndex);
       if (already) return f;
-      // Catalog widgets run every step that has no bespoke renderer, and can be
-      // named explicitly by the composer via `params.widgetId`.
-      const catalog = resolveStepWidget(step);
-      if (catalog) {
-        setActiveWidget({ stepIndex, catalog });
-        return [...f, { kind: "widget", stepIndex }];
-      }
-      const spec = widgetForStep(step);
-      if (spec) {
-        setActiveWidget({ stepIndex, spec });
-        return [...f, { kind: "widget", stepIndex }];
-      }
-      // wisdom-read / guide-chat / temple-chat → markdown card + Continue
-      return [...f, { kind: "wisdom", stepIndex }];
+      setActiveWidget({ stepIndex, catalog });
+      return [...f, { kind: "widget", stepIndex }];
     });
   }
 
@@ -930,7 +901,11 @@ export function GuidedFlowShell() {
     const totalMin = plan.steps.reduce((a, s) => a + s.est_minutes, 0);
     return (
       <div className="fixed inset-0 z-[60] flex flex-col bg-background text-foreground">
-        <AmbientLayer audioContext={audioContext} />
+        <SessionAmbient
+          sceneOverride={sceneForFamily(liveStep?.family, plan._meta?.ambient?.preset ?? "forest")}
+          volumeOverride={plan._meta?.ambient?.volume ?? null}
+          mutedOverride={plan._meta?.ambient?.muted ?? null}
+        />
         <CinematicStage kind={liveStep?.kind} slot={currentSlot} />
         <SessionOrbStage
           open={revealAgenda}
@@ -949,6 +924,15 @@ export function GuidedFlowShell() {
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setChooserStep(cursor >= 0 ? cursor : 0)}
+              className="rounded-full text-muted-foreground hover:text-foreground"
+              aria-label="Change practice"
+            >
+              Change
+            </Button>
             <AgendaMuteButton />
             <Button
               size="sm"
@@ -964,6 +948,20 @@ export function GuidedFlowShell() {
             </Button>
           </div>
         </header>
+
+        <WidgetChooser
+          open={chooserStep !== null}
+          currentId={
+            chooserStep !== null
+              ? chosenWidgets[chooserStep] ??
+                (typeof plan.steps[chooserStep]?.params?.widgetId === "string"
+                  ? String(plan.steps[chooserStep].params.widgetId)
+                  : null)
+              : null
+          }
+          onClose={() => setChooserStep(null)}
+          onPick={handlePickWidget}
+        />
 
         {/* Same pipeline the sitting will wear — the mental model set early */}
         <SessionProgressRail
@@ -1000,7 +998,7 @@ export function GuidedFlowShell() {
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-background text-foreground">
-      <AmbientLayer audioContext={audioContext} />
+      <SessionAmbient />
       <CinematicStage kind={liveStep?.kind} slot={currentSlot} paused={paused} />
 
       {/* Threshold title card — the cut between scenes */}
@@ -1149,6 +1147,14 @@ export function GuidedFlowShell() {
         </div>
       ))}
 
+      <SessionPresence
+        paused={paused}
+        stepId={typeof liveStep?.params?.widgetId === "string" ? String(liveStep.params.widgetId) : null}
+        onResume={handleResumeClick}
+        onLeave={() => navigate("/app")}
+        onBreath={handleResumeClick}
+      />
+
       {/* Feed */}
       <main ref={scrollRef} className="relative z-10 flex-1 overflow-y-auto py-4 sm:py-6">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 px-4 sm:px-6 lg:max-w-3xl xl:max-w-4xl">
@@ -1198,61 +1204,6 @@ export function GuidedFlowShell() {
                 />
               );
             }
-            if (item.kind === "wisdom") {
-              const step = plan.steps[item.stepIndex];
-              if (!step) return null;
-              const done = completedWidgetIndices.has(item.stepIndex);
-              const isActive = item.stepIndex === cursor;
-              const master = getStepMaster(step.kind);
-              // For active wisdom/chat steps, render the Guide chat surface
-              // IN PLACE of the static read-card. Once the step is done or
-              // cursor has moved past, collapse to a compact placeholder so
-              // the feed stays tidy.
-              if (!isActive || done) {
-                return (
-                  <div
-                    key={i}
-                    className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-xs backdrop-blur-md ${
-                      done
-                        ? "border-emerald-500/25 bg-emerald-500/5 text-emerald-400/90"
-                        : "border-border/30 bg-background/40 text-muted-foreground"
-                    }`}
-                  >
-                    <Sparkles className="h-3 w-3 opacity-70" />
-                    <span className="flex-1 truncate">{step.title}</span>
-                    <span className="shrink-0 uppercase tracking-[0.14em] opacity-80">
-                      {done ? "✓ Read" : "Read"}
-                    </span>
-                  </div>
-                );
-              }
-              return (
-                <div key={i}>
-                  <SessionGuideChat
-                    variant="teaching"
-                    sessionIntent={plan.intent}
-                    currentStepTitle={getImperativeTitle(step)}
-                    currentStepPrompt={(step.script || []).join(" ") || step.prompt}
-                    stepKind={step.kind}
-                    stepIndex={item.stepIndex}
-                    totalSteps={totalSteps}
-                    themeDescription={themeDescription}
-                    vLevel={vLevel}
-                    priorStepsSummary={priorStepsSummary}
-                    upcomingStepsSummary={upcomingStepsSummary}
-                    master={master ? { id: master.id, name: master.name, image: master.image, tradition: (master as any).tradition } : null}
-                    onContinue={(heldLine) =>
-                      !done &&
-                      handleStepDone(
-                        item.stepIndex,
-                        heldLine || "Read",
-                        heldLine ? { heldLine } : undefined,
-                      )
-                    }
-                  />
-                </div>
-              );
-            }
             if (item.kind === "widget") {
               if (!activeWidget || activeWidget.stepIndex !== item.stepIndex) {
                 const step = plan.steps[item.stepIndex];
@@ -1268,52 +1219,55 @@ export function GuidedFlowShell() {
               const activeStep = plan.steps[item.stepIndex];
               const master = activeStep ? getStepMaster(activeStep.kind) : null;
               const shot = activeStep ? getStepThreshold(activeStep, item.stepIndex) : null;
+
+              if (!activeWidget.catalog) return null;
               return (
                 <div key={i} className="space-y-2">
                   <CinematicFrame label={shot?.name} meta={master?.name} kind={activeStep?.kind}>
-                    {"catalog" in activeWidget ? (
-                      <div className="rounded-3xl border border-border/40 bg-card/80 p-4 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-5">
-                        <StepWidget
-                          bare
-                          definition={activeWidget.catalog.definition}
-                          title={activeStep?.title}
-                          prompt={activeStep?.script?.length ? activeStep.script.join(" ") : activeStep?.prompt}
-                          whyForYou={activeStep?.whyForYou}
-                          overrides={activeWidget.catalog.overrides}
-                          onComplete={(r) =>
-                            handleStepDone(item.stepIndex, r.summary, {
-                              ...r.data,
-                              widgetId: r.widgetId,
-                              widgetEngine: r.engine,
-                            })
+                    <div className="rounded-3xl border border-border/40 bg-card/80 p-4 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-5">
+                      <StepWidget
+                        bare
+                        definition={activeWidget.catalog.definition}
+                        title={activeStep?.title}
+                        prompt={activeStep?.script?.length ? activeStep.script.join(" ") : activeStep?.prompt}
+                        whyForYou={activeStep?.whyForYou}
+                        overrides={activeWidget.catalog.overrides}
+                        onComplete={(r) => {
+                          // The journal keeps what the reader actually wrote: a
+                          // sealed observation, not a summary of the practice.
+                          const written = [
+                            ...(Array.isArray(r.data?.responses) ? (r.data.responses as string[]) : []),
+                            typeof r.data?.text === "string" ? (r.data.text as string) : "",
+                            ...(Array.isArray(r.data?.stages) ? (r.data.stages as unknown[]).flatMap((stage) => {
+                              if (typeof stage === "string") return [stage];
+                              if (stage && typeof stage === "object") {
+                                // Never write binary payloads (draw dataUrl) into journal text.
+                                const { dataUrl: _dataUrl, ...rest } = stage as Record<string, unknown>;
+                                const summary = JSON.stringify(rest);
+                                return summary && summary !== "{}" ? [summary] : [];
+                              }
+                              return [];
+                            }) : []),
+                          ]
+                            .map((line) => line.trim())
+                            .filter((line) => line.length > 0)
+                            .join("\n\n");
+                          if (written) {
+                            addObservation.mutate({
+                              text: written,
+                              methodId: r.widgetId,
+                            });
                           }
-                          onSkip={() => requestSkip(item.stepIndex)}
-                        />
-                      </div>
-                    ) : (
-                      renderWidget(activeWidget.spec, {
-                        onComplete: (r: WidgetResult) =>
-                          handleStepDone(item.stepIndex, r.summary, r.data),
-                        onSkip: () => requestSkip(item.stepIndex),
-                      })
-                    )}
+                          handleStepDone(item.stepIndex, r.summary, {
+                            ...r.data,
+                            widgetId: r.widgetId,
+                            widgetEngine: r.engine,
+                          });
+                        }}
+                        onSkip={() => requestSkip(item.stepIndex)}
+                      />
+                    </div>
                   </CinematicFrame>
-                  {activeStep && (
-                    <SessionGuideChat
-                      variant="companion"
-                      sessionIntent={plan.intent}
-                      currentStepTitle={getImperativeTitle(activeStep)}
-                      currentStepPrompt={(activeStep.script || []).join(" ") || activeStep.prompt}
-                      stepKind={activeStep.kind}
-                      stepIndex={item.stepIndex}
-                      totalSteps={totalSteps}
-                      themeDescription={themeDescription}
-                      vLevel={vLevel}
-                      priorStepsSummary={priorStepsSummary}
-                      upcomingStepsSummary={upcomingStepsSummary}
-                      master={master ? { id: master.id, name: master.name, image: master.image, tradition: (master as any).tradition } : null}
-                    />
-                  )}
                 </div>
               );
             }

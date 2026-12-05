@@ -12,6 +12,8 @@ interface GuidedPracticeWidgetProps {
   phases?: GuidedPhase[];
   autoStart?: boolean;
   onComplete?: (payload: { completedPhases: number; durationSec: number }) => void;
+  /** Render only the engine body; the kit molecule owns the frame. */
+  bare?: boolean;
 }
 
 interface GuidedState {
@@ -31,6 +33,7 @@ export function GuidedPracticeWidget({
   phases = [{ label: "Practice", seconds: 180 }],
   autoStart = false,
   onComplete,
+  bare = false,
 }: GuidedPracticeWidgetProps) {
   const safePhases = useMemo(
     () => (phases.length ? phases : [{ label: "Practice", seconds: 180 }]),
@@ -86,7 +89,7 @@ export function GuidedPracticeWidget({
   }
 
   return (
-    <div className="flex flex-col items-center gap-5 py-2">
+    <div className={bare ? "contents" : "flex flex-col items-center gap-5 py-2"}>
       <div className="relative flex h-44 w-44 items-center justify-center">
         <div
           className="absolute inset-0 rounded-full opacity-70 blur-2xl"

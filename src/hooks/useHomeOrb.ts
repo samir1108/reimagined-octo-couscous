@@ -110,8 +110,15 @@ export function useHomeOrb({
       navigate('/app/before');
       return;
     }
-    setTimeAskOpen(true);
-  }, [regenerating, preJourneyPendingMirror, navigate, setTimeAskOpen]);
+    // Direct path: no intake card. The agenda card is the confirmation surface.
+    onTimeAskConfirm({
+      minutes: 12,
+      energy: "medium",
+      mode: "sequence",
+      ambient: { preset: "forest", volume: 0.35, muted: false },
+      intent: "Settle into the moment and notice what is here.",
+    });
+  }, [regenerating, preJourneyPendingMirror, navigate, onTimeAskConfirm]);
 
   const startPracticeNow = useCallback(() => {
     if (regenerating) return;

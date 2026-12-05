@@ -33,7 +33,7 @@ const tabs = [
   { title: "Home", path: "/app", icon: Home },
   { title: "Practice", path: "/app/practice", icon: Flame },
   { title: "Guide", path: "/app/guide", icon: BookOpen },
-  { title: "Journal", path: "/app/journal", icon: PenLine },
+  { title: "Life", path: "/app/journal", icon: PenLine },
   { title: "Analytics", path: "/app/analytics", icon: BarChart3 },
   { title: "Library", path: "/app/library", icon: LibraryIcon },
 ];

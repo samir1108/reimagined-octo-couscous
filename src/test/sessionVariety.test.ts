@@ -169,13 +169,16 @@ describe("local composer does not repeat the same sitting", () => {
   });
 
   it("maps the bank's practice families to real widgets", () => {
+    // Legacy catalog ids are retired: a family practice now resolves to the
+    // curated widget authored for that family, not the old definition.
     const breath = resolveStepWidget({
       kind: "practice",
       title: "Standing breath",
       est_minutes: 3,
       params: { family: "breath", exercise: "Follow the exhale" },
     });
-    expect(breath?.definition.id).toBe("coherent_breath");
+    expect(breath?.definition.id).toBe("breath_natural");
+    expect(breath?.definition.id).not.toBe("coherent_breath");
 
     const body = resolveStepWidget({
       kind: "practice",
@@ -183,7 +186,8 @@ describe("local composer does not repeat the same sitting", () => {
       est_minutes: 5,
       params: { family: "body", exercise: "Head to toe" },
     });
-    expect(body?.definition.id).toBe("body_scan_full");
+    expect(body?.definition.id).toBe("body_scan_sensation");
+    expect(body?.definition.id).not.toBe("body_scan_full");
 
     const inquiry = resolveStepWidget({
       kind: "practice",
@@ -191,6 +195,7 @@ describe("local composer does not repeat the same sitting", () => {
       est_minutes: 5,
       params: { family: "self-inquiry", exercise: "Who is aware?" },
     });
-    expect(inquiry?.definition.id).toBe("neti_neti");
+    expect(inquiry?.definition.id).toBe("self_inquiry_thought");
+    expect(inquiry?.definition.id).not.toBe("neti_neti");
   });
 });

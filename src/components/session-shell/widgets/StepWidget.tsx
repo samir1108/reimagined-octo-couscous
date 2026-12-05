@@ -1,5 +1,14 @@
 import type { ComponentType, ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/design-system";
+import { SealDock } from "./SealDock";
+import { trackWidget } from "@/lib/session-shell/widgets/telemetry";
+import { applyVariant } from "@/lib/session-shell/widgets/variants";
+import { summarizeTelemetry } from "@/lib/session-shell/widgets/telemetry";
+import { copyFor, saveCarry } from "@/lib/session-shell/widgets/copy";
+import { Reveal, SilenceBeat } from "@/components/session-shell/kit/atoms";
+import { saveLifecycle } from "@/lib/session-shell/widgets/lifecycle";
+import { KitGuided, KitObservation, KitSelection, KitWriting } from "@/components/session-shell/kit/molecules";
 import {
   Activity,
   BedDouble,
@@ -47,6 +56,13 @@ import { ChecklistWidget } from "./ChecklistWidget";
 import { GuidedPracticeWidget, type GuidedPhase } from "./GuidedPracticeWidget";
 import { AmbientToneWidget } from "./AmbientToneWidget";
 import { ChatObservationWidget } from "./ChatObservationWidget";
+import { GenericStepWidget } from "./GenericStepWidget";
+import { parseWidgetSpec } from "@/lib/session-shell/widgets/spec";
+import {
+  isSealable,
+  completionRequirement,
+  qualityFromProgress,
+} from "@/lib/session-shell/widgets/completion";
 
 const FAMILY_ICON: Record<string, ComponentType<LucideProps>> = {
   stillness: Sparkles,
@@ -118,19 +134,125 @@ export function StepWidget({
   onSkip,
   bare,
 }: StepWidgetProps) {
-  const config = cfg(definition, overrides);
+  const applied = applyVariant(
+    cfg(definition, overrides),
+    definition.id,
+    summarizeTelemetry()
+      .filter((row) => row.widgetId === definition.id)
+      .map((row) => ({
+        variant: row.variantA >= row.variantB ? ("a" as const) : ("b" as const),
+        started: row.started,
+        completed: row.completed,
+      })),
+  );
+  const config = applied.config;
+  const variant = applied.variant;
+  const copy = copyFor(definition);
+  const [intro, setIntro] = useState(true);
+  useEffect(() => {
+    setIntro(true);
+    const timer = window.setTimeout(() => setIntro(false), (copy.silenceSeconds ?? 2) * 1000 + 800);
+    return () => window.clearTimeout(timer);
+  }, [definition.id, copy.silenceSeconds]);
   const meta = FAMILY_META[definition.family];
   const Icon = FAMILY_ICON[definition.family] ?? Sparkles;
   const duration = Math.max(1, num(config, "durationSeconds", definition.durationSeconds));
+
+  // Telemetry: started on mount, completed on finish, skipped on skip, and
+  // abandoned if the step unmounts without either. Local-only, no PII.
+  const startedRef = useRef<number>(Date.now());
+  const settledRef = useRef(false);
+  useEffect(() => {
+    startedRef.current = Date.now();
+    settledRef.current = false;
+    trackWidget({ widgetId: definition.id, engine: definition.engine, kind: "started", variant });
+    saveLifecycle(definition.id, "active");
+    return () => {
+      if (!settledRef.current) {
+        trackWidget({
+          widgetId: definition.id,
+          engine: definition.engine,
+          kind: "abandoned",
+          variant,
+          activeMs: Date.now() - startedRef.current,
+        });
+      }
+    };
+  }, [definition.id, definition.engine, variant]);
+
+  // Shared seal: engines that support it register their completion here, and
+  // the shell owns the hold gesture. Auto-ending engines never register.
+  // The inventory lives in widgets/completion.ts so it can be tested.
+  const sealable = isSealable(definition.engine);
+  const sealRef = useRef<(() => void) | null>(null);
+  const [sealReady, setSealReady] = useState(false);
+  const registerSeal = useCallback((fn: (() => void) | null) => {
+    sealRef.current = fn;
+    setSealReady(Boolean(fn));
+  }, []);
+
+  useEffect(() => {
+    sealRef.current = null;
+    setSealReady(false);
+  }, [definition.id]);
+
+  // An AI-composed spec renders through the universal engine, so a session can
+  // carry any step shape without shipping a bespoke component for it.
+  const spec = parseWidgetSpec((config as { spec?: unknown }).spec);
+  if (spec) {
+    return (
+      <GenericStepWidget
+        spec={spec}
+        durationSeconds={duration}
+        onComplete={(payload, summary) =>
+          finish(
+            { ...payload, widgetId: "custom_spec" },
+            summary,
+          )
+        }
+      />
+    );
+  }
   const minutes = Math.max(1, Math.round(duration / 60));
 
   function finish(data: Record<string, unknown>, summary: string) {
+    if (!settledRef.current) {
+      settledRef.current = true;
+      trackWidget({
+        widgetId: definition.id,
+        engine: definition.engine,
+        kind: "completed",
+        variant,
+        activeMs: Date.now() - startedRef.current,
+        durationSec: duration,
+        qualityScore: Number(data.qualityScore) || undefined,
+      });
+      saveLifecycle(definition.id, "sealed");
+    }
+    // Continuity: a practice leaves one line behind for the next sitting.
+    const carry = copy.carry || (typeof data.carry === "string" ? data.carry : "");
+    if (carry) saveCarry(carry);
     onComplete?.({
       widgetId: definition.id,
       engine: definition.engine,
-      data,
+      data: { ...data, carry },
       summary,
     });
+  }
+
+  function skip() {
+    if (!settledRef.current) {
+      settledRef.current = true;
+      trackWidget({
+        widgetId: definition.id,
+        engine: definition.engine,
+        kind: "skipped",
+        variant,
+        activeMs: Date.now() - startedRef.current,
+      });
+      saveLifecycle(definition.id, "abandoned");
+    }
+    onSkip?.();
   }
 
   const engine = renderEngine({
@@ -138,14 +260,36 @@ export function StepWidget({
     config,
     duration,
     definition,
+    title,
+    prompt,
+    whyForYou,
     done,
     finish,
+    registerSeal,
+    onReadyChange: setSealReady,
   });
+
+  // Kit engines already render their own molecule frame, so the shell must not
+  // wrap them a second time. Every other engine uses the shell frame below.
+  const isKitEngine = ["guided", "observation", "writing", "selection"].includes(definition.engine);
+  if (isKitEngine) {
+    return (
+      <>
+        {engine}
+        {onSkip && !done && (
+          <div className="mt-5 flex justify-start">
+            <Button variant="ghost" size="sm" onClick={skip} className="rounded-full text-muted-foreground hover:text-foreground">
+              Skip this practice
+            </Button>
+          </div>
+        )}
+      </>
+    );
+  }
 
   const body = (
     <>
-      <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-background/40 px-2.5 py-1">
+      <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">        <span className="inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-background/40 px-2.5 py-1">
           <Icon className="h-3 w-3" />
           {meta.label}
         </span>
@@ -154,7 +298,7 @@ export function StepWidget({
           {[1, 2, 3, 4, 5].map((dot) => (
             <span
               key={dot}
-              className={`h-1 w-1 rounded-full ${dot <= definition.intensity ? meta.accent : "bg-border"}`}
+              className={`h-1.5 w-1.5 rounded-full transition-colors ${dot <= definition.intensity ? meta.accent : "bg-border/60"}`}
             />
           ))}
         </span>
@@ -163,27 +307,35 @@ export function StepWidget({
 
       {!bare && (
         <>
-          <h2 className="mt-4 font-serif text-2xl leading-tight tracking-tight sm:text-3xl">
+          <h2 className="mt-5 font-serif text-2xl leading-tight tracking-tight sm:text-3xl">
             {title ?? definition.label}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-            {prompt ?? definition.description}
-          </p>
+          <Reveal text={prompt ?? definition.description} className="mt-2 max-w-prose text-sm leading-relaxed text-foreground/90" />
           {whyForYou && <p className="mt-1 text-xs italic text-foreground/60">— {whyForYou}</p>}
         </>
       )}
 
-      <div className={bare ? "mt-2" : "mt-5 rounded-3xl border border-border/40 bg-card/80 p-5 shadow-[0_14px_50px_-24px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:p-6"}>
+      <div className={bare ? "mt-3" : "mt-6 rounded-3xl border border-border/40 bg-card/80 p-5 shadow-[0_18px_60px_-28px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:p-7"}>
+        <SilenceBeat seconds={copy.silenceSeconds ?? 2} label="Settle" onDone={() => setIntro(false)} className={intro ? "" : "hidden"} />
+
         {engine}
       </div>
 
+      {sealable && !done && (
+        <SealDock
+          ready={sealReady}
+          onSeal={() => sealRef.current?.()}
+          aside={completionRequirement(definition.engine)}
+        />
+      )}
+
       {definition.note && (
-        <p className="mt-3 text-xs leading-relaxed text-muted-foreground/70">Note — {definition.note}</p>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground/70">Note — {definition.note}</p>
       )}
 
       {onSkip && !done && (
-        <div className="mt-4 flex justify-start">
-          <Button variant="ghost" size="sm" onClick={onSkip} className="rounded-full text-muted-foreground">
+        <div className="mt-5 flex justify-start">
+          <Button variant="ghost" size="sm" onClick={skip} className="rounded-full text-muted-foreground hover:text-foreground">
             Skip this practice
           </Button>
         </div>
@@ -207,25 +359,46 @@ export function StepWidget({
   );
 }
 
+/**
+ * An engine's own score, if it reported one. `Number()` would coerce missing,
+ * null and text into a number that looks like a score, so this checks first.
+ */
+function qualityScoreFromPayload(payload: Record<string, unknown>): number | undefined {
+  const raw = payload.qualityScore;
+  if (typeof raw !== "number" || !Number.isFinite(raw)) return undefined;
+  return raw;
+}
+
 function renderEngine({
   engine,
   config,
   duration,
   definition,
+  title,
+  prompt,
+  whyForYou,
   done,
   finish,
+  registerSeal,
+  onReadyChange,
 }: {
   engine: WidgetEngine;
   config: Config;
   duration: number;
   definition: StepWidgetDefinition;
+  title?: string;
+  prompt?: string;
+  whyForYou?: string;
   done?: boolean;
   finish: (data: Record<string, unknown>, summary: string) => void;
+  registerSeal?: (complete: (() => void) | null) => void;
+  onReadyChange?: (ready: boolean) => void;
 }): ReactNode {
   switch (engine) {
     case "timer":
       return (
         <TimerWidget
+          bare
           durationSeconds={duration}
           mode={(text(config, "mode", "countdown") as "countdown" | "stopwatch" | "interval")}
           intervalSeconds={num(config, "intervalSeconds", 0) || undefined}
@@ -239,6 +412,7 @@ function renderEngine({
     case "breath":
       return (
         <BreathingOrb
+          bare
           durationSeconds={duration}
           pattern={(text(config, "pattern", "natural") as "natural" | "box" | "4-7-8" | "coherent")}
           inhaleSeconds={num(config, "inhaleSeconds", 0) || undefined}
@@ -266,9 +440,14 @@ function renderEngine({
 
     case "observation":
       return (
-        <ObservationScreen
+        <KitObservation
+          definition={definition}
           durationSeconds={duration}
+          title={title}
+          prompt={prompt}
+          whyForYou={whyForYou}
           focus={(text(config, "focus", "open") as "thoughts" | "emotions" | "sensations" | "sounds" | "breath" | "open")}
+          anchor={(text(config, "anchor", "dot") as "dot" | "flame" | "sky" | "none")}
           allowLogging={bool(config, "allowLogging", true)}
           categories={list(config, "categories")}
           showTimer={bool(config, "showTimer", true)}
@@ -280,7 +459,10 @@ function renderEngine({
     case "body_map":
       return (
         <BodyMapWidget
-          showLabels={bool(config, "showLabels", true)}
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}showLabels={bool(config, "showLabels", true)}
           interactive={bool(config, "interactive", true)}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.selectedRegion ?? "whole body"}`)}
         />
@@ -289,7 +471,10 @@ function renderEngine({
     case "inquiry":
       return (
         <InquiryScreen
-          question={text(config, "question", definition.description)}
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}question={text(config, "question", definition.description)}
           durationSeconds={duration}
           contemplationSeconds={num(config, "contemplationSeconds", Math.min(duration, 90))}
           allowReflection={bool(config, "allowReflection", true)}
@@ -300,13 +485,17 @@ function renderEngine({
 
     case "selection":
       return (
-        <SelectionCards
+        <KitSelection
+          definition={definition}
+          durationSeconds={duration}
+          title={title}
+          prompt={prompt}
+          whyForYou={whyForYou}
           options={(config.options as { id: string; label: string; description?: string; icon?: string }[]) ?? [
             { id: "yes", label: "Yes" },
             { id: "no", label: "No" },
           ]}
           allowMultiple={bool(config, "allowMultiple", false)}
-          prompt={text(config, "prompt", definition.description)}
           showAsCards={bool(config, "showAsCards", true)}
           onComplete={(payload) => finish(payload, `${definition.label} · ${String(payload.selection)}`)}
         />
@@ -315,7 +504,10 @@ function renderEngine({
     case "rating":
       return (
         <RatingSlider
-          min={num(config, "min", 1)}
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}min={num(config, "min", 1)}
           max={num(config, "max", 10)}
           step={num(config, "step", 1)}
           labels={(config.labels as Record<number, string>) ?? {}}
@@ -327,12 +519,16 @@ function renderEngine({
     case "jap":
       return (
         <JapCounter
-          targetCount={num(config, "targetCount", 108)}
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}targetCount={num(config, "targetCount", 108)}
           mantra={text(config, "mantra", "Om")}
           showMala={bool(config, "showMala", true)}
           soundEnabled={bool(config, "soundEnabled", false)}
           vibrationEnabled={bool(config, "vibrationEnabled", false)}
           showProgress={bool(config, "showProgress", true)}
+          allowCustomMantra={bool(config, "allowCustomMantra", false)}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.count} repetitions`)}
         />
       );
@@ -342,7 +538,7 @@ function renderEngine({
       if (src) {
         return (
           <AudioPlayer
-            src={src}
+          src={src}
             title={text(config, "title", definition.label)}
             loop={bool(config, "loop", false)}
             playbackRate={num(config, "playbackRate", 1)}
@@ -363,34 +559,65 @@ function renderEngine({
     case "visualization":
       return (
         <VisualizationCanvas
+          bare
           durationSeconds={duration}
           prompt={text(config, "prompt", definition.description)}
           script={(config.script as { text: string; durationSeconds: number; pauseAfter?: boolean }[]) ?? undefined}
           showTimer={bool(config, "showTimer", true)}
           background={(text(config, "background", "black") as "black" | "starfield" | "guru-bg" | "gradient")}
-          onComplete={(payload) => finish(payload, `${definition.label} · ${payload.durationSec}s`)}
+          onComplete={(payload) =>
+            finish(
+              {
+                ...payload,
+                // The image ran its full script, which is a real completion.
+                qualityScore:
+                  qualityScoreFromPayload(payload) ??
+                  qualityFromProgress(payload.completed ? 1 : 0, 1),
+              },
+              `${definition.label} · ${payload.durationSec}s`,
+            )
+          }
         />
       );
 
     case "experiment":
       return (
         <ExperimentInterface
+          bare
           durationSeconds={duration}
           instruction={text(config, "instruction", definition.description)}
           steps={(config.steps as { instruction: string; durationSeconds: number; prompt?: string; inputType?: "none" | "text" | "selection" | "rating"; inputConfig?: Record<string, unknown> }[]) ?? []}
           showTimer={bool(config, "showTimer", true)}
-          onComplete={(payload) => finish(payload, `${definition.label} · ${payload.completedSteps} steps`)}
+          onComplete={(payload) =>
+            finish(
+              {
+                ...payload,
+                // The reader worked N of M steps; that ratio is the quality
+                // signal telemetry was missing.
+                qualityScore:
+                  qualityScoreFromPayload(payload) ??
+                  qualityFromProgress(payload.completedSteps, steps.length),
+              },
+              `${definition.label} · ${payload.completedSteps} steps`,
+            )
+          }
         />
       );
 
     case "reflection":
       return (
         <ReflectionScreen
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}
           durationSeconds={duration}
           prompt={text(config, "prompt", definition.description)}
-          guidedQuestions={list(config, "guidedQuestions")}
+          guidedQuestions={[...new Set(list(config, "guidedQuestions").map((q) => q.trim()).filter((q) => q.length > 0))]}
           allowJournaling={bool(config, "allowJournaling", true)}
           showTimer={bool(config, "showTimer", false)}
+          minChars={Number(config.minChars ?? 20) || 20}
+          placeholder={typeof config.placeholder === "string" ? config.placeholder : undefined}
           integrationPrompt={text(config, "integrationPrompt") || undefined}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.responses.length} responses`)}
         />
@@ -399,7 +626,10 @@ function renderEngine({
     case "emotion":
       return (
         <EmotionWheel
-          emotions={list(config, "emotions").length ? list(config, "emotions") : undefined}
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}emotions={list(config, "emotions").length ? list(config, "emotions") : undefined}
           allowIntensity={bool(config, "allowIntensity", true)}
           prompt={text(config, "prompt", definition.description)}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.emotion} @ ${payload.intensity}`)}
@@ -409,7 +639,10 @@ function renderEngine({
     case "intention":
       return (
         <IntentionSetter
-          prompt={text(config, "prompt", definition.description)}
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}prompt={text(config, "prompt", definition.description)}
           placeholder={text(config, "placeholder") || undefined}
           maxLength={num(config, "maxLength", 200)}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.text.slice(0, 60)}`)}
@@ -418,12 +651,16 @@ function renderEngine({
 
     case "writing":
       return (
-        <WritingWidget
+        <KitWriting
+          definition={definition}
+          durationSeconds={duration}
+          title={title}
+          prompt={prompt}
+          whyForYou={whyForYou}
           prompts={list(config, "prompts").length ? list(config, "prompts") : [definition.description]}
           placeholder={text(config, "placeholder", "Write without editing…")}
           minChars={num(config, "minChars", 20)}
           maxChars={num(config, "maxChars", 4000)}
-          note={definition.note}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.characters} chars`)}
         />
       );
@@ -431,7 +668,10 @@ function renderEngine({
     case "checklist":
       return (
         <ChecklistWidget
-          items={list(config, "items")}
+          bare
+          externalSeal
+          registerSeal={registerSeal}
+          onReadyChange={onReadyChange}items={list(config, "items")}
           minSelections={num(config, "minSelections", 1)}
           prompt={text(config, "prompt") || undefined}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.count} checked`)}
@@ -440,7 +680,12 @@ function renderEngine({
 
     case "guided":
       return (
-        <GuidedPracticeWidget
+        <KitGuided
+          definition={definition}
+          durationSeconds={duration}
+          title={title}
+          prompt={prompt}
+          whyForYou={whyForYou}
           phases={(config.phases as GuidedPhase[]) ?? [{ label: definition.label, seconds: duration }]}
           autoStart={bool(config, "autoStart", false)}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.durationSec}s`)}
@@ -450,6 +695,7 @@ function renderEngine({
     case "ambient":
       return (
         <AmbientToneWidget
+          bare
           tone={(text(config, "tone", "bowl") as "bowl" | "drone" | "binaural" | "noise" | "rain")}
           durationSeconds={duration}
           volume={num(config, "volume", 0.3)}
@@ -487,3 +733,9 @@ function renderEngine({
       );
   }
 }
+
+
+
+
+
+

@@ -540,10 +540,12 @@ function withBrandGoldPrimary(tokens: DesignTokens, mode: ThemeMode): DesignToke
         sidebarAccentForeground: "30 24% 12%",
         sidebarBorder: "36 18% 86%",
       }
-    : {
-        ...tokens.colors,
-        background: "240 14% 3%",
-        foreground: "40 30% 93%",
+: {
+    ...tokens.colors,
+    // Warm near-black, not a cool one: the golden identity reads as light
+    // against a surface that carries the same hue family.
+    background: "24 25% 4%",
+    foreground: "40 30% 93%",
         card: "240 12% 5%",
         cardForeground: "40 30% 93%",
         popover: "240 11% 7%",
@@ -574,8 +576,8 @@ function withBrandGoldPrimary(tokens: DesignTokens, mode: ThemeMode): DesignToke
 
 export const THEME_TOKEN_MAP: Record<ThemeName, Record<ThemeMode, DesignTokens>> = {
   gold: {
-    dark: goldTokens.dark,
-    light: goldTokens.light,
+    dark: withBrandGoldPrimary(goldTokens.dark, "dark"),
+    light: withBrandGoldPrimary(goldTokens.light, "light"),
   },
 };
 

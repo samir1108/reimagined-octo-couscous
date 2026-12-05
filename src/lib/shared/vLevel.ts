@@ -13,6 +13,8 @@ import { PRIMARY_DIMENSIONS, INTEGRATION_DIMENSIONS, CALIBRATION } from '@/types
 // Re-export types for backward compatibility
 export type { DimensionId, BandId, MicroLevel, VLevel, SpeedProfileType };
 
+export { CALIBRATION } from '@/types/consciousness';
+
 // Local copy of constants (kept in sync with _shared/vLevel.ts)
 const DIMENSION_MAX_BY_DAY: Array<{ minDays: number; maxBand: number }> = [
   { minDays: 0, maxBand: 1.5 },
@@ -131,6 +133,18 @@ export function applyTimeDecay(dimensionBands: Record<string, number>, lastSessi
 }
 
 /**
+ * Hold a value to the calibration band for the whole calibration window.
+ *
+ * The window is inclusive of its final day: a reader on day 30 of a 30-day
+ * window is still calibrating and still capped, and the cap lifts from day 31.
+ * Reading the boundary the other way silently drops a reader's band mid-sitting.
+ */
+export function applyCalibrationCap(value: number, journeyDay: number): number {
+  const insideWindow = journeyDay > 0 && journeyDay <= CALIBRATION.durationDays;
+  return insideWindow ? Math.min(value, CALIBRATION.maxBandDuringCalibration) : value;
+}
+
+/**
  * Calculate V-Level — Unified Canonical Formula
  * Matches supabase/functions/_shared/vLevel.ts exactly
  */
@@ -196,9 +210,7 @@ export function calculateVLevel(
   const vLevel = blendedScore * witnessModifier * loopPenalty * integrationBonus;
   const clampedValue = Math.max(0, Math.min(8.0, parseFloat(vLevel.toFixed(2))));
 
-  const finalValue = isCalibrationPeriod
-    ? Math.min(clampedValue, CALIBRATION.maxBandDuringCalibration)
-    : clampedValue;
+  const finalValue = applyCalibrationCap(clampedValue, profile.journey_day || 1);
 
   const value = Math.round(finalValue * 10) / 10;
   const band = Math.floor(value) as BandId;

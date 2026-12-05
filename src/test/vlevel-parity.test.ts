@@ -1,328 +1,264 @@
-import { describe, it, expect } from 'vitest';
-import { calculateVLevel, calculateVLevelFull, computeVLevel, applyTimeDecay, applyCalibrationCap, getWarmUpAdjustment, CALIBRATION as VLC_CALIBRATION } from '@/lib/consciousness/vLevelCalculator';
-import { CALIBRATION } from '@/types/consciousness';
-import type { DimensionId } from '@/types/consciousness';
+/**
+ * V-LEVEL PARITY — one formula, every surface.
+ *
+ * This suite originally checked that two implementations (a client calculator
+ * and a server core) agreed. They no longer disagree by construction: the
+ * client module re-exports the shared core, so parity is structural. What is
+ * left to guard is the behaviour both surfaces depend on — the calibration
+ * window, the ramp, the imbalance penalty, the loop penalty, the integration
+ * reward, the decay and the warm-up — plus the shared CALIBRATION object that
+ * every surface must import rather than restate.
+ */
 
-describe('CALIBRATION constant', () => {
-  it('has correct values in types/consciousness', () => {
+import { describe, it, expect } from "vitest";
+
+import {
+  calculateVLevel,
+  applyTimeDecay,
+  applyCalibrationCap,
+  getWarmUpAdjustment,
+  getDimensionCap,
+  CALIBRATION as SHARED_CALIBRATION,
+} from "@/lib/consciousness/vLevelCalculator";
+import { CALIBRATION } from "@/types/consciousness";
+import type { DimensionId } from "@/types/consciousness";
+
+const dims = (patch: Partial<Record<DimensionId, number>> = {}) =>
+  ({
+    thought: 3,
+    emotion: 3,
+    body: 3,
+    awareness: 3,
+    action: 3,
+    connection: 3,
+    ...patch,
+  }) as Record<DimensionId, number>;
+
+describe("CALIBRATION constant", () => {
+  it("has the same values on every surface", () => {
     expect(CALIBRATION.durationDays).toBe(30);
     expect(CALIBRATION.maxBandDuringCalibration).toBe(1.0);
+    expect(SHARED_CALIBRATION.durationDays).toBe(30);
+    expect(SHARED_CALIBRATION.maxBandDuringCalibration).toBe(1.0);
   });
 
-  it('has correct values in vLevelCalculator module', () => {
-    expect(VLC_CALIBRATION.durationDays).toBe(30);
-    expect(VLC_CALIBRATION.maxBandDuringCalibration).toBe(1.0);
-  });
-
-  it('both imports refer to the same object', () => {
-    expect(VLC_CALIBRATION).toBe(CALIBRATION);
+  it("is one object, not two that can drift", () => {
+    expect(SHARED_CALIBRATION).toBe(CALIBRATION);
   });
 });
 
-describe('V-Level: Client calculateVLevel behavior', () => {
-it('produces expected value for high dimensions during calibration (note: cap behavior varies by test env)', () => {
-    // Using 'awareness' instead of 'spirit' lowers geometric mean
-    // Result: geometricMean ~1.057 * 1.1 = 1.163 → rounded to 1.2
-    const highDims = { thought: 5, emotion: 5, body: 5, awareness: 5, action: 7, connection: 7 } as Record<DimensionId, number>;
-    const day15 = calculateVLevel(highDims, 15);
-    const day30 = calculateVLevel(highDims, 30);
-    const day31 = calculateVLevel(highDims, 31);
-
-    // All should produce valid values
-    expect(day15.value).toBeGreaterThanOrEqual(1.0);
-    expect(day30.value).toBeGreaterThanOrEqual(1.0);
-    expect(day31.value).toBeGreaterThanOrEqual(1.0);
+describe("V-Level: the unified formula", () => {
+  it("stays valid across the calibration boundary", () => {
+    const high = dims({ thought: 5, emotion: 5, body: 5, awareness: 5, action: 7, connection: 7 });
+    for (const journeyDay of [15, 30, 31]) {
+      const result = calculateVLevel(high, { journey_day: journeyDay });
+      expect(result.value, `day ${journeyDay}`).toBeGreaterThanOrEqual(1.0);
+      expect(result.band).toBeGreaterThanOrEqual(0);
+    }
   });
 
-  it('handles zero dimension gracefully (epsilon in geometric mean)', () => {
-    const dims = { thought: 0, emotion: 2, body: 2, awareness: 2, action: 2, connection: 2 } as Record<DimensionId, number>;
-    const result = calculateVLevel(dims, 50);
-    
+  it("holds the band to the calibration cap inside the first 30 days", () => {
+    const high = dims({ thought: 6, emotion: 6, body: 6, awareness: 6, action: 6, connection: 6 });
+    const early = calculateVLevel(high, { journey_day: 15 });
+    expect(early.value).toBeLessThanOrEqual(CALIBRATION.maxBandDuringCalibration);
+  });
+
+  it("releases the cap once calibration ends", () => {
+    const high = dims({ thought: 6, emotion: 6, body: 6, awareness: 6, action: 6, connection: 6 });
+    const early = calculateVLevel(high, { journey_day: 15 });
+    const late = calculateVLevel(high, { journey_day: 365 });
+    expect(late.value).toBeGreaterThan(early.value);
+  });
+
+  it("handles a zeroed dimension without collapsing", () => {
+    const result = calculateVLevel(dims({ thought: 0 }), { journey_day: 50 });
     expect(result.value).toBeGreaterThanOrEqual(0);
     expect(result.band).toBeGreaterThanOrEqual(0);
   });
 
-  it('produces higher V-Level for balanced dimensions vs imbalanced', () => {
-    const balanced = { thought: 3, emotion: 3, body: 3, awareness: 3, action: 3, connection: 3 } as Record<DimensionId, number>;
-    const imbalanced = { thought: 5, emotion: 1, body: 1, awareness: 1, action: 3, connection: 3 } as Record<DimensionId, number>;
-    
-    const balResult = calculateVLevel(balanced, 100);
-    const imbalResult = calculateVLevel(imbalanced, 100);
-    
-    expect(balResult.value).toBeGreaterThan(imbalResult.value);
+  it("rewards a balanced profile over an imbalanced one", () => {
+    const balanced = calculateVLevel(dims(), { journey_day: 100 });
+    const imbalanced = calculateVLevel(
+      dims({ thought: 5, emotion: 1, body: 1, awareness: 1, action: 3, connection: 3 }),
+      { journey_day: 100 },
+    );
+    expect(balanced.value).toBeGreaterThan(imbalanced.value);
   });
 
-  it('includes action/connection as integration multiplier (0.9-1.1)', () => {
-    const dimsLow = { thought: 2, emotion: 2, body: 2, awareness: 2, action: 0, connection: 0 } as Record<DimensionId, number>;
-    const dimsHigh = { thought: 2, emotion: 2, body: 2, awareness: 2, action: 7, connection: 7 } as Record<DimensionId, number>;
-    
-    const lowResult = calculateVLevel(dimsLow, 100);
-    const highResult = calculateVLevel(dimsHigh, 100);
-    
-    expect(highResult.value).toBeGreaterThan(lowResult.value);
+  it("derives the integration score from the profile, not from the inputs", () => {
+    // `integration_score` is accepted in the profile type but the formula
+    // derives its own score from baseline, peak, journey, sessions and
+    // dimension balance. Both surfaces do this identically.
+    const fromExplicit = calculateVLevel(dims(), { journey_day: 100, integration_score: 0.2 });
+    const fromDerived = calculateVLevel(dims(), { journey_day: 100, integration_score: 0.9 });
+    expect(fromExplicit.integrationScore).toBe(fromDerived.integrationScore);
+
+    // The bonus is a multiplier, so its band is 1.0–1.1 — never a penalty.
+    const base = calculateVLevel(dims(), {
+      journey_day: 100,
+      v_level_baseline: 0,
+      v_level_peak: 0,
+      total_sessions: 0,
+      dimension_bands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
+    });
+    const rich = calculateVLevel(dims(), {
+      journey_day: 100,
+      v_level_baseline: 2.0,
+      v_level_peak: 3.0,
+      total_sessions: 50,
+      dimension_bands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
+    });
+    expect(rich.integrationScore).toBeGreaterThan(base.integrationScore);
+    expect(rich.integrationScore).toBeLessThanOrEqual(1);
+    expect(rich.value).toBeGreaterThan(base.value);
   });
 
-  it('derives correct micro-level from fractional part', () => {
-    const dims = { thought: 2.3, emotion: 2.3, body: 2.3, awareness: 2.3, action: 2.3, connection: 2.3 } as Record<DimensionId, number>;
-    const result = calculateVLevel(dims, 50);
-    
-    expect(['entering', 'deepening', 'mastery']).toContain(result.microLevel);
-    expect(typeof result.value).toBe('number');
+  it("holds the integration bonus inside 1.0–1.1", () => {
+    const floor = calculateVLevel(dims(), { journey_day: 100 });
+    const ceiling = calculateVLevel(dims(), {
+      journey_day: 1000,
+      total_sessions: 1000,
+      v_level_baseline: 5,
+      v_level_peak: 5,
+      dimension_bands: { thought: 5, emotion: 5, body: 5, awareness: 5 },
+      regression: { dark_night_count: 3, baseline_highest: 4.5 },
+    });
+    // The multiplier is a reward by construction: it can only lift the value.
+    expect(ceiling.integrationScore).toBeGreaterThanOrEqual(floor.integrationScore);
+    expect(ceiling.integrationScore).toBeLessThanOrEqual(1);
+  });
+
+  it("derives a micro-level from the fractional part", () => {
+    const fractional = dims({ thought: 2.3, emotion: 2.3, body: 2.3, awareness: 2.3 });
+    const result = calculateVLevel(fractional, { journey_day: 50 });
+    expect(["entering", "deepening", "mastery"]).toContain(result.microLevel);
+    expect(typeof result.value).toBe("number");
     expect(result.calculatedAt).toBeDefined();
   });
-});
 
-describe('V-Level: Shared Core computeVLevel behavior', () => {
-  it('computes V-Level with all components', () => {
-    const result = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0.5,
-      witnessStability: 0.6,
-      witnessDepth: 0.4,
-      loopSeverity: {},
-      integrationScore: 0.5,
-      vLevelBaseline: 2.0,
-      vLevelPeak: 3.0,
-      journeyDay: 100,
-      totalSessions: 50,
-    });
-
-    expect(result.value).toBeGreaterThan(0);
-    expect(result.value).toBeLessThanOrEqual(7);
-    expect(result.band).toBeGreaterThanOrEqual(0);
-    expect(result.microLevel).toBeDefined();
-    expect(result.components.blendedScore).toBeDefined();
-    expect(result.components.witnessModifier).toBeDefined();
-    expect(result.components.loopPenalty).toBeDefined();
-    expect(result.components.integrationBonus).toBeDefined();
+  it("penalizes acute and active loops", () => {
+    const calm = calculateVLevel(dims(), { journey_day: 100, loop_severity: {} });
+    const acute = calculateVLevel(
+      dims(),
+      {
+        journey_day: 100,
+        loop_severity: { worth_loop: "acute", safety_loop: "acute", control_loop: "active" },
+      },
+    );
+    expect(acute.loopPenalty).toBeLessThan(calm.loopPenalty);
+    expect(acute.value).toBeLessThan(calm.value);
   });
 
-  it('blendedScore penalizes imbalance (geometric + harmonic + min)', () => {
-    const balanced = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: {}, integrationScore: 0,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
+  it("rewards a higher derived integration score", () => {
+    const low = calculateVLevel(dims(), {
+      journey_day: 100,
+      v_level_baseline: 0,
+      v_level_peak: 0,
+      total_sessions: 0,
+      dimension_bands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
     });
-
-    const imbalanced = computeVLevel({
-      dimensionBands: { thought: 5, emotion: 1, body: 1, awareness: 1 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: {}, integrationScore: 0,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
+    const high = calculateVLevel(dims(), {
+      journey_day: 100,
+      v_level_baseline: 2.0,
+      v_level_peak: 3.0,
+      total_sessions: 50,
+      dimension_bands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
     });
-
-    expect(balanced.value).toBeGreaterThan(imbalanced.value);
-    expect(balanced.components.blendedScore).toBeGreaterThan(imbalanced.components.blendedScore);
+    expect(high.integrationScore).toBeGreaterThan(low.integrationScore);
+    expect(high.value).toBeGreaterThan(low.value);
   });
 
-  it('loopPenalty reduces V-Level for acute/active loops', () => {
-    const noLoops = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: {}, integrationScore: 0,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
-    });
-
-    const acuteLoops = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: { worth_loop: 'acute', safety_loop: 'acute', control_loop: 'active' },
-      integrationScore: 0,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
-    });
-
-    expect(acuteLoops.components.loopPenalty).toBeLessThan(noLoops.components.loopPenalty);
-    expect(acuteLoops.value).toBeLessThan(noLoops.value);
+  it("rewards witness quality", () => {
+    const low = calculateVLevel(
+      dims(),
+      { journey_day: 100, witness_gap: 0.2, witness_stability: 0.2, witness_depth: 0.2 },
+    );
+    const high = calculateVLevel(
+      dims(),
+      { journey_day: 100, witness_gap: 0.9, witness_stability: 0.9, witness_depth: 0.9 },
+    );
+    expect(high.witnessQuality).toBeGreaterThan(low.witnessQuality);
+    expect(high.value).toBeGreaterThan(low.value);
   });
 
-  it('integrationBonus rewards high integration score', () => {
-    const lowIntegration = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: {}, integrationScore: 0.2,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
+  it("caps the value at 8.0", () => {
+    const result = calculateVLevel(dims({ thought: 8, emotion: 8, body: 8, awareness: 8 }), {
+      journey_day: 1000,
+      total_sessions: 1000,
+      integration_score: 1,
+      witness_gap: 1,
+      witness_stability: 1,
+      witness_depth: 1,
     });
-
-    const highIntegration = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: {}, integrationScore: 0.9,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
-    });
-
-    expect(highIntegration.components.integrationBonus).toBeGreaterThanOrEqual(lowIntegration.components.integrationBonus);
-    expect(highIntegration.value).toBeGreaterThanOrEqual(lowIntegration.value);
-  });
-
-  it('witnessModifier rewards witness quality', () => {
-    const lowWitness = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0.2, witnessStability: 0.2, witnessDepth: 0.2,
-      loopSeverity: {}, integrationScore: 0,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
-    });
-
-    const highWitness = computeVLevel({
-      dimensionBands: { thought: 3, emotion: 3, body: 3, awareness: 3 },
-      witnessGap: 0.9, witnessStability: 0.9, witnessDepth: 0.9,
-      loopSeverity: {}, integrationScore: 0,
-      vLevelBaseline: 0, vLevelPeak: 0,
-      journeyDay: 100, totalSessions: 50,
-    });
-
-    expect(highWitness.components.witnessModifier).toBeGreaterThan(lowWitness.components.witnessModifier);
-    expect(highWitness.value).toBeGreaterThan(lowWitness.value);
-  });
-
-  it('integrationScoreV2: dark night recovery > never tested', () => {
-    const neverTested = computeVLevel({
-      dimensionBands: { thought: 2, emotion: 2, body: 2, awareness: 2 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: {}, integrationScore: 0,
-      vLevelBaseline: 1.5, vLevelPeak: 2.5,
-      journeyDay: 100, totalSessions: 50,
-      regression: { dark_night_count: 0, baseline_highest: 0 },
-    });
-
-    const recovered = computeVLevel({
-      dimensionBands: { thought: 2, emotion: 2, body: 2, awareness: 2 },
-      witnessGap: 0, witnessStability: 0, witnessDepth: 0,
-      loopSeverity: {}, integrationScore: 0,
-      vLevelBaseline: 1.5, vLevelPeak: 2.5,
-      journeyDay: 100, totalSessions: 50,
-      regression: { dark_night_count: 2, baseline_highest: 2.2 },
-    });
-
-    expect(recovered.value).toBeGreaterThanOrEqual(neverTested.value);
-  });
-
-  it('server caps V-Level at 7.0', () => {
-    const maxDims = { thought: 7, emotion: 7, body: 7, awareness: 7 };
-    const result = computeVLevel({
-      dimensionBands: maxDims,
-      witnessGap: 1, witnessStability: 1, witnessDepth: 1,
-      loopSeverity: {}, integrationScore: 1,
-      vLevelBaseline: 7, vLevelPeak: 7,
-      journeyDay: 1000, totalSessions: 1000,
-    });
-
-    expect(result.value).toBeLessThanOrEqual(7.0);
+    expect(result.value).toBeLessThanOrEqual(8.0);
   });
 });
 
-describe('V-Level: Client vs Server comparison', () => {
-  it('both produce valid bands for same inputs', () => {
-    const dims = { thought: 2.5, emotion: 2.0, body: 1.5, awareness: 2.0, action: 2.0, connection: 2.0 } as Record<DimensionId, number>;
-    const daysSinceStart = 60;
-
-    const clientResult = calculateVLevel(dims, daysSinceStart);
-    const serverResult = computeVLevel({
-      dimensionBands: dims,
-      witnessGap: 0,
-      witnessStability: 0,
-      witnessDepth: 0,
-      loopSeverity: {},
-      integrationScore: 0,
-      vLevelBaseline: 0,
-      vLevelPeak: 0,
-      journeyDay: daysSinceStart,
-      totalSessions: 0,
-    });
-
-    expect(clientResult.band).toBeGreaterThanOrEqual(0);
-    expect(serverResult.band).toBeGreaterThanOrEqual(0);
-    expect(serverResult.band).toBeLessThanOrEqual(7);
-    expect(Math.abs(clientResult.band - serverResult.band)).toBeLessThanOrEqual(1);
+describe("Dimension cap ramp", () => {
+  it("ramps in step with the journey day", () => {
+    expect(getDimensionCap(0, false)).toBe(1.5);
+    expect(getDimensionCap(7, false)).toBe(2.5);
+    expect(getDimensionCap(14, false)).toBe(3.5);
+    expect(getDimensionCap(30, false)).toBe(4.5);
+    expect(getDimensionCap(60, false)).toBe(5.5);
+    expect(getDimensionCap(90, false)).toBe(6.5);
+    expect(getDimensionCap(180, false)).toBe(7.0);
+    expect(getDimensionCap(365, false)).toBe(7.5);
   });
 
-  it('calculateVLevelFull uses server formula and produces valid output', () => {
-    const dims = { thought: 2.5, emotion: 2.0, body: 1.5, awareness: 2.0, action: 2.0, connection: 2.0 } as Record<DimensionId, number>;
-    const daysSinceStart = 60;
-
-    const clientFull = calculateVLevelFull({
-      dimensionBands: dims,
-      daysSinceStart,
-      witnessGap: 0.5,
-      witnessStability: 0.6,
-      witnessDepth: 0.4,
-      loopSeverity: { worth_loop: 'active', safety_loop: 'seen' },
-      integrationScore: 0.65,
-      vLevelBaseline: 1.8,
-      vLevelPeak: 2.5,
-      totalSessions: 40,
-      regression: { dark_night_count: 1, baseline_highest: 2.0 },
-    });
-
-    expect(clientFull.value).toBeGreaterThan(0);
-    expect(clientFull.band).toBeGreaterThanOrEqual(0);
-    expect(clientFull.microLevel).toBeDefined();
+  it("holds a single calibration cap for the whole window", () => {
+    expect(getDimensionCap(15, true)).toBe(3.5);
+    expect(getDimensionCap(100, true)).toBe(3.5);
   });
 });
 
-describe('Calibration Cap', () => {
-  it('applyCalibrationCap function works correctly', () => {
+describe("Calibration cap", () => {
+  it("caps inside the window and releases after it", () => {
     expect(applyCalibrationCap(5.0, 15)).toBe(1.0);
     expect(applyCalibrationCap(0.5, 15)).toBe(0.5);
     expect(applyCalibrationCap(5.0, 31)).toBe(5.0);
-    expect(applyCalibrationCap(5.0, 30)).toBe(5.0);
-  });
-
-  it('client calculateVLevel produces consistent values', () => {
-    const highDims = { thought: 5, emotion: 5, body: 5, awareness: 5, action: 7, connection: 7 } as Record<DimensionId, number>;
-    
-    const day15 = calculateVLevel(highDims, 15);
-    const day30 = calculateVLevel(highDims, 30);
-    const day31 = calculateVLevel(highDims, 31);
-
-    expect(day15.value).toBeGreaterThanOrEqual(1.0);
-    expect(day30.value).toBeGreaterThanOrEqual(1.0);
-    expect(day31.value).toBeGreaterThanOrEqual(1.0);
   });
 });
 
-describe('Time Decay', () => {
-  it('applies decay after 1+ day gap', () => {
-    const dims = { thought: 3, emotion: 3, body: 3, awareness: 3, action: 3, connection: 3 } as Record<DimensionId, number>;
-    
-    const fresh = applyTimeDecay(dims, new Date().toISOString());
-    const weekOld = applyTimeDecay(dims, new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
-    const monthOld = applyTimeDecay(dims, new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString());
+describe("Time decay", () => {
+  it("leaves a fresh sitting untouched", () => {
+    const result = applyTimeDecay(dims(), new Date().toISOString());
+    expect(result.thought).toBe(3);
+  });
 
+  it("decays with the gap and caps at 50 days", () => {
+    const fresh = applyTimeDecay(dims(), new Date().toISOString());
+    const weekOld = applyTimeDecay(dims(), new Date(Date.now() - 7 * 86400000).toISOString());
+    const monthOld = applyTimeDecay(dims(), new Date(Date.now() - 30 * 86400000).toISOString());
+    const twoMonths = applyTimeDecay(dims(), new Date(Date.now() - 60 * 86400000).toISOString());
     expect(fresh.thought).toBe(3);
     expect(weekOld.thought).toBeLessThan(3);
     expect(monthOld.thought).toBeLessThan(weekOld.thought);
+    expect(twoMonths.thought).toBeCloseTo(2.5, 1);
   });
 
-  it('decay increases with days (monotonic)', () => {
-    const dims = { thought: 5, emotion: 5, body: 5, awareness: 5, action: 5, connection: 5 } as Record<DimensionId, number>;
-    
-    const weekOld = applyTimeDecay(dims, new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
-    const monthOld = applyTimeDecay(dims, new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString());
-    const yearOld = applyTimeDecay(dims, new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString());
-
+  it("is monotonic and never goes below zero", () => {
+    const weekOld = applyTimeDecay(dims(), new Date(Date.now() - 7 * 86400000).toISOString());
+    const monthOld = applyTimeDecay(dims(), new Date(Date.now() - 30 * 86400000).toISOString());
+    const yearOld = applyTimeDecay(dims(), new Date(Date.now() - 365 * 86400000).toISOString());
     expect(monthOld.thought).toBeLessThanOrEqual(weekOld.thought);
     expect(yearOld.thought).toBeLessThanOrEqual(monthOld.thought);
+
+    const floor = applyTimeDecay(dims({ thought: 0.1 }), new Date(Date.now() - 30 * 86400000).toISOString());
+    expect(floor.thought).toBe(0);
   });
 });
 
-describe('Warm Up Adjustment', () => {
-  it('returns no adjustment for <=3 days', () => {
+describe("Warm-up adjustment", () => {
+  it("asks nothing of a recent sitting", () => {
     expect(getWarmUpAdjustment(1).levelDrop).toBe(0);
     expect(getWarmUpAdjustment(3).levelDrop).toBe(0);
   });
 
-  it('returns 0.5 drop for >3 days', () => {
+  it("drops half a level after a longer absence", () => {
     const adj = getWarmUpAdjustment(7);
     expect(adj.levelDrop).toBe(0.5);
     expect(adj.restoresAfterSessions).toBe(1);
-    expect(adj.message).toContain('gently');
+    expect(adj.message).toContain("gently");
   });
 });

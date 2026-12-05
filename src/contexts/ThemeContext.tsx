@@ -202,6 +202,9 @@ function applyTokens(root: HTMLElement, tokens: DesignTokens) {
     "--font-display": tokens.typography.fontDisplay,
     "--font-body": tokens.typography.fontBody,
     "--font-sacred": tokens.typography.fontSacred,
+    // Headings and sacred prose are one voice; both variables must follow the
+    // theme or a switch changes one and not the other.
+    "--font-editorial": tokens.typography.fontSacred,
     "--radius": tokens.radius,
   };
 

@@ -6,19 +6,24 @@ import type { JournalEntry } from '@/types/database';
 
 export function useJournalEntries(userId?: string, limit = 50) {
   return useQuery<JournalEntry[]>({
-    queryKey: ['journal-entries', userId, limit],
+    queryKey: ['journal-entries', userId ?? 'me', limit],
     queryFn: async () => {
-      if (!userId) return [];
+      let uid = userId;
+      if (!uid) {
+        const { data: { user } } = await supabase.auth.getUser();
+        uid = user?.id;
+      }
+      if (!uid) return [];
       const { data, error } = await supabase
         .from('journal_entries')
         .select('*')
-        .eq('user_id', userId)
+        .eq('user_id', uid)
         .order('created_at', { ascending: false })
         .limit(limit);
       if (error) throw error;
       return (data || []) as JournalEntry[];
     },
-    enabled: !!userId,
+    enabled: true,
     staleTime: 1000 * 60 * 5,
   });
 }

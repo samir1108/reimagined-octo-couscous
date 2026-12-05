@@ -2,11 +2,30 @@
 import { useEffect } from "react";
 
 /**
- * Register the service worker for offline support and predictive preloading
+ * Register the service worker for offline support and predictive preloading.
+ *
+ * PRODUCTION ONLY. `sw.js` caches assets cache-first, so registering it during
+ * development makes the browser serve stale modules indefinitely and silently
+ * swallows Vite HMR updates (an edit looks applied in the editor but never
+ * reaches the page). In dev we also unregister any worker left over from an
+ * earlier production visit so the browser self-heals.
  */
 export function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) {
     return Promise.resolve(null);
+  }
+
+  if (!import.meta.env.PROD) {
+    return navigator.serviceWorker
+      .getRegistrations()
+      .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+      .then(() => {
+        if ("caches" in window) {
+          return caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))));
+        }
+        return null;
+      })
+      .catch(() => null);
   }
 
   return navigator.serviceWorker

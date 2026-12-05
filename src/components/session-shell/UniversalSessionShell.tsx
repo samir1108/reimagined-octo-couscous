@@ -13,7 +13,7 @@ import { GuideChatStep } from "./steps/GuideChatStep";
 import { TempleChatStep } from "./steps/TempleChatStep";
 import { GenericPlaceholderStep } from "./steps/GenericPlaceholderStep";
 import { AgendaCard } from "./AgendaCard";
-import { AmbientLayer } from "./AmbientLayer";
+import SessionAmbient from "./SessionAmbient";
 import { CinematicStage } from "./CinematicStage";
 import { SessionCompleteScreen } from "./SessionCompleteScreen";
 import StepKindIntro from "./StepKindIntro";
@@ -25,7 +25,6 @@ import { getCurrentTimeSlot } from "@/lib/timeSlots";
 import { toast } from "sonner";
 import { X } from "lucide-react";
 import type { SessionCompleteResult, StepKind } from "@/lib/session-shell/types";
-import { useAudioContext } from "@/contexts/SoundContext";
 
 function StepRenderer() {
   const { currentStep } = useSessionShell();
@@ -61,8 +60,6 @@ export function UniversalSessionShell() {
   const [ending, setEnding] = useState(false);
   const [result, setResult] = useState<SessionCompleteResult | null>(null);
   const closingRef = useRef(false);
-  const getAudioContext = useAudioContext();
-  const audioContext = getAudioContext?.();
 
   async function endNow(opts: { silent?: boolean } = {}) {
     if (closingRef.current) return;
@@ -172,7 +169,7 @@ export function UniversalSessionShell() {
 
   return (
     <div className="dark fixed inset-0 z-[60] flex flex-col bg-background text-foreground">
-      <AmbientLayer audioContext={audioContext} />
+      <SessionAmbient />
       <CinematicStage kind={plan.steps[cursor]?.kind} slot={getCurrentTimeSlot()} />
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between border-b border-border/40 bg-background/60 px-4 py-3 backdrop-blur-md sm:px-6">
@@ -204,16 +201,16 @@ export function UniversalSessionShell() {
           >
             Pause
           </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={handleEndClick}
-            disabled={ending}
-            className="rounded-full"
-          >
-            <X className="mr-1 h-4 w-4" />
-            End
-          </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={handleEndClick}
+          disabled={ending}
+          className="rounded-full"
+        >
+          <X className="mr-1 h-4 w-4" />
+          End
+        </Button>
         </div>
       </header>
 

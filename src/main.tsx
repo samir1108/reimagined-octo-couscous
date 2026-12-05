@@ -4,11 +4,34 @@ import App from "./App.tsx";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import "./index.css";
 import { installGlobalCreditGuard } from "@/lib/installGlobalCreditGuard";
+import { installTelemetrySink } from "@/lib/session-shell/widgets/telemetryClient";
 import { initObservability } from "@/lib/observability";
 
 // Install once, before any edge function call can be made.
 installGlobalCreditGuard();
+installTelemetrySink();
 initObservability({ release: import.meta.env.VITE_APP_VERSION as string | undefined });
+
+// A production service worker caches assets cache-first. If one was ever
+// registered on this origin, it can keep serving an old bundle in development
+// — the editor shows the new code while the screen shows the old one. Purge
+// every worker and cache before the first paint in dev so that cannot happen.
+if (import.meta.env.DEV && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  void navigator.serviceWorker
+    .getRegistrations()
+    .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+    .then(() => ("caches" in window ? caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))) : null))
+    .catch(() => undefined);
+}
+
+// Dev-only freshness probe. If the console shows anything other than the live
+// catalog size, the browser is still running a stale bundle.
+if (import.meta.env.DEV) {
+  console.info("[satyug] build", __BUILD_ID__);
+  void import("@/lib/session-shell/planVersion").then((m) =>
+    console.info("[satyug] widget catalog", m.WIDGET_CATALOG_VERSION),
+  );
+}
 
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>

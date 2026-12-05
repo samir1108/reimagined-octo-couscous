@@ -48,6 +48,7 @@ interface TimeAskChoice {
   energy: "low" | "medium" | "high" | "adaptive";
   guruId?: string;
   intent?: string;
+  mode?: "single" | "sequence" | "open";
 }
 
 interface UseHomeOverlaysOptions {
@@ -172,18 +173,16 @@ export function useHomeOverlays({
     intent?: string;
   }) => {
     handleGateSheetClose();
-    setTimeAskOpen(true);
-    // Pre-fill the time ask sheet with gate-specific config
-    setTimeout(() => {
-      const choice: TimeAskChoice = {
-        minutes: config.durationMin,
-        energy: config.energy,
-        guruId: activeGuru?.id,
-        intent: config.intent,
-      };
-      localStorage.setItem("time-ask:last", JSON.stringify(choice));
-    }, 0);
-  }, [activeGuru?.id, handleGateSheetClose]);
+    // Direct path: no intake card; compose with the gate's own shape.
+    onTimeAskConfirm({
+      minutes: config.durationMin,
+      energy: config.energy,
+      guruId: activeGuru?.id,
+      intent: config.intent,
+      mode: config.durationMin <= 5 ? "single" : "sequence",
+      ambient: { preset: "forest", volume: 0.35, muted: false },
+    });
+  }, [activeGuru?.id, handleGateSheetClose, onTimeAskConfirm]);
 
   // TimeAskSheet onTalkFirst handler
   const handleTimeAskTalkFirst = useCallback((choice: TimeAskChoice) => {

@@ -58,7 +58,7 @@ describe("The Mirror mapping payload", () => {
     }));
     const m = analyzeFirstEleven({ progress: mkProgress(answers, [1, 2, 3, 4]) });
     expect(m.loops.map((l) => l.id)).toEqual(["VAL025", "HAB001"]);
-    expect(loopName("VAL025")).toBe("Comparison");
+    expect(loopName("VAL025")).toBe("Comparison Shopping");
     for (const l of m.loops) expect(loopName(l.id)).not.toBe(l.id);
   });
 
