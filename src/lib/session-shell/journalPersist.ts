@@ -9,6 +9,7 @@
  */
 import { supabase } from "@/lib/supabase";
 import { ingestJournalEntry } from "@/lib/intelligence/journalIngest";
+import { track } from "@/lib/observability";
 
 export interface StepNote {
   sessionId: string;
@@ -66,6 +67,8 @@ export async function persistStepNote(note: StepNote): Promise<void> {
       mood: "reflective",
       tags,
     });
+
+    track("journal_saved", { kind: note.kind });
 
     // The note is also evidence: fold its own words into the Twin so the next
     // sitting reads what this one produced. Fire-and-forget, like the embed.

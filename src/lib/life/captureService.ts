@@ -7,6 +7,7 @@
 import { supabase } from "@/lib/supabase";
 import type { LifeCaptureKind } from "./types";
 import { ingestJournalEntry } from "@/lib/intelligence/journalIngest";
+import { track } from "@/lib/observability";
 
 export interface CaptureInput {
   content: string;
@@ -121,6 +122,7 @@ export async function captureEntry(input: CaptureInput): Promise<CapturedEntry> 
   // The entry is evidence the moment it lands. Fold its lexicon signals into
   // the Twin so the next sitting reads what was written, not only the taps.
   // Fire-and-forget: a capture must never block on the snapshot write.
+  track("journal_saved", { kind: input.kind ?? "text" });
   void ingestJournalEntry(supabase, userId, content, input.createdAt ?? row.created_at ?? undefined);
 
   return {

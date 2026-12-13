@@ -2,6 +2,7 @@ import { supabase } from "@/lib/supabase";
 import { triggerInsufficientCredits } from "@/lib/handleCreditError";
 import { type SessionPlan, type CompletedStepRecord, type SessionCompleteResult, type SessionStep, type StepKind, type SessionMode } from "./types";
 import { completeUnifiedSession, persistSessionTwin, persistSessionVLevel } from "@/lib/unifiedSessionCompletion";
+import { track } from "@/lib/observability";
 import { getCurrentTimeSlot } from "@/lib/timeSlots";
 import { isOnline, type BrainDepth } from "@/lib/session/brain";
 import { flushCompletionQueue } from "@/lib/session/offlineQueue";
@@ -743,6 +744,11 @@ export async function startGenerativeSession(args: {
       }
       if (plan.steps.length) {
         await persistActiveSession({ sessionId, userId: user.id, plan, gate, themeId: args.themeId });
+        track("session_started", {
+          gate,
+          mode: decision.mode,
+          minutes: minutes <= 5 ? "<=5" : minutes <= 10 ? "6-10" : minutes <= 20 ? "11-20" : "20+",
+        });
         return { sessionId, plan };
       }
     }
@@ -923,6 +929,10 @@ export async function completeGenerativeSession(args: {
         // brain nothing at all.
         void persistSessionTwin(userId, args.plan ?? null, args.completedSteps);
         void persistSessionVLevel(userId, args.sessionId);
+        track("session_completed", {
+          steps: args.completedSteps.length,
+          durationSeconds: args.totalSeconds,
+        });
       }
       return {
         ok: true,
@@ -993,6 +1003,11 @@ export async function completeGenerativeSession(args: {
       qualityScore: result.qualityScore,
     }).catch(() => { /* ledger is best-effort */ });
   }
+
+  track("session_completed", {
+    steps: result.completedStepCount,
+    durationSeconds: Math.round(result.durationMs / 1000),
+  });
 
   return {
     ok: true,

@@ -5,12 +5,61 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import "./index.css";
 import { installGlobalCreditGuard } from "@/lib/installGlobalCreditGuard";
 import { installTelemetrySink } from "@/lib/session-shell/widgets/telemetryClient";
-import { initObservability } from "@/lib/observability";
+import { initObservability, type ObservabilitySink } from "@/lib/observability";
+import { installSupabaseAnalyticsSink, supabaseAnalyticsSink } from "@/lib/analytics/supabaseSink";
+import { initGa } from "@/lib/analytics/ga";
 
 // Install once, before any edge function call can be made.
 installGlobalCreditGuard();
 installTelemetrySink();
-initObservability({ release: import.meta.env.VITE_APP_VERSION as string | undefined });
+
+// First-party analytics sink (Supabase analytics_events) + optional Sentry
+// fan-out when a DSN is configured. Both are best-effort by contract.
+const extraSinks: ObservabilitySink[] = [];
+initObservability({
+  release: import.meta.env.VITE_APP_VERSION as string | undefined,
+  sink: {
+    capture(event) {
+      supabaseAnalyticsSink.capture(event);
+      for (const sink of extraSinks) {
+        try {
+          sink.capture(event);
+        } catch {
+          /* a broken sink must never break the app */
+        }
+      }
+    },
+  },
+});
+installSupabaseAnalyticsSink();
+initGa();
+
+const sentryDsn = import.meta.env.VITE_SENTRY_DSN as string | undefined;
+if (sentryDsn) {
+  void import("@sentry/react")
+    .then((Sentry) => {
+      Sentry.init({
+        dsn: sentryDsn,
+        environment: import.meta.env.MODE,
+        release: import.meta.env.VITE_APP_VERSION as string | undefined,
+        tracesSampleRate: 0,
+      });
+      extraSinks.push({
+        capture(event) {
+          if (event.type === "error") {
+            Sentry.captureException(new Error(event.message ?? event.name), { extra: event.props ?? {} });
+          } else if (event.type === "event") {
+            Sentry.addBreadcrumb({ category: "product", message: event.name, level: "info", data: event.props ?? {} });
+          } else if (event.level === "error" || event.level === "warn") {
+            Sentry.captureMessage(event.message ?? event.name, event.level === "warn" ? "warning" : "error");
+          }
+        },
+      });
+    })
+    .catch(() => {
+      /* analytics must never break boot */
+    });
+}
 
 // A production service worker caches assets cache-first. If one was ever
 // registered on this origin, it can keep serving an old bundle in development

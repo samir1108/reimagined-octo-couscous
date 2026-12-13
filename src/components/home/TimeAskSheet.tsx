@@ -10,6 +10,7 @@ import { supabase } from "@/lib/supabase";
 import { Textarea } from "@/design-system";
 import { toast } from "sonner";
 import { consumeWhisper, type FutureWhisper } from "@/lib/whisperChain";
+import { track } from "@/lib/observability";
 import { BottomSheet } from "@/design-system";
 import { MODE_LIMITS } from "@/lib/session-shell/sessionMode";
 import {
@@ -129,6 +130,7 @@ export function TimeAskSheet({
       },
       intent: (userIntent.trim() || intentText.trim() || undefined),
     };
+    track("energy_selected", { energy: choice.energy, mode: choice.mode });
     if (whisper?.id) void consumeWhisper(whisper.id);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(choice)); } catch { /* ignore */ }
     // Close first — the full-screen orb takes over the hand-off.

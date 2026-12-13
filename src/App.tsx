@@ -13,6 +13,8 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import FirstRunLanguageGate from "@/components/language/FirstRunLanguageGate";
 import { SoundProvider } from "@/contexts/SoundContext";
 import { supabase } from "@/lib/supabase";
+import { track } from "@/lib/observability";
+import { gaPageView } from "@/lib/analytics/ga";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import GlobalErrorRedirect from "@/components/GlobalErrorRedirect";
 import { OversoulOrbPage } from "@/components/OversoulOrb";
@@ -417,6 +419,19 @@ function AuthCacheClearer() {
   return null;
 }
 
+/**
+ * Route analytics: first-party page_viewed for every route (path only, never
+ * query strings), plus GA page views on the public landing route only.
+ */
+function RoutePageViews() {
+  const location = useLocation();
+  useEffect(() => {
+    track("page_viewed", { path: location.pathname });
+    gaPageView(location.pathname);
+  }, [location.pathname]);
+  return null;
+}
+
 const App = () => (
   <ErrorBoundary>
     <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
@@ -429,6 +444,7 @@ const App = () => (
           <Sonner />
           <InstallPWA />
           <BrowserRouter>
+            <RoutePageViews />
             <LanguageProvider>
             <FirstRunLanguageGate>
             <GlobalErrorRedirect />

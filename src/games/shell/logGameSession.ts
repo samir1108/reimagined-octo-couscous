@@ -3,6 +3,7 @@ import { ingestInput } from "@/lib/intelligence/ingest";
 import { toIntelligenceSignals, type HumanSignal } from "@/lib/intelligence/humanSignal";
 import { loadTwin, saveTwin } from "@/lib/intelligence/twinStore";
 import { updateTwin } from "@/lib/intelligence/twin";
+import { track } from "@/lib/observability";
 
 export interface GameSessionPayload {
   gameId: string;
@@ -81,6 +82,7 @@ export async function logGameSession(payload: GameSessionPayload): Promise<void>
     // Karma: award for finishing a game (throttled server-side to 3 min).
     // Only count real completions — abandoned/interrupted don't earn karma.
     if (payload.outcome === "completed") {
+      track("practice_completed", { game: payload.gameId });
       try {
         await (supabase.rpc as any)("award_karma_event", {
           p_source: "game_complete",

@@ -24,6 +24,8 @@ export type ObservabilityLevel = "info" | "warn" | "error";
 
 export type ProductEvent =
   | "app_open"
+  | "page_viewed"
+  | "energy_selected"
   | "onboarding_started"
   | "onboarding_completed"
   | "first_session_started"
