@@ -16,6 +16,7 @@ import {
   getArc,
 } from "./arcs";
 import { STEP_ENGINES, enginesFor } from "./engines";
+import { MODE_CAP } from "@/lib/session-shell/frameworks";
 import { hashSeed } from "./seededRandom";
 import type {
   SessionDraft,
@@ -26,11 +27,8 @@ import type {
   StepEngineId,
 } from "./types";
 
-const MODE_CAP: Record<"single" | "sequence" | "open", { min: number; max: number }> = {
-  single: { min: 1, max: 1 },
-  sequence: { min: 2, max: 7 },
-  open: { min: 1, max: 24 },
-};
+// MODE_CAP is imported from session-shell/frameworks — the one step-count
+// contract shared with the decider.
 
 const MIN_STEP_SECONDS = 30;
 const MAX_STEP_SECONDS = 1800;
@@ -193,6 +191,13 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
     ? new Set<StepEngineId>(["mapping", "body", "practice"])
     : new Set<StepEngineId>(STEP_ENGINES.map((engine) => engine.id));
 
+  // Widget-level safety, enforced at pick time: the arc's own exclusions, plus
+  // breath retention on every grounding sitting (the practice engine remains
+  // allowed for grounding, but its retention widgets do not).
+  const excludeWidgetEngines = Array.from(
+    new Set([...(arc.excludeWidgetEngines ?? []), ...(groundingOnly ? ["breath_hold"] : [])]),
+  );
+
   const steps: StepDraft[] = [];
   const usedWidgets: string[] = [];
   const usedEngines: StepEngineId[] = [];
@@ -227,6 +232,7 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
       universe: arc.id,
       intensity,
       groundingOnly,
+      excludeWidgetEngines,
       avoid: [...usedWidgets],
       seed: `${pickSeed(input)}|${index}`,
     };
@@ -253,6 +259,7 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
         universe: arc.id,
         intensity,
         groundingOnly,
+        excludeWidgetEngines,
         avoid: usedWidgets.filter((id) => id !== middle.widgetId),
         seed: `${pickSeed(input)}|swapped`,
       };

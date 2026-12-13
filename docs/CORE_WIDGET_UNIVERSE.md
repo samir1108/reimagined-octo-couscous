@@ -447,3 +447,47 @@ ids. **176 authored widgets are unreachable by the composer today** — the whol
 `move_*`, `rest_*`, `japa_*` and `action_*` rows among them. Adding 900 more
 before fixing that multiplies the unreachable set. Reachability must be fixed
 first, and a test must assert it stays at 100%.
+
+*(This section is kept as history. Reachability was fixed — the engine now draws
+every one of the 300 — and the test lives in
+`src/test/widgetReachability.test.ts`.)*
+
+## The constraint that outweighs it: the schema does not match the migrations
+
+Measured by `npm run db:check-drift` (`scripts/check-schema-drift.mjs`):
+
+```
+declared in migrations : 323
+live in the database   : 211
+absent                 : 122
+  deliberately dropped : 18
+  REAL DRIFT           : 104
+```
+
+`supabase migration list` reports all 215 migrations applied. It reports nothing
+wrong, because it compares version numbers, never the resulting schema.
+
+The cause, measured rather than guessed: the database was provisioned from a
+schema state *later* than the earliest migrations describe. Per era, from the
+first to the last:
+
+| era | declared | live |
+|---|---|---|
+| before 2026-08 | ~130 | **1** |
+| 2026-08 onward | ~190 | **190** |
+
+And the ledger matches the file set exactly — 215 files, 215 ledger rows, zero
+missing in either direction. A real ledger accumulates; an exact match means it
+was constructed to agree rather than recorded as migrations ran. **The ledger is
+not evidence that anything was applied.**
+
+Replaying the missing migrations is the wrong fix: they describe a schema world
+that has since evolved, and replaying them would build a schema out of two
+different eras. The right fix is deliberate migration from the live schema, one
+intent at a time — which is what
+`20261208000000_intelligence_engine_tables.sql` is.
+
+Ten tables exist in the database that no migration declares
+(`life_people`, `life_patterns`, `guide_inquiries`, `companion_threads`,
+`deep_mirror_runs`, `enrolled_programs`, …), confirming the database and the
+migrations have diverged in *both* directions.

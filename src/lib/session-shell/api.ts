@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { triggerInsufficientCredits } from "@/lib/handleCreditError";
 import { type SessionPlan, type CompletedStepRecord, type SessionCompleteResult, type SessionStep, type StepKind, type SessionMode } from "./types";
-import { completeUnifiedSession } from "@/lib/unifiedSessionCompletion";
+import { completeUnifiedSession, persistSessionTwin, persistSessionVLevel } from "@/lib/unifiedSessionCompletion";
 import { getCurrentTimeSlot } from "@/lib/timeSlots";
 import { isOnline, type BrainDepth } from "@/lib/session/brain";
 import { flushCompletionQueue } from "@/lib/session/offlineQueue";
@@ -15,6 +15,8 @@ import {
   type SessionDraft,
 } from "@/lib/session/compose";
 import { applySkeleton, parseSkeleton } from "@/supabase/_shared/skeleton-lock";
+import { ingestEnergyReport, loadBrainHint } from "@/lib/intelligence/brainContext";
+import { shapeBrainLock, trimToCeiling } from "@/supabase/_shared/brain-lock";
 import { WIDGET_CATALOG_VERSION, isCurrentPlan, stampPlan } from "./planVersion";
 import { clampStepsToMode, deriveSessionMode } from "./sessionMode";
 import { applyPreflightRepair, preflightSessionPlan } from "./preflight";
@@ -386,20 +388,64 @@ export async function startGenerativeSession(args: {
   }
 
   const gate = args.gate || getCurrentTimeSlot();
+
+  // The safety verdict must shape the sitting before anything is locked.
+  // Callers compute it in the prescription; until now it was forwarded only to
+  // the server, so the local skeleton was built as if the reader were clear
+  // and then restored over whatever the server returned. A preferred crisis
+  // framework implies a hold even when no verdict was computed.
+  const verdict = args.prescription?.suitability?.verdict ?? null;
+  const safety = verdict ?? (args.framework === "crisis_ground" ? "hold" : null);
+  const offeredMinutes = args.timeBudgetMin ?? 8;
+  const adaptCap = safety === "adapt" ? args.prescription?.suitability?.maxMinutes ?? null : null;
+  const minutes = adaptCap != null && adaptCap > 0 ? Math.min(offeredMinutes, adaptCap) : offeredMinutes;
+
+  // What the Personal Twin concluded, so the sitting reflects what the reader
+  // has actually been through and not only today's gate. Returns null when the
+  // Twin knows too little, leaving the decision exactly as it was.
+  const brain = user?.id
+    ? await loadBrainHint(supabase, user.id, {
+        gate,
+        energy: args.energy ?? null,
+        minutes,
+      })
+    : null;
+
+  // The energy tap is a real self-report; fold it in for the next sitting.
+  if (user?.id) void ingestEnergyReport(supabase, user.id, args.energy);
+
   const decision = decideSession({
     intent: args.intent ?? null,
-    minutes: args.timeBudgetMin ?? 8,
+    minutes,
     energy: args.energy ?? null,
     gate,
     mode: args.mode ?? null,
     preferredFramework: args.framework ?? null,
+    brain,
+    safety,
   });
 
   const library = retrieveSession({
     intent: args.intent ?? null,
-    minutes: args.timeBudgetMin ?? 8,
+    minutes,
     gate,
   });
+
+  // The library's universe arc outranks the decider's framework arc in
+  // arcForInput. That used to happen silently, with the plan still naming the
+  // decider's framework — recorded now so the disagreement is visible and
+  // tunable against real sittings.
+  const libraryUniverse = library.session?.universe ?? null;
+  const libraryOverride =
+    libraryUniverse && decision.framework?.id && libraryUniverse !== decision.framework.id
+      ? { from: decision.framework.id, to: libraryUniverse }
+      : null;
+  if (libraryOverride) {
+    console.warn(
+      `[session] library universe "${libraryOverride.to}" overrides decider framework "${libraryOverride.from}"`,
+      { intent: args.intent ?? null },
+    );
+  }
 
   // The brain builds the sitting locally: arc, engines, widgets, durations.
   // The composer may rewrite this copy; it may not change the shape. If the
@@ -409,16 +455,23 @@ export async function startGenerativeSession(args: {
     intent: args.intent ?? null,
     gate,
     energy: args.energy ?? null,
-    minutes: args.timeBudgetMin ?? 8,
+    minutes,
     budgetSeconds: args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined),
     // The engine's own decision governs the shape. The architect's heuristic
     // is only a fallback for when the engine is silent.
     mode: decision.mode,
     steps: decision.steps,
-    universe: library.session?.universe ?? null,
+    universe: libraryUniverse,
     framework: decision.framework.id,
     phases: decision.arc,
-    seed: [gate, decision.mode, args.intent ?? ""].join("|"),
+    // The decider's own engine preferences, parallel to its phases. Dropping
+    // these left the architect to list order — the choice half-applied.
+    engines: decision.framework.engines ?? null,
+    safety,
+    // Per-reader, per-day variety: the old seed (gate+mode+intent) made every
+    // reader get identical widget picks every day. Within one start the draft
+    // and skeleton still agree, because both come from this one draft.
+    seed: [gate, decision.mode, args.intent ?? "", user?.id ?? "anon", new Date().toISOString().slice(0, 10), minutes, args.energy ?? "none"].join("|"),
   };
   const draft = composeSessionDraft(draftInput);
   const draftValidation = validateDraft(draft, draftInput);
@@ -469,8 +522,25 @@ export async function startGenerativeSession(args: {
       librarySessionId: library.session?.id ?? null,
       libraryTitle: library.session?.title ?? null,
       librarySteps: library.session?.steps ?? null,
-      libraryUniverse: library.session?.universe ?? null,
+      libraryUniverse,
+      libraryOverride,
       mode: decision.mode,
+      /**
+       * What the Personal Twin concluded, so the server composer can hold the
+       * same reading the client did: a body the Twin has never seen rest is not
+       * pushed into a practice sitting, and a short budget does not get a
+       * deeper arc just because the clock was not passed down.
+       */
+      brain: brain
+        ? {
+            action: brain.action,
+            weakest: brain.weakest,
+            weakestDomain: brain.weakestDomain,
+            coverage: brain.coverage,
+            contradictions: brain.contradictions,
+            reason: brain.reason,
+          }
+        : null,
       /** Engine-owned skeleton. The composer writes inside this, not around it. */
       skeleton: skeletonWire,
     };
@@ -517,7 +587,12 @@ export async function startGenerativeSession(args: {
         leadVoice: data.council?.lead,
         contentQuality: Number.isFinite(Number(data.quality)) ? Number(data.quality) : null,
       };
-      const sessionId = String(data.spineId || data.plan.id);
+      // A crisis response is absolute: the server's grounding plan must reach
+      // the reader untouched. Re-applying the engine skeleton (or the contract
+      // guard's banker swap) would restore a normal sitting over it — the one
+      // case where "shape wins" is exactly wrong.
+      const isCrisisPlan = meta?.safety === "crisis" || (data as { safety?: string }).safety === "crisis";
+      const sessionId = String(data.spineId || data.plan.id || (isCrisisPlan ? crypto.randomUUID() : ""));
       const loopName = meta.namedLoops?.[0]?.name;
       const lastArch = data.memoryCallback?.archetype;
       const hoursAgo = data.memoryCallback?.hoursAgo;
@@ -526,15 +601,25 @@ export async function startGenerativeSession(args: {
       // skeleton, so what ships is what the engines decided even when the
       // composer answered with its own shape.
       const composerSteps = normalizePlan({
-        id: String(data.spineId || data.plan.id),
+        id: sessionId,
         intent: data.plan.intent,
         intro: data.plan.intro,
         steps: data.plan.steps,
       }).steps;
-      const shapedSteps = parsedSkeleton
-        ? applySkeleton(parsedSkeleton, composerSteps as never).steps
-        : composerSteps;
-      if (parsedSkeleton && shapedSteps.length !== composerSteps.length) {
+      // Mirror of the server brain lock: when the Twin rested this reader, the
+      // skeleton is trimmed to the lock's ceiling BEFORE shape is restored —
+      // otherwise this re-application would undo the server's trim.
+      const brainTrim = shapeBrainLock(brain, parsedSkeleton?.steps.length ?? 0);
+      const lockedSkeleton =
+        parsedSkeleton && brainTrim.rests
+          ? { ...parsedSkeleton, steps: trimToCeiling(parsedSkeleton.steps, brainTrim.stepCeil) }
+          : parsedSkeleton;
+      const shapedSteps = isCrisisPlan
+        ? composerSteps
+        : lockedSkeleton
+          ? applySkeleton(lockedSkeleton, composerSteps as never).steps
+          : composerSteps;
+      if (lockedSkeleton && shapedSteps.length !== composerSteps.length) {
         console.warn(
           `[session] composer returned ${composerSteps.length} step(s); restored the engine's ${shapedSteps.length}`,
         );
@@ -549,6 +634,7 @@ export async function startGenerativeSession(args: {
           catalogVersion: WIDGET_CATALOG_VERSION,
           languageRefinedBy: "ai",
           spineId: sessionId,
+          energy: args.energy ?? null,
           prescription: (data.prescription ?? args.prescription) as Prescription | undefined,
           need: data.need ?? args.need ?? null,
           safety: data.safety ?? null,
@@ -601,7 +687,9 @@ export async function startGenerativeSession(args: {
       });
 
       // Contract score is telemetry Ã¢â‚¬â€ the composer's plan still ships.
-      const guard = guardPlan(built, args.timeBudgetMin ?? 8, gate);
+      const guard = isCrisisPlan
+        ? { plan: built, quality: Number(meta.contentQuality ?? 0), errors: [] as string[] }
+        : guardPlan(built, args.timeBudgetMin ?? 8, gate);
       const mode = args.mode ?? deriveSessionMode(guard.plan.steps.length);
       const budgetSeconds =
         args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined);
@@ -610,7 +698,7 @@ export async function startGenerativeSession(args: {
       // repair. A sitting that cannot be repaired still ships nothing.
       let plan: SessionPlan = { ...guard.plan, steps: clampStepsToMode(guard.plan.steps, mode) };
       let preflight = preflightSessionPlan(plan, { mode, budgetSeconds });
-      for (let attempt = 0; !preflight.ok && attempt < 3; attempt += 1) {
+      for (let attempt = 0; !isCrisisPlan && !preflight.ok && attempt < 3; attempt += 1) {
         const repair = preflight.repairs[0];
         if (!repair) break;
         plan = applyPreflightRepair(plan, repair.id, { mode, budgetSeconds }).plan;
@@ -627,6 +715,9 @@ export async function startGenerativeSession(args: {
         plan._meta.secondsPerStep = decision.secondsPerStep;
         plan._meta.librarySessionId = library.session?.id ?? null;
         plan._meta.libraryTitle = library.session?.title ?? null;
+        plan._meta.libraryOverride = libraryOverride;
+        // Kept on the plan so a recomposition asks for the same body again.
+        plan._meta.energy = args.energy ?? null;
         // The mode the sitting was actually built in. The engine's intent and
         // the shipped plan can only disagree if the shape lock was bypassed,
         // and preflight reads this — a lying mode is what produced
@@ -646,7 +737,7 @@ export async function startGenerativeSession(args: {
       if (guard.errors.length) {
         console.warn("[session] composer plan below contract quality:", guard.errors.slice(0, 5));
       }
-      if (!preflight.ok) {
+      if (!preflight.ok && !isCrisisPlan) {
         console.warn("[session] sitting failed preflight; nothing composed:", preflight.issues.slice(0, 5));
         throw new Error("session_compose_failed: preflight");
       }
@@ -782,9 +873,12 @@ export async function completeGenerativeSession(args: {
     } catch { /* keep null */ }
   }
 
-  // Completion is server-owned: the edge function scores evidence, writes
-  // karma/streak/moments/arc, and closes the row. The local handler below is
-  // only the offline fallback — it never composes anything.
+  // Completion was designed server-owned (score evidence, karma/streak/
+  // moments/arc, close the row), but there is still no session-complete
+  // function in source control — the invoke below 404s today and the local
+  // handler is the production path. The invoke stays so a future deployed
+  // handler takes over without a client change; until then it is a wasted
+  // round trip, not a silent success (its result is only trusted when ok).
   try {
     const { data, error } = await supabase.functions.invoke("session-complete", {
       body: {
@@ -822,6 +916,13 @@ export async function completeGenerativeSession(args: {
           completed: true,
           qualityScore: data.qualityScore,
         }).catch(() => { /* ledger is best-effort */ });
+
+        // The sitting is evidence on BOTH completion paths. The server scores
+        // the spine; the Twin and V-Level history are client-owned ledgers, so
+        // fold them here too — otherwise a server-completed sitting taught the
+        // brain nothing at all.
+        void persistSessionTwin(userId, args.plan ?? null, args.completedSteps);
+        void persistSessionVLevel(userId, args.sessionId);
       }
       return {
         ok: true,
@@ -923,7 +1024,9 @@ export async function scoreSessionSpine(args: {
   mood?: string;
 }): Promise<{ qualityScore: number; summary?: string } | null> {
   try {
-    const { data, error } = await supabase.functions.invoke("score-session-spine", { body: args });
+    const { data, error } = await supabase.functions.invoke("assessment-engine", {
+      body: { action: "score-session-spine", ...args },
+    });
     if (error) { console.warn("[sankalpa-t5] score failed:", error); return null; }
     return { qualityScore: Number(data?.qualityScore ?? 0), summary: data?.summary };
   } catch (e) {

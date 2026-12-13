@@ -36,6 +36,25 @@ describe("session engine decisions", () => {
     expect(decideSession({ intent: "who am i really", minutes: 18 }).framework.id).toBe("deep_inquiry");
   });
 
+  it("does not match intent words hiding inside other words", () => {
+    // "interested" contains "rest"; "myself" contains "self". Neither phrase
+    // is a sleep or inquiry intent, and the intent branches must not fire.
+    const interested = decideSession({ intent: "I am interested in journaling", minutes: 12 });
+    expect(interested.reasons).not.toContain("intent names sleep/rest");
+
+    const myself = decideSession({ intent: "I want to be kinder to myself", minutes: 12 });
+    expect(myself.reasons).not.toContain("intent names inquiry");
+  });
+
+  it("still routes whole-word sleep and inquiry intents", () => {
+    const rest = decideSession({ intent: "I need rest tonight", minutes: 12 });
+    expect(rest.framework.id).toBe("sleep_release");
+    expect(rest.reasons).toContain("intent names sleep/rest");
+
+    const inquiry = decideSession({ intent: "help me inquiry into this", minutes: 18 });
+    expect(inquiry.reasons).toContain("intent names inquiry");
+  });
+
   it("scores the expanded library by intent tags", () => {
     expect(decideSession({ intent: "I feel panic and my heart is racing", minutes: 8, gate: "midday" }).framework.id).toMatch(/^anxiety_/);
     expect(decideSession({ intent: "stuck on a creative idea", minutes: 15 }).framework.id).toMatch(/^creativity_/);

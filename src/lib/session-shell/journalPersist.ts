@@ -8,6 +8,7 @@
  * `journal_entries` and embeds it so the memory graph can retrieve it.
  */
 import { supabase } from "@/lib/supabase";
+import { ingestJournalEntry } from "@/lib/intelligence/journalIngest";
 
 export interface StepNote {
   sessionId: string;
@@ -66,12 +67,17 @@ export async function persistStepNote(note: StepNote): Promise<void> {
       tags,
     });
 
+    // The note is also evidence: fold its own words into the Twin so the next
+    // sitting reads what this one produced. Fire-and-forget, like the embed.
+    void ingestJournalEntry(supabase, userId, text);
+
     void supabase.functions
-      .invoke("embed-memory", {
+      .invoke("memory-engine", {
         body: {
+          action: "embed",
           content: text,
-          source_type: "journal",
-          source_id: note.sessionId,
+          sourceType: "journal",
+          sourceId: note.sessionId,
           tags: [note.kind, "session", "step"],
         },
       })

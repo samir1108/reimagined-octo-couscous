@@ -5,7 +5,8 @@
  * Precedence: safety → explicit mode → intent → gate/energy. The reader's
  * minutes only scale the arc, never the framework's step ceiling.
  */
-import { SESSION_FRAMEWORKS, type SessionFramework, type SessionMode } from "./frameworks";
+import { MODE_CAP, SESSION_FRAMEWORKS, type SessionFramework, type SessionMode } from "./frameworks";
+import type { BrainHint } from "@/lib/intelligence/brainHint";
 
 export interface SentenceEngineInput {
   intent?: string | null;
@@ -15,6 +16,8 @@ export interface SentenceEngineInput {
   mode?: SessionMode | null;
   safety?: "clear" | "adapt" | "rest_only" | "hold" | "refer" | null;
   preferredFramework?: string | null;
+  /** What the Personal Twin concluded. Null/absent leaves the decision unchanged. */
+  brain?: BrainHint | null;
 }
 
 export interface SessionDecision {
@@ -27,12 +30,7 @@ export interface SessionDecision {
   reasons: string[];
 }
 
-const MODE_CAP: Record<SessionMode, { min: number; max: number }> = {
-  single: { min: 1, max: 1 },
-  sequence: { min: 2, max: 7 },
-  open: { min: 1, max: 24 },
-};
-
+// MODE_CAP lives in frameworks.ts — the one step-count contract.
 const SAFE_FRAMEWORK_IDS = new Set(["crisis_ground"]);
 
 function clampInt(value: number, min: number, max: number): number {
@@ -104,19 +102,43 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
 
   // 3. Intent.
   if (!framework) {
-    if (/sleep|bed|night|rest/.test(intent)) {
+    if (/\b(sleep|sleepy|bed|bedtime|night|rest|restless|tired)\b/.test(intent)) {
       framework = byId("sleep_release");
       reasons.push("intent names sleep/rest");
-    } else if (/apolog|repair|relationship|conflict|conversation|boundary/.test(intent)) {
+    } else if (/\b(apolog|repair|relationship|conflict|conversation|boundary)/.test(intent)) {
       framework = byId("relational_repair");
       reasons.push("intent names relational repair");
-    } else if (/inquiry|who am i|truth|awareness|self/.test(intent)) {
+    } else if (/\b(inquiry|truth|awareness)\b|who am i|\bself\b/.test(intent)) {
       framework = byId("deep_inquiry");
       reasons.push("intent names inquiry");
-    } else if (/open|space|unfold|longer/.test(intent)) {
+    } else if (/\b(open|space|unfold|longer)/.test(intent)) {
       framework = byId("field_open");
       mode = "open";
       reasons.push("intent asks for space");
+    }
+  }
+
+  // 3.5 The brain's own reading. Consulted only after the reader's explicit
+  // mode, preference and language, so it never overrides "I cannot sleep" — it
+  // fills the gap where the decider would otherwise fall back to gate/energy.
+  const brain = input.brain ?? null;
+  if (!framework && brain) {
+    if (brain.action === "rest" || brain.action === "nothing" || brain.action === "silence") {
+      framework = byId("sleep_release") ?? byId("evening_unwind");
+      if (framework) reasons.push(`brain:${brain.action} → ${framework.id}`);
+    } else if (brain.action === "practice" && brain.weakestDomain) {
+      const match = SESSION_FRAMEWORKS.find(
+        (f) => !f.groundingOnly && (f.tags ?? []).includes(brain.weakestDomain as string),
+      );
+      if (match) {
+        framework = match;
+        reasons.push(`brain: weakest ${brain.weakest} → ${match.id}`);
+        if (brain.practice) {
+          reasons.push(
+            `brain: most-developed practice ${brain.practice.practiceId} (level ${brain.practice.level.toFixed(1)}, ready ${brain.practice.readiness.toFixed(2)})`,
+          );
+        }
+      }
     }
   }
 
@@ -147,7 +169,20 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
   const mins = Math.max(resolved.minutes.min, Math.min(resolved.minutes.max, minutes));
   const cap = MODE_CAP[resolved.mode === "open" ? "open" : resolved.mode];
   const desired = clampInt(mins / Math.max(1, resolved.minutesPerStep), resolved.steps.min, resolved.steps.max);
-  const steps = clampInt(desired, cap.min, cap.max);
+  let steps = clampInt(desired, cap.min, cap.max);
+
+  // The brain can widen or narrow the sitting by one step — a steady, well-known
+  // reader is ready for one more; a tired or contradictory one gets one fewer.
+  if (brain) {
+    if ((brain.action === "rest" || brain.action === "silence" || brain.action === "nothing") && steps > cap.min) {
+      steps = Math.max(cap.min, steps - 1);
+      reasons.push(`brain: keep it small → ${steps} steps`);
+    } else if (brain.action === "practice" && brain.coverage >= 0.7 && steps < cap.max) {
+      steps = Math.min(cap.max, steps + 1);
+      reasons.push(`brain: steady and ready → ${steps} steps`);
+    }
+  }
+
   const secondsPerStep = Math.max(15, Math.round((mins * 60) / Math.max(1, steps)));
 
   return {

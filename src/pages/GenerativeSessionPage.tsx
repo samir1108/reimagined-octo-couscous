@@ -64,7 +64,9 @@ export default function GenerativeSessionPage() {
           mode: shaped.mode,
           budgetSeconds,
           timeBudgetMin: Math.max(1, Math.round(budgetSeconds / 60)),
-          energy: "medium",
+          // The reader's own reading, not a neutral default: recomposing a
+          // sitting must not quietly put them back at "Steady".
+          energy: plan._meta?.energy ?? undefined,
         });
         navigate(`/app/session/${nextId}`, { replace: true });
       } catch (e) {

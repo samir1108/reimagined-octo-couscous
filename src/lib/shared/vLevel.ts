@@ -105,7 +105,15 @@ export function computeIntegrationScoreV2(profile: {
   const consistencyRatio = Math.min(1, totalSessions / expectedSessions);
 
   const dims = profile.dimension_bands || {};
-  const dimVals = [dims.thought || 0, dims.emotion || 0, dims.body || 0, dims.awareness || 0];
+  // Either stored key: `spirit` is canonical, `awareness` is what onboarding and
+  // the orchestrator write. Reading one of them zeroes a dimension and the
+  // balance term silently collapses.
+  const dimVals = [
+    dims.thought || 0,
+    dims.emotion || 0,
+    dims.body || 0,
+    dims.spirit || dims.awareness || 0,
+  ];
   const dimMax = Math.max(...dimVals);
   const dimMin = Math.min(...dimVals);
   const balanceScore = dimMax > 0 ? dimMin / dimMax : 0;
@@ -170,17 +178,26 @@ export function calculateVLevel(
   const isCalibrationPeriod = (profile.journey_day || 1) <= CALIBRATION.durationDays;
   const dimCap = getDimensionCap(profile.journey_day || 1, isCalibrationPeriod);
 
+  // Cap every primary dimension, whichever key the profile stored it under.
   for (const dim of PRIMARY_DIMENSIONS) {
     if (dims[dim] !== undefined) {
       dims[dim] = Math.min(dims[dim]!, dimCap);
     }
+  }
+  const spiritAlias = dims.awareness;
+  if (spiritAlias !== undefined && dims.spirit === undefined) {
+    dims.spirit = Math.min(spiritAlias, dimCap);
   }
 
   const vals = [
     dims.thought || 0,
     dims.emotion || 0,
     dims.body || 0,
-    dims.awareness || 0,
+    // `spirit` is the canonical id but the stored key has been observed as
+    // `awareness`; read either. Reading only the canonical key collapsed a
+    // fully developed reader to V-Level 0.7 because the fourth primary
+    // dimension was always zero.
+    dims.spirit || dims.awareness || 0,
   ];
 
   const minVal = Math.min(...vals);

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useCreditGate } from "@/hooks/useCreditGate";
+import TwinLine from "@/components/home/TwinLine";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMachine } from "@xstate/react";
@@ -2283,6 +2284,8 @@ program={v12Program}
             </Button>
           </div>
         </motion.div>
+
+        <TwinLine />
 
         {/* Messages */}
         <ScrollArea className="flex-1 py-2 md:py-4">

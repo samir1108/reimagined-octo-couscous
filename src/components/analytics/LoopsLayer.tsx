@@ -5,6 +5,7 @@ import { format, formatDistanceToNow } from "date-fns";
 import { Progress } from "@/design-system";
 import { Badge } from "@/design-system";
 import LoopMappingQuestionnaire from "@/components/pre-journey/LoopMappingQuestionnaire";
+import { PatternChainsPanel } from "./PatternChainsPanel";
 import { getLoopName } from "@/lib/onboarding/getLoopName";
 import { AnimatedPath } from "@/components/animation/AnimatedPath";
 import { Reveal } from "@/components/animation/Reveal";
@@ -440,6 +441,8 @@ export function LoopsLayer({ loops, samskaras }: Props) {
           Recurring patterns, their intensity, and how to work with them
         </p>
       </motion.div>
+
+      <PatternChainsPanel loopIds={sortedLoops.map((l) => l.loop_id).filter(Boolean)} />
 
       {/* Map your loops CTA */}
       <motion.button

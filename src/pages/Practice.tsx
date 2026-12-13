@@ -14,6 +14,7 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { BookOpen, Sparkles, Loader2 } from "lucide-react";
 
 import { useThemeOfDay } from "@/hooks/useThemeOfDay";
+import TwinLine from "@/components/home/TwinLine";
 import { useTodayPracticePack, useComposeTodayPractice } from "@/hooks/useTodayPractice";
 import { usePracticeLevels } from "@/hooks/usePracticeMatrix";
 import { useCompleteObservationTask } from "@/hooks/useTasks";
@@ -208,6 +209,8 @@ export default function Practice() {
           )}
         </div>
       </motion.header>
+
+      <TwinLine />
 
       {/* Tab switcher — gated tabs hidden until foundation (1 session + 1 mirror) complete */}
       <GatedTabBar tab={tab} setTab={setTab} />

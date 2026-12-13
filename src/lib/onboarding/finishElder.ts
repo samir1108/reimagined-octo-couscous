@@ -9,6 +9,7 @@
  * baseline immediately, without needing a reload.
  */
 import { supabase } from "@/lib/supabase";
+import { ingestAssessmentReading } from "@/lib/intelligence/assessmentIngest";
 import { DEFAULT_ACTIVE_DOMAINS } from "@/data/taskDomains";
 import type { ElderReading, ElderTurn } from "@/components/onboarding/elder/ElderDialogue";
 import type { LifestyleAnswers } from "@/components/onboarding/LifestylePersonalization";
@@ -158,6 +159,10 @@ export async function finishElderOnboarding({
     },
     { onConflict: "user_id" }
   );
+
+  // Twin fold: the assessment baseline is structured self-report evidence.
+  // Best-effort — onboarding completion must never wait on enrichment.
+  void ingestAssessmentReading(supabase, userId, reading.bands as unknown as Record<string, unknown>);
 
   // Mirror anchors to localStorage so the reminders hook picks them up
   // immediately without waiting for the Supabase round-trip on next load.

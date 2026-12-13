@@ -30,8 +30,17 @@ export function embedMemory(input: {
   void (async () => {
     const headers = await authHeaders();
     if (!headers) return;
-    fetch(`${baseUrl}/functions/v1/embed-memory`, {
-      method: "POST", headers, body: JSON.stringify(input),
+    fetch(`${baseUrl}/functions/v1/memory-engine`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        action: "embed",
+        content: input.content,
+        sourceType: input.source_type,
+        sourceId: input.source_id ?? undefined,
+        tags: input.tags ?? [],
+        loopIds: input.loop_ids ?? [],
+      }),
     }).catch(() => {});
   })();
 }

@@ -1,6 +1,16 @@
 import { supabase } from "@/lib/supabase";
 import { localDateKey } from "@/lib/localDate";
 import type { SessionPlan, CompletedStepRecord, SessionCompleteResult } from "@/lib/session-shell/types";
+import { canonicalDimensionId } from "@/lib/intelligence/dimensionKeys";
+import { getStepWidget } from "@/lib/session-shell/widgets/catalog";
+import { generateWidgetSignals } from "@/lib/intelligence/impactBridge";
+import { readVLevelHistory, recordVLevel } from "@/lib/intelligence/recordVLevel";
+import { readVLevelChange } from "@/lib/intelligence/vlevelRecord";
+import { calculateVLevel } from "@/lib/shared/vLevel";
+import { updateTwin } from "@/lib/intelligence/twin";
+import { loadTwin, saveTwin } from "@/lib/intelligence/twinStore";
+import { sessionInputIsInformative, sessionTwinInput, stepEvidence } from "@/lib/intelligence/sessionTwin";
+import { observeSittingPractices } from "@/lib/intelligence/practiceStore";
 
 const GATE_KEYS = ["morning", "midday", "evening", "night"];
 
@@ -37,6 +47,24 @@ interface UnifiedCompletionResult {
   primaryPractice: string | null;
 }
 
+/**
+ * The reader's V-Level trend, measured from their own history.
+ *
+ * Completion used to return `vLevelDelta: 0` with a comment that it would be
+ * computed "from before/after V-Level" — so the completion screen reported no
+ * development, ever, even for a reader whose history clearly moved. The
+ * history was already being written; nothing read it back.
+ */
+async function computeVLevelTrend(userId: string) {
+  try {
+    const history = await readVLevelHistory(supabase, userId);
+    return readVLevelChange(history);
+  } catch {
+    // A missing trend must not fail a sitting that just happened.
+    return readVLevelChange([]);
+  }
+}
+
 async function computeKarmaEarned(
   completedSteps: CompletedStepRecord[],
   totalSeconds: number
@@ -46,42 +74,57 @@ async function computeKarmaEarned(
   return stepKarma + timeKarma;
 }
 
+/**
+ * What the sitting actually did to each dimension.
+ *
+ * This used to count steps: every completed step of a given kind added 1 to one
+ * hardcoded dimension. That is not a measurement of change — a 22-minute body
+ * scan and a 20-second glance at one counted the same. It now flows through the
+ * impact bridge, so the delta comes from the practice that was actually done,
+ * weighted by how long it ran and how well the reader engaged with it.
+ */
 async function computeDimensionNudges(
   plan: SessionPlan | null,
   completedSteps: CompletedStepRecord[]
 ): Promise<DimensionNudge[]> {
   const nudges: DimensionNudge[] = [];
-  
+
   if (!plan) return nudges;
-  
+
   for (const [index, step] of plan.steps.entries()) {
-    if (stepWasCompleted(step, index, completedSteps)) {
-      // Map practice kinds to dimensions
-      const dimensionMap: Record<string, string> = {
-        "breathwork": "awareness",
-        "body_scan": "body",
-        "movement": "body",
-        "mantra": "thought",
-        "self_inquiry": "thought",
-        "loving_kindness": "emotion",
-        "open_awareness": "awareness",
-        "witness": "awareness",
-        "journal": "thought",
-        "reflection": "awareness",
-        "free_write": "thought",
-        "practice": "awareness",
-      };
-      
-      const dim = dimensionMap[step.kind] || "awareness";
-      const existing = nudges.find(n => n.id === dim);
+    const record = completedSteps.find((c) => c.stepIndex === index);
+    if (!record) continue;
+
+    const params = (step.params ?? {}) as Record<string, unknown>;
+    const widgetId = typeof params.widgetId === "string" ? params.widgetId : null;
+    const widget = widgetId ? getStepWidget(widgetId) : null;
+
+    // The same evidence signal the rest of the loop uses: did they actually do
+    // the thing, or tap next.
+    const quality = stepEvidence(record, step);
+    const minutes = Math.max(0, (record.durationSeconds ?? 0) / 60);
+
+    const signals = generateWidgetSignals(
+      {
+        widgetId: widgetId ?? step.kind,
+        family: widget?.family ?? "stillness",
+        engine: widget?.engine ?? "observation",
+      },
+      { qualityScore: quality, durationMinutes: minutes },
+    );
+
+    for (const signal of signals) {
+      const dim = canonicalDimensionId(signal.dimension);
+      const existing = nudges.find((n) => n.id === dim);
+      const delta = Math.round(signal.delta * 1000) / 1000;
       if (existing) {
-        existing.delta += 1;
+        existing.delta = Math.round((existing.delta + delta) * 1000) / 1000;
       } else {
-        nudges.push({ id: dim, delta: 1 });
+        nudges.push({ id: dim, delta });
       }
     }
   }
-  
+
   return nudges;
 }
 
@@ -157,57 +200,10 @@ async function computeNextTeaser(
   return `A quiet session. The next one may reveal something new.`;
 }
 
-/**
- * Evidence per step — did the user actually do the thing, not just tap Next.
- * Completion used to be tap-speed; now the reward signal comes from payloads.
- */
-function stepEvidence(record: CompletedStepRecord, step?: { est_minutes?: number; durationSeconds?: number }): number {
-  const data = ((record.payload as { data?: Record<string, unknown> } | undefined)?.data
-    ?? record.payload
-    ?? {}) as Record<string, unknown>;
-  const planned = Math.max(30, Number(step?.durationSeconds) || (Number(step?.est_minutes) || 1) * 60);
-  const spent = Number(record.durationSeconds) || 0;
-
-  switch (record.kind) {
-    case "journal": {
-      const chars = Number(data.chars) || String(data.text || "").trim().length;
-      return Math.max(0, Math.min(1, chars / 40));
-    }
-    case "reflection": {
-      const chars = Number(data.chars) || String(data.reflection || "").trim().length;
-      return chars >= 3 ? 1 : chars / 3;
-    }
-    case "micro-act": {
-      if (data.done === true) return 1;
-      if (data.committed === true) return 0.5;
-      return 0;
-    }
-    case "witness": {
-      const done = Number(data.durationSec) || spent;
-      if (data.partial === true) return Math.max(0, Math.min(0.8, done / planned));
-      return Math.max(0, Math.min(1, done / planned));
-    }
-    case "breathwork": {
-      const done = Number(data.durationSec) || spent;
-      return Math.max(0, Math.min(1, done / planned));
-    }
-    case "practice": {
-      const done = Number(data.durationSec) || spent;
-      return Math.max(0, Math.min(1, done / planned));
-    }
-    case "wisdom-read": {
-      const line = String(data.highlight || "").trim();
-      return line.length >= 3 ? 1 : 0;
-    }
-    case "guide-chat":
-    case "temple-chat": {
-      const answer = String(data.answer || data.text || "").trim();
-      return answer.length >= 12 ? 1 : answer.length / 12;
-    }
-    default:
-      return spent >= planned * 0.5 ? 1 : spent / planned;
-  }
-}
+// stepEvidence now lives in intelligence/sessionTwin — the one quality
+// computation shared by the completion screen and the Twin fold. (It used to
+// be duplicated here, and the Twin's copy defaulted to 0.7, so tap-through
+// steps wrote beliefs the screen's honest numbers contradicted.)
 
 async function computeQualityScore(
   completedSteps: CompletedStepRecord[],
@@ -346,10 +342,14 @@ export async function completeUnifiedSession(input: UnifiedCompletionInput): Pro
   
   const completedStepCount = completedSteps.length;
   const durationMs = totalSeconds * 1000;
-  
+
+  // Computed once and shared: the old code called computeLoopsTouched twice —
+  // once for the array and again inside computeNextTeaser.
+  const loopsTouched = await computeLoopsTouched(plan, completedSteps);
+  const vLevelTrend = await computeVLevelTrend(userId);
+
   const [
     karmaComputed,
-    loopsTouched,
     dimensionNudges,
     shiftSummary,
     nextTeaser,
@@ -357,10 +357,9 @@ export async function completeUnifiedSession(input: UnifiedCompletionInput): Pro
     primaryPractice,
   ] = await Promise.all([
     computeKarmaEarned(completedSteps, totalSeconds),
-    computeLoopsTouched(plan, completedSteps),
     computeDimensionNudges(plan, completedSteps),
     computeShiftSummary(plan, completedSteps, totalSeconds),
-    computeNextTeaser(plan, await computeLoopsTouched(plan, completedSteps), 0),
+    computeNextTeaser(plan, loopsTouched, vLevelTrend.delta),
     computeQualityScore(completedSteps, skippedSteps, totalSeconds, plan),
     computePrimaryPractice(plan, completedSteps),
   ]);
@@ -404,13 +403,11 @@ export async function completeUnifiedSession(input: UnifiedCompletionInput): Pro
     console.warn("[unifiedSessionCompletion] ingredient outcomes skipped:", e);
   }
 
-  // The sitting changed today's completions, so the cached context is stale.
-  try {
-    await supabase.from("user_state_snapshot").delete().eq("user_id", userId);
-  } catch {
-    /* best-effort */
-  }
-  
+  // NOTE: user_state_snapshot is the Personal Twin's only store. It must NOT
+  // be deleted here — persistSessionTwin (below) load-modify-saves it, and a
+  // pre-delete wiped the reader's whole history before that fold, so the Twin
+  // could never accumulate across sittings. saveTwin already replaces the row.
+
   // ── Karma ─────────────────────────────────────────────────────────────
   // Karma lives in `user_karma` (owned by the award_karma RPC). The previous
   // implementation read `balance_paise` from an error object and wrote karma
@@ -496,12 +493,23 @@ export async function completeUnifiedSession(input: UnifiedCompletionInput): Pro
     qualityScore,
     loopsTouched,
     dimensionNudges,
+    vLevelTrend,
     undefined, // moodBefore - would need to track
     undefined, // moodAfter
     undefined, // energyBefore
     undefined, // energyAfter
     input.spineId ?? null,
   );
+
+  // Fold the sitting into the Personal Twin, best-effort. The Twin is the one
+  // model every surface will read; a failure to persist it must never fail a
+  // sitting the reader already completed, so this is fire-and-forget.
+  void persistSessionTwin(userId, plan, completedSteps);
+
+  // Record the V-Level the sitting produced, so `v_level_history` is actually
+  // written. It was computed on every completion and stored nowhere, so the app
+  // could never answer "am I moving?". Best-effort, same as the Twin.
+  void persistSessionVLevel(userId, sessionId);
 
   return {
     ok: true,
@@ -512,12 +520,100 @@ export async function completeUnifiedSession(input: UnifiedCompletionInput): Pro
     karmaEarned,
     shiftSummary,
     nextTeaser,
-    vLevelDelta: 0,
+    vLevelDelta: vLevelTrend.delta,
     dimensionNudges,
     alreadyCompleted: false,
     qualityScore,
     primaryPractice,
   };
+}
+
+// Compute the V-Level from the reader's current profile and record it.
+// Best-effort: a history write must never fail a sitting that already happened.
+export async function persistSessionVLevel(userId: string, sessionId: string): Promise<void> {
+  if (!userId) return;
+  try {
+    const { data } = await supabase
+      .from("user_consciousness_profile")
+      .select("dimension_bands,journey_day,witness_gap,witness_stability,witness_depth,total_sessions")
+      .eq("user_id", userId)
+      .maybeSingle();
+    const profile = data as {
+      dimension_bands?: Record<string, number>;
+      journey_day?: number;
+      witness_gap?: number;
+      witness_stability?: number;
+      witness_depth?: number;
+      total_sessions?: number;
+    } | null;
+    const bands = profile?.dimension_bands;
+    if (!bands || typeof bands !== "object") return;
+
+    const computed = calculateVLevel(bands, {
+      dimension_bands: bands,
+      journey_day: profile?.journey_day ?? 1,
+      witness_gap: profile?.witness_gap ?? 0,
+      witness_stability: profile?.witness_stability ?? 0,
+      witness_depth: profile?.witness_depth ?? 0,
+      total_sessions: profile?.total_sessions ?? 0,
+    });
+
+    await recordVLevel({
+      supabase,
+      userId,
+      sessionId,
+      computed: {
+        value: computed.value,
+        band: computed.band,
+        microLevel: computed.microLevel,
+        dimensionScores: computed.dimensionScores as Record<string, number>,
+        witnessQuality: computed.witnessQuality,
+        loopPenalty: computed.loopPenalty,
+        integrationScore: computed.integrationScore,
+      },
+    });
+  } catch {
+    /* best-effort: the sitting already completed */
+  }
+}
+
+// Fold a completed sitting into the Personal Twin. Best-effort: a write failure
+// must never fail a sitting that already happened.
+export async function persistSessionTwin(
+  userId: string,
+  plan: SessionPlan | null,
+  completedSteps: CompletedStepRecord[],
+): Promise<void> {
+  if (!userId) return;
+  try {
+    const at = new Date().toISOString();
+    const steps = completedSteps.map((record) => {
+      const planStep = plan?.steps?.[record.stepIndex ?? -1];
+      return {
+        kind: record.kind,
+        title: record.title,
+        durationSeconds: record.durationSeconds,
+        // The plan's own allotment — the denominator that stops a tap-through
+        // step from reading as full engagement.
+        plannedSeconds:
+          planStep?.durationSeconds ??
+          (planStep?.est_minutes ? Number(planStep.est_minutes) * 60 : undefined),
+        payload: record.payload,
+        params: (planStep?.params ?? {}) as Record<string, unknown>,
+      };
+    });
+    const input = sessionTwinInput(steps, at, "completion", userId);
+    if (!sessionInputIsInformative(input)) return;
+    const twin = await loadTwin(supabase, userId);
+    const { twin: next } = updateTwin(twin, input, 0.3, at);
+    await saveTwin(supabase, userId, next, at);
+
+    // Practice mastery: the same sitting, seen as practice development. One
+    // observation per distinct practice, honest evidence only.
+    observeSittingPractices(userId, steps, at);
+  } catch {
+    /* best-effort: the sitting already completed */
+  }
 }
 
 // Correlate session outcome for consciousness fingerprint & auto-recalibration
@@ -530,6 +626,7 @@ async function correlateSessionOutcome(
   qualityScore: number,
   loopsTouched: string[],
   dimensionNudges: DimensionNudge[],
+  vLevelTrend: { delta: number },
   moodBefore?: string,
   moodAfter?: string,
   energyBefore?: string,
@@ -547,7 +644,7 @@ async function correlateSessionOutcome(
           .filter((ref) => ref.startsWith("loop:"))
           .map((ref) => ref.slice("loop:".length)),
         dimensionNudges: Object.fromEntries(dimensionNudges.map(n => [n.id, n.delta])),
-        vlevelDelta: 0, // Would compute from before/after V-Level
+        vlevelDelta: vLevelTrend.delta,
         moodBefore,
         moodAfter,
         energyBefore,

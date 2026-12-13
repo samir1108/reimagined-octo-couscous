@@ -54,6 +54,12 @@ export interface SlotContext {
   intensity: 1 | 2 | 3 | 4 | 5;
   /** Crisis / rest-only sittings never hold witnessing or inquiry. */
   groundingOnly: boolean;
+  /**
+   * Catalog widget engines whose widgets must never be picked for this slot
+   * (e.g. "breath_hold" on sleep and grounding arcs). Enforced at pick time
+   * in the engine, not merely prompted.
+   */
+  excludeWidgetEngines?: readonly string[];
   /** Widget ids already used earlier in this sitting. */
   avoid: string[];
   /** Deterministic seed for this sitting. */
@@ -118,6 +124,13 @@ export interface SessionInput {
   /** Framework id + phases from the session engine. */
   framework?: string | null;
   phases?: string[] | null;
+  /**
+   * The framework's preferred widget-engine names, parallel to `phases`.
+   * Without these the arc builder discarded the engine's own preferences and
+   * fell back to list order — the decider chose the arc, then the architect
+   * ignored half of the choice.
+   */
+  engines?: string[] | null;
   /** Safety verdict from pre-composition screening. */
   safety?: "clear" | "adapt" | "rest_only" | "hold" | "refer" | null;
   /** Deterministic seed. Omit and the date + gate is used. */

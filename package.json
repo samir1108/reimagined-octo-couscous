@@ -31,6 +31,7 @@
     "media:manifest": "node generate-media-manifest.mjs",
     "db:seed:loops": "tsx scripts/seed-loops-catalog.ts",
     "db:seed:session-library": "node scripts/seed-session-library.mjs",
+    "db:check-drift": "node scripts/check-schema-drift.mjs",
     "kg:build": "vite-node scripts/kg/build-batches.ts",
     "kg:build:essays": "vite-node scripts/kg/build-batches.ts --source=essays",
     "kg:build:deep": "vite-node scripts/kg/build-batches.ts --source=deep",

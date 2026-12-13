@@ -2,6 +2,7 @@
 // Falls back to Web Speech API if both Deepgram and ElevenLabs fail.
 import { useCallback, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { ingestVoiceTranscript } from "@/lib/intelligence/voiceIngest";
 
 export interface TranscribeResult {
   transcript: string;
@@ -58,12 +59,18 @@ export function useTranscribe() {
           streamRef.current = null;
           recRef.current = null;
 
-          const fd = new FormData();
-          fd.append("audio", blob, "rec.webm");
-          const { data, error } = await supabase.functions.invoke("stt-listen", {
-            body: fd,
+          // voice-audio (the merged umbrella) takes JSON base64, not FormData —
+          // the old multipart POST to a nonexistent "stt-listen" never landed.
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let binary = "";
+          const CHUNK = 0x8000;
+          for (let i = 0; i < bytes.length; i += CHUNK) {
+            binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+          }
+          const { data, error } = await supabase.functions.invoke("voice-audio", {
+            body: { action: "stt-listen", audioData: btoa(binary), mimeType: blob.type, language: "en" },
           });
-          if (error || (data as any)?.fallback === "browser" || !data) {
+          if (error || !data) {
             resolve({
               transcript: "",
               provider: "browser",
@@ -72,8 +79,21 @@ export function useTranscribe() {
             return;
           }
           const d = data as any;
+          const transcript = d.transcript ?? "";
+          // Spoken reflections are evidence the Twin should keep (Phase 5).
+          // Fire-and-forget: the game already has its transcript.
+          if (transcript.trim()) {
+            void (async () => {
+              try {
+                const { data: ud } = await supabase.auth.getUser();
+                if (ud.user?.id) await ingestVoiceTranscript(supabase, ud.user.id, transcript);
+              } catch {
+                /* best-effort enrichment */
+              }
+            })();
+          }
           resolve({
-            transcript: d.transcript ?? "",
+            transcript,
             confidence: d.confidence ?? null,
             language: d.language ?? null,
             provider: d.provider ?? "deepgram",

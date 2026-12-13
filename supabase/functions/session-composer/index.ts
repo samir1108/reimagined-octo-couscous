@@ -4,7 +4,7 @@
 // generate-path-level-session, next-session-preview, session-complete, parse-session-intent
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { aiGatewayFetch, aiGatewayFetchWithLang, type AiMode } from "../_shared/ai-config.ts";
-import type { Energy, Gate } from "../_shared/user-context.ts";
+import { getUserContext, type Energy, type Gate } from "../_shared/user-context.ts";
 import { buildPracticeMatrixSignal } from "../_shared/practiceMatrix.ts";
 import { detectBlockedChakra } from "../_shared/chakraEngine.ts";
 import { loopName } from "../_shared/loopMap.ts";
@@ -27,15 +27,6 @@ import {
   type Prescription,
 } from "../_shared/prescription.ts";
 import { getSessionInvocation } from "../_shared/sessionNaming.ts";
-import {
-  deriveSessionPersonalization,
-  filterExcludedPractices,
-  isPersonalized,
-  loadSessionPersonalization,
-  personalizationContextBlock,
-  personalizationDirectives,
-  type SessionPersonalization,
-} from "../_shared/sessionConfig.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -188,10 +179,6 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
   let gate = body.gate as Gate | undefined;
   const intent = (body.intent as string | undefined) ?? null;
 
-  const livePersonalization = deriveSessionPersonalization(body.sessionConfig, "request");
-  let personalization: SessionPersonalization | null = isPersonalized(livePersonalization)
-    ? livePersonalization
-    : null;
 
   type NeedHint = {
     concept?: string;
@@ -283,37 +270,19 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
     });
   }
 
-  // Personalization layer
-  if (!personalization) personalization = await loadSessionPersonalization(admin, user.id);
-  if (personalization) {
-    if (!bodyBudget && personalization.durationMin) timeBudgetMin = personalization.durationMin;
-    if (personalization.gate) gate = personalization.gate as Gate;
-    if (!energy && personalization.energy) energy = personalization.energy as Energy;
-  }
   if (!timeBudgetMin) timeBudgetMin = 8;
 
   // READ LAYER (parallel)
-  const userContextRes = await fetch(`${SUPABASE_URL}/functions/v1/get-user-context`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": req.headers.get("Authorization")!,
-      "apikey": ANON_KEY,
-    },
-    body: JSON.stringify({
-      userId: user.id,
-      timeBudgetMin,
-      energy,
-      gate,
-      intent,
-      includeMemory: true,
-    }),
-  });
-  const userContextData = await userContextRes.json();
-  if (!userContextData.ok) throw new Error("Failed to get user context");
-  
-  const userCtx = userContextData.context;
-  const memBlock = userCtx.memoryBlock || "";
+  // In-process builder (see compose-session-v3): the old HTTP fetch targeted a
+  // function with no source in this repo and hard-threw when it answered
+  // without ok, killing every fallback composition.
+  let userCtx: any = {};
+  try {
+    userCtx = await getUserContext(admin, user.id, { timeBudgetMin, energy, gate });
+  } catch (e) {
+    console.warn("[session-composer] user context build failed; composing without composite context:", (e as Error).message);
+  }
+  const memBlock = typeof userCtx.memoryBlock === "string" ? userCtx.memoryBlock : "";
   
   const [prevSpineRes, whisperRes, themeRes, historyRes] = await Promise.all([
     admin.from("session_spine")
@@ -421,14 +390,14 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
   }
 
   const signals = {
-    vLevel: userCtx.spiritual.vLevelCurrent,
-    journeyDay: userCtx.spiritual.journeyDay,
-    chittaVritti: userCtx.spiritual.chittaVritti,
+    vLevel: userCtx.spiritual?.vLevelCurrent,
+    journeyDay: userCtx.spiritual?.journeyDay,
+    chittaVritti: userCtx.spiritual?.chittaVritti,
     dimensions: userCtx.dimensionsToday,
-    dimensionBands: userCtx.spiritual.dimensionBands,
-    activeLoops: userCtx.recentLoopIds.slice(0, 5),
-    paths: userCtx.spiritual.yogaPathAffinity,
-    witness: { stability: userCtx.spiritual.witnessStability, depth: userCtx.spiritual.witnessDepth },
+    dimensionBands: userCtx.spiritual?.dimensionBands,
+    activeLoops: (userCtx.recentLoopIds ?? []).slice(0, 5),
+    paths: userCtx.spiritual?.yogaPathAffinity,
+    witness: { stability: userCtx.spiritual?.witnessStability, depth: userCtx.spiritual?.witnessDepth },
     gate: gate ?? userCtx.now?.gate ?? "morning",
     energy: energy ?? userCtx.now?.energy ?? "medium",
     timeBudgetMin,
@@ -655,7 +624,6 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
     `HEAD VOICE:  ${headSay  || "(silent)"}`,
     `HEART VOICE: ${heartSay || "(silent)"}`,
     `GUT VOICE:   ${gutSay   || "(silent)"}`,
-    personalization ? personalizationDirectives(personalization).join("\n") : "",
     adaptiveBlock,
     sharedSignalsBlock,
   ].filter(Boolean).join("\n");
@@ -692,17 +660,12 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
     }
   } catch (e) { console.warn("[session-composer] synth failed:", (e as Error).message); }
 
-  // PERSONALIZATION LOCK
-  if (personalization?.forcedArchetype && ARCHETYPES.includes(personalization.forcedArchetype)) {
-    council.archetype = personalization.forcedArchetype;
-    council.reason = `user-forced archetype: ${personalization.forcedArchetype}`;
-  }
 
   // BANDIT POLICY
   const PROTECTED_ARCHETYPES = new Set([
     "Dark Night Hold", "Confrontation", "Shadow Mirror", "Lineage Initiation",
   ]);
-  if (!personalization?.forcedArchetype && totalScored >= 3 && !PROTECTED_ARCHETYPES.has(council.archetype)) {
+  if (totalScored >= 3 && !PROTECTED_ARCHETYPES.has(council.archetype)) {
     const best = ucbTable.find((u) => !PROTECTED_ARCHETYPES.has(u.k) && u.n >= 2);
     const currentUcb = ucbFor(council.archetype);
     if (best && best.k !== council.archetype && best.ucb - currentUcb >= 0.15) {
@@ -729,7 +692,6 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
     "You compose ONE personalized session for this user RIGHT NOW.",
     `Archetype LOCKED: ${council.archetype} — "${archetypeTag}".`,
     `Lead voice: ${council.lead} (${leadLineage.path}). Channel the spirit of: ${leadLineage.masters.join(", ")}.`,
-    ...(personalization ? personalizationDirectives(personalization) : []),
     ...(need
       ? [
           `USER NEED LOCK (do not override): concept=${need.concept ?? "?"} intent=${need.intent ?? "?"} familiarity=${needFamiliarity == null ? "?" : needFamiliarity.toFixed(2)}.`,
@@ -885,7 +847,6 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
     "",
     chakra.promptBlock,
     "",
-    personalization ? personalizationContextBlock(personalization) : "",
     "",
     `SIGNALS: ${JSON.stringify(signals)}`,
     `MEMORY:${memBlock || "(none)"}`,

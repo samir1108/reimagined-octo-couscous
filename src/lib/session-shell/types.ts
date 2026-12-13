@@ -197,6 +197,12 @@ export interface SessionPlanMeta {
   /** Canonical library session this sitting was personalized from. */
   librarySessionId?: string | null;
   libraryTitle?: string | null;
+  /**
+   * When the library's universe arc replaced the decider's framework arc.
+   * Recorded (not silent) so disagreements between the two classifiers are
+   * visible in the plan and can be tuned against real sittings.
+   */
+  libraryOverride?: { from: string; to: string } | null;
   languageRefinedBy?: string;
   archetype?: string;
   archetypeReason?: string;
@@ -238,6 +244,12 @@ export interface SessionPlanMeta {
   } | null;
   /** Deterministic content-quality score (0..1) from the session contract. */
   contentQuality?: number | null;
+  /**
+   * The energy the reader reported when the sitting was composed. Held so a
+   * recomposition (preflight repair) asks for the same body again rather than
+   * quietly substituting a neutral reading.
+   */
+  energy?: "low" | "medium" | "high" | null;
   contentQualityBreakdown?: Record<string, number> | null;
   /** True when the plan came from the banker fallback rather than the composer. */
   banker?: boolean;

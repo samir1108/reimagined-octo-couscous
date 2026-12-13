@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { STEP_WIDGETS, getStepWidget } from "@/lib/session-shell/widgets/catalog";
-import { ARCS, arcForIntent, expandArc, getArc, roleForPhase } from "@/lib/session/compose/arcs";
+import { ARCS, arcForInput, arcForIntent, expandArc, getArc, roleForPhase } from "@/lib/session/compose/arcs";
 import { STEP_ENGINES, allEngineWidgetIds, enginesFor, getEngine } from "@/lib/session/compose/engines";
 import { hashSeed, pickFresh, seedString } from "@/lib/session/compose/seededRandom";
 import { composeSessionDraft, describeDraft, sizeSteps } from "@/lib/session/compose/architect";
@@ -358,5 +358,63 @@ describe("validateDraft", () => {
     const draft = composeSessionDraft(baseInput);
     expect(validateDraft({ ...draft, steps: [] }, baseInput).ok).toBe(false);
     expect(validateDraft(null, baseInput).ok).toBe(false);
+  });
+});
+
+describe("a can't-sleep sitting ends in rest, and never holds the breath", () => {
+  it("closes on a settle step, never an integration step, at any length", () => {
+    for (let i = 0; i < 30; i += 1) {
+      for (const steps of [2, 4]) {
+        const draft = composeSessionDraft({ ...baseInput, steps, seed: `sleep-${i}` });
+        const last = draft.steps[draft.steps.length - 1];
+        expect(last.role).toBe("settle");
+        expect(last.engine).not.toBe("integration");
+      }
+    }
+  });
+
+  it("contains no breath-hold widget on the sleep arc", () => {
+    for (let i = 0; i < 30; i += 1) {
+      const draft = composeSessionDraft({ ...baseInput, seed: `sleep-hold-${i}`, minutes: 12 });
+      for (const step of draft.steps) {
+        expect(getStepWidget(step.widgetId)?.engine).not.toBe("breath_hold");
+      }
+    }
+  });
+
+  it("contains no breath-hold widget under a safety hold either", () => {
+    for (let i = 0; i < 30; i += 1) {
+      const draft = composeSessionDraft({ ...baseInput, safety: "hold", seed: `hold-${i}` });
+      expect(draft.groundingOnly).toBe(true);
+      for (const step of draft.steps) {
+        expect(getStepWidget(step.widgetId)?.engine).not.toBe("breath_hold");
+      }
+    }
+  });
+});
+
+describe("the framework's engine preferences reach the arc", () => {
+  it("maps preferred widget engines onto composition engines, per phase", () => {
+    const arc = arcForInput({
+      framework: "evening_unwind",
+      phases: ["Arrive", "Unload the day", "Settle", "Seal"],
+      engines: ["movement", "breath", "sleep", "observation"],
+    });
+    expect(arc.engines).toEqual(["body", "practice", "body", "observation"]);
+  });
+
+  it("a framework with no engine preferences still builds", () => {
+    const arc = arcForInput({
+      framework: "evening_unwind",
+      phases: ["Arrive", "Unload the day", "Settle", "Seal"],
+    });
+    expect(arc.engines).toEqual([null, null, null, null]);
+    const draft = composeSessionDraft({
+      framework: "evening_unwind",
+      phases: ["Arrive", "Unload the day", "Settle", "Seal"],
+      minutes: 10,
+      seed: "fw-no-engines",
+    });
+    expect(draft.steps.length).toBeGreaterThanOrEqual(1);
   });
 });

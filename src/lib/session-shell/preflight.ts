@@ -217,12 +217,24 @@ export function preflightSessionPlan(
   // rest-only sitting ships as a valid one.
   const verdict = plan._meta?.safety;
   if (verdict === "hold" || verdict === "refer" || verdict === "rest_only") {
-    issues.push({
-      code: "safety_blocked",
-      message: "Safety holds this sitting. Grounding or rest only.",
-      severity: "error",
-    });
-    repairs.push({ id: "single", label: "Rest only", detail: "One gentle practice, no witnessing." });
+    // A blocked verdict is satisfied by an already rest-shaped sitting: one
+    // gentle step. Without this shape test the "single" repair could never
+    // clear its own error (the verdict persists on meta), so every safety
+    // hold threw instead of shipping rest.
+    if (steps.length > 1) {
+      issues.push({
+        code: "safety_blocked",
+        message: "Safety holds this sitting. Grounding or rest only.",
+        severity: "error",
+      });
+      repairs.push({ id: "single", label: "Rest only", detail: "One gentle practice, no witnessing." });
+    } else {
+      issues.push({
+        code: "safety_rest",
+        message: "Safety verdict held — resting shape in place.",
+        severity: "info",
+      });
+    }
   }
 
   // Tone rules are structural, not cosmetic.

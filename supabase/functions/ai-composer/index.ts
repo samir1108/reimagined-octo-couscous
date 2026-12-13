@@ -17,7 +17,6 @@ import { buildLongTermMemoryBlock, embedUtterance } from "../_shared/long-term-m
 import { buildKundliPromptBlock } from "../_shared/kundli-context.ts";
 import { buildFrameworkDirective } from "../_shared/mode-frameworks.ts";
 import { sanitizeForAI } from "../_shared/sanitize-input.ts";
-import { loadSessionPersonalization, personalizationDirectives } from "../_shared/sessionConfig.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;

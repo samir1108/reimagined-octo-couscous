@@ -9,7 +9,7 @@ import { useGuruVoice } from "./useGuruVoice";
 import { faceToTone } from "./GameAmbientBackdrop";
 import GameAmbientBackdrop from "./GameAmbientBackdrop";
 import PermissionsGate, { SensorNeeds } from "./PermissionsGate";
-import { Pause, Play, X, RotateCcw, ArrowRight, Trophy, Sparkles, Volume2, VolumeX, Mic, Camera } from "lucide-react";
+import { Pause, Play, X, RotateCcw, ArrowRight, Trophy, Sparkles, Volume2, VolumeX, Mic, Camera, Clock } from "lucide-react";
 import { Button } from "@/design-system";
 import { toast } from "sonner";
 

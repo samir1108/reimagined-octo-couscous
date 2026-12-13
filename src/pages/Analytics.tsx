@@ -3,13 +3,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { Sparkles as SparklesLucide, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BarChart3, Compass, RefreshCw, Eye, Zap, Sparkles, Brain, Crown, Heart, Activity, BookOpen, Lightbulb, FileText, Gauge, Dna, Target, Map, MapPin, Network, TrendingUp, Users, Waves, Orbit } from "lucide-react";
+import { BarChart3, Compass, RefreshCw, Eye, Zap, Sparkles, Brain, Crown, Heart, Activity, BookOpen, Lightbulb, FileText, Gauge, Dna, Target, Map, MapPin, Network, TrendingUp, Users, Waves, Orbit, Fingerprint } from "lucide-react";
 import { useAnalyticsData } from "@/hooks/useAnalyticsData";
+import TwinLine from "@/components/home/TwinLine";
 import { OverviewLayer } from "@/components/analytics/OverviewLayer";
 import { DimensionsLayer } from "@/components/analytics/DimensionsLayer";
 import { LoopsLayer } from "@/components/analytics/LoopsLayer";
 import { WitnessLayer } from "@/components/analytics/WitnessLayer";
 import { ChakrasLayer } from "@/components/analytics/ChakrasLayer";
+import { LatentLayer } from "@/components/analytics/LatentLayer";
 import { PatternsLayer } from "@/components/analytics/PatternsLayer";
 import { PsycheLayer } from "@/components/analytics/PsycheLayer";
 import { ArchetypesLayer } from "@/components/analytics/ArchetypesLayer";
@@ -55,52 +57,98 @@ import { MIRROR_TOTAL } from "@/data/pre-journey/mirrors";
 
 const spring = { type: "spring", stiffness: 300, damping: 30 } as const;
 
-const TABS = [
-  { id: "home", label: "Home", icon: Gauge, group: "Core" },
-  { id: "overview", label: "Overview", icon: BarChart3, group: "Core" },
-  { id: "practices", label: "Practices", icon: Target, group: "Practice" },
-  { id: "dna", label: "DNA", icon: Dna, group: "Practice" },
-  { id: "domains", label: "Life", icon: Activity, group: "Practice" },
-  { id: "reports", label: "Reports", icon: FileText, group: "Core" },
-  { id: "dimensions", label: "Dimensions", icon: Compass, group: "Psyche" },
-  { id: "psyche", label: "Psyche", icon: BookOpen, group: "Psyche" },
-  { id: "archetypes", label: "Archetypes", icon: Crown, group: "Psyche" },
-  { id: "emotional", label: "Emotional", icon: Heart, group: "Psyche" },
-  { id: "somatic", label: "Body & Life", icon: Activity, group: "Body" },
-  { id: "loops", label: "Loops", icon: RefreshCw, group: "Loops" },
-  { id: "witness", label: "Witness", icon: Eye, group: "Insights" },
-  { id: "chakras", label: "Chakras", icon: Zap, group: "Body" },
-  { id: "patterns", label: "Patterns", icon: Sparkles, group: "Loops" },
-  { id: "insights", label: "Insights", icon: Lightbulb, group: "Insights" },
-  { id: "memory", label: "Memory", icon: Brain, group: "Core" },
-  { id: "humanmap", label: "Human Map", icon: Map, group: "Maps" },
-  { id: "spaces", label: "Spaces", icon: MapPin, group: "Maps" },
-  { id: "fractal", label: "Fractal", icon: Network, group: "Visuals" },
-  { id: "predictive", label: "Predictive", icon: TrendingUp, group: "Insights" },
-  { id: "council", label: "Council", icon: Users, group: "Insights" },
-  { id: "loom", label: "Loom", icon: Waves, group: "Visuals" },
-  { id: "cosmos", label: "Cosmos 3D", icon: Orbit, group: "Visuals" },
-  { id: "constellation", label: "Loop Web", icon: Network, group: "Visuals" },
-  { id: "map100", label: "100-Map", icon: Orbit, group: "Maps" },
-  { id: "mirrors", label: `${MIRROR_TOTAL} Mirrors`, icon: Sparkles, group: "Practice" },
-  { id: "signals", label: "Signals", icon: Sparkles, group: "Loops" },
-  { id: "visuals", label: "Visuals", icon: Sparkles, group: "Visuals" },
+/**
+ * The Mirror, in three questions.
+ *
+ * This used to be 29 flat tabs in one strip — with a `<select>` jump menu to
+ * make it navigable at all. A reader does not arrive asking "which of 29
+ * panels?", they arrive asking where they are, what is moving, and what lies
+ * underneath. Three sections, each with its own short chip row.
+ *
+ * View ids are unchanged, and `?tab=<viewId>` remains the URL contract, so
+ * every existing deep link (practices, loops, witness, …) still lands on the
+ * same panel — now inside the section it belongs to.
+ */
+const SECTIONS = [
+  {
+    id: "today",
+    label: "Today",
+    blurb: "Where you are, right now.",
+    icon: Gauge,
+    views: [
+      { id: "home", label: "Now", icon: Gauge },
+      { id: "overview", label: "Overview", icon: BarChart3 },
+      { id: "dimensions", label: "Dimensions", icon: Compass },
+      { id: "practices", label: "Practices", icon: Target },
+      { id: "dna", label: "DNA", icon: Dna },
+      { id: "domains", label: "Life", icon: Activity },
+    ],
+  },
+  {
+    id: "change",
+    label: "Change",
+    blurb: "What is moving — and what is stuck.",
+    icon: RefreshCw,
+    views: [
+      { id: "loops", label: "Loops", icon: RefreshCw },
+      { id: "patterns", label: "Patterns", icon: Sparkles },
+      { id: "predictive", label: "Predictive", icon: TrendingUp },
+      { id: "signals", label: "Signals", icon: Sparkles },
+      { id: "reports", label: "Reports", icon: FileText },
+    ],
+  },
+  {
+    id: "deep",
+    label: "Deep",
+    blurb: "The inner architecture beneath the surface.",
+    icon: Eye,
+    views: [
+      { id: "psyche", label: "Psyche", icon: BookOpen },
+      { id: "archetypes", label: "Archetypes", icon: Crown },
+      { id: "emotional", label: "Emotional", icon: Heart },
+      { id: "somatic", label: "Body & Life", icon: Activity },
+      { id: "witness", label: "Witness", icon: Eye },
+      { id: "chakras", label: "Chakras", icon: Zap },
+      { id: "latent", label: "Tendencies", icon: Fingerprint },
+      { id: "insights", label: "Insights", icon: Lightbulb },
+      { id: "memory", label: "Memory", icon: Brain },
+      { id: "council", label: "Council", icon: Users },
+      { id: "humanmap", label: "Human Map", icon: Map },
+      { id: "spaces", label: "Spaces", icon: MapPin },
+      { id: "fractal", label: "Fractal", icon: Network },
+      { id: "loom", label: "Loom", icon: Waves },
+      { id: "cosmos", label: "Cosmos 3D", icon: Orbit },
+      { id: "constellation", label: "Loop Web", icon: Network },
+      { id: "map100", label: "100-Map", icon: Orbit },
+      { id: "mirrors", label: `${MIRROR_TOTAL} Mirrors`, icon: Sparkles },
+      { id: "visuals", label: "Visuals", icon: Sparkles },
+    ],
+  },
 ] as const;
 
-type TabId = typeof TABS[number]["id"];
+type SectionId = (typeof SECTIONS)[number]["id"];
+type ViewId = (typeof SECTIONS)[number]["views"][number]["id"];
+type MirrorSection = (typeof SECTIONS)[number];
 
-const TAB_IDS = TABS.map((t) => t.id) as readonly string[];
+const VIEW_IDS: readonly string[] = SECTIONS.flatMap((s) => s.views.map((v) => v.id));
 
-function isTabId(value: string | null): value is TabId {
-  return !!value && TAB_IDS.includes(value);
+function isViewId(value: string | null): value is ViewId {
+  return !!value && VIEW_IDS.includes(value);
+}
+
+function sectionOfView(view: ViewId): MirrorSection {
+  return SECTIONS.find((s) => s.views.some((v) => v.id === view)) ?? SECTIONS[0];
 }
 
 export default function Analytics() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState<TabId>(() => {
+  const [activeTab, setActiveTab] = useState<ViewId>(() => {
     const initial = searchParams.get("tab");
-    return isTabId(initial) ? initial : "home";
+    return isViewId(initial) ? initial : "home";
   });
+  const activeSection = sectionOfView(activeTab);
+  // Returning to a section lands on the view you left there, not its first.
+  const lastViewBySection = useRef<Partial<Record<SectionId, ViewId>>>({});
   const [guidebookBand, setGuidebookBand] = useState<number | null>(null);
   const [mirrorOpen, setMirrorOpen] = useState(false);
   const [showWelcome, setShowWelcome] = useState<boolean>(searchParams.get("welcome") === "1");
@@ -108,22 +156,30 @@ export default function Analytics() {
   const data = useAnalyticsData();
   const queryClient = useQueryClient();
 
-  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const tabRefs = useRef<Partial<Record<ViewId, HTMLButtonElement | null>>>({});
 
   // Keep the selected view in the URL so refresh, back/forward, and shared links reopen the same tab.
-  const selectTab = useCallback((id: TabId) => {
+  const selectTab = useCallback((id: ViewId) => {
     setActiveTab(id);
+    lastViewBySection.current[sectionOfView(id).id] = id;
     const next = new URLSearchParams(searchParams);
     if (id === "home") next.delete("tab");
     else next.set("tab", id);
     setSearchParams(next, { replace: true });
   }, [searchParams, setSearchParams]);
 
+  const selectSection = useCallback((section: MirrorSection) => {
+    if (section.id === activeSection.id) return;
+    selectTab(lastViewBySection.current[section.id] ?? section.views[0].id);
+  }, [activeSection.id, selectTab]);
+
   // Sync when the URL changes from outside (browser back/forward).
   useEffect(() => {
     const param = searchParams.get("tab");
-    if (isTabId(param) && param !== activeTab) setActiveTab(param);
-    else if (!param && activeTab !== "home") setActiveTab("home");
+    if (isViewId(param) && param !== activeTab) {
+      setActiveTab(param);
+      lastViewBySection.current[sectionOfView(param).id] = param;
+    } else if (!param && activeTab !== "home") setActiveTab("home");
   }, [searchParams, activeTab]);
 
   // Keep the active chip in view as the strip scrolls.
@@ -132,15 +188,16 @@ export default function Analytics() {
   }, [activeTab]);
 
   const onTablistKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const index = TABS.findIndex((t) => t.id === activeTab);
+    const views = activeSection.views;
+    const index = views.findIndex((v) => v.id === activeTab);
     let next = -1;
-    if (event.key === "ArrowRight") next = (index + 1) % TABS.length;
-    else if (event.key === "ArrowLeft") next = (index - 1 + TABS.length) % TABS.length;
+    if (event.key === "ArrowRight") next = (index + 1) % views.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + views.length) % views.length;
     else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = TABS.length - 1;
+    else if (event.key === "End") next = views.length - 1;
     if (next < 0) return;
     event.preventDefault();
-    const id = TABS[next].id;
+    const id = views[next].id;
     selectTab(id);
     tabRefs.current[id]?.focus();
   };
@@ -204,6 +261,9 @@ export default function Analytics() {
         <p className="hidden sm:block text-sm text-muted-foreground font-body">See yourself — deeply, honestly, beautifully</p>
       </motion.div>
 
+      {/* The Twin's own reading, when it has earned one */}
+      <TwinLine />
+
       {/* Pre-tab cards moved into the Home tab below. */}
 
 
@@ -218,35 +278,31 @@ export default function Analytics() {
         <div className="flex items-center gap-2">
           <div
             role="tablist"
-            aria-label="Mirror views"
-            onKeyDown={onTablistKeyDown}
-            className="flex gap-1.5 overflow-x-auto pb-1 analytics-tabs-scroll flex-1"
+            aria-label="Mirror sections"
+            className="flex gap-1.5 flex-1"
           >
-          {TABS.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                ref={(el) => { tabRefs.current[tab.id] = el; }}
-                role="tab"
-                id={`mirror-tab-${tab.id}`}
-                aria-selected={isActive}
-                aria-controls="mirror-tab-panel"
-                tabIndex={isActive ? 0 : -1}
-                onClick={() => selectTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-display whitespace-nowrap transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
-                  isActive
-                    ? "bg-primary/10 text-primary border border-primary/20 shadow-sm"
-                    : "glass-card text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+            {SECTIONS.map((section) => {
+              const Icon = section.icon;
+              const isActive = section.id === activeSection.id;
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => selectSection(section)}
+                  className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-display whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+                    isActive
+                      ? "bg-primary/10 text-primary border border-primary/25 shadow-sm"
+                      : "glass-card text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {section.label}
+                </button>
+              );
+            })}
+          </div>
           <button
             type="button"
             onClick={() => queryClient.invalidateQueries()}
@@ -256,20 +312,40 @@ export default function Analytics() {
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
-          <select
-            value={activeTab}
-            onChange={(e) => isTabId(e.target.value) && selectTab(e.target.value as TabId)}
-            className="shrink-0 text-xs rounded-xl border border-border/40 bg-background/80 px-2 py-1.5 glass-card"
-            aria-label="Jump to view"
-          >
-            {Array.from(new Set(TABS.map((t) => t.group))).map((g) => (
-              <optgroup key={g} label={g}>
-                {TABS.filter((t) => t.group === g).map((t) => (
-                  <option key={t.id} value={t.id}>{t.label}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
+        </div>
+
+        <p className="mt-2 text-xs text-muted-foreground font-body">{activeSection.blurb}</p>
+
+        <div
+          role="tablist"
+          aria-label={`${activeSection.label} views`}
+          onKeyDown={onTablistKeyDown}
+          className="flex gap-1.5 overflow-x-auto pb-1 analytics-tabs-scroll mt-2"
+        >
+          {activeSection.views.map((view) => {
+            const Icon = view.icon;
+            const isActive = activeTab === view.id;
+            return (
+              <button
+                key={view.id}
+                ref={(el) => { tabRefs.current[view.id] = el; }}
+                role="tab"
+                id={`mirror-tab-${view.id}`}
+                aria-selected={isActive}
+                aria-controls="mirror-tab-panel"
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => selectTab(view.id)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-display whitespace-nowrap transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+                  isActive
+                    ? "bg-primary/10 text-primary border border-primary/20 shadow-sm"
+                    : "glass-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                {view.label}
+              </button>
+            );
+          })}
         </div>
       </motion.div>
 
@@ -457,6 +533,7 @@ export default function Analytics() {
           {activeTab === "chakras" && (
             <ChakrasLayer profile={data.profile} />
           )}
+          {activeTab === "latent" && <LatentLayer />}
           {activeTab === "patterns" && (
             <PatternsLayer profile={data.profile} regressions={data.regressions} />
           )}

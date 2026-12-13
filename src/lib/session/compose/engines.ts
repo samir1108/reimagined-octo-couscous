@@ -80,7 +80,14 @@ function defineEngine(def: EngineDef): StepEngine {
     generate(ctx) {
       const lines = def.lines[ctx.role] ?? DEFAULT_LINES;
       const seed = `${ctx.seed}|${ctx.index}|${def.id}|${ctx.role}`;
-      const widgetId = pickFresh(def.widgets, ctx.avoid, seed);
+      // Arc-level widget exclusions (e.g. breath holds on sleep/grounding
+      // arcs) are enforced here, at pick time — a pool may mix them in via
+      // catalog expansion, and prompt copy alone never stopped a pick.
+      const excluded = ctx.excludeWidgetEngines?.length ? new Set(ctx.excludeWidgetEngines) : null;
+      const pool = excluded
+        ? def.widgets.filter((id) => !excluded.has(getStepWidget(id)?.engine ?? ""))
+        : def.widgets;
+      const widgetId = pickFresh(pool.length > 0 ? pool : def.widgets, ctx.avoid, seed);
       const widget = getStepWidget(widgetId);
       const kind = def.kindFor?.[widgetId] ?? def.kind;
       const effort = capIntensity(def.effort[ctx.role] ?? 2, ctx.intensity);

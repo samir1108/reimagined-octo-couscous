@@ -178,6 +178,8 @@ function PlayLayer({ onEnd }: { onEnd: (p: GameEndPayload) => void }) {
     });
   };
 
+  const progress = phase === "scan" ? Math.min(1, scanSec / SCAN_SECONDS) : phase === "reveal" ? 1 : phase === "words" ? 1 : 0;
+
   return (
     <div className="absolute inset-0 bg-black overflow-hidden">
       {/* Cinematic backdrop */}
@@ -214,7 +216,6 @@ function PlayLayer({ onEnd }: { onEnd: (p: GameEndPayload) => void }) {
       </div>
 
       {/* Progress bar */}
-      const progress = phase === "scan" ? Math.min(1, scanSec / SCAN_SECONDS) : phase === "reveal" ? 1 : phase === "words" ? 1 : 0;
       <div className="absolute top-0 left-0 right-0 h-1 bg-white/5 z-20">
         <motion.div
           className="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400"

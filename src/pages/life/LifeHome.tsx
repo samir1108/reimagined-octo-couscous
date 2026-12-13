@@ -19,6 +19,7 @@ import {
   useReviewDiscovery,
 } from "@/hooks/useLife";
 import { unexploredEntries } from "@/lib/life/intelligenceService";
+import TwinLine from "@/components/home/TwinLine";
 import { recommendSession } from "@/lib/life/sessionBridge";
 import { LIFE_ANALYSTS, type LifeAnalyst } from "@/lib/life/types";
 import { LifeSectionLabel, LifeShell, confidenceWord } from "@/components/life/LifeShell";
@@ -81,6 +82,8 @@ export default function LifeHome() {
 
   return (
     <LifeShell title="Your life, unfolding" eyebrow={firstName ? `Welcome, ${firstName}` : "Welcome to your Life"}>
+      <TwinLine />
+
       {/* CAPTURE — always the primary act */}
       <motion.section
         initial={{ opacity: 0, y: 12 }}

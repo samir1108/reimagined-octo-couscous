@@ -14,6 +14,7 @@
  * pick it up automatically on first sync).
  */
 import { supabase } from "@/lib/supabase";
+import { ingestHealthSamples } from "@/lib/intelligence/healthIngest";
 
 type HealthSample = {
   metric: "hrv_rmssd" | "rhr" | "sleep_score" | "spo2" | "stress" | "readiness";
@@ -103,6 +104,10 @@ export async function syncHealthBridge(source: "healthkit" | "google_fit"): Prom
         })),
       },
     });
+
+    // The Twin reads the same samples as sensor evidence (HISE Phase 5), so
+    // tomorrow's sitting is shaped by how the body actually slept.
+    void ingestHealthSamples(supabase, u.user.id, samples);
     return samples.length;
   } catch (e) {
     console.warn("syncHealthBridge error", e);

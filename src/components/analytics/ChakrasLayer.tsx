@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
+import { useMemo } from "react";
 import type { ConsciousnessProfile } from "@/hooks/useConsciousnessEngine";
+import { useTwinReading } from "@/hooks/useTwinReading";
+import { chakraView, FRAMEWORK_DISCLAIMER } from "@/lib/intelligence/frameworkMap";
 import { YogaPathConstellation } from "./YogaPathConstellation";
 
 const spring = { type: "spring", stiffness: 300, damping: 30 } as const;
@@ -36,17 +39,30 @@ export function ChakrasLayer({ profile }: Props) {
   const hCaps = (profile?.h_capacities || {}) as Record<string, number>;
   const dominantPath = profile?.dominant_path;
 
+  // Interpretive Twin projection (frameworkMap): when the Twin has enough
+  // evidence, its readings win; the profile values remain the fallback.
+  const { twin } = useTwinReading();
+  const readingByKey = useMemo(
+    () => (twin ? new Map(chakraView(twin).map((r) => [r.id, r])) : null),
+    [twin],
+  );
+
   return (
     <div className="space-y-6">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={spring}>
         <h2 className="text-lg font-display font-bold text-foreground">Energy Map</h2>
         <p className="text-sm text-muted-foreground font-body">Your energetic blueprint across chakras and yoga paths</p>
+        <p className="text-[10px] text-muted-foreground/70 font-body italic mt-1">{FRAMEWORK_DISCLAIMER}</p>
       </motion.div>
 
       {/* Chakra Stack */}
       <div className="space-y-2">
         {CHAKRAS.map((ch, i) => {
-          const val = Number(chakras[ch.key]) || 0;
+          const reading = readingByKey?.get(ch.key);
+          const twinVal = reading?.score != null ? reading.score * 10 : null;
+          const profileVal = Number(chakras[ch.key]) || 0;
+          const val = twinVal ?? profileVal;
+          const hasValue = twinVal != null || profileVal > 0;
           return (
             <motion.div
               key={ch.key}
@@ -54,6 +70,7 @@ export function ChakrasLayer({ profile }: Props) {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ ...spring, delay: i * 0.05 }}
+              title={reading?.note}
             >
               <span className="text-lg">{ch.emoji}</span>
               <div className="flex-1 space-y-1">
@@ -66,12 +83,19 @@ export function ChakrasLayer({ profile }: Props) {
                     className="h-full rounded-full"
                     style={{ backgroundColor: ch.color }}
                     initial={{ width: 0 }}
-                    animate={{ width: `${Math.max(5, val * 10)}%` }}
+                    animate={{ width: `${hasValue ? Math.max(5, val * 10) : 0}%` }}
                     transition={{ duration: 0.8, delay: i * 0.05 }}
                   />
                 </div>
+                {reading && (
+                  <p className="text-[9px] text-muted-foreground/70 font-body">
+                    from {reading.basis.join(" · ")}
+                  </p>
+                )}
               </div>
-              <span className="text-xs font-display font-bold text-foreground w-8 text-right">{val.toFixed(1)}</span>
+              <span className="text-xs font-display font-bold text-foreground w-8 text-right">
+                {hasValue ? val.toFixed(1) : "—"}
+              </span>
             </motion.div>
           );
         })}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { FRAMEWORK_DISCLAIMER } from "@/lib/intelligence/frameworkMap";
 import { Loader2, Layers, Sparkles } from "lucide-react";
 
 type Kosha = {
@@ -86,6 +87,9 @@ export default function KoshaScanner() {
         <p className="text-white/50 text-sm mt-3 leading-relaxed">
           Body, breath, mind, wisdom, being — scored from your actual signals in the app.
           Not a quiz. A mirror.
+        </p>
+        <p className="text-white/35 text-[11px] mt-2 italic leading-relaxed">
+          {FRAMEWORK_DISCLAIMER}
         </p>
 
         {!reading && (

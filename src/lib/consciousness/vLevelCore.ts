@@ -6,8 +6,16 @@
 import type { DimensionId } from '@/types/consciousness';
 import { PRIMARY_DIMENSIONS } from '@/types/consciousness';
 
+/**
+ * The four dimensions the engine reads, plus the legacy `awareness` alias for
+ * `spirit`. Declared partial because live profiles carry only these keys —
+ * `action`/`connection` exist in the wider `DimensionId` union but are not
+ * populated by any writer, and requiring them rejects real input.
+ */
+export type DimensionBands = Partial<Record<DimensionId, number>> & { awareness?: number };
+
 export interface VLevelInput {
-  dimensionBands: Record<DimensionId, number>;
+  dimensionBands: DimensionBands;
   witnessGap: number;
   witnessStability: number;
   witnessDepth: number;
@@ -67,7 +75,12 @@ function computeIntegrationScoreV2(input: VLevelInput): number {
 
   // Component 4: Dimension Balance (0-1)
   const dims = input.dimensionBands;
-  const dimVals = [dims.thought || 0, dims.emotion || 0, dims.body || 0, dims.awareness || 0];
+  const dimVals = [
+    dims.thought || 0,
+    dims.emotion || 0,
+    dims.body || 0,
+    dims.spirit || dims.awareness || 0,
+  ];
   const dimMax = Math.max(...dimVals);
   const dimMin = Math.min(...dimVals);
   const balanceScore = dimMax > 0 ? dimMin / dimMax : 0;
@@ -87,7 +100,7 @@ export function computeVLevel(input: VLevelInput): VLevelOutput {
     dims.thought || 0,
     dims.emotion || 0,
     dims.body || 0,
-    dims.awareness || 0,
+    dims.spirit || dims.awareness || 0,
   ];
   const minVal = Math.min(...vals);
   const maxVal = Math.max(...vals);

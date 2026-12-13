@@ -21,6 +21,12 @@ export interface ArcTemplate {
   objective: string;
   safety?: string;
   groundingOnly?: boolean;
+  /**
+   * Catalog widget engines this arc must never contain (e.g. breath holds on
+   * the sleep arc, whose safety line already forbids them in prose). Enforced
+   * at widget-pick time by the architect, not left as copy.
+   */
+  excludeWidgetEngines?: readonly string[];
   /** The ideal shape. First slot opens, last slot closes. */
   slots: SlotRole[];
   /** Preferred engine per slot, same length as `slots`. */
@@ -273,10 +279,14 @@ const UNIVERSE_ARCS: Record<string, Omit<ArcTemplate, "id" | "objective">> = {
   sleep: {
     label: "Sleep and Circadian",
     safety: "No breath holds or pacing. Falling asleep is not failure.",
-    slots: ["settle", "practice", "settle", "integrate"],
-    engines: ["body", "practice", "body", "integration"],
+    // The closer is a settle, not an integration: shrinking to two steps keeps
+    // first+last, and an "integrate" closer put action-planning widgets
+    // ("Start a Micro-Act") at the end of a can't-sleep sitting.
+    slots: ["settle", "practice", "settle", "settle"],
+    engines: ["body", "practice", "body", "body"],
     flexRoles: ["settle", "practice"],
     flexEngines: ["body", "practice", "observation"],
+    excludeWidgetEngines: ["breath_hold"],
     minSteps: 2,
   },
   creativity: {
@@ -483,7 +493,7 @@ export function arcForInput(input: SessionInput): ArcTemplate {
   }
   // 2. The framework the session engine chose, when it named phases.
   if (input.framework && input.phases?.length) {
-    return arcFromPhases(input.framework, input.framework, input.phases, []);
+    return arcFromPhases(input.framework, input.framework, input.phases, input.engines ?? []);
   }
   // 3. Whatever the arc library can say about this language.
   if (input.intent?.trim()) {

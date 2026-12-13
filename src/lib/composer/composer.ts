@@ -188,7 +188,9 @@ function scoreIngredient(
   if (ctx.dimensionBands && ing.dimensions?.length) {
     let weak: string | null = null;
     let weakScore = Infinity;
-    for (const d of ["body", "emotion", "thought", "awareness"] as const) {
+    // Iterate over the canonical dimension keys. A band stored under an alias is
+      // normalised before comparison, so the weakest dimension is still found.
+      for (const d of ["body", "emotion", "thought", "spirit"] as const) {
       const s = Number(ctx.dimensionBands[d]);
       if (Number.isFinite(s) && s > 0 && s < weakScore) { weakScore = s; weak = d; }
     }

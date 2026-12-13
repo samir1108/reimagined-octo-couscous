@@ -8,6 +8,17 @@
 
 export type SessionMode = "single" | "sequence" | "open";
 
+/**
+ * The one step-count contract every layer obeys. This used to be copied into
+ * the decider and the architect separately; a cap changed in one place and
+ * not the other is exactly how a "2-step" sitting shipped as 3.
+ */
+export const MODE_CAP: Record<SessionMode, { min: number; max: number }> = {
+  single: { min: 1, max: 1 },
+  sequence: { min: 2, max: 7 },
+  open: { min: 1, max: 24 },
+};
+
 export interface SessionFramework {
   id: string;
   label: string;

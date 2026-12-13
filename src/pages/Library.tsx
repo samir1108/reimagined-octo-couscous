@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Clock, ChevronRight, CheckCircle2, BookOpen, Compass, Gamepad2, Play, Layers, Flame, Search } from "lucide-react";
@@ -74,20 +74,53 @@ function microGamesFor(faculties: string[]) {
   );
 }
 
+/** Unique micro-practices across every group — one honest number, used in both places. */
+const MICRO_PRACTICE_COUNT = (() => {
+  const ids = new Set<string>();
+  for (const group of MICRO_PROGRAM_GROUPS) {
+    for (const g of microGamesFor(group.faculties)) ids.add(g.id);
+  }
+  return ids.size;
+})();
+
 export default function Library() {
   const navigate = useNavigate();
   const { data: engineData } = useConsciousnessEngine();
-  // Allow ?tab=... via URL — used by the double-tap orb gesture.
-  const initialTab: TabKey = (() => {
-    if (typeof window === "undefined") return "programs";
-    const t = new URLSearchParams(window.location.search).get("tab");
+  // The shelf lives in the URL (?tab=...) so refresh, back/forward and shared
+  // links reopen the same shelf — the double-tap orb gesture relies on it.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabFromParams = (params: URLSearchParams): TabKey => {
+    const t = params.get("tab");
     if (t === "games") return "games";
-    if (t === "micro" || t === "micro-programs") return "programs";
+    if (t === "micro" || t === "micro-programs") return "micro";
     if (t === "mirrors" || t === "assessments") return "assessments";
     if (t === "practices") return "practices";
+    if (t === "explore") return "explore";
     return "programs";
-  })();
-  const [tab, setTab] = useState<TabKey>(initialTab);
+  };
+  const [tab, setTab] = useState<TabKey>(() => tabFromParams(searchParams));
+
+  const selectTab = (next: TabKey) => {
+    setTab(next);
+    const params = new URLSearchParams(searchParams);
+    if (next === "programs") params.delete("tab");
+    else params.set("tab", next);
+    setSearchParams(params, { replace: true });
+  };
+
+  // Browser back/forward and external links: the URL is the authority.
+  useEffect(() => {
+    setTab((current) => {
+      const fromUrl = tabFromParams(searchParams);
+      return fromUrl === current ? current : fromUrl;
+    });
+  }, [searchParams]);
+
+  // Explore lives on its own route; selecting its shelf hands off there
+  // (in an effect, never during render).
+  useEffect(() => {
+    if (tab === "explore") navigate("/app/library/explore", { replace: true });
+  }, [tab, navigate]);
   const [openMicroGroup, setOpenMicroGroup] = useState<string | null>(null);
   const [assessments, setAssessments] = useState<AssessmentDef[]>([]);
   const [completions, setCompletions] = useState<Record<string, CompletionRow>>({});
@@ -100,8 +133,7 @@ export default function Library() {
 
   // Auto-open a specific sensorial practice via ?open=<manifestKey> (used by the landing GlimpseModal).
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const key = new URLSearchParams(window.location.search).get("open");
+    const key = searchParams.get("open");
     if (!key) return;
     const m = SENSORIAL_MANIFESTS.find((x) => x.key === key);
     if (!m) return;
@@ -117,7 +149,7 @@ export default function Library() {
       voiceId: m.voiceId,
     } as unknown as Guru);
     setActiveManifest({ manifest: m, guru });
-  }, []);
+  }, [searchParams]);
 
   
 
@@ -181,8 +213,6 @@ export default function Library() {
     };
   }, []);
 
-  const traditions = Array.from(new Set(assessments.map((a) => a.tradition)));
-
   const handleTalk = (guru: Guru) => {
     navigate("/app/temple", { state: { guruId: guru.id, action: "talk" } });
   };
@@ -224,15 +254,13 @@ export default function Library() {
 
   return (
       <div className="max-w-3xl mx-auto pb-12 lg:max-w-5xl">
-      {/* Heading + Tabs (solid, non-overlapping) */}
-      <div className="pt-4 pb-3 mb-5">
-        <div className="text-center mb-3">
-          <h1 className="font-display text-xl sm:text-2xl font-semibold">Inner Library</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Programs, practices, mirrors & games built for your journey.
-          </p>
-        </div>
-        <div className="flex justify-center mb-3 px-4">
+      {/* Heading */}
+      <div className="pt-4 mb-3">
+        <h1 className="font-display text-xl sm:text-2xl font-semibold">Inner Library</h1>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Programs, practices, mirrors, micro-practices & games — built for your journey.
+        </p>
+        <div className="mb-3">
           <button
             onClick={() => setSearchOpen(true)}
             className="w-full max-w-md flex items-center gap-2 px-4 py-2.5 rounded-full bg-muted/40 hover:bg-muted/60 border border-border/50 hover:border-primary/40 text-left text-xs text-muted-foreground transition-colors"
@@ -242,10 +270,14 @@ export default function Library() {
             <span className="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-primary/15 text-primary shrink-0">Ask</span>
           </button>
         </div>
-        <div className="flex justify-center">
-        <div className="inline-flex rounded-full border border-border/50 bg-muted/30 p-1 flex-wrap">
+      </div>
+      <div className="sticky top-0 z-30 -mx-5 px-5 md:-mx-8 md:px-8 py-2 mb-5 bg-background/80 backdrop-blur-md border-b border-border/30">
+        <div role="tablist" aria-label="Library shelves" className="inline-flex max-w-full overflow-x-auto rounded-full border border-border/50 bg-muted/30 p-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
           <button
-            onClick={() => setTab("programs")}
+            type="button"
+            role="tab"
+            aria-selected={tab === "programs"}
+            onClick={() => selectTab("programs")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
               tab === "programs"
                 ? "bg-primary text-primary-foreground"
@@ -257,7 +289,10 @@ export default function Library() {
             <span className="text-[10px] opacity-70">· {ALL_PROGRAMS_V3.length}</span>
           </button>
           <button
-            onClick={() => setTab("practices")}
+            type="button"
+            role="tab"
+            aria-selected={tab === "practices"}
+            onClick={() => selectTab("practices")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
               tab === "practices"
                 ? "bg-primary text-primary-foreground"
@@ -269,7 +304,10 @@ export default function Library() {
             <span className="text-[10px] opacity-70">· {SENSORIAL_MANIFESTS.length}</span>
           </button>
           <button
-            onClick={() => setTab("assessments")}
+            type="button"
+            role="tab"
+            aria-selected={tab === "assessments"}
+            onClick={() => selectTab("assessments")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
               tab === "assessments"
                 ? "bg-primary text-primary-foreground"
@@ -281,7 +319,25 @@ export default function Library() {
             <span className="text-[10px] opacity-70">· {MIRROR_CHECKPOINTS.length}</span>
           </button>
           <button
-            onClick={() => setTab("games")}
+            type="button"
+            role="tab"
+            aria-selected={tab === "micro"}
+            onClick={() => selectTab("micro")}
+            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              tab === "micro"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Micro
+            <span className="text-[10px] opacity-70">· {MICRO_PRACTICE_COUNT}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "games"}
+            onClick={() => selectTab("games")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
               tab === "games"
                 ? "bg-primary text-primary-foreground"
@@ -293,7 +349,10 @@ export default function Library() {
             <span className="text-[10px] opacity-70">· {FLAGSHIP_GAMES.length}</span>
           </button>
           <button
-            onClick={() => setTab("explore")}
+            type="button"
+            role="tab"
+            aria-selected={tab === "explore"}
+            onClick={() => selectTab("explore")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${tab === "explore" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
           >
             <Compass className="w-3.5 h-3.5" />
@@ -301,7 +360,6 @@ export default function Library() {
             <span className="text-[10px] opacity-70">· 13K+</span>
           </button>
 
-        </div>
         </div>
       </div>
 
@@ -326,13 +384,13 @@ export default function Library() {
             ))}
           </div>
 
-          <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {programsFiltered.map((p, idx) => (
               <motion.button
                 key={p.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.03 }}
+                transition={{ delay: Math.min(idx, 12) * 0.03 }}
                 whileHover={{ scale: 1.005 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => navigate(`/app/programs-v3?open=${p.id}`)}
@@ -363,7 +421,7 @@ export default function Library() {
       {tab === "micro" && (
         <div className="space-y-4">
           <p className="text-xs text-muted-foreground text-center px-4">
-            275 micro-practices, 60s–5min each. Grouped as small programs by inner faculty.
+            {MICRO_PRACTICE_COUNT} micro-practices, 60s–5min each. Grouped as small programs by inner faculty.
           </p>
 
           <div className="space-y-3">
@@ -375,7 +433,7 @@ export default function Library() {
                   key={group.id}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.03 }}
+                  transition={{ delay: Math.min(idx, 12) * 0.03 }}
                 >
                   <Card className="overflow-hidden">
                     <button
@@ -463,7 +521,7 @@ export default function Library() {
               : "Cinematic practices with master voice, breath orb, camera presence & ambient video."}
           </p>
 
-          <div className="space-y-2">
+          <div className="grid gap-2 lg:grid-cols-2">
             {visibleManifests.map((m, idx) => {
               const found = ALL_GUIDES.find((g) => g.id === m.guruId);
               const guru: Guru = found ?? ({
@@ -481,7 +539,7 @@ export default function Library() {
                   key={m.key}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.02 }}
+                  transition={{ delay: Math.min(idx, 12) * 0.02 }}
                   whileHover={{ scale: 1.005 }}
                   whileTap={{ scale: 0.99 }}
                   onClick={() => setActiveManifest({ manifest: m, guru })}
@@ -577,12 +635,21 @@ export default function Library() {
               arr.push(m);
               grouped.set(m.module, arr);
             }
+            if (loading) {
+              return (
+                <div className="space-y-3" aria-busy="true" aria-label="Loading mirrors">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+                  ))}
+                </div>
+              );
+            }
             return Array.from(grouped.entries()).map(([module, items]) => (
               <section key={module} className="mb-8">
                 <h2 className="font-display text-xs uppercase tracking-widest text-muted-foreground mb-3 px-1">
                   {module}
                 </h2>
-                <div className="space-y-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   {items.map((m, idx) => {
                     const def = defBySlug[m.assessmentSlug];
                     const completion = completions[m.assessmentSlug];
@@ -653,7 +720,6 @@ export default function Library() {
 
       {/* Games tab */}
       {tab === "games" && <GamesTab profile={engineData?.profile} />}
-      {tab === "explore" && navigate("/app/library/explore", { replace: true })}
 
 
       {/* Master profile drawer */}

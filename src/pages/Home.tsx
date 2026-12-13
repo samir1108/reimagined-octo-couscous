@@ -42,6 +42,7 @@ import TodayPack from "@/components/home/TodayPack";
 import HomeLedger from "@/components/home/HomeLedger";
 import TodayThemeSheet from "@/components/home/TodayThemeSheet";
 import TodayThemeCard from "@/components/home/TodayThemeCard";
+import TwinLine from "@/components/home/TwinLine";
 import PureConsciousnessMeditation from "@/components/home/PureConsciousnessMeditation";
 import SessionOrbStage from "@/components/home/SessionOrbStage";
 import LastSessionResultCard from "@/components/home/LastSessionResultCard";
@@ -398,6 +399,9 @@ export default function Home() {
               vLevel={engineData?.plan?.vLevel}
               onOpen={() => setThemeSheetOpen(true)}
             />
+
+            {/* ─── THE TWIN'S OWN LINE (only when it has earned one) ─── */}
+            <TwinLine />
 
             {/* ─── RESUME STRIP (unfinished generated session) ─── */}
             {activeGenSessionId && (

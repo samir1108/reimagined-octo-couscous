@@ -117,12 +117,30 @@ describe("preflight", () => {
   });
 
   it("lets safety override the shape", () => {
+    const result = preflightSessionPlan(plan([step(), step()], { safety: "hold" }), {
+      mode: "sequence",
+      budgetSeconds: 240,
+    });
+    expect(result.ok).toBe(false);
+    expect(result.issues.some((issue) => issue.code === "safety_blocked")).toBe(true);
+    expect(result.repairs.some((repair) => repair.id === "single")).toBe(true);
+  });
+
+  it("is satisfied by an already rest-shaped sitting under a hold", () => {
     const result = preflightSessionPlan(plan([step()], { safety: "hold" }), {
       mode: "single",
       budgetSeconds: 120,
     });
-    expect(result.ok).toBe(false);
-    expect(result.issues.some((issue) => issue.code === "safety_blocked")).toBe(true);
+    expect(result.ok).toBe(true);
+    expect(result.issues.some((issue) => issue.code === "safety_rest")).toBe(true);
+  });
+
+  it("clears its own safety repair: single after blocked passes on re-check", () => {
+    const held = plan([step(), step()], { safety: "rest_only" });
+    const shaped = applyPreflightRepair(held, "single", { mode: "sequence" });
+    const result = preflightSessionPlan(shaped.plan, { mode: "single", budgetSeconds: 120 });
+    expect(result.ok).toBe(true);
+    expect(shaped.plan._meta?.safety).toBe("rest_only");
   });
 
   it("rejects copy that breaks the tone rules", () => {
@@ -187,6 +205,33 @@ describe("session plan mode", () => {
     });
     expect(withMeta._meta?.ambient?.preset).toBe("forest");
     expect(withMeta._meta?.ambient?.muted).toBe(false);
+  });
+
+  it("carries the energy the reader reported, so a recomposition asks for the same body", () => {
+    const original = plan([step(), step()], {
+      mode: "single",
+      budgetSeconds: 120,
+      energy: "low",
+    });
+    expect(original._meta?.energy).toBe("low");
+  });
+});
+
+describe("energy survives a preflight repair", () => {
+  it("keeps the reading on the repaired plan", () => {
+    const shaped = applyPreflightRepair(
+      plan([step(), step()], { mode: "single", budgetSeconds: 120, energy: "high" }),
+      "trim",
+      { mode: "single" },
+    );
+    expect(shaped.plan._meta?.energy).toBe("high");
+  });
+
+  it("does not invent a reading when the reader gave none", () => {
+    const shaped = applyPreflightRepair(plan([step()], { mode: "single" }), "single", {
+      mode: "single",
+    });
+    expect(shaped.plan._meta?.energy ?? null).toBeNull();
   });
 });
 

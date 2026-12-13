@@ -60,13 +60,14 @@ export async function ensureAnalysisFor(params: {
   }).catch(() => {});
 
   if (sourceType === "journal") {
-    fetch(`${baseUrl}/functions/v1/embed-memory`, {
+    fetch(`${baseUrl}/functions/v1/memory-engine`, {
       method: "POST",
       headers,
       body: JSON.stringify({
+        action: "embed",
         content: text,
-        source_type: "journal",
-        source_id: sourceId,
+        sourceType: "journal",
+        sourceId,
         tags: [],
       }),
     }).catch(() => {});
