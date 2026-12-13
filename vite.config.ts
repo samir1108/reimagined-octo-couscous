@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
@@ -160,6 +160,11 @@ function manualChunks(id: string) {
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const isProd = mode === "production";
+  // Dev proxy must hit the SAME project the app is configured for. This was
+  // hardcoded to a retired project, so local edge calls silently went to a
+  // dead backend while the client env pointed at the live one.
+  const env = loadEnv(mode, process.cwd(), "");
+  const supabaseUrl = env.VITE_SUPABASE_URL || "https://uwuayuurjugtwyqdylrd.supabase.co";
   // Escape hatch used by scripts/measure-bundle.mjs to A/B the effect of
   // manualChunks against Rollup's default splitting.
   const skipManualChunks = process.env.SKIP_MANUAL_CHUNKS === "1";
@@ -174,7 +179,7 @@ export default defineConfig(({ mode }) => {
       },
       proxy: {
         "/functions/v1": {
-          target: "https://vvnihmweqmbmytpggqcw.supabase.co",
+          target: supabaseUrl,
           changeOrigin: true,
           secure: true,
           rewrite: (path) => path.replace(/^\/functions\/v1/, "/functions/v1"),
