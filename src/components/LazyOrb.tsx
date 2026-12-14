@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useCallback } from 'react';
+import { Suspense, lazy } from 'react';
 import { cn } from '@/lib/utils';
 import type { OrbMood, OrbVariant } from '@/components/OversoulOrb.heavy';
 import { isAmbientScene, type AmbientSceneKey } from '@/lib/session-shell/scenes';
@@ -77,87 +77,21 @@ export function OversoulOrbPageWrapper() {
   );
 }
 
+/**
+ * WebGL-only loading placeholder: a pure CSS glow (no 2D canvas — the orb
+ * renders exclusively through WebGL, including its loading state).
+ */
 function OrbSkeleton() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let width = 0;
-    let height = 0;
-    let time = 0;
-
-    const resize = () => {
-      width = canvas.clientWidth * dpr;
-      height = canvas.clientHeight * dpr;
-      canvas.width = width;
-      canvas.height = height;
-    };
-
-    const animate = () => {
-      time += 0.016;
-      resize();
-
-      ctx.clearRect(0, 0, width, height);
-
-      const centerX = width / 2;
-      const centerY = height / 2;
-      const baseRadius = Math.min(width, height) * 0.3;
-
-      // Pulsing orb
-      const pulse = 1 + Math.sin(time * 0.5) * 0.1;
-      const radius = baseRadius * pulse;
-
-      // Gradient background
-      const grad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius * 1.5);
-      grad.addColorStop(0, 'rgba(64, 100, 8, 0.15)');
-      grad.addColorStop(0.5, 'rgba(60, 80, 6, 0.08)');
-      grad.addColorStop(1, 'rgba(40, 50, 4, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Orb ring
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 215, 100, ${0.3 + Math.sin(time) * 0.1})`;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // Inner glow
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, radius * 0.8, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 215, 100, ${0.15 + Math.sin(time * 1.5) * 0.05})`;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      animationRef.current = requestAnimationFrame(animate);
-    };
-
-    resize();
-    animate();
-
-    return () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-    };
-  }, []);
-
   return (
-    <div className={cn('relative w-full h-full min-h-[300px]', 'sm:min-h-[400px]')}>
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full"
-        aria-hidden="true"
-      />
+    <div className={cn('relative w-full h-full min-h-[300px]', 'sm:min-h-[400px]')} aria-hidden="true">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="text-center text-muted-foreground/50">
-          <div className="animate-pulse text-4xl sm:text-6xl mb-2">✨</div>
-          <p className="text-sm">Loading orb...</p>
+        <div className="relative w-56 h-56 sm:w-72 sm:h-72 animate-pulse">
+          <div
+            className="absolute inset-0 rounded-full"
+            style={{ background: "radial-gradient(circle, rgba(255,215,100,0.16) 0%, rgba(255,215,100,0.05) 45%, transparent 70%)" }}
+          />
+          <div className="absolute inset-[18%] rounded-full border border-amber-200/30" />
+          <div className="absolute inset-[30%] rounded-full border border-amber-100/20" />
         </div>
       </div>
     </div>

@@ -78,7 +78,6 @@ export function OversoulOrbEmbed({
   hideWebglFallback?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const gcRef = useRef<HTMLCanvasElement>(null);
   const [deviceVariant] = useState<OrbVariant>(() => detectOrbVariant());
   const [webglUnavailable, setWebglUnavailable] = useState(false);
   const activeVariant = variant ?? deviceVariant;
@@ -151,8 +150,7 @@ export function OversoulOrbEmbed({
 
   useEffect(() => {
     const cv = canvasRef.current;
-    const gc = gcRef.current;
-    if (!cv || !gc) return;
+    if (!cv) return;
 
     const gl = cv.getContext("webgl", {
       antialias: false,
@@ -482,9 +480,6 @@ void main(){
     const TB = 128;
     const tdata = new Float32Array(TB * 3);
 
-    const gc2 = gc;
-    const gctx = gc2.getContext("2d")!;
-
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr0 = devicePixelRatio || 1;
     let rs = Math.min(devicePixelRatio || 1, 3);
@@ -534,10 +529,6 @@ void main(){
       if (w && h && (cv.width !== w || cv.height !== h)) {
         cv.width = w;
         cv.height = h;
-        if (gc2) {
-          gc2.width = cv.clientWidth;
-          gc2.height = cv.clientHeight;
-        }
         gl.viewport(0, 0, w, h);
         const bw = Math.max(2, w >> 2);
         const bh = Math.max(2, h >> 2);
@@ -1691,10 +1682,6 @@ void main(){
         id="c"
         aria-label="A living orb of particles that breathes, changes color, sings, and reacts to touch like fluid."
         style={{ width: "100%", height: "100%", display: "block", touchAction: "none", cursor: "grab" }}
-      />
-      <canvas
-        ref={gcRef}
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
       />
     </div>
   );

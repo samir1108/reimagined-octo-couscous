@@ -320,7 +320,7 @@ const shaderMaterial = (
   props: JSX.IntrinsicElements["shaderMaterial"] & { ref?: React.RefObject<THREE.ShaderMaterial> }
 ) => {
   const { ref, ...materialProps } = props;
-  const material = useMemo(() => new THREE.ShaderMaterial(materialProps), []);
+  const material = useMemo(() => new THREE.ShaderMaterial(materialProps as THREE.ShaderMaterialParameters), []);
   useEffect(() => { if (ref) ref.current = material; }, [ref, material]);
   return <primitive object={material} />;
 };
