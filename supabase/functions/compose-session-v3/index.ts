@@ -1258,26 +1258,39 @@ if (!plan) {
     // (skeleton copy thinner than the contract's, seconds unclamped). Validate
     // the plan that will actually ship; on failure fall back to the authored
     // banker plan (locked into the skeleton shape) instead of shipping a
-    // known-invalid plan. If even the banker fails, throw — the client retries
-    // via session-composer, which has its own banker floor.
+    // known-invalid plan. If even the banker cannot pass, the original plan
+    // ships with the errors recorded — a thin sitting beats no sitting.
     let bankerUsed = false;
     const finalCheck = validateContractPlan(plan as unknown as ContractPlan, { budgetMin: timeBudgetMin });
     if (!finalCheck.ok) {
-      console.warn("[v3] final plan failed contract; banker fallback engaged:", finalCheck.errors.slice(0, 5));
+      console.warn("[v3] final plan failed contract; trying banker fallbacks:", finalCheck.errors.slice(0, 5));
       const banker = buildBankerPlan({ budgetMin: timeBudgetMin, gate: gate ?? "morning", reason: "contract_veto" });
-      const bankerSteps = skeleton
-        ? (applySkeleton(skeleton, banker.steps as never).steps as unknown as Step[])
-        : (banker.steps as unknown as Step[]);
-      const bankerPlan = { ...plan, steps: bankerSteps };
-      const bankerCheck = validateContractPlan(bankerPlan as unknown as ContractPlan, { budgetMin: timeBudgetMin });
-      if (!bankerCheck.ok) {
-        throw new Error(
-          `contract veto: final plan invalid and banker fallback also invalid (${bankerCheck.errors.slice(0, 3).map((e) => e.code).join(", ")})`,
-        );
+      // Skeleton-locked banker first (shape preserved; its params may lose the
+      // banker's signalRef to the skeleton merge), then the plain authored
+      // banker. First candidate that validates wins.
+      const candidates: Step[][] = [];
+      if (skeleton) {
+        candidates.push(applySkeleton(skeleton, banker.steps as never).steps as unknown as Step[]);
       }
-      plan = bankerPlan;
-      bankerUsed = true;
+      candidates.push(banker.steps as unknown as Step[]);
+      let shipped = false;
+      for (const steps of candidates) {
+        const candidate = { ...plan, steps };
+        const check = validateContractPlan(candidate as unknown as ContractPlan, { budgetMin: timeBudgetMin });
+        if (check.ok) {
+          plan = candidate;
+          bankerUsed = true;
+          shipped = true;
+          break;
+        }
+      }
+      // Never hard-fail a sitting over copy thinness: if even the authored
+      // banker cannot pass, ship the original plan with the veto recorded
+      // loudly (the pre-veto behaviour, minus the silence).
       qualityGateErrors = [...qualityGateErrors, ...finalCheck.errors.map((e) => `vetoed:${e.code}:${e.message}`)];
+      if (!shipped) {
+        console.warn("[v3] banker fallback also invalid; shipping original plan with recorded contract errors");
+      }
     }
 
     // Ã¢â€â‚¬Ã¢â€â‚¬ WRITE LAYER Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
