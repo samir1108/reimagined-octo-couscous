@@ -23,7 +23,8 @@ import cdnPublic from "./cdn-public.json";
 interface PublicAssetEntry {
   storage_path: string;
   url: string;
-  render_url: string;
+  /** Absent while image transformations are disabled on the project. */
+  render_url?: string;
   size: number;
 }
 

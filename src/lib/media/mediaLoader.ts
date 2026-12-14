@@ -4,8 +4,12 @@ import { publicAssetUrl } from './publicAssets';
 // Media is served from our own Supabase Storage bucket. The pointers in
 // src/assets/**/*.asset.json carry absolute public URLs, so this fallback
 // base is only used for key-based lookups that miss the manifest.
+// Derived from the app's configured project — never a hardcoded host: the
+// previous fallback pointed at a retired project and 402'd every lookup
+// that missed the manifest (which is most master portraits).
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/$/, "");
 const MEDIA_BASE_URL = import.meta.env.VITE_MEDIA_BASE_URL
-  || 'https://vvnihmweqmbmytpggqcw.supabase.co/storage/v1/object/public/media';
+  || (SUPABASE_URL ? `${SUPABASE_URL}/storage/v1/object/public/media` : "");
 
 let manifest: MediaManifest | null = null;
 
@@ -63,6 +67,7 @@ export function getMediaUrl(key: string): string {
   if (asset) return asset.url;
 
   const cleanKey = key.replace(/^\/+/, '');
+  if (!MEDIA_BASE_URL) return `/${cleanKey}`;
   return `${MEDIA_BASE_URL}/${cleanKey}`;
 }
 
@@ -80,14 +85,19 @@ export function getMediaUrl(key: string): string {
  */
 export function getImageUrl(key: string, options: { width?: number; height?: number; quality?: number; format?: 'webp' | 'avif' | 'auto' } = {}): string {
   const baseUrl = getMediaUrl(key);
+  // Transforms are not enabled on this project (render route 403s), so the
+  // render swap happens ONLY for an explicitly requested format. Width/
+  // height/quality without a format return the plain object URL — larger
+  // bytes, but an image that actually loads. Flip ENABLE_IMAGE_TRANSFORMS
+  // once the project enables transformations.
+  const wantsTransform = Boolean(options.format && options.format !== 'auto');
+  if (!wantsTransform) return baseUrl;
   const params = new URLSearchParams();
   if (options.width) params.set('width', String(options.width));
   if (options.height) params.set('height', String(options.height));
   if (options.quality) params.set('quality', String(options.quality));
-  if (options.format && options.format !== 'auto') params.set('format', options.format);
-  const query = params.toString();
-  if (!query) return baseUrl;
-  return `${toRenderUrl(baseUrl)}?${query}`;
+  params.set('format', options.format as string);
+  return `${toRenderUrl(baseUrl)}?${params.toString()}`;
 }
 
 /** Swap an /object/public/ URL onto the /render/image/ transform route. */
@@ -124,7 +134,10 @@ export async function preloadVideo(key: string): Promise<HTMLVideoElement> {
 
 export function createLazyImageProps(key: string, options: { width?: number; height?: number; quality?: number; placeholder?: string } = {}) {
   return {
-    src: getImageUrl(key, { width: options.width, height: options.height, quality: options.quality, format: 'webp' }),
+    // No forced WebP: image transformations are not enabled on this project
+    // (render route 403s), so plain object URLs are the working default.
+    // Request format explicitly once transforms are enabled.
+    src: getImageUrl(key, { width: options.width, height: options.height, quality: options.quality }),
     loading: 'lazy' as const,
     decoding: 'async' as const,
     placeholder: options.placeholder,
