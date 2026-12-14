@@ -9,12 +9,14 @@
  *
  * Pure presentation + edge-fn integration. No bottom sheets, no extra steps.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Send, Pause, Play, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { getPracticeById, type PracticeId } from "@/types/practices";
+import { OversoulOrbEmbed } from "@/components/OversoulOrb";
+import { getCurrentGateForSchedule } from "@/lib/timeSlots";
 
 interface Props {
   practiceId: PracticeId;
@@ -53,6 +55,24 @@ const PRACTICE_GURU: Record<string, string> = {
   neuroscience: "frankl",
 };
 
+/**
+ * Minimal rich-text: **bold** segments become <strong>, everything else is
+ * plain text nodes. Guru messages arrive with markdown markers; rendering
+ * them literally ("**Sensory Observation**") was a visible bug.
+ */
+function renderRichText(text: string): ReactNode {
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-semibold text-foreground">
+        {part}
+      </strong>
+    ) : (
+      <span key={i}>{part}</span>
+    ),
+  );
+}
+
 function fmtClock(s: number) {
   const m = Math.floor(s / 60).toString().padStart(2, "0");
   const sec = Math.floor(s % 60).toString().padStart(2, "0");
@@ -64,9 +84,6 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
   const guruId = PRACTICE_GURU[practiceId] ?? "krishnamurti";
 
   const breathPattern = BREATH_PATTERNS[practiceId];
-  const cycleDuration = breathPattern
-    ? (breathPattern.in + breathPattern.hold + breathPattern.out + (breathPattern.holdOut || 0))
-    : 6;
 
   // ── Resolve "active level" — the next one the seeker is working on
   const activeLevel = useMemo(() => {
@@ -254,37 +271,19 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
         </button>
       </header>
 
-      {/* Orb + timer */}
+      {/* Orb + timer — the shared WebGL orb is the visual anchor; the timer
+          and progress ring are DOM overlays on top of it (pointer-events
+          none, so orb gestures reach the canvas). Tap toggles begin/pause. */}
       <section className="relative z-10 flex flex-col items-center pt-2 pb-4">
-        <button
-          onClick={() => setRunning((r) => !r)}
-          className="relative h-44 w-44 sm:h-52 sm:w-52 rounded-full flex items-center justify-center group"
-          aria-label={running ? "Pause" : "Begin"}
-        >
-          {/* Outer pulse */}
-          <motion.div
-            className="absolute inset-0 rounded-full bg-primary/10 blur-2xl"
-            animate={running ? { scale: [1, 1.15, 1] } : { scale: 1 }}
-            transition={{ duration: cycleDuration, repeat: Infinity, ease: "easeInOut" }}
+        <div className="relative aspect-square w-52 sm:w-64">
+          <OversoulOrbEmbed
+            currentGate={getCurrentGateForSchedule(new Date())}
+            onActivate={() => setRunning((r) => !r)}
+            onHold={() => setRunning(false)}
+            onTriple={() => {}}
           />
-          {/* Breathing core */}
-          <motion.div
-            className="relative h-32 w-32 sm:h-40 sm:w-40 rounded-full bg-gradient-to-br from-primary/40 via-primary/20 to-accent/30 backdrop-blur-md border border-primary/30 flex items-center justify-center"
-            animate={running ? { scale: [1, 1.08, 1] } : { scale: 1 }}
-            transition={{ duration: cycleDuration, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <div className="text-center">
-              <div className="font-display tabular-nums text-3xl sm:text-4xl text-foreground">
-                {fmtClock(remaining)}
-              </div>
-              <div className="mt-1 text-[10px] font-display tracking-[0.3em] uppercase text-primary/80 flex items-center justify-center gap-1.5">
-                {running ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-                {running ? (breathPattern ? breathPattern.label.toLowerCase() : "breathe") : "tap to begin"}
-              </div>
-            </div>
-          </motion.div>
           {/* Progress ring */}
-          <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 100 100">
+          <svg className="pointer-events-none absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
             <circle
               cx="50"
               cy="50"
@@ -307,7 +306,17 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
               transition={{ duration: 0.8 }}
             />
           </svg>
-        </button>
+          {/* Timer readout */}
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+            <div className="font-display tabular-nums text-3xl sm:text-4xl text-foreground drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+              {fmtClock(remaining)}
+            </div>
+            <div className="mt-1 text-[10px] font-display tracking-[0.3em] uppercase text-primary flex items-center justify-center gap-1.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+              {running ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+              {running ? (breathPattern ? breathPattern.label.toLowerCase() : "breathe") : "tap to begin"}
+            </div>
+          </div>
+        </div>
 
         {/* Duration chips */}
         <div className="mt-5 flex gap-1.5">
@@ -347,7 +356,7 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
                     : "bg-card/60 text-foreground/90 border border-border/30"
                 }`}
               >
-                {m.content || (sending && i === messages.length - 1 ? (
+                {m.role === "assistant" && m.content ? renderRichText(m.content) : m.content || (sending && i === messages.length - 1 ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
                 ) : null)}
               </div>
@@ -357,7 +366,7 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
       </section>
 
       {/* Input */}
-      <footer className="relative z-10 px-4 pb-5 pt-3 border-t border-border/20 bg-background/80 backdrop-blur">
+      <footer className="relative z-10 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 border-t border-border/20 bg-background/80 backdrop-blur">
         <div className="mx-auto w-full max-w-2xl flex items-end gap-2">
           <textarea
             value={input}
