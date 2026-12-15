@@ -43,12 +43,8 @@ import { usePersonalizationReadiness } from "@/hooks/usePersonalizationReadiness
 import { useOnboardingPath } from "@/hooks/useOnboardingPath";
 import { useCompleteGate } from "@/hooks/useSpiritualDNA";
 import { isGateId } from "@/lib/consciousness/dailyGates";
-import { useNextSession } from "@/hooks/useNextSession";
-import PlanStrip from "@/components/practice/PlanStrip";
 import SuitabilityCard from "@/components/practice/SuitabilityCard";
-import TeachingCards from "@/components/practice/TeachingCards";
 import {
-  buildThirtyDayPlan,
   decideSuitability,
   loadSuitability,
   saveSuitability,
@@ -109,18 +105,10 @@ export default function Practice() {
   const [detailId, setDetailId] = useState<PracticeId | null>(null);
   const [runnerId, setRunnerId] = useState<PracticeId | null>(null);
 
-  // Safety + horizon. These sit above the dojo pick so the app can say
-  // "rest today" or "6 minutes, not 20" before offering any practice.
-  const { plan: nextPlan } = useNextSession();
+  // Safety dose. Sits below the path so the app can say "rest today" or
+  // "6 minutes, not 20" before offering any practice.
   const [suitability, setSuitability] = useState<SuitabilityInput>(() => loadSuitability());
   const suitabilityDecision = useMemo(() => decideSuitability(suitability), [suitability]);
-  const thirtyDay = useMemo(
-    () =>
-      buildThirtyDayPlan(nextPlan?.need?.concept ?? "observation", suitabilityDecision, {
-        completedSessions: nextPlan?.prescription?.completedSessions ?? 0,
-      }),
-    [nextPlan?.need?.concept, nextPlan?.prescription?.completedSessions, suitabilityDecision],
-  );
 
   const completeRequestedGate = async () => {
     if (!requestedGate) return;
@@ -289,16 +277,6 @@ export default function Practice() {
               saveSuitability(next);
             }}
           />
-
-          {/* HORIZON — spiral, arc, next session, 30-day gates */}
-          <PlanStrip
-            plan={thirtyDay}
-            prescription={nextPlan?.prescription}
-            path={nextPlan?.graphSpec?.path}
-          />
-
-          {/* CORRECTION — meditation is not mind-holding; observer in 3 sits */}
-          <TeachingCards />
 
         </>
       )}
