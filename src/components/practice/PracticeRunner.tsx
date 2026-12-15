@@ -12,7 +12,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Send, Pause, Play, Loader2 } from "lucide-react";
+import { X, Send, Pause, Play, Loader2, Check } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { getPracticeById, type PracticeId } from "@/types/practices";
 import { OversoulOrbEmbed } from "@/components/OversoulOrb";
@@ -287,7 +287,7 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
           and progress ring are DOM overlays on top of it (pointer-events
           none, so orb gestures reach the canvas). Tap toggles begin/pause. */}
       <section className="relative z-10 flex flex-col items-center pt-2 pb-4">
-        <div className="relative aspect-square w-52 sm:w-64">
+        <div className="relative aspect-square w-64 sm:w-80 lg:w-96 cursor-pointer">
           <OversoulOrbEmbed
             currentGate={getCurrentGateForSchedule(new Date())}
             onActivate={toggleRun}
@@ -325,7 +325,11 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
             </div>
             <div className="mt-1 text-[10px] font-display tracking-[0.3em] uppercase text-primary flex items-center justify-center gap-1.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
               {running ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-              {running ? (breathPattern ? breathPattern.label.toLowerCase() : "breathe") : "tap to begin"}
+              {running
+                ? (breathPattern ? breathPattern.label.toLowerCase() : "breathe")
+                : remaining === 0
+                  ? "complete"
+                  : "tap to begin"}
             </div>
           </div>
         </div>
@@ -351,7 +355,7 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
       {/* Chat */}
       <section
         ref={scrollRef}
-        className="relative z-10 flex-1 overflow-y-auto px-4 pb-2 mx-auto w-full max-w-2xl space-y-3"
+        className="relative z-10 flex-1 overflow-y-auto px-4 pb-2 mx-auto w-full max-w-2xl space-y-3 flex flex-col justify-end"
       >
         <AnimatePresence initial={false}>
           {messages.map((m, i) => (
@@ -376,6 +380,45 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
           ))}
         </AnimatePresence>
       </section>
+
+      {/* Completion — the flow actually ends somewhere */}
+      <AnimatePresence>
+        {remaining === 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 px-4 pb-2"
+          >
+            <div className="mx-auto w-full max-w-2xl rounded-2xl border border-primary/25 bg-primary/[0.07] px-5 py-4 flex items-center gap-4">
+              <span className="h-10 w-10 shrink-0 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <Check className="h-5 w-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-display font-semibold text-foreground">Practice complete</p>
+                <p className="text-xs text-muted-foreground font-body truncate">
+                  {practice.label} · {fmtClock(duration)} sat with. Carry it with you.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => setDur(duration)}
+                  className="px-4 py-2 rounded-full text-xs font-display border border-border/40 bg-card/50 text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Sit again
+                </button>
+                <button
+                  onClick={onClose}
+                  className="px-4 py-2 rounded-full text-xs font-display font-semibold bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Input */}
       <footer className="relative z-10 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 border-t border-border/20 bg-background/80 backdrop-blur">
