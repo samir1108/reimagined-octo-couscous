@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Clock, ChevronRight, CheckCircle2, BookOpen, Compass, Gamepad2, Play, Layers, Flame, Search } from "lucide-react";
+import { Sparkles, Clock, ChevronRight, CheckCircle2, BookOpen, Compass, Gamepad2, Play, Layers, Flame, Search, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { startGenerativeSession } from "@/lib/session-shell/api";
+import type { SessionProgramV3 } from "@/lib/programs/types";
 import LibrarySearchModal from "@/components/library/LibrarySearchModal";
 import { Card } from "@/design-system";
 import { Skeleton } from "@/design-system";
@@ -232,6 +235,26 @@ export default function Library() {
 
   const handleTalk = (guru: Guru) => {
     navigate("/app/temple", { state: { guruId: guru.id, action: "talk" } });
+  };
+
+  // Every program runs through the orb session system: one tap composes a
+  // sitting from the program's intent and opens it in the GuidedFlowShell.
+  const [startingProgramId, setStartingProgramId] = useState<string | null>(null);
+  const beginProgram = async (p: SessionProgramV3) => {
+    if (startingProgramId) return;
+    setStartingProgramId(p.id);
+    try {
+      const minutes = p.difficulty === "advanced" ? 15 : p.difficulty === "intermediate" ? 10 : 6;
+      const { sessionId } = await startGenerativeSession({
+        intent: `${p.title}. ${p.subtitle}`,
+        timeBudgetMin: minutes,
+      });
+      navigate(`/app/session/${sessionId}`);
+    } catch (e) {
+      toast.error((e as Error)?.message || "Could not begin this program. Try again.");
+    } finally {
+      setStartingProgramId(null);
+    }
   };
 
   // Programs by system (category groups), level-filtered, difficulty-ordered.
@@ -467,8 +490,10 @@ export default function Library() {
                       transition={{ delay: Math.min(idx, 12) * 0.03 }}
                       whileHover={{ scale: 1.005 }}
                       whileTap={{ scale: 0.99 }}
-                      onClick={() => navigate(`/app/programs-v3?open=${p.id}`)}
-                      className="w-full text-left"
+                      onClick={() => void beginProgram(p)}
+                      disabled={startingProgramId !== null}
+                      aria-label={`Begin ${p.title} in the orb session`}
+                      className="w-full text-left disabled:opacity-60"
                     >
                       <Card className="p-4 hover:border-primary/40 transition-colors group">
                         <div className="flex items-center justify-between gap-3">
@@ -480,7 +505,13 @@ export default function Library() {
                             </div>
                           </div>
                           <Badge variant="secondary" className="shrink-0 text-[10px]">
-                            {p.totalSessions} sessions
+                            {startingProgramId === p.id ? (
+                              <span className="inline-flex items-center gap-1">
+                                <Loader2 className="h-3 w-3 animate-spin" /> Beginning…
+                              </span>
+                            ) : (
+                              `${p.totalSessions} sessions`
+                            )}
                           </Badge>
                           <ChevronRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-primary transition-colors shrink-0" />
                         </div>
