@@ -9,6 +9,10 @@ import { copyFor, saveCarry } from "@/lib/session-shell/widgets/copy";
 import { Reveal, SilenceBeat } from "@/components/session-shell/kit/atoms";
 import { saveLifecycle } from "@/lib/session-shell/widgets/lifecycle";
 import { KitGuided, KitObservation, KitSelection, KitWriting } from "@/components/session-shell/kit/molecules";
+import { LivingMindWidget } from "@/components/session-shell/widgets/rich/LivingMindWidget";
+import { GapWidget } from "@/components/session-shell/widgets/rich/GapWidget";
+import { ReactionReplayWidget } from "@/components/session-shell/widgets/rich/ReactionReplayWidget";
+import { InnerWeatherWidget } from "@/components/session-shell/widgets/rich/InnerWeatherWidget";
 import {
   Activity,
   BedDouble,
@@ -394,6 +398,42 @@ function renderEngine({
   registerSeal?: (complete: (() => void) | null) => void;
   onReadyChange?: (ready: boolean) => void;
 }): ReactNode {
+  // Flagship rich experiences replace their generic engine renderers —
+  // same widget ids, same completion contract, deeper interaction.
+  if (definition.id === "thought_watch") {
+    return (
+      <LivingMindWidget
+        durationSeconds={duration}
+        prompt={prompt}
+        onComplete={(payload) => finish(payload, `${definition.label} · ${String(payload.released ?? 0)} released`)}
+      />
+    );
+  }
+  if (definition.id === "gap_noticing") {
+    return (
+      <GapWidget
+        prompt={prompt}
+        onComplete={(payload) => finish(payload, `${definition.label} · ${String(payload.fate ?? "")}`)}
+      />
+    );
+  }
+  if (definition.id === "trigger_trace") {
+    return (
+      <ReactionReplayWidget
+        prompt={prompt}
+        onComplete={(payload) => finish(payload, `${definition.label} · ${String(payload.alt ?? "")}`)}
+      />
+    );
+  }
+  if (definition.id === "weather_inside") {
+    return (
+      <InnerWeatherWidget
+        prompt={prompt}
+        onComplete={(payload) => finish(payload, `${definition.label} · ${String(payload.condition ?? "")}`)}
+      />
+    );
+  }
+
   switch (engine) {
     case "timer":
       return (
