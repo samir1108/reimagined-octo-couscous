@@ -10,7 +10,7 @@
  */
 import { useMemo, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { BookOpen, Sparkles, Loader2 } from "lucide-react";
 
 import { useThemeOfDay } from "@/hooks/useThemeOfDay";
@@ -270,46 +270,6 @@ export default function Practice() {
             submitting={completeObservation.isPending}
             onSubmit={handleObservationSubmit}
           />
-
-          <Link
-            to="/app/self-model"
-            className="block rounded-2xl border border-border/40 bg-card/60 px-4 py-3 text-sm hover:border-primary/40"
-          >
-            My 12-layer model →
-            <span className="mt-0.5 block text-[11px] text-muted-foreground">
-              Body, emotion, thought, identity, work, meaning — with evidence and a 10-year estimate.
-            </span>
-          </Link>
-
-          <Link
-            to="/app/arcs"
-            className="block rounded-2xl border border-border/40 bg-card/60 px-4 py-3 text-sm hover:border-primary/40"
-          >
-            Practice arcs →
-            <span className="mt-0.5 block text-[11px] text-muted-foreground">
-              Observer, self-inquiry, Bhakti, Jnana, Karma, Raja — five sits each, one door per sit.
-            </span>
-          </Link>
-
-          <Link
-            to="/app/plan"
-            className="block rounded-2xl border border-border/40 bg-card/60 px-4 py-3 text-sm hover:border-primary/40"
-          >
-            My practice plan →
-            <span className="mt-0.5 block text-[11px] text-muted-foreground">
-              One day, one season, ten years — generated from your 12-layer model.
-            </span>
-          </Link>
-
-          <Link
-            to="/app/practice/orb"
-            className="block rounded-2xl border border-primary/30 bg-primary/8 px-4 py-3 text-sm hover:border-primary/50"
-          >
-            Orb practice bank →
-            <span className="mt-0.5 block text-[11px] text-muted-foreground">
-              Voice-led sittings from one second to twelve hours — the orb speaks, listens, and holds the time.
-            </span>
-          </Link>
 
           {/* PATH — visible mastery */}
           <PathMatrixGrid
