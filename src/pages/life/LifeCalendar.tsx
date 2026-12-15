@@ -10,7 +10,7 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLifeEntries } from "@/hooks/useLife";
 import { LifeShell } from "@/components/life/LifeShell";
-import DayCaptureSheet from "@/components/life/DayCaptureSheet";
+import DayPage from "@/components/life/DayPage";
 import type { LifeEntryRow } from "@/lib/life/captureService";
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -148,14 +148,15 @@ export default function LifeCalendar() {
         })}
       </div>
 
-      {/* Tap a day → its capture sheet (entries + write/speak for that day) */}
-      <DayCaptureSheet
-        day={sheetDay}
-        entries={sheetEntries}
-        onOpenChange={(o) => {
-          if (!o) setSheetDay(null);
-        }}
-      />
+      {/* Tap a day → its own page (entries timeline + write/speak composer) */}
+      {sheetDay && (
+        <DayPage
+          key={sheetDay}
+          day={sheetDay}
+          entries={sheetEntries}
+          onBack={() => setSheetDay(null)}
+        />
+      )}
     </LifeShell>
   );
 }
