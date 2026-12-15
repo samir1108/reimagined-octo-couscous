@@ -7,15 +7,11 @@
 // ============================================================
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, PenLine, Plus } from "lucide-react";
-import { Body, Button } from "@/design-system";
-import { Link } from "react-router-dom";
-import { useLifeCapture, useLifeEntries } from "@/hooks/useLife";
-import { LifeSectionLabel, LifeShell } from "@/components/life/LifeShell";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLifeEntries } from "@/hooks/useLife";
+import { LifeShell } from "@/components/life/LifeShell";
+import DayCaptureSheet from "@/components/life/DayCaptureSheet";
 import type { LifeEntryRow } from "@/lib/life/captureService";
-
-const ease = [0.16, 1, 0.3, 1] as const;
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function monthMatrix(year: number, month: number): (Date | null)[] {
@@ -35,11 +31,9 @@ export default function LifeCalendar() {
   const today = useMemo(() => new Date(), []);
   const [cursor, setCursor] = useState({ year: today.getFullYear(), month: today.getMonth() });
   const [selectedDay, setSelectedDay] = useState<string | null>(isoDay(today));
-  const [draft, setDraft] = useState("");
-  const [kind, setKind] = useState<"text" | "thought" | "emotion">("text");
+  const [sheetDay, setSheetDay] = useState<string | null>(null);
 
   const { data: entries = [] } = useLifeEntries(400);
-  const capture = useLifeCapture();
 
   const byDay = useMemo(() => {
     const map = new Map<string, LifeEntryRow[]>();
@@ -56,7 +50,7 @@ export default function LifeCalendar() {
     month: "long",
     year: "numeric",
   });
-  const selectedEntries = selectedDay ? (byDay.get(selectedDay) ?? []) : [];
+  const sheetEntries = sheetDay ? (byDay.get(sheetDay) ?? []) : [];
   const monthCount = useMemo(() => {
     const prefix = `${cursor.year}-${String(cursor.month + 1).padStart(2, "0")}`;
     return entries.filter((entry) => isoDay(new Date(entry.created_at)).startsWith(prefix)).length;
@@ -67,19 +61,6 @@ export default function LifeCalendar() {
       const next = new Date(prev.year, prev.month + delta, 1);
       return { year: next.getFullYear(), month: next.getMonth() };
     });
-  }
-
-  async function save() {
-    const text = draft.trim();
-    if (!text || !selectedDay) return;
-    await capture.mutateAsync({
-      content: text,
-      kind,
-      sourceChannel: "text",
-      // Back-date the capture to the day the user is looking at.
-      createdAt: `${selectedDay}T12:00:00`,
-    });
-    setDraft("");
   }
 
   return (
@@ -133,7 +114,7 @@ export default function LifeCalendar() {
               type="button"
               onClick={() => {
                 setSelectedDay(key);
-                setDraft("");
+                setSheetDay(key);
               }}
               aria-label={`${date.toDateString()}${hasContent ? `, ${dayEntries.length} captures` : ", empty"}`}
               aria-pressed={isSelected}
@@ -167,95 +148,14 @@ export default function LifeCalendar() {
         })}
       </div>
 
-      {/* Selected day */}
-      {selectedDay && (
-        <motion.section
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease }}
-          className="mt-6"
-        >
-          <LifeSectionLabel>
-            {new Date(`${selectedDay}T12:00:00`).toLocaleDateString(undefined, {
-              weekday: "long",
-              month: "long",
-              day: "numeric",
-            })}
-          </LifeSectionLabel>
-
-          {/* Existing captures for this day */}
-          {selectedEntries.length > 0 && (
-            <div className="mb-3 space-y-2">
-              {selectedEntries.map((entry) => (
-                <Link
-                  key={entry.id}
-                  to={`/app/journal/entry/${entry.id}`}
-                  className="group block rounded-2xl border border-border/25 bg-background/35 p-3 transition-colors hover:border-primary/35"
-                >
-                  <Body size="sm" color="muted" className="line-clamp-2 font-body leading-relaxed">
-                    {entry.content}
-                  </Body>
-                  <Body size="sm" color="muted" className="font-body mt-1 text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground/60">
-                    {entry.entry_kind} · {new Date(entry.created_at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}
-                  </Body>
-                </Link>
-              ))}
-            </div>
-          )}
-
-          {/* Write for this day */}
-          <div className="rounded-2xl border border-border/30 bg-background/20 p-3">
-            <div className="mb-2 flex flex-wrap items-center gap-1.5">
-              <PenLine className="h-3 w-3 text-primary/55" />
-              <span className="mr-1 text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground/55">what is here</span>
-              {(["thought", "emotion", "text"] as const).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setKind(option)}
-                  aria-pressed={kind === option}
-                  className={`rounded-full border px-2.5 py-0.5 text-[0.64rem] capitalize transition-colors ${
-                    kind === option
-                      ? "border-primary/40 bg-primary/12 text-primary"
-                      : "border-border/25 text-muted-foreground/70 hover:border-primary/30 hover:text-foreground"
-                  }`}
-                >
-                  {option === "text" ? "free write" : option}
-                </button>
-              ))}
-            </div>
-
-            <textarea
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              rows={4}
-              aria-label={`Write for ${selectedDay}`}
-              placeholder="What was happening within you on this day?"
-              className="w-full resize-none rounded-xl border border-border/25 bg-transparent px-2.5 py-2 font-sacred text-[0.88rem] leading-[1.8] text-foreground placeholder:text-muted-foreground/55 focus:border-primary/40 focus:outline-none"
-            />
-
-            <div className="mt-2 flex items-center justify-between gap-3">
-              <span className="text-[0.62rem] text-muted-foreground/60">
-                {selectedEntries.length === 0 ? "Nothing captured on this day yet." : `${selectedEntries.length} saved here.`}
-              </span>
-              <Button
-                onClick={() => void save()}
-                disabled={!draft.trim() || capture.isPending}
-                size="sm"
-                className="h-8 rounded-xl px-3 font-display text-[0.72rem]"
-              >
-                {capture.isPending ? "…" : (<><Plus className="mr-1 h-3 w-3" />Capture</>)}
-              </Button>
-            </div>
-
-            {capture.isError && (
-              <Body size="sm" color="muted" className="font-body mt-2 leading-relaxed text-destructive">
-                {(capture.error as Error)?.message ?? "Could not save. Try again."}
-              </Body>
-            )}
-          </div>
-        </motion.section>
-      )}
+      {/* Tap a day → its capture sheet (entries + write/speak for that day) */}
+      <DayCaptureSheet
+        day={sheetDay}
+        entries={sheetEntries}
+        onOpenChange={(o) => {
+          if (!o) setSheetDay(null);
+        }}
+      />
     </LifeShell>
   );
 }
