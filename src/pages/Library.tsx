@@ -10,7 +10,7 @@ import LibrarySearchModal from "@/components/library/LibrarySearchModal";
 import { Card } from "@/design-system";
 import { Skeleton } from "@/design-system";
 import { Badge } from "@/design-system";
-import { ALL_GUIDES, type Guru } from "@/lib/guru-data";
+import { ALL_GUIDES, MASTER_CATEGORIES, type Guru } from "@/lib/guru-data";
 import MasterProfile from "@/components/temple/MasterProfile";
 import LoopMappingQuestionnaire from "@/components/pre-journey/LoopMappingQuestionnaire";
 import { FLAGSHIP_GAMES, FACULTY_LABEL } from "@/games/shell/labRegistry";
@@ -76,6 +76,30 @@ const LEVEL_ORDER: Record<string, number> = { beginner: 0, intermediate: 1, adva
 
 function systemOfCategory(category: string): string {
   return PROGRAM_SYSTEMS.find((s) => s.categories.includes(category))?.id ?? "more";
+}
+
+/**
+ * Atom practices grouped into families for the Practices tab. Every atom is
+ * a real practice (470 of them); families keep the wall navigable.
+ */
+const ATOM_FAMILIES: { id: string; label: string; blurb: string; categories: string[] }[] = [
+  { id: "body", label: "Body & Breath", blurb: "Breathwork, scanning, kriya, movement.", categories: ["breathwork", "body-scan", "kriya", "movement", "mudra", "somatic-release"] },
+  { id: "mind", label: "Mind & Witness", blurb: "Attention, observation, concentration.", categories: ["meditation", "witness", "observation", "concentration", "neuroscience", "framework"] },
+  { id: "wisdom", label: "Wisdom & Inquiry", blurb: "Teaching, texts, self-inquiry, contemplation.", categories: ["teaching", "wisdom-read", "self-inquiry", "contemplation"] },
+  { id: "heart", label: "Heart & Feeling", blurb: "Naming, parts work, shadow.", categories: ["emotion-naming", "ifs-parts", "shadow-work"] },
+  { id: "voice", label: "Voice & Dialogue", blurb: "Mantra and talking with guides.", categories: ["mantra", "guru-dialogue", "council", "guide-chat"] },
+  { id: "reflect", label: "Reflect & Write", blurb: "Journaling, voice notes, mirrors.", categories: ["journal", "voice-journal", "ai-mirror", "loop-confront"] },
+  { id: "acts", label: "Small Acts", blurb: "Micro-acts, vows, detox, ritual.", categories: ["micro-act", "speech-vow", "detox", "ritual"] },
+];
+
+function atomFamilyOf(category: string): string {
+  return ATOM_FAMILIES.find((f) => f.categories.includes(category))?.id ?? "mind";
+}
+
+function atomMinutes(atom: Atom): number {
+  const dur = (atom as unknown as { durationSec?: { typical?: number; min?: number } }).durationSec;
+  const secs = dur?.typical ?? dur?.min ?? 180;
+  return Math.max(1, Math.min(15, Math.round(secs / 60) || 3));
 }
 
 // ── Micro-Programs · thematic mini-arcs built from the flagship games ──
@@ -303,6 +327,77 @@ export default function Library() {
       : ALL_ATOMS.filter((a) => a.category === activeAtomCat),
     [activeAtomCat],
   );
+  // Practices tab v2: manifests (cinematic) + atoms (micro) + masters' own
+  // practices — every pool real, every tap opens the orb session.
+  const [activeAtomFamily, setActiveAtomFamily] = useState<string>("all");
+  const [startingPracticeKey, setStartingPracticeKey] = useState<string | null>(null);
+  const guruPracticeCount = useMemo(
+    () => ALL_GUIDES.reduce((n, g) => n + (g.practices?.length ?? 0), 0),
+    [],
+  );
+  const totalPractices = SENSORIAL_MANIFESTS.length + ALL_ATOMS.length + guruPracticeCount;
+  const atomSections = useMemo(() => {
+    const order = new Map(ATOM_FAMILIES.map((f, i) => [f.id, i] as const));
+    const byFamily = new Map<string, Atom[]>();
+    for (const atom of ALL_ATOMS) {
+      const fam = atomFamilyOf(atom.category);
+      const list = byFamily.get(fam) ?? [];
+      list.push(atom);
+      byFamily.set(fam, list);
+    }
+    return [...byFamily.entries()]
+      .filter(([fam]) => activeAtomFamily === "all" || fam === activeAtomFamily)
+      .sort((a, b) => (order.get(a[0]) ?? 99) - (order.get(b[0]) ?? 99));
+  }, [activeAtomFamily]);
+  const guruPracticeSections = useMemo(() => {
+    const byCat = new Map<string, Array<{ guru: Guru; practice: Guru["practices"][number] }>>();
+    for (const guru of ALL_GUIDES) {
+      const cat = guru.category ?? "more";
+      for (const practice of guru.practices ?? []) {
+        const list = byCat.get(cat) ?? [];
+        list.push({ guru, practice });
+        byCat.set(cat, list);
+      }
+    }
+    const order = new Map<string, number>(MASTER_CATEGORIES.map((c, i) => [c.id, i]));
+    return [...byCat.entries()].sort((a, b) => (order.get(a[0]) ?? 99) - (order.get(b[0]) ?? 99));
+  }, []);
+
+  const beginAtom = async (atom: Atom) => {
+    if (startingPracticeKey) return;
+    setStartingPracticeKey(`atom:${atom.id}`);
+    try {
+      const { sessionId } = await startGenerativeSession({
+        intent: atom.intent || atom.label,
+        timeBudgetMin: atomMinutes(atom),
+      });
+      navigate(`/app/session/${sessionId}`);
+    } catch (e) {
+      toast.error((e as Error)?.message || "Could not begin this practice. Try again.");
+    } finally {
+      setStartingPracticeKey(null);
+    }
+  };
+
+  const beginGuruPractice = async (guru: Guru, practice: Guru["practices"][number]) => {
+    const key = `guru:${guru.id}:${practice.name}`;
+    if (startingPracticeKey) return;
+    setStartingPracticeKey(key);
+    try {
+      const parsed = parseInt(String(practice.duration ?? ""), 10);
+      const minutes = Number.isFinite(parsed) && parsed > 0 ? Math.max(3, Math.min(20, parsed)) : 8;
+      const { sessionId } = await startGenerativeSession({
+        intent: `${guru.name} — ${practice.name}. ${practice.description ?? ""}`,
+        timeBudgetMin: minutes,
+      });
+      navigate(`/app/session/${sessionId}`);
+    } catch (e) {
+      toast.error((e as Error)?.message || "Could not begin this practice. Try again.");
+    } finally {
+      setStartingPracticeKey(null);
+    }
+  };
+
   const visibleManifests = useMemo(
     () => focusedPracticeDimension
       ? getPracticesForDimension(focusedPracticeDimension, SENSORIAL_MANIFESTS)
@@ -637,10 +732,19 @@ export default function Library() {
             />
           )}
           <p className="text-xs text-muted-foreground text-center px-4">
-            {focusedPracticeDimension
-              ? `Showing guided practices aligned with ${focusedPracticeDimension}.`
-              : "Cinematic practices with master voice, breath orb, camera presence & ambient video."}
+            {totalPractices} practices — guided cinematic sessions, micro atom practices, and the masters&apos; own. Every one opens in the orb.
           </p>
+          {focusedPracticeDimension && (
+            <p className="text-[11px] text-primary/80 text-center font-body">
+              Guided sessions aligned with {focusedPracticeDimension}.
+            </p>
+          )}
+
+          <section className="space-y-3" aria-label="Guided sessions">
+            <header className="px-1 flex items-baseline justify-between gap-3">
+              <h2 className="font-display text-base font-semibold text-foreground">Guided sessions</h2>
+              <span className="text-[0.7rem] text-muted-foreground font-body">{visibleManifests.length} cinematic · TTS · camera · video</span>
+            </header>
 
           <div className="grid gap-2 lg:grid-cols-2">
             {visibleManifests.map((m, idx) => {
@@ -696,6 +800,143 @@ export default function Library() {
               );
             })}
           </div>
+          </section>
+
+          {/* Micro atom practices — many small acts, each an orb sitting */}
+          <section className="space-y-3" aria-label="Micro practices">
+            <header className="px-1 flex items-baseline justify-between gap-3">
+              <h2 className="font-display text-base font-semibold text-foreground">Micro practices</h2>
+              <span className="text-[0.7rem] text-muted-foreground font-body">{ALL_ATOMS.length} atoms · 1–15 min each</span>
+            </header>
+            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Filter micro practices by family">
+              <button
+                type="button"
+                onClick={() => setActiveAtomFamily("all")}
+                aria-pressed={activeAtomFamily === "all"}
+                className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-display transition-colors ${
+                  activeAtomFamily === "all"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:bg-accent"
+                }`}
+              >
+                All families
+              </button>
+              {ATOM_FAMILIES.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveAtomFamily(activeAtomFamily === f.id ? "all" : f.id)}
+                  aria-pressed={activeAtomFamily === f.id}
+                  className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-display transition-colors ${
+                    activeAtomFamily === f.id
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground hover:bg-accent"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+
+            {atomSections.map(([fam, items]) => {
+              const meta = ATOM_FAMILIES.find((f) => f.id === fam);
+              return (
+                <section key={fam} className="space-y-2" aria-label={meta?.label ?? fam}>
+                  <header className="px-1">
+                    <h3 className="font-display text-sm font-semibold text-foreground">{meta?.label ?? fam}</h3>
+                    <p className="text-[0.7rem] text-muted-foreground font-body mt-0.5">{meta?.blurb} · {items.length}</p>
+                  </header>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {items.map((atom, idx) => (
+                      <motion.button
+                        key={atom.id}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: Math.min(idx, 10) * 0.02 }}
+                        onClick={() => void beginAtom(atom)}
+                        disabled={startingPracticeKey !== null}
+                        aria-label={`Begin ${atom.label}`}
+                        className="w-full text-left disabled:opacity-60"
+                      >
+                        <Card className="p-3.5 hover:border-primary/40 transition-colors group">
+                          <div className="flex items-start gap-3">
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-display font-medium truncate">{atom.label}</div>
+                              <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">{atom.intent}</p>
+                              <div className="text-[10px] text-muted-foreground mt-1 capitalize">
+                                {atom.category} · ~{atomMinutes(atom)}m · {atom.modality}
+                              </div>
+                            </div>
+                            {startingPracticeKey === `atom:${atom.id}` ? (
+                              <Loader2 className="h-4 w-4 animate-spin text-primary shrink-0 mt-1" />
+                            ) : (
+                              <Play className="w-4 h-4 text-muted-foreground/60 group-hover:text-primary transition-colors shrink-0 mt-1" />
+                            )}
+                          </div>
+                        </Card>
+                      </motion.button>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </section>
+
+          {/* Masters' own practices */}
+          <section className="space-y-3" aria-label="Practices from the masters">
+            <header className="px-1 flex items-baseline justify-between gap-3">
+              <h2 className="font-display text-base font-semibold text-foreground">From the masters</h2>
+              <span className="text-[0.7rem] text-muted-foreground font-body">{guruPracticeCount} practices · {ALL_GUIDES.length} guides</span>
+            </header>
+            {guruPracticeSections.map(([cat, items]) => {
+              const meta = MASTER_CATEGORIES.find((c) => c.id === cat);
+              return (
+                <section key={cat} className="space-y-2" aria-label={meta?.label ?? cat}>
+                  <h3 className="px-1 text-sm font-display font-semibold text-foreground">
+                    {meta?.icon ? <span aria-hidden className="mr-1.5">{meta.icon}</span> : null}
+                    {meta?.label ?? cat}
+                    <span className="text-muted-foreground font-body font-normal text-[0.7rem]"> · {items.length}</span>
+                  </h3>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {items.map(({ guru, practice }, idx) => {
+                      const key = `guru:${guru.id}:${practice.name}`;
+                      return (
+                        <motion.button
+                          key={key}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: Math.min(idx, 10) * 0.02 }}
+                          onClick={() => void beginGuruPractice(guru, practice)}
+                          disabled={startingPracticeKey !== null}
+                          aria-label={`Begin ${practice.name} with ${guru.name}`}
+                          className="w-full text-left disabled:opacity-60"
+                        >
+                          <Card className="p-3.5 hover:border-primary/40 transition-colors group">
+                            <div className="flex items-start gap-3">
+                              <div className="min-w-0 flex-1">
+                                <div className="text-sm font-display font-medium truncate">{practice.name}</div>
+                                <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                                  {guru.name} · {practice.duration}
+                                </p>
+                                <div className="text-[10px] text-muted-foreground mt-1 capitalize">
+                                  {practice.difficulty}
+                                </div>
+                              </div>
+                              {startingPracticeKey === key ? (
+                                <Loader2 className="h-4 w-4 animate-spin text-primary shrink-0 mt-1" />
+                              ) : (
+                                <Play className="w-4 h-4 text-muted-foreground/60 group-hover:text-primary transition-colors shrink-0 mt-1" />
+                              )}
+                            </div>
+                          </Card>
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </section>
         </div>
       )}
 
