@@ -1,4 +1,4 @@
-﻿import { Suspense, lazy, useEffect, useRef } from "react";
+﻿import { Suspense, lazy, useEffect, useRef, type ReactNode } from "react";
 import { Toaster } from "@/design-system";
 import { SonnerToaster as Sonner } from "@/design-system";
 import InstallPWA from "@/components/InstallPWA";
@@ -423,6 +423,16 @@ function AuthCacheClearer() {
  * Route analytics: first-party page_viewed for every route (path only, never
  * query strings), plus GA page views on the public landing route only.
  */
+/**
+ * Per-route error boundary: keyed by pathname so a crashed route resets on
+ * the next navigation instead of bricking every screen after it (the URL
+ * would keep changing while the boundary kept showing its fallback).
+ */
+function RouteBoundary({ children }: { children: ReactNode }) {
+  const location = useLocation();
+  return <ErrorBoundary key={location.pathname}>{children}</ErrorBoundary>;
+}
+
 function RoutePageViews() {
   const location = useLocation();
   useEffect(() => {
@@ -443,7 +453,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <InstallPWA />
-          <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <BrowserRouter>
             <RoutePageViews />
             <LanguageProvider>
             <FirstRunLanguageGate>
@@ -451,6 +461,7 @@ const App = () => (
             <SentientWatchersProvider />
             <GlobalPresenceOrb />
             <Suspense fallback={<RouteFallback />}>
+              <RouteBoundary>
               <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/blog" element={<Blog />} />
@@ -635,6 +646,7 @@ const App = () => (
                   </Route>
                   <Route path="*" element={<NotFound />} />
                 </Routes>
+              </RouteBoundary>
               </Suspense>
             </FirstRunLanguageGate>
             </LanguageProvider>

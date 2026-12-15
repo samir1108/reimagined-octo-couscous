@@ -356,15 +356,7 @@ export default function PresenceOrb() {
 
                     <div className="relative w-[min(64vw,19rem)]">
                       <Suspense
-                        fallback={
-                          <div
-                            className="absolute inset-[10%] rounded-full"
-                            style={{
-                              background: `radial-gradient(circle at 40% 35%, ${APP_GOLD_ORB_PALETTE[3]} 0%, ${APP_GOLD_ORB_PALETTE[2]} 45%, ${APP_GOLD_ORB_PALETTE[1]} 100%)`,
-                              boxShadow: "0 0 90px hsl(38 95% 55% / 0.45)",
-                            }}
-                          />
-                        }
+                        fallback={<div className="aspect-square w-full" aria-hidden="true" />}
                       >
                         <WitnessOrbStage
                           onActivate={advance}

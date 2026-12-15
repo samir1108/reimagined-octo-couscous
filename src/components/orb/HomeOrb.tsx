@@ -70,14 +70,9 @@ export default function HomeOrb({
       <Suspense
         fallback={
           fallback === undefined ? (
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle at 40% 35%, hsl(50 100% 88%) 0%, hsl(38 95% 60%) 45%, hsl(20 85% 35%) 100%)",
-                boxShadow: "0 0 90px hsl(38 95% 55% / 0.55)",
-              }}
-            />
+            // No colored disc while the WebGL chunk loads — layout space only,
+            // so the orb appears as WebGL, never as a flat image surrogate.
+            <div className="absolute inset-0" aria-hidden="true" />
           ) : (
             fallback
           )

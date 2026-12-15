@@ -38,7 +38,6 @@ import { HoldOrb } from "./widgets/HoldOrb";
 import { orb } from "@/lib/session-shell/orb";
 import type { StepWidgetDefinition } from "@/lib/session-shell/widgets/types";
 import { SessionCompleteScreen } from "./SessionCompleteScreen";
-import { SessionWeavingScreen } from "./SessionWeavingScreen";
 import { SessionProgressRail } from "./SessionProgressRail";
 import SessionAmbient from "./SessionAmbient";
 import { SessionPresence, sceneForFamily } from "./SessionPresence";
@@ -878,12 +877,9 @@ export function GuidedFlowShell() {
     );
   }
 
-  // ── INTERSTITIAL — between last step done and SessionCompleteScreen ──
-  // While the completion API weaves loops / karma / shift summary, show a
-  // breathing orb instead of a dead/blank gap.
-  if (ending || isFinished) {
-    return <SessionWeavingScreen />;
-  }
+  // No interstitial at session end: while the completion weaves, the final
+  // step frame stays put, then the completion screen swaps in directly.
+  // (The old breathing-orb + rotating-lines screen read as ambient filler.)
 
   const totalSteps = plan.steps.length;
 
