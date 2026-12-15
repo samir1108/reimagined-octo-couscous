@@ -103,6 +103,7 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
   const [running, setRunning] = useState(false);
   const intRef = useRef<number | null>(null);
   const completionReported = useRef(false);
+  const welcomedRef = useRef(false);
 
   useEffect(() => {
     if (!running) {
@@ -161,12 +162,12 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, sending]);
 
-  const send = async () => {
-    const text = input.trim();
+  const send = async (textOverride?: string) => {
+    const text = (textOverride ?? input).trim();
     if (!text || sending || !practice) return;
     const next: ChatMsg[] = [...messages, { role: "user", content: text }];
     setMessages(next);
-    setInput("");
+    if (!textOverride) setInput("");
     setSending(true);
 
     try {
@@ -234,6 +235,17 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
     }
   };
 
+  // First tap on the orb both starts the timer AND opens the conversation,
+  // so the session feels alive immediately instead of waiting for the
+  // reader to type something into a silent room.
+  const toggleRun = () => {
+    if (!running && !welcomedRef.current) {
+      welcomedRef.current = true;
+      void send("I'm ready.");
+    }
+    setRunning((r) => !r);
+  };
+
   if (!practice) return null;
 
   return createPortal(
@@ -278,7 +290,7 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
         <div className="relative aspect-square w-52 sm:w-64">
           <OversoulOrbEmbed
             currentGate={getCurrentGateForSchedule(new Date())}
-            onActivate={() => setRunning((r) => !r)}
+            onActivate={toggleRun}
             onHold={() => setRunning(false)}
             onTriple={() => {}}
           />
@@ -382,7 +394,7 @@ export default function PracticeRunner({ practiceId, currentLevel, onClose, onCo
             className="flex-1 resize-none rounded-2xl bg-card/40 border border-border/30 px-4 py-2.5 text-sm font-body text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/50 max-h-32"
           />
           <button
-            onClick={send}
+            onClick={() => void send()}
             disabled={!input.trim() || sending}
             className="h-11 w-11 shrink-0 rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground flex items-center justify-center disabled:opacity-40 transition-opacity"
             aria-label="Send"

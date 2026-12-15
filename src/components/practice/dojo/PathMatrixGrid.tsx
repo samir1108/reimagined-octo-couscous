@@ -3,12 +3,16 @@
  * Each cell = one practice with its current level + max. Tap → opens detail sheet.
  */
 import { motion } from "framer-motion";
+import { Play } from "lucide-react";
 import { CORE_PRACTICES, PATH_PRACTICES, SPECIALTY_PRACTICES, getMaxLevel, type PracticeId } from "@/types/practices";
 
 interface Props {
   levels: Partial<Record<string, number>>; // { observation: 2, breath: 1, ... }
   recommendedId?: string | null;
+  /** Tile tap → details. */
   onSelect: (id: PracticeId) => void;
+  /** Play tap → begin instantly in the full-screen runner (one-tap start). */
+  onBegin?: (id: PracticeId) => void;
 }
 
 // snake_case (DB) → kebab/canonical PracticeId
@@ -37,7 +41,7 @@ function getLevel(levels: Props["levels"], dbKey: string): number {
   return Number(levels?.[dbKey] ?? 0);
 }
 
-export default function PathMatrixGrid({ levels, recommendedId, onSelect }: Props) {
+export default function PathMatrixGrid({ levels, recommendedId, onSelect, onBegin }: Props) {
   const cells = [
     ...CORE_PRACTICES.map((p) => ({ practice: p, dbKey: p.id.replace("-", "_") })),
     ...PATH_PRACTICES.map((p) => ({ practice: p, dbKey: p.id })),
@@ -57,7 +61,7 @@ export default function PathMatrixGrid({ levels, recommendedId, onSelect }: Prop
         </span>
       </header>
       <p className="text-[11px] text-muted-foreground/70 px-1 -mt-1">
-        Tap any practice to see details and begin. Each level deepens the skill.
+        Tap ▶ to begin instantly · tap a tile for details. Each level deepens the skill.
       </p>
 
       <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
@@ -68,9 +72,15 @@ export default function PathMatrixGrid({ levels, recommendedId, onSelect }: Prop
           const isPath = practice.layer === "path";
 
           return (
-            <motion.button
+            <motion.div
               key={practice.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`${practice.label} details`}
               onClick={() => onSelect(practice.id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(practice.id); }
+              }}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.025, duration: 0.35 }}
@@ -111,7 +121,21 @@ export default function PathMatrixGrid({ levels, recommendedId, onSelect }: Prop
                   L{lvl}
                 </div>
               </div>
-            </motion.button>
+              {onBegin && (
+                <span
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Begin ${practice.label}`}
+                  className="absolute right-2 bottom-2 h-7 w-7 rounded-full bg-primary/15 border border-primary/30 text-primary flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
+                  onClick={(e) => { e.stopPropagation(); onBegin(practice.id); }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") { e.stopPropagation(); onBegin(practice.id); }
+                  }}
+                >
+                  <Play className="h-3.5 w-3.5 ml-0.5" />
+                </span>
+              )}
+            </motion.div>
           );
         })}
       </div>

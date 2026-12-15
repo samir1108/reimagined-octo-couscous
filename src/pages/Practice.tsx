@@ -140,6 +140,17 @@ export default function Practice() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [packLoading, pack]);
 
+  // Warm the WebGL orb chunk during idle so tapping a practice opens the
+  // living orb immediately instead of waiting on the lazy import.
+  useEffect(() => {
+    const warm = () => {
+      void import("@/components/OversoulOrb.heavy").catch(() => {});
+    };
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void) => number };
+    if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(warm);
+    else window.setTimeout(warm, 1200);
+  }, []);
+
   // ─── Resolve "Now" hero from data
   const theme = themeData?.theme as any;
   const recommended = theme?.recommended_practice;
@@ -188,7 +199,10 @@ export default function Practice() {
 
   const recommendedMatrixId = (firstPick?.practice ?? recommended?.type ?? null) as string | null;
 
-  const loadingHero = (themeLoading || packLoading || compose.isPending) && !theme;
+  // Instant hero: the moment theme OR a pack pick exists, the hero renders
+  // (background compose keeps refining it). Gating on compose.isPending made
+  // first paint a spinner — the slowest possible first impression.
+  const loadingHero = themeLoading && !theme && !firstPick;
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 pb-20 lg:max-w-4xl">
@@ -257,26 +271,6 @@ export default function Practice() {
             onSubmit={handleObservationSubmit}
           />
 
-          {/* SAFETY — sleep, pain, panic change the dose */}
-          <SuitabilityCard
-            value={suitability}
-            decision={suitabilityDecision}
-            onChange={(next) => {
-              setSuitability(next);
-              saveSuitability(next);
-            }}
-          />
-
-          {/* HORIZON — spiral, arc, next session, 30-day gates */}
-          <PlanStrip
-            plan={thirtyDay}
-            prescription={nextPlan?.prescription}
-            path={nextPlan?.graphSpec?.path}
-          />
-
-          {/* CORRECTION — meditation is not mind-holding; observer in 3 sits */}
-          <TeachingCards />
-
           <Link
             to="/app/self-model"
             className="block rounded-2xl border border-border/40 bg-card/60 px-4 py-3 text-sm hover:border-primary/40"
@@ -322,7 +316,29 @@ export default function Practice() {
             levels={(levels as any) ?? {}}
             recommendedId={recommendedMatrixId}
             onSelect={(id) => setDetailId(id)}
+            onBegin={(id) => setRunnerId(id)}
           />
+
+          {/* SAFETY — sleep, pain, panic change the dose (below the path so
+              the practices themselves are the first thing under the hero) */}
+          <SuitabilityCard
+            value={suitability}
+            decision={suitabilityDecision}
+            onChange={(next) => {
+              setSuitability(next);
+              saveSuitability(next);
+            }}
+          />
+
+          {/* HORIZON — spiral, arc, next session, 30-day gates */}
+          <PlanStrip
+            plan={thirtyDay}
+            prescription={nextPlan?.prescription}
+            path={nextPlan?.graphSpec?.path}
+          />
+
+          {/* CORRECTION — meditation is not mind-holding; observer in 3 sits */}
+          <TeachingCards />
 
         </>
       )}
