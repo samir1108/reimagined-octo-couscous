@@ -12,6 +12,7 @@
  * across days.
  */
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Mic, Square, PenLine, Plus, Loader2 } from "lucide-react";
@@ -88,12 +89,15 @@ export default function DayPage({ day, entries, onBack }: Props) {
         : "border-border/25 text-muted-foreground/70 hover:border-primary/30 hover:text-foreground"
     }`;
 
-  return (
+  // Portal to body: inside the app shell's transformed stacking context a
+  // fixed z-50 still loses to the app header/bottom-nav (both rendered
+  // outside that context). Portaled at z-90 it truly takes over the screen.
+  return createPortal(
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-50 overflow-y-auto bg-background text-foreground"
+      className="fixed inset-0 z-[90] overflow-y-auto bg-background text-foreground"
     >
       <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col px-4 sm:px-6">
         {/* Header */}
@@ -241,6 +245,7 @@ export default function DayPage({ day, entries, onBack }: Props) {
           )}
         </div>
       </div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
