@@ -8,7 +8,7 @@
  * single optional tag; entries already on the day stay listed above the
  * composer and open in the journal reader.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Mic, Square, PenLine, Plus, Loader2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/design-system";
@@ -16,6 +16,7 @@ import { Body, Button } from "@/design-system";
 import { useLifeCapture } from "@/hooks/useLife";
 import { useTranscribe } from "@/games/shell/useTranscribe";
 import type { LifeEntryRow } from "@/lib/life/captureService";
+import { AnalysisOffer } from "@/components/analysis/AnalysisOffer";
 
 const KINDS = [
   { id: "thought", label: "Thought" },
@@ -36,7 +37,16 @@ export default function DayCaptureSheet({ day, entries, onOpenChange }: Props) {
   const [draft, setDraft] = useState("");
   const [kind, setKind] = useState<(typeof KINDS)[number]["id"]>("text");
   const [mood, setMood] = useState<string | null>(null);
+  const [saved, setSaved] = useState<{ id: string; text: string } | null>(null);
   const voiceUsedRef = useRef(false);
+
+  // A new day starts a clean composer (and clears any stale offer).
+  useEffect(() => {
+    setDraft("");
+    setMood(null);
+    setSaved(null);
+    voiceUsedRef.current = false;
+  }, [day]);
   const capture = useLifeCapture();
   const transcribe = useTranscribe();
 
@@ -65,7 +75,7 @@ export default function DayCaptureSheet({ day, entries, onOpenChange }: Props) {
   async function save() {
     const text = draft.trim();
     if (!text || !day) return;
-    await capture.mutateAsync({
+    const res = await capture.mutateAsync({
       content: text,
       kind,
       mood: mood ?? undefined,
@@ -75,6 +85,8 @@ export default function DayCaptureSheet({ day, entries, onOpenChange }: Props) {
     setDraft("");
     setMood(null);
     voiceUsedRef.current = false;
+    // Ask while the moment is warm: offer the AI read for the entry just saved.
+    setSaved({ id: res.entry.id, text });
   }
 
   const chip = (active: boolean) =>
@@ -198,6 +210,10 @@ export default function DayCaptureSheet({ day, entries, onOpenChange }: Props) {
               </Body>
             )}
           </div>
+
+          {saved && (
+            <AnalysisOffer sourceType="journal" sourceId={saved.id} text={saved.text} />
+          )}
 
           {entries.length === 0 && (
             <p className="text-center text-[0.68rem] text-muted-foreground/60 font-body">

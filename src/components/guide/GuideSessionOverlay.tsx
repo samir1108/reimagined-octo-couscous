@@ -26,6 +26,7 @@ import CinematicPracticeMode from "./CinematicPracticeMode";
 import { WitnessLoader } from "@/components/WitnessLoader";
 import { TypingDots } from "@/components/guide/TypingDots";
 import SessionComplete from "@/components/SessionComplete";
+import { AnalysisOffer } from "@/components/analysis/AnalysisOffer";
 import { GuideInsightCard } from "@/components/guide/GuideInsightCard";
 import { useConsciousnessEngine, useSessionCompleted } from "@/hooks/useConsciousnessEngine";
 import { getCurrentTimeSlot, getSlotConfig, type TimeSlot } from "@/lib/timeSlots";
@@ -161,6 +162,7 @@ export default function GuideSessionOverlay({
   const [postPracticeInjected, setPostPracticeInjected] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+  const guideAnalysisIdRef = useRef<string | null>(null);
   const [showBlessing, setShowBlessing] = useState(false);
   const [committedSankalpa, setCommittedSankalpa] = useState<string | null>(null);
   const [chosenIntensity, setChosenIntensity] = useState<Intensity | null>(null);
@@ -295,6 +297,7 @@ export default function GuideSessionOverlay({
   useEffect(() => {
     if (!open) {
       setMessages([]);
+    guideAnalysisIdRef.current = null;
       setInput("");
       setStreaming(false);
       setPendingPractice(null);
@@ -1093,6 +1096,13 @@ export default function GuideSessionOverlay({
                 insight={insight}
                 nextSlotLabel={nextSlotLabel}
                 onDone={handleCelebrationDone}
+                analysisSlot={
+                  <AnalysisOffer
+                    sourceType="guide_session"
+                    sourceId={(guideAnalysisIdRef.current ??= `guide-live:${guru?.id ?? "guide"}:${Date.now()}`)}
+                    text={messages.map((m) => `${m.role === "user" ? "Seeker" : "Guide"}: ${m.content}`).join("\n")}
+                  />
+                }
               />
             );
           })()}

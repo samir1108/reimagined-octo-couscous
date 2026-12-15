@@ -1,15 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import StreakFlame from "@/components/StreakFlame";
 import { useCompoundSession } from "@/components/sutra/CompoundSessionRunner";
 import { supabase } from "@/lib/supabase";
 
 interface SessionCompleteProps {
-  streak?: number;
-  insight?: string;
-  /** Label of the next session in the day's rhythm (e.g. "Midday"). When provided, a CTA invites the user to continue. */
-  nextSlotLabel?: string | null;
-  onDone: () => void;
+streak?: number;
+insight?: string;
+/** Label of the next session in the day's rhythm (e.g. "Midday"). When provided, a CTA invites the user to continue. */
+nextSlotLabel?: string | null;
+onDone: () => void;
+/**
+ * Optional interactive slot (e.g. the AI-analysis offer). When present the
+ * auto-dismiss timer is disabled — the reader decides when to leave, via
+ * the Done button rendered under the slot.
+ */
+analysisSlot?: ReactNode;
 }
 
 type ShiftPulse = "settled" | "stirred" | "stuck";
@@ -43,7 +49,8 @@ function CelebrationParticle({ delay, angle }: { delay: number; angle: number })
   );
 }
 
-export default function SessionComplete({ streak = 0, insight, nextSlotLabel, onDone }: SessionCompleteProps) {
+export default function SessionComplete({ streak = 0, insight, nextSlotLabel, onDone, analysisSlot }: SessionCompleteProps) {
+  const hasAnalysisSlot = analysisSlot != null;
   const [showInsight, setShowInsight] = useState(false);
   const [pulse, setPulse] = useState<ShiftPulse | null>(null);
   const compound = useCompoundSession();
@@ -85,10 +92,10 @@ export default function SessionComplete({ streak = 0, insight, nextSlotLabel, on
     const advancing = compound.isInCompound && compound.hasNext;
     const autoMs = advancing ? 2200 : nextSlotLabel ? 3200 : 5000;
     const t2 = setTimeout(() => {
-      if (!advancing) onDone();
+      if (!advancing && !hasAnalysisSlot) onDone();
     }, autoMs);
     return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [onDone, nextSlotLabel, compound]);
+  }, [onDone, nextSlotLabel, compound, hasAnalysisSlot]);
 
   const particles = Array.from({ length: 20 }, (_, i) => ({
     id: i,
@@ -147,6 +154,23 @@ export default function SessionComplete({ streak = 0, insight, nextSlotLabel, on
         >
           {streak} day{streak === 1 ? "" : "s"} of showing up
         </motion.p>
+      )}
+      {analysisSlot && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.25, duration: 0.5 }}
+          className="mt-6 w-full max-w-sm px-6"
+        >
+          {analysisSlot}
+          <button
+            type="button"
+            onClick={onDone}
+            className="mt-4 w-full rounded-full border border-border/40 bg-card/40 py-2.5 text-sm font-display text-foreground/85 hover:text-foreground transition-colors"
+          >
+            Done
+          </button>
+        </motion.div>
       )}
     </motion.div>
   );
