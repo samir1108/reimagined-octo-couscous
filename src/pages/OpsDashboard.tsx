@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useOpsMetrics } from "@/hooks/useOpsMetrics";
+import { AdminMessagesPanel } from "@/components/admin/AdminMessagesPanel";
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -172,6 +173,8 @@ export default function OpsDashboard() {
           </Panel>
         </div>
       )}
+
+      <AdminMessagesPanel />
     </main>
   );
 }

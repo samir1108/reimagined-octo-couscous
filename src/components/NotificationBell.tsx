@@ -79,8 +79,32 @@ export default function NotificationBell() {
     supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id));
   }, []);
 
-  const { notifications, unreadCount, markRead, markAllRead } =
+  const { notifications, markRead, markAllRead } =
     useNotifications(userId);
+
+  // Team-announcement mute (Settings toggle): hides admin_message rows from
+  // the list and the badge. Support replies always show — answers, not ads.
+  const [adminMsgEnabled, setAdminMsgEnabled] = useState(
+    () => localStorage.getItem("sat.admin-msg.enabled") !== "0",
+  );
+
+  useEffect(() => {
+    const sync = () =>
+      setAdminMsgEnabled(localStorage.getItem("sat.admin-msg.enabled") !== "0");
+    window.addEventListener("sat-admin-msg-pref", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("sat-admin-msg-pref", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  const visibleNotifications = adminMsgEnabled
+    ? notifications
+    : notifications.filter(
+        (n) => (n.metadata as Record<string, unknown> | null)?.kind !== "admin_message",
+      );
+  const visibleUnread = visibleNotifications.filter((n) => !n.read).length;
 
   const handleRowClick = (n: Notification) => {
     if (!n.read) markRead(n.id);
@@ -105,14 +129,14 @@ export default function NotificationBell() {
           whileTap={{ scale: 0.94 }}
           whileHover={{ scale: 1.04 }}
           aria-label={
-            unreadCount > 0
-              ? `Notifications, ${unreadCount} unread`
+            visibleUnread > 0
+              ? `Notifications, ${visibleUnread} unread`
               : "Notifications"
           }
           className="relative w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
         >
           <Bell className="w-[15px] h-[15px]" strokeWidth={1.75} />
-          {unreadCount > 0 && (
+          {visibleUnread > 0 && (
             <span
               className="absolute top-1 right-1 flex h-2 w-2 items-center justify-center"
               aria-hidden
@@ -138,13 +162,13 @@ export default function NotificationBell() {
             <span className="truncate text-[12px] font-display font-medium text-foreground tracking-wide">
               Notifications
             </span>
-            {unreadCount > 0 && (
+            {visibleUnread > 0 && (
               <span className="shrink-0 text-[10px] text-primary/80 font-body tabular-nums">
-                {unreadCount}
+                {visibleUnread}
               </span>
             )}
           </div>
-          {unreadCount > 0 && (
+          {visibleUnread > 0 && (
             <button
               onClick={markAllRead}
               className="flex shrink-0 items-center gap-1 text-[10.5px] text-muted-foreground hover:text-foreground transition-colors font-body"
@@ -157,7 +181,7 @@ export default function NotificationBell() {
 
         {/* List */}
         <div className="max-h-[calc(100dvh-8.75rem)] overflow-y-auto overflow-x-hidden overscroll-contain scrollbar-none">
-          {notifications.length === 0 ? (
+          {visibleNotifications.length === 0 ? (
             <div className="py-14 text-center px-6">
               <div className="w-8 h-8 rounded-full bg-foreground/[0.03] flex items-center justify-center mx-auto mb-3">
                 <Bell
@@ -171,7 +195,7 @@ export default function NotificationBell() {
             </div>
           ) : (
             <div className="divide-y divide-border/30">
-              {notifications.slice(0, 20).map((n) => (
+              {visibleNotifications.slice(0, 20).map((n) => (
                 <NotifRow
                   key={n.id}
                   notif={n}

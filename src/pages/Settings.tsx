@@ -26,6 +26,7 @@ import DayPlanSettings from "@/components/settings/DayPlanSettings";
 import RecalibrationStatus from "@/components/settings/RecalibrationStatus";
 import FutureLetterRequest from "@/components/settings/FutureLetterRequest";
 import NotificationHistory from "@/components/settings/NotificationHistory";
+import { SupportSettingsCard } from "@/components/settings/SupportSettingsCard";
 import GoalsSettingsCard from "@/components/settings/GoalsSettingsCard";
 import LifeSettingsCard from "@/components/life/LifeSettingsCard";
 import FoundationCourseSettings from "@/components/settings/FoundationCourseSettings";
@@ -485,6 +486,7 @@ export default function Settings() {
         transition={{ delay: 0.55 }}
       >
         <NotificationHistory />
+<SupportSettingsCard />
       </motion.div>
 
       {/* Sign Out */}
