@@ -13,6 +13,8 @@ import { LivingMindWidget } from "@/components/session-shell/widgets/rich/Living
 import { GapWidget } from "@/components/session-shell/widgets/rich/GapWidget";
 import { ReactionReplayWidget } from "@/components/session-shell/widgets/rich/ReactionReplayWidget";
 import { InnerWeatherWidget } from "@/components/session-shell/widgets/rich/InnerWeatherWidget";
+import { DialogueVideoWidget } from "@/components/session-shell/widgets/rich/DialogueVideoWidget";
+import { WalkWidget } from "@/components/session-shell/widgets/rich/WalkWidget";
 import {
   Activity,
   BedDouble,
@@ -431,6 +433,29 @@ function renderEngine({
       <InnerWeatherWidget
         prompt={prompt}
         onComplete={(payload) => finish(payload, `${definition.label} · ${String(payload.condition ?? "")}`)}
+      />
+    );
+  }
+  if (definition.engine === "dialogue_video") {
+    return (
+      <DialogueVideoWidget
+        prompt={prompt}
+        turns={list(config, "turns")}
+        onComplete={(payload) => finish(payload, `${definition.label} · ${String(payload.turns ?? 0)} turns`)}
+      />
+    );
+  }
+  if (definition.engine === "walk") {
+    return (
+      <WalkWidget
+        prompt={prompt}
+        minMinutes={num(config, "minMinutes", 5)}
+        onComplete={(payload) =>
+          finish(
+            payload,
+            `${definition.label} · ${((Number(payload.meters) || 0) / 1000).toFixed(2)} km · ${payload.seconds}s`,
+          )
+        }
       />
     );
   }

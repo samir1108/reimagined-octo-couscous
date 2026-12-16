@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { STEP_WIDGETS, getStepWidget } from "@/lib/session-shell/widgets/catalog";
+import { CORE_STEP_WIDGETS } from "@/lib/session-shell/widgets/authoredCatalog";
 import { WIDGET_COPY, copyFor, generatedCopy, lintCopy } from "@/lib/session-shell/widgets/copy";
 
 /**
@@ -36,17 +37,18 @@ describe("widget copy coverage", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("authors every family in the catalog", () => {
-    for (const widget of STEP_WIDGETS) {
+  it("authors every family in the authored core", () => {
+    for (const widget of CORE_STEP_WIDGETS) {
       expect(WIDGET_COPY[widget.id], `${widget.id} still falls back to family voice`).toBeDefined();
     }
   });
 
-  it("covers the whole catalog", () => {
+  it("covers the whole authored core and takes the catalog past 1000", () => {
     const authored = new Set(Object.keys(WIDGET_COPY));
-    const missing = STEP_WIDGETS.filter((widget) => !authored.has(widget.id)).map((widget) => widget.id);
+    const missing = CORE_STEP_WIDGETS.filter((widget) => !authored.has(widget.id)).map((widget) => widget.id);
     expect(missing, `unauthored: ${missing.join(", ")}`).toEqual([]);
-    expect(STEP_WIDGETS.length).toBe(300);
+    expect(CORE_STEP_WIDGETS.length).toBe(300);
+    expect(STEP_WIDGETS.length).toBeGreaterThanOrEqual(1000);
   });
 
   it("keeps every authored entry inside its field limits", () => {
@@ -78,9 +80,9 @@ describe("widget copy coverage", () => {
     expect(resolved.carry).toBe(authored.carry);
   });
 
-  it("reports the catalog as fully authored", () => {
+  it("reports the authored core as fully authored", () => {
     const authored = new Set(Object.keys(WIDGET_COPY));
-    const generated = STEP_WIDGETS.filter((widget) => !authored.has(widget.id)).map((widget) => widget.id);
+    const generated = CORE_STEP_WIDGETS.filter((widget) => !authored.has(widget.id)).map((widget) => widget.id);
     expect(generated, "nothing is left to generate").toEqual([]);
   });
 

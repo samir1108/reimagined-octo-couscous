@@ -7,6 +7,7 @@ import {
 } from "./types";
 import { EXTRA_WIDGET_ROWS } from "./extra";
 import { CORE_STEP_WIDGETS, CORE_WIDGET_DEFAULTS } from "./authoredCatalog";
+import { GENERATED_WIDGETS } from "./generated/generatedWidgets";
 
 type Intensity = 1 | 2 | 3 | 4 | 5;
 
@@ -252,17 +253,22 @@ function toDefinition(row: Row): StepWidgetDefinition {
 }
 
 const legacyDefinitions = rows.map(toDefinition);
+const coreIds = new Set(CORE_STEP_WIDGETS.map((d) => d.id));
 const legacyById = new Map(legacyDefinitions.map((definition) => [definition.id, definition]));
 
 /**
- * The live catalog is the authored core.
+ * The live catalog is the authored core plus the generated expansion.
  *
  * `authoredCatalog` is the curated set of 300 practices: reader-facing copy,
- * one engine each, and specific behaviour from `authoredRich`. The legacy rows
- * above stay only as a name lookup, so an old step id routes to the curated
- * widget of its family instead of rendering an unmaintained definition.
+ * one engine each, and specific behaviour from `authoredRich`. The generated
+ * expansion (archetype templates × gate × energy contexts) takes the catalog
+ * past 1000; its definitions are deterministic and copy-covered by the
+ * generatedCopy fallback, which lints clean by contract.
  */
-export const STEP_WIDGETS: StepWidgetDefinition[] = CORE_STEP_WIDGETS;
+export const STEP_WIDGETS: StepWidgetDefinition[] = [
+  ...CORE_STEP_WIDGETS,
+  ...GENERATED_WIDGETS.filter((d) => !coreIds.has(d.id)),
+];
 
 const byId = new Map(STEP_WIDGETS.map((definition) => [definition.id, definition]));
 

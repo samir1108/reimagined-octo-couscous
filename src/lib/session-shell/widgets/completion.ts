@@ -105,6 +105,16 @@ export const ENGINE_COMPLETION: Record<WidgetEngine, EngineCompletion> = {
 
   /* ── own: the engine reports for itself ─────────────────────────────── */
 
+  dialogue_video: {
+    mode: "own",
+    requirement: "The conversation reaches its own close, on camera or with presence on.",
+  },
+  walk: {
+    mode: "own",
+    requirement: "End the walk when it feels complete — distance and time are recorded.",
+    minSeconds: 60,
+  },
+
   selection: {
     mode: "own",
     requirement: "Choose at least one.",

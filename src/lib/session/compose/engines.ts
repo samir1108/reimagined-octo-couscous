@@ -510,7 +510,7 @@ const DIALOGUE = defineEngine({
     "conversation_thanks",
     "conversation_support",
     "conversation_debrief",
-  ], ["writing","selection","guided"]),
+  ], ["writing","selection","guided","dialogue_video"]),
   kind: "reflection",
   effort: { express: 2, choose: 2 },
   lines: {
@@ -660,7 +660,7 @@ const BODY = defineEngine({
     "move_mindful_walk",
     "body_orientation",
     "body_hands",
-  ], ["observation","guided","body_map","timer"]),
+  ], ["observation","guided","body_map","timer","walk"]),
   kind: "body_scan",
   kindFor: {
     move_weight_shift: "movement",

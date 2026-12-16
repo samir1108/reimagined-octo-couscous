@@ -2816,7 +2816,7 @@ const FAMILY_VOICE: Record<
   focus: {
     openings: ["One thing only.", "Attention will wander. That is the practice.", "Choose a single anchor."],
     anchors: ["Pick something you can return to.", "Notice the moment attention leaves.", "Name the pull before returning."],
-    meanings: ["The return is the rep, not the streak.", "Focus is not force.", "One minute counts."],
+    meanings: ["The return is the rep, not the absence of leaving.", "Focus is not force.", "One minute counts."],
     carries: ["I returned once without commentary.", "I named the pull and came back."],
   },
   sleep: {

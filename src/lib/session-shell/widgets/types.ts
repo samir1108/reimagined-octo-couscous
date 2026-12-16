@@ -28,7 +28,9 @@ export type WidgetEngine =
   | "guided"
   | "ambient"
   | "custom"
-  | "chat";
+  | "chat"
+  | "dialogue_video"
+  | "walk";
 
 export type WidgetFamily =
   | "stillness"
