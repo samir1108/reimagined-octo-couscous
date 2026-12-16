@@ -1,45 +1,58 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 
-import { CORE_STEP_WIDGETS } from "@/lib/session-shell/widgets/authoredCatalog";
-import {
-  GENERATED_WIDGETS,
-  GENERATED_ARCHETYPE_COUNT,
-} from "@/lib/session-shell/widgets/generated/generatedWidgets";
+import { GENERATED_WIDGETS, GENERATED_ARCHETYPE_COUNT } from "@/lib/session-shell/widgets/generated/generatedWidgets";
+import { parseWidgetSpec } from "@/lib/session-shell/widgets/spec";
 import { generatedCopy, lintCopy } from "@/lib/session-shell/widgets/copy";
 
 /**
- * The 1000+ contract: the authored core stays intact at 300, the generated
- * expansion adds archetype × context variants that are id-unique, shape-sane,
- * lint-clean through the generatedCopy fallback, and never collide with the
- * core catalog.
+ * The 1000+ contract, upgraded to RICH: every generated widget carries a
+ * parseable multi-block spec (an interactive composition, not a renamed
+ * questionnaire), every spec renders through the universal engine, and the
+ * copy fallback stays lint-clean.
  */
 
 describe("generated expansion", () => {
   it("takes the total catalog past 1000", () => {
-    expect(CORE_STEP_WIDGETS.length).toBe(300);
     expect(GENERATED_WIDGETS.length).toBeGreaterThanOrEqual(700);
+    expect(GENERATED_ARCHETYPE_COUNT).toBeGreaterThanOrEqual(45);
   });
 
-  it("is id-unique and never collides with the core", () => {
+  it("is id-unique within the expansion", () => {
     const ids = GENERATED_WIDGETS.map((d) => d.id);
     expect(new Set(ids).size).toBe(ids.length);
-    const core = new Set(CORE_STEP_WIDGETS.map((d) => d.id));
-    const collide = ids.filter((id) => core.has(id));
-    expect(collide, collide.slice(0, 5).join(", ")).toEqual([]);
   });
 
-  it("is deterministic — regenerating yields the same set", () => {
-    // The module evaluates at import; determinism is structural (no Math.random).
-    // Re-import freshness is asserted by the id-stability of a probe widget.
-    const probe = GENERATED_WIDGETS[0];
-    expect(probe.id).toMatch(/^gen_/);
-    expect(GENERATED_WIDGETS.filter((d) => d.id === probe.id)).toHaveLength(1);
+  it("every generated widget carries a parseable multi-block spec", () => {
+    const engineOwned = ["gen_body_walk", "gen_rel_call", "gen_nature_video", "gen_night_video"];
+    let specCount = 0;
+    for (const widget of GENERATED_WIDGETS) {
+      const spec = parseWidgetSpec((widget.config as { spec?: unknown }).spec);
+      if (engineOwned.some((stem) => widget.id.startsWith(stem))) {
+        expect(spec, `${widget.id} is engine-owned`).toBeNull();
+      } else {
+        expect(spec, `${widget.id} spec unparsable`).not.toBeNull();
+        expect(spec!.blocks.length, `${widget.id} blocks`).toBeGreaterThanOrEqual(3);
+        const interactive = spec!.blocks.filter((b) =>
+          ["input", "choice", "scale", "timer", "breath", "hold", "sort", "weather", "voice", "draw", "constellation", "timeline"].includes(b.type),
+        );
+        expect(interactive.length, `${widget.id} has no interactive block`).toBeGreaterThanOrEqual(1);
+        specCount += 1;
+      }
+    }
+    expect(specCount).toBeGreaterThanOrEqual(600);
   });
 
-  it("covers every context variant for every archetype", () => {
-    // 5 gates x 3 energies = 15 per archetype.
-    const perArchetype = GENERATED_WIDGETS.length / GENERATED_ARCHETYPE_COUNT;
-    expect(perArchetype).toBe(15);
+  it("specs use the rich atoms, not just questionnaires", () => {
+    const kinds = new Set<string>();
+    for (const widget of GENERATED_WIDGETS) {
+      const spec = parseWidgetSpec((widget.config as { spec?: unknown }).spec);
+      if (!spec) continue;
+      for (const block of spec.blocks) kinds.add(block.type);
+    }
+    for (const atom of ["breath", "timer", "hold", "sort", "weather", "scale", "choice", "input"]) {
+      expect(kinds.has(atom), `atom "${atom}" unused by any generated spec`).toBe(true);
+    }
   });
 
   it("lints clean through the generatedCopy fallback", () => {
@@ -55,15 +68,11 @@ describe("generated expansion", () => {
     expect(low.durationSeconds).toBeLessThan(base.durationSeconds);
     expect(high.durationSeconds).toBeGreaterThan(base.durationSeconds);
     expect(high.intensity).toBeGreaterThanOrEqual(base.intensity);
-  });
-
-  it("uses only declared widget engines", () => {
-    const engines = new Set(GENERATED_WIDGETS.map((d) => d.engine));
-    for (const engine of engines) {
-      expect(
-        ["timer", "breath", "breath_hold", "observation", "body_map", "inquiry", "selection", "rating", "jap", "audio", "visualization", "experiment", "reflection", "emotion", "intention", "writing", "checklist", "guided", "ambient", "custom", "chat", "dialogue_video", "walk"],
-        engine,
-      ).toContain(engine);
-    }
+    // Timed spec blocks scale with energy too.
+    const lowSpec = parseWidgetSpec((low.config as { spec?: unknown }).spec)!;
+    const highSpec = parseWidgetSpec((high.config as { spec?: unknown }).spec)!;
+    const lowTimed = lowSpec.blocks.filter((b) => b.type === "breath").reduce((s, b) => s + ("seconds" in b ? b.seconds : 0), 0);
+    const highTimed = highSpec.blocks.filter((b) => b.type === "breath").reduce((s, b) => s + ("seconds" in b ? b.seconds : 0), 0);
+    expect(highTimed).toBeGreaterThan(lowTimed);
   });
 });

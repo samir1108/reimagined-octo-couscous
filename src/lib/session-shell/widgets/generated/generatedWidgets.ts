@@ -15,6 +15,8 @@
  */
 
 import type { StepWidgetDefinition, WidgetConfig, WidgetEngine, WidgetFamily } from "../types";
+import type { WidgetSpec, WidgetBlock } from "../spec";
+import { WIDGET_SPEC_VERSION } from "../spec";
 
 type Intensity = 1 | 2 | 3 | 4 | 5;
 
@@ -472,6 +474,14 @@ function expand(): StepWidgetDefinition[] {
       for (const energy of ENERGIES) {
         const id = `${arch.stem}_${gate.id}_${energy.id}`;
         const seconds = Math.max(60, Math.round((arch.seconds * energy.scale) / 30) * 30);
+        // Engine-owned archetypes (GPS walk, video dialogue) keep their bespoke
+        // renderers; everything else renders as a multi-block SPEC composition
+        // through the universal renderer — interactive, not a generic card.
+        const engineOwned =
+          arch.stem === "gen_body_walk" ||
+          arch.stem === "gen_rel_call" ||
+          arch.stem === "gen_nature_video" ||
+          arch.stem === "gen_night_video";
         out.push({
           id,
           label: `${arch.label} — ${gate.label}`,
@@ -483,7 +493,9 @@ function expand(): StepWidgetDefinition[] {
             ? energy.intensity
             : Math.max(1, Math.min(5, arch.intensity + (energy.id === "high" ? 1 : energy.id === "low" ? -1 : 0)))) as Intensity,
           tags: [arch.family, arch.engine, gate.id, energy.id, "generated", ...arch.tags ?? []],
-          config: withGateContext(arch.config, gate.id, energy.scale),
+          config: engineOwned
+            ? withGateContext(arch.config, gate.id, energy.scale)
+            : { spec: specFor(arch, gate, energy.scale) },
           note: `${arch.why} ${gate.note}.`,
         });
       }
@@ -502,6 +514,258 @@ function withGateContext(config: WidgetConfig, gate: string, energyScale: number
     }));
   }
   return next;
+}
+
+type SpecBlock = WidgetSpec["blocks"][number];
+
+/**
+ * Archetype -> spec composition.
+ *
+ * Every generated widget carries a real multi-block spec: an opening line,
+ * one or more INTERACTIVE blocks (breath, timer, hold, choice, scale, sort,
+ * weather, input, voice), and a closing capture. The composition differs by
+ * archetype — a heart archetype builds weather, a mind archetype sorts, a
+ * challenge archetype holds — so two generated widgets are different
+ * experiences, not the same card with different words.
+ */
+function specFor(
+  arch: Archetype,
+  gate: (typeof GATES)[number],
+  energyScale: number,
+): WidgetSpec {
+  const s = (secs: number) => Math.max(15, Math.round((secs * energyScale) / 15) * 15);
+  // breath blocks have a schema floor of 30s; keep scaled breaths legal.
+  const bs = (secs: number) => Math.max(30, Math.round((secs * energyScale) / 15) * 15);
+  const blocks: SpecBlock[] = [];
+  let bi = 0;
+  const push = (block: WidgetBlock) => {
+    bi += 1;
+    blocks.push({ id: `${arch.stem}_b${bi}`, ...block } as WidgetBlock);
+  };
+
+  push({ type: "paragraph", text: arch.description });
+
+  switch (arch.stem) {
+    case "gen_still_arrival":
+      push({ type: "choice", prompt: String(arch.config.prompt ?? "Where did you just come from?"), options: (arch.config.options as Array<{ value: string; label: string }>).map((o) => ({ id: o.value, label: o.label })) });
+      push({ type: "input", inputType: "text", prompt: "Name one thing you want from these few minutes.", minChars: 3 });
+      break;
+
+    case "gen_still_open_field":
+      push({ type: "breath", pattern: "natural", seconds: bs(45) });
+      push({ type: "timer", seconds: s(120), prompt: "Watch the field. Mark what crosses it." });
+      push({ type: "input", inputType: "text", prompt: "What crossed most often?", minChars: 3 });
+      break;
+
+    case "gen_still_gap":
+      push({ type: "hold", seconds: 8, prompt: "Let one thought finish. Wait at its edge." });
+      push({ type: "input", inputType: "text", prompt: "What was present between the two?", minChars: 3 });
+      break;
+
+    case "gen_still_bell":
+      push({ type: "timer", seconds: s(240), prompt: "One bell at the end. Nothing between." });
+      push({ type: "input", inputType: "text", prompt: "One line from the sit.", minChars: 3 });
+      break;
+
+    case "gen_still_count":
+      push({ type: "breath", pattern: "natural", seconds: bs(60) });
+      push({ type: "timer", seconds: s(180), prompt: "Count each crossing quietly." });
+      push({ type: "input", inputType: "text", prompt: "How many, honestly.", minChars: 1 });
+      break;
+
+    case "gen_breath_coherent":
+    case "gen_breath_box":
+    case "gen_breath_long_exhale":
+    case "gen_breath_count":
+      push({ type: "breath", pattern: (arch.config.pattern as "natural" | "box" | "4-7-8" | "coherent") ?? "natural", seconds: s(Math.round(arch.seconds * 0.7)) });
+      push({ type: "scale", prompt: "How does the body feel after?", min: 1, max: 10, labels: { "1": "tighter", "10": "easier" } });
+      break;
+
+    case "gen_body_region":
+      push({ type: "choice", prompt: "Which region speaks first?", options: [{ id: "head", label: "Head" }, { id: "chest", label: "Chest" }, { id: "gut", label: "Gut" }, { id: "back", label: "Back" }, { id: "limbs", label: "Arms and legs" }] });
+      push({ type: "timer", seconds: s(90), prompt: "Stay only there." });
+      push({ type: "input", inputType: "textarea", prompt: "What it actually feels like, in plain words.", minChars: 10 });
+      break;
+
+    case "gen_body_release_script":
+    case "gen_body_feet":
+    case "gen_move_one":
+    case "gen_move_stretch":
+      for (const phase of (arch.config.phases ?? []) as Array<{ label: string; seconds: number; cue?: string }>) {
+        push({ type: "timer", seconds: s(phase.seconds), prompt: `${phase.label} — ${phase.cue ?? ""}`.trim() });
+      }
+      push({ type: "input", inputType: "text", prompt: "What did the movement leave behind?", minChars: 3 });
+      break;
+
+    case "gen_body_walk":
+      break; // engine-owned: GPS walk keeps its own renderer
+
+    case "gen_heart_name":
+      push({ type: "weather", prompt: "Build it as weather first — no words needed." });
+      push({ type: "scale", prompt: "Now the closest word, and how heavy it sits.", min: 1, max: 10 });
+      break;
+
+    case "gen_heart_three":
+      push({ type: "input", inputType: "text", prompt: "One good thing that was small.", minChars: 5 });
+      push({ type: "input", inputType: "text", prompt: "One that was unexpected.", minChars: 5 });
+      push({ type: "input", inputType: "text", prompt: "One you would miss tomorrow.", minChars: 5 });
+      break;
+
+    case "gen_heart_metta":
+      push({ type: "breath", pattern: "natural", seconds: bs(30) });
+      for (const phase of (arch.config.phases ?? []) as Array<{ label: string; cue?: string }>) {
+        push({ type: "paragraph", text: `${phase.label}: ${phase.cue ?? ""}` });
+      }
+      push({ type: "input", inputType: "text", prompt: "Which of the three was hardest to offer?", minChars: 3 });
+      break;
+
+    case "gen_heart_letter":
+      push({ type: "input", inputType: "textarea", prompt: "To whom, and the specific thing they did.", minChars: 20 });
+      push({ type: "input", inputType: "textarea", prompt: "What it changed in you.", minChars: 15 });
+      break;
+
+    case "gen_mind_sort":
+      push({ type: "sort", prompt: "Sort these forces by what actually ran the day.", items: ["obligation", "curiosity", "habit", "fear", "care"] });
+      push({ type: "input", inputType: "text", prompt: "The top card ran the day. Say it plainly.", minChars: 3 });
+      break;
+
+    case "gen_mind_scale":
+      push({ type: "scale", prompt: "How heavy is the mind right now?", min: 1, max: 10, labels: { "1": "light", "10": "lead" } });
+      push({ type: "input", inputType: "text", prompt: "What makes up most of that weight?", minChars: 3 });
+      break;
+
+    case "gen_mind_page":
+      push({ type: "hold", seconds: 6, prompt: "One breath before the page opens." });
+      push({ type: "input", inputType: "textarea", prompt: "Start with what is loudest. Keep writing past the tidy version.", minChars: 60 });
+      break;
+
+    case "gen_mind_worry":
+      push({ type: "input", inputType: "textarea", prompt: "Write the worry fully, without solving it.", minChars: 30 });
+      push({ type: "input", inputType: "text", prompt: "One thing you will do about it, and when.", minChars: 5 });
+      break;
+
+    case "gen_shadow_meet":
+      push({ type: "hold", seconds: 8, prompt: "Let the part arrive before you ask it anything." });
+      push({ type: "input", inputType: "textarea", prompt: "What the part says, word for word.", minChars: 40 });
+      push({ type: "input", inputType: "text", prompt: "What it never got told.", minChars: 10 });
+      break;
+
+    case "gen_shadow_costs":
+      push({ type: "sort", prompt: "Order the costs by how much they actually weigh.", items: ["attention", "body", "relationship", "sleep", "self-respect"] });
+      push({ type: "input", inputType: "textarea", prompt: "The heaviest one — describe it once, plainly.", minChars: 25 });
+      break;
+
+    case "gen_shadow_untold":
+      push({ type: "input", inputType: "textarea", prompt: "The sentence, exactly as it sounds in your head.", minChars: 25 });
+      push({ type: "scale", prompt: "How long has it been unsaid?", min: 1, max: 10, labels: { "1": "days", "10": "years" } });
+      break;
+
+    case "gen_devot_japa":
+      push({ type: "breath", pattern: "natural", seconds: bs(30) });
+      push({ type: "timer", seconds: s(180), prompt: `Repeat “${String(arch.config.mantra ?? "May all be steady")}”. The count is the anchor.` });
+      push({ type: "input", inputType: "text", prompt: "One line from the repetitions.", minChars: 3 });
+      break;
+
+    case "gen_devot_gratitude_line":
+      push({ type: "input", inputType: "textarea", prompt: "Address it directly — the day, a person, or the body.", minChars: 20 });
+      break;
+
+    case "gen_sound_bowl":
+    case "gen_sound_rain":
+      push({ type: "timer", seconds: s(Math.round(arch.seconds * 0.8)), prompt: "Follow one sound to its end." });
+      push({ type: "input", inputType: "text", prompt: "Where did the mind go while it played?", minChars: 3 });
+      break;
+
+    case "gen_energy_check":
+      push({ type: "choice", prompt: "What drained the energy today?", allowMultiple: true, options: [{ id: "people", label: "People" }, { id: "screens", label: "Screens" }, { id: "decisions", label: "Decision-making" }, { id: "worry", label: "Worry" }, { id: "work", label: "Physical work" }, { id: "sleep", label: "Poor sleep" }] });
+      push({ type: "input", inputType: "text", prompt: "Which drain is movable this week?", minChars: 3 });
+      break;
+
+    case "gen_energy_prana":
+      push({ type: "timer", seconds: s(150), prompt: "Imagine a slow current from crown to feet." });
+      push({ type: "input", inputType: "text", prompt: "Where did the current run easiest?", minChars: 3 });
+      break;
+
+    case "gen_nature_sense":
+      push({ type: "timer", seconds: s(120), prompt: "Find one living thing. Watch it without naming it." });
+      push({ type: "input", inputType: "text", prompt: "What did it do while you watched?", minChars: 3 });
+      break;
+
+    case "gen_night_wind_down":
+      push({ type: "input", inputType: "textarea", prompt: "What the day carried.", minChars: 20 });
+      push({ type: "input", inputType: "text", prompt: "What you are not carrying into tonight.", minChars: 5 });
+      break;
+
+    case "gen_focus_one":
+      push({ type: "timer", seconds: s(150), prompt: "One point of attention. The bell ends it." });
+      push({ type: "input", inputType: "text", prompt: "One line from the sit.", minChars: 3 });
+      break;
+
+    case "gen_focus_return":
+      push({ type: "breath", pattern: "natural", seconds: bs(45) });
+      push({ type: "timer", seconds: s(150), prompt: "Mark every return to the breath." });
+      push({ type: "input", inputType: "text", prompt: "How many returns, honestly?", minChars: 1 });
+      break;
+
+    case "gen_focus_sound":
+      push({ type: "hold", seconds: 6, prompt: "Settle first — one held breath at the ring." });
+      push({ type: "timer", seconds: s(120), prompt: "One sound as the whole anchor." });
+      push({ type: "input", inputType: "text", prompt: "When did it disappear?", minChars: 3 });
+      break;
+
+    case "gen_sleep_unload":
+      push({ type: "input", inputType: "textarea", prompt: "What is still open.", minChars: 20 });
+      push({ type: "input", inputType: "text", prompt: "What can wait until morning.", minChars: 5 });
+      push({ type: "input", inputType: "text", prompt: "What you are done with.", minChars: 5 });
+      break;
+
+    case "gen_sleep_sweep":
+      for (const phase of (arch.config.phases ?? []) as Array<{ label: string; seconds: number; cue?: string }>) {
+        push({ type: "timer", seconds: s(phase.seconds), prompt: `${phase.label} — ${phase.cue ?? ""}` });
+      }
+      break;
+
+    case "gen_integ_takeaway":
+      push({ type: "input", inputType: "text", prompt: "What is the one thing worth keeping from today?", minChars: 5 });
+      break;
+
+    case "gen_integ_bookmark":
+      push({ type: "choice", prompt: "What is true right now?", allowMultiple: true, options: [{ id: "body", label: "Body settled" }, { id: "mind", label: "Mind quiet" }, { id: "mood", label: "Mood workable" }, { id: "energy", label: "Energy present" }, { id: "open", label: "Something unresolved" }] });
+      push({ type: "input", inputType: "text", prompt: "Anything to note for later-you.", minChars: 3 });
+      break;
+
+    case "gen_rel_draft":
+      push({ type: "input", inputType: "textarea", prompt: "The sentence, exactly as you would say it.", minChars: 30 });
+      push({ type: "scale", prompt: "What not saying it is already costing.", min: 1, max: 10 });
+      break;
+
+    case "gen_challenge_pause":
+      push({ type: "hold", seconds: 10, prompt: "Bring the hook to mind — then hold ten seconds inside it." });
+      push({ type: "input", inputType: "text", prompt: "The urge now, from inside the pause.", minChars: 3 });
+      break;
+
+    case "gen_challenge_micro":
+      push({ type: "input", inputType: "text", prompt: "What is one small thing you have been avoiding?", minChars: 5 });
+      push({ type: "input", inputType: "text", prompt: "When today will you do it?", minChars: 3 });
+      break;
+
+    default:
+      // dialogue_video + walk archetypes keep their engine renderers.
+      push({ type: "timer", seconds: s(60), prompt: "Arrive. The practice runs in its own space." });
+      break;
+  }
+
+  push({ type: "input", inputType: "text", prompt: "Carry one line out of this sitting.", minChars: 3, placeholder: "I noticed…" });
+
+  return {
+    version: WIDGET_SPEC_VERSION,
+    title: arch.label,
+    subtitle: arch.description,
+    seconds: arch.seconds,
+    intensity: arch.intensity,
+    blocks,
+    safety: `${arch.why} (${gate.label} — ${gate.note}).`,
+  };
 }
 
 /** Validator: dedupe against core and within generated, and sanity-check shape. */

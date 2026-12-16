@@ -5,6 +5,9 @@ import { Button, Textarea } from "@/design-system";
 import { TimerWidget } from "./TimerWidget";
 import { BreathingOrb } from "./BreathingOrb";
 import { ConstellationStage, DrawStage, TimelineStage, VoiceStage } from "@/components/session-shell/kit/stages";
+import { HoldRing } from "./rich/HoldRing";
+import { SortStage } from "./rich/SortStage";
+import { WeatherFieldStage } from "./rich/WeatherFieldStage";
 import { Reveal } from "@/components/session-shell/kit/atoms";
 import type { WidgetBlock, WidgetSpec } from "@/lib/session-shell/widgets/spec";
 import { nextBlockIndex } from "@/lib/session-shell/widgets/spec";
@@ -25,7 +28,7 @@ interface GenericStepWidgetProps {
   ) => void;
 }
 
-type Needs = "none" | "text" | "choice" | "scale" | "timer" | "breath" | "stage";
+type Needs = "none" | "text" | "choice" | "scale" | "timer" | "breath" | "stage" | "hold";
 
 function needOf(block: WidgetBlock): Needs {
   switch (block.type) {
@@ -39,10 +42,14 @@ function needOf(block: WidgetBlock): Needs {
       return "timer";
     case "breath":
       return "breath";
+    case "hold":
+      return "hold";
     case "voice":
     case "draw":
     case "constellation":
     case "timeline":
+    case "sort":
+    case "weather":
       return "stage";
     default:
       return "none";
@@ -102,6 +109,7 @@ export function GenericStepWidget({ spec, durationSeconds, onComplete }: Generic
         return scales[index] !== undefined;
       case "timer":
       case "breath":
+      case "hold":
         return timedDone[index] === true;
       case "stage":
         return stageReady[index] === true;
@@ -300,6 +308,47 @@ function Block({
           showPhaseText
           showOrb
           onComplete={onTimedDone}
+        />
+      );
+    case "hold":
+      return (
+        <div className="flex flex-col items-center gap-4">
+          {block.prompt && <p className="text-center text-sm text-muted-foreground">{block.prompt}</p>}
+          <HoldRing seconds={block.seconds} onHeld={onTimedDone} />
+        </div>
+      );
+    case "sort":
+      return <SortStage prompt={block.prompt} items={block.items} onReady={onStageReady} onValue={onStageValue} />;
+    case "weather":
+      return <WeatherFieldStage prompt={block.prompt} onReady={onStageReady} onValue={onStageValue} />;
+    case "voice":
+      return (
+        <VoiceStage
+          prompt={block.prompt}
+          placeholder={block.placeholder}
+          onReady={onStageReady}
+          onValue={onStageValue}
+        />
+      );
+    case "draw":
+      return <DrawStage prompt={block.prompt} onReady={onStageReady} onValue={onStageValue} />;
+    case "constellation":
+      return (
+        <ConstellationStage
+          prompt={block.prompt}
+          people={block.people}
+          onReady={onStageReady}
+          onValue={onStageValue}
+        />
+      );
+    case "timeline":
+      return (
+        <TimelineStage
+          prompt={block.prompt}
+          days={block.days}
+          labels={block.labels}
+          onReady={onStageReady}
+          onValue={onStageValue}
         />
       );
     case "input":

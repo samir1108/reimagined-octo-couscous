@@ -131,6 +131,26 @@ export const widgetBlockSchema = z.discriminatedUnion("type", [
     days: z.number().int().min(3).max(14).optional(),
     labels: z.array(z.string().trim().min(1).max(20)).min(1).max(14).optional(),
   }),
+  z.object({
+    id: z.string().trim().min(1).max(40).optional(),
+    when: z.union([z.object({ block: z.string().trim().min(1).max(40), equals: z.union([z.string(), z.number()]) }), z.object({ afterSeconds: z.number().int().min(1).max(1800) })]).optional(),
+    type: z.literal("hold"),
+    prompt: z.string().trim().max(400).optional(),
+    seconds: z.number().int().min(3).max(60),
+  }),
+  z.object({
+    id: z.string().trim().min(1).max(40).optional(),
+    when: z.union([z.object({ block: z.string().trim().min(1).max(40), equals: z.union([z.string(), z.number()]) }), z.object({ afterSeconds: z.number().int().min(1).max(1800) })]).optional(),
+    type: z.literal("sort"),
+    prompt: z.string().trim().min(1).max(400),
+    items: z.array(z.string().trim().min(1).max(60)).min(3).max(10),
+  }),
+  z.object({
+    id: z.string().trim().min(1).max(40).optional(),
+    when: z.union([z.object({ block: z.string().trim().min(1).max(40), equals: z.union([z.string(), z.number()]) }), z.object({ afterSeconds: z.number().int().min(1).max(1800) })]).optional(),
+    type: z.literal("weather"),
+    prompt: z.string().trim().min(1).max(400).optional(),
+  }),
 ]);
 
 export const widgetSpecSchema = z
@@ -271,6 +291,9 @@ scale{prompt,min:0,max:1-100,step?,labels?},
 voice{prompt,seconds?,placeholder?},
 draw{prompt,seconds?},
 constellation{prompt,people[2-8]},
-timeline{prompt,days? 3-14,labels?}.
+timeline{prompt,days? 3-14,labels?},
+hold{seconds:3-60,prompt?} (press-and-hold attention anchor),
+sort{prompt,items[3-10]} (order by truth — top is most true),
+weather{prompt?} (build the inner climate as a live sky scene).
 No exclamation marks. No streaks, scores, or gamified language. Always include a way to stop.`;
 
