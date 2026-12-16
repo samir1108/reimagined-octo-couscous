@@ -1,6 +1,52 @@
 export type OrbPalette = [string, string, string, string];
 
+/** Surface-derived tokens consumed as var(--orb-*); themes swap them. */
+export interface OrbPaletteTokens {
+  core: string;
+  glow: string;
+  body: string;
+  rim: string;
+}
+
+/** Surface-derived token, consumed via `var(--orb-*)`, so light/dark themes swap it. */
 export const APP_GOLD_ORB_PALETTE: OrbPalette = ["#70400f", "#c98528", "#f4c45c", "#fff0bd"];
+
+/** Stops: deep core, inner glow, mid body, highlight rim. */
+export interface OrbPaletteTokens {
+  core: string;
+  glow: string;
+  body: string;
+  rim: string;
+}
+
+/** Surface-derived tokens consumed as `var(--orb-*)`; themes swap them. */
+export const TOKEN_ORB_PALETTE: OrbPalette = ["var(--orb-core)", "var(--orb-glow)", "var(--orb-body)", "var(--orb-rim)"];
+
+/**
+ * Dark keeps the ember gold halo. Light shifts the body deeper so the orb does
+ * not wash out on cream surfaces.
+ */
+export const TOKEN_ORB_THEME: { dark: OrbPalette; light: OrbPalette } = {
+  dark: TOKEN_ORB_PALETTE,
+  light: ["var(--orb-core)", "var(--orb-glow)", "var(--orb-body-light)", "var(--orb-rim)"],
+};
+
+export function orbPaletteForTheme(mode: "dark" | "light" | undefined): OrbPalette {
+  return mode === "light" ? TOKEN_ORB_THEME.light : TOKEN_ORB_THEME.dark;
+}
+
+export const TOKEN_ORB_PALETTE_TOKENS: OrbPaletteTokens = {
+  core: "#70400f",
+  glow: "#c98528",
+  body: "#f4c45c",
+  rim: "#fff0bd",
+};
+
+export const TOKEN_ORB_PALETTE_TOKENS_LIGHT: OrbPaletteTokens = {
+  ...TOKEN_ORB_PALETTE_TOKENS,
+  body: "#e8a93b",
+  rim: "#fff3d1",
+};
 
 export const ORB_PALETTES: Record<string, OrbPalette> = {
   vaikuntha: APP_GOLD_ORB_PALETTE,

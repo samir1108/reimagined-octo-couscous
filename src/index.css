@@ -80,6 +80,14 @@
     --surface-secondary-light: 40 24% 98%;
     --surface-elevated-light: 0 0% 100%;
     --surface-raised-light: 38 18% 94%;
+    /* Shared consciousness-orb stops: the GPU orb and its CSS halo both
+     * consume these, so the visual and its theme always agree. Dark keeps
+     * the ember gold halo. */
+    --orb-core: 32 85% 18%;
+    --orb-glow: 36 80% 46%;
+    --orb-body: 42 92% 64%;
+    --orb-rim: 45 100% 88%;
+    --orb-body-light: 32 82% 52%;
   }
 }
 
@@ -113,7 +121,14 @@ html.light {
     0 8px 18px hsl(30 25% 30% / 0.1),
     0 34px 72px hsl(30 25% 30% / 0.16),
     0 60px 120px hsl(var(--primary) / 0.1);
-  --panel-sheen: linear-gradient(150deg, hsl(0 0% 100% / 0.75) 0%, hsl(0 0% 100% / 0.28) 40%, transparent 70%);
+      --panel-sheen: linear-gradient(150deg, hsl(0 0% 100% / 0.75) 0%, hsl(0 0% 100% / 0.28) 40%, transparent 70%);
+    /* Shared consciousness-orb stops: light deepens the body so the orb
+     * reads on cream surfaces. */
+    --orb-core: 30 80% 16%;
+    --orb-glow: 34 85% 42%;
+    --orb-body: 34 88% 54%;
+    --orb-rim: 42 95% 78%;
+    --orb-body-light: 34 88% 54%;
 }
 
 /* ── Light-mode polish ───────────────────────────────────────────────────────
