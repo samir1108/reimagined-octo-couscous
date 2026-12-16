@@ -1,6 +1,6 @@
 /**
  * ReactionReplayWidget — reconstruct one reaction, then run the pause
- * (upgrades trigger_trace from writing-only to a full replay arc).
+ * (upgrades write_three_beats from writing-only to a full replay arc).
  *
  * Trigger → body signal → urge → 10-second hold (the pause that wasn't
  * taken) → alternative door. Each step is skippable; the payload records

@@ -1,5 +1,5 @@
 /**
- * GapWidget — the pause between impulse and action (upgrades gap_noticing).
+ * GapWidget — the pause between impulse and action (upgrades observe_gap).
  *
  * Three movements: hold the ring while the pull is strongest (6s), name the
  * impulse in a few words, then say what happened in the gap. The hold is

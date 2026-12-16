@@ -1,5 +1,5 @@
 /**
- * LivingMindWidget — thoughts as drifting particles (upgrades thought_watch).
+ * LivingMindWidget — thoughts as drifting particles (upgrades thought_label_thought).
  *
  * The generic observation renderer asks the reader to tap a category chip
  * per thought. Here thoughts are objects in a field: they drift, you catch

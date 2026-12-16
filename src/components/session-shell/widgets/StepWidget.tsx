@@ -398,9 +398,10 @@ function renderEngine({
   registerSeal?: (complete: (() => void) | null) => void;
   onReadyChange?: (ready: boolean) => void;
 }): ReactNode {
-  // Flagship rich experiences replace their generic engine renderers —
-  // same widget ids, same completion contract, deeper interaction.
-  if (definition.id === "thought_watch") {
+  // Flagship rich experiences replace their generic engine renderers.
+  // Keyed on CORE catalog ids (the live 300): legacy rows route to core
+  // defaults, so legacy ids here would never fire.
+  if (definition.id === "thought_label_thought") {
     return (
       <LivingMindWidget
         durationSeconds={duration}
@@ -409,7 +410,7 @@ function renderEngine({
       />
     );
   }
-  if (definition.id === "gap_noticing") {
+  if (definition.id === "observe_gap") {
     return (
       <GapWidget
         prompt={prompt}
@@ -417,7 +418,7 @@ function renderEngine({
       />
     );
   }
-  if (definition.id === "trigger_trace") {
+  if (definition.id === "write_three_beats") {
     return (
       <ReactionReplayWidget
         prompt={prompt}
@@ -425,7 +426,7 @@ function renderEngine({
       />
     );
   }
-  if (definition.id === "weather_inside") {
+  if (definition.id === "emotion_noticing_emotion") {
     return (
       <InnerWeatherWidget
         prompt={prompt}

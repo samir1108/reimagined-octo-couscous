@@ -1,6 +1,6 @@
 /**
  * InnerWeatherWidget — build your emotional climate as weather
- * (upgrades weather_inside from a chip-picker to a living scene).
+ * (upgrades emotion_noticing_emotion from a chip-picker to a living scene).
  *
  * Sky condition, intensity and energy sliders reshape a pure-CSS/DOM
  * landscape live: gradient sky, drifting cloud blobs, falling rain when
