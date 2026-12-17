@@ -1,7 +1,0 @@
-// Re-export of the canonical Deno shared engine so client code runs the
-// same implementation the edge functions use (no more no-op stubs).
-const __vite_ssr_import_0__ = await __vite_ssr_import__("/supabase/functions/_shared/loopMap.ts");
-__vite_ssr_exportAll__(__vite_ssr_import_0__);
-
-//# sourceMappingSource=vite-node
-//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsd0VBQXdFO0FBQ3hFLG9FQUFvRTs7O0FBQ3REIiwibmFtZXMiOltdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJsb29wTWFwLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8vIFJlLWV4cG9ydCBvZiB0aGUgY2Fub25pY2FsIERlbm8gc2hhcmVkIGVuZ2luZSBzbyBjbGllbnQgY29kZSBydW5zIHRoZVxyXG4vLyBzYW1lIGltcGxlbWVudGF0aW9uIHRoZSBlZGdlIGZ1bmN0aW9ucyB1c2UgKG5vIG1vcmUgbm8tb3Agc3R1YnMpLlxyXG5leHBvcnQgKiBmcm9tIFwiLi4vLi4vLi4vc3VwYWJhc2UvZnVuY3Rpb25zL19zaGFyZWQvbG9vcE1hcFwiO1xyXG4iXSwiZmlsZSI6Ii9zcmMvc3VwYWJhc2UvX3NoYXJlZC9sb29wTWFwLnRzIn0=
