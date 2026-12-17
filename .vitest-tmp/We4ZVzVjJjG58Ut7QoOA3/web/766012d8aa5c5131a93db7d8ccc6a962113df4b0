@@ -1,0 +1,217 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js", {"importedNames":["useEffect","useRef","useState"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/framer-motion/dist/es/index.mjs", {"importedNames":["motion"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/lucide-react/dist/cjs/lucide-react.js", {"importedNames":["Flag","Navigation","Loader2"]});
+/**
+ * WalkWidget — a GPS walking practice (new engine).
+ *
+ * The screen dims to the minimum: a live distance/time readout, one cue at
+ * the start, and an End button the reader presses when the walk feels done.
+ * Geolocation is watched with coarse accuracy, best-effort — if permission
+ * is denied, the walk still works as a timed practice and says so honestly.
+ * Payload: distance meters (0 when unavailable), seconds, samples.
+ */ 
+
+
+
+function WalkWidget({ prompt, minMinutes = 5, onComplete }) {
+    const [watching, setWatching] = __vite_ssr_import_1__.useState(false);
+    const [denied, setDenied] = __vite_ssr_import_1__.useState(false);
+    const [seconds, setSeconds] = __vite_ssr_import_1__.useState(0);
+    const [meters, setMeters] = __vite_ssr_import_1__.useState(0);
+    const [samples, setSamples] = __vite_ssr_import_1__.useState(0);
+    const watchIdRef = __vite_ssr_import_1__.useRef(null);
+    const lastFixRef = __vite_ssr_import_1__.useRef(null);
+    const startedRef = __vite_ssr_import_1__.useRef(null);
+    __vite_ssr_import_1__.useEffect(()=>{
+        const t = window.setInterval(()=>{
+            if (startedRef.current !== null) setSeconds(Math.round((Date.now() - startedRef.current) / 1000));
+        }, 1000);
+        return ()=>window.clearInterval(t);
+    }, []);
+    __vite_ssr_import_1__.useEffect(()=>()=>{
+            if (watchIdRef.current !== null) navigator.geolocation.clearWatch(watchIdRef.current);
+        }, []);
+    function start() {
+        startedRef.current = Date.now();
+        setWatching(true);
+        if (!("geolocation" in navigator)) {
+            setDenied(true);
+            return;
+        }
+        watchIdRef.current = navigator.geolocation.watchPosition((pos)=>{
+            setDenied(false);
+            setSamples((n)=>n + 1);
+            const fix = {
+                lat: pos.coords.latitude,
+                lon: pos.coords.longitude,
+                t: pos.timestamp
+            };
+            const last = lastFixRef.current;
+            if (last) {
+                const dLat = (fix.lat - last.lat) * Math.PI / 180;
+                const dLon = (fix.lon - last.lon) * Math.PI / 180;
+                const lat = last.lat * Math.PI / 180;
+                const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat) * Math.cos(fix.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                const seg = 6371000 * c; // haversine meters
+                if (seg < 200) setMeters((m)=>m + seg); // discard GPS jumps
+            }
+            lastFixRef.current = fix;
+        }, ()=>setDenied(true), {
+            enableHighAccuracy: false,
+            maximumAge: 5000,
+            timeout: 15000
+        });
+    }
+    function end() {
+        if (watchIdRef.current !== null) navigator.geolocation.clearWatch(watchIdRef.current);
+        onComplete({
+            meters: Math.round(meters),
+            seconds,
+            samples,
+            gps: samples > 0,
+            durationSec: seconds
+        });
+    }
+    const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const ss = String(seconds % 60).padStart(2, "0");
+    const minDone = seconds >= minMinutes * 60;
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: "flex w-full flex-col items-center gap-5",
+        children: [
+            prompt && seconds === 0 && !watching && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                className: "max-w-xs px-2 text-center font-body text-sm leading-relaxed text-muted-foreground",
+                children: prompt
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                lineNumber: 94,
+                columnNumber: 9
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                className: "flex flex-col items-center gap-1",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                        className: "font-display text-5xl tabular-nums text-foreground",
+                        children: [
+                            mm,
+                            ":",
+                            ss
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                        lineNumber: 98,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                        className: "font-body text-xs text-muted-foreground",
+                        children: watching && !denied ? `${(meters / 1000).toFixed(2)} km walked` : watching ? "walking — GPS unavailable, time still counts" : "a walk, with the phone in the pocket"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                        lineNumber: 101,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                lineNumber: 97,
+                columnNumber: 7
+            }, this),
+            !watching ? /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.button, {
+                type: "button",
+                onClick: start,
+                whileTap: {
+                    scale: 0.96
+                },
+                className: "inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-display font-semibold text-primary-foreground transition-opacity hover:opacity-90",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Navigation, {
+                        className: "h-4 w-4"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                        lineNumber: 117,
+                        columnNumber: 11
+                    }, this),
+                    " Begin the walk"
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                lineNumber: 111,
+                columnNumber: 9
+            }, this) : /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.div, {
+                animate: {
+                    opacity: [
+                        0.55,
+                        1,
+                        0.55
+                    ]
+                },
+                transition: {
+                    duration: 2.6,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                },
+                className: "flex flex-col items-center gap-4",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "max-w-xs px-4 text-center font-body text-xs text-muted-foreground",
+                        children: minDone ? "The walk can end whenever it feels complete." : "Let the legs set the pace — the point is movement, not distance."
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                        lineNumber: 125,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                        type: "button",
+                        onClick: end,
+                        disabled: seconds < 30,
+                        className: "inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 text-xs font-display text-primary transition-colors hover:bg-primary/20 disabled:opacity-40",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Flag, {
+                                className: "h-4 w-4"
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                                lineNumber: 136,
+                                columnNumber: 13
+                            }, this),
+                            " End the walk"
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                        lineNumber: 130,
+                        columnNumber: 11
+                    }, this),
+                    denied && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "inline-flex items-center gap-1.5 text-[0.68rem] text-muted-foreground/70 font-body",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Loader2, {
+                                className: "h-3 w-3"
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                                lineNumber: 140,
+                                columnNumber: 15
+                            }, this),
+                            " GPS off — the timer is the honest record."
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                        lineNumber: 139,
+                        columnNumber: 13
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+                lineNumber: 120,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/WalkWidget.tsx",
+        lineNumber: 92,
+        columnNumber: 5
+    }, this);
+}
+Object.defineProperty(__vite_ssr_exports__, "WalkWidget", { enumerable: true, configurable: true, get(){ return WalkWidget }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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QkFBVUMsTUFBTTtnQkFBWTtnQkFDakVqQixXQUFVOztrQ0FFViw2QkFBQ0M7d0JBQUVELFdBQVU7a0NBQ1ZGLFVBQ0csaURBQ0E7Ozs7OztrQ0FFTiw2QkFBQ087d0JBQ0NDLE1BQUs7d0JBQ0xDLFNBQVNqQjt3QkFDVDRCLFVBQVU3RSxVQUFVO3dCQUNwQjJELFdBQVU7OzBDQUVWLDZCQUFDbUI7Z0NBQUtuQixXQUFVOzs7Ozs7NEJBQVk7Ozs7Ozs7b0JBRTdCN0Qsd0JBQ0MsNkJBQUM4RDt3QkFBRUQsV0FBVTs7MENBQ1gsNkJBQUNvQjtnQ0FBUXBCLFdBQVU7Ozs7Ozs0QkFBWTs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQU83QzsrSEFBQSIsIm5hbWVzIjpbIldhbGtXaWRnZXQiLCJwcm9tcHQiLCJtaW5NaW51dGVzIiwib25Db21wbGV0ZSIsIndhdGNoaW5nIiwic2V0V2F0Y2hpbmciLCJ1c2VTdGF0ZSIsImRlbmllZCIsInNldERlbmllZCIsInNlY29uZHMiLCJzZXRTZWNvbmRzIiwibWV0ZXJzIiwic2V0TWV0ZXJzIiwic2FtcGxlcyIsInNldFNhbXBsZXMiLCJ3YXRjaElkUmVmIiwidXNlUmVmIiwibGFzdEZpeFJlZiIsInN0YXJ0ZWRSZWYiLCJ1c2VFZmZlY3QiLCJ0Iiwid2luZG93Iiwic2V0SW50ZXJ2YWwiLCJjdXJyZW50IiwiTWF0aCIsInJvdW5kIiwiRGF0ZSIsIm5vdyIsImNsZWFySW50ZXJ2YWwiLCJuYXZpZ2F0b3IiLCJnZW9sb2NhdGlvbiIsImNsZWFyV2F0Y2giLCJzdGFydCIsIndhdGNoUG9zaXRpb24iLCJwb3MiLCJuIiwiZml4IiwibGF0IiwiY29vcmRzIiwibGF0aXR1ZGUiLCJsb24iLCJsb25naXR1ZGUiLCJ0aW1lc3RhbXAiLCJsYXN0IiwiZExhdCIsIlBJIiwiZExvbiIsImEiLCJzaW4iLCJjb3MiLCJjIiwiYXRhbjIiLCJzcXJ0Iiwic2VnIiwibSIsImVuYWJsZUhpZ2hBY2N1cmFjeSIsIm1heGltdW1BZ2UiLCJ0aW1lb3V0IiwiZW5kIiwiZ3BzIiwiZHVyYXRpb25TZWMiLCJtbSIsIlN0cmluZyIsImZsb29yIiwicGFkU3RhcnQiLCJzcyIsIm1pbkRvbmUiLCJkaXYiLCJjbGFzc05hbWUiLCJwIiwic3BhbiIsInRvRml4ZWQiLCJtb3Rpb24iLCJidXR0b24iLCJ0eXBlIiwib25DbGljayIsIndoaWxlVGFwIiwic2NhbGUiLCJOYXZpZ2F0aW9uIiwiYW5pbWF0ZSIsIm9wYWNpdHkiLCJ0cmFuc2l0aW9uIiwiZHVyYXRpb24iLCJyZXBlYXQiLCJJbmZpbml0eSIsImVhc2UiLCJkaXNhYmxlZCIsIkZsYWciLCJMb2FkZXIyIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIldhbGtXaWRnZXQudHN4Il0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxuICogV2Fsa1dpZGdldCDigJQgYSBHUFMgd2Fsa2luZyBwcmFjdGljZSAobmV3IGVuZ2luZSkuXG4gKlxuICogVGhlIHNjcmVlbiBkaW1zIHRvIHRoZSBtaW5pbXVtOiBhIGxpdmUgZGlzdGFuY2UvdGltZSByZWFkb3V0LCBvbmUgY3VlIGF0XG4gKiB0aGUgc3RhcnQsIGFuZCBhbiBFbmQgYnV0dG9uIHRoZSByZWFkZXIgcHJlc3NlcyB3aGVuIHRoZSB3YWxrIGZlZWxzIGRvbmUuXG4gKiBHZW9sb2NhdGlvbiBpcyB3YXRjaGVkIHdpdGggY29hcnNlIGFjY3VyYWN5LCBiZXN0LWVmZm9ydCDigJQgaWYgcGVybWlzc2lvblxuICogaXMgZGVuaWVkLCB0aGUgd2FsayBzdGlsbCB3b3JrcyBhcyBhIHRpbWVkIHByYWN0aWNlIGFuZCBzYXlzIHNvIGhvbmVzdGx5LlxuICogUGF5bG9hZDogZGlzdGFuY2UgbWV0ZXJzICgwIHdoZW4gdW5hdmFpbGFibGUpLCBzZWNvbmRzLCBzYW1wbGVzLlxuICovXG5pbXBvcnQgeyB1c2VFZmZlY3QsIHVzZVJlZiwgdXNlU3RhdGUgfSBmcm9tIFwicmVhY3RcIjtcbmltcG9ydCB7IG1vdGlvbiB9IGZyb20gXCJmcmFtZXItbW90aW9uXCI7XG5pbXBvcnQgeyBGbGFnLCBOYXZpZ2F0aW9uLCBMb2FkZXIyIH0gZnJvbSBcImx1Y2lkZS1yZWFjdFwiO1xuXG5pbnRlcmZhY2UgUHJvcHMge1xuICBwcm9tcHQ/OiBzdHJpbmc7XG4gIC8qKiBNaW5pbXVtIG1pbnV0ZXMgYmVmb3JlIHRoZSBFbmQgYWZmb3JkYW5jZSB1bmxvY2tzIChzdGlsbCB2aXNpYmxlIGVhcmxpZXIpLiAqL1xuICBtaW5NaW51dGVzPzogbnVtYmVyO1xuICBvbkNvbXBsZXRlOiAocGF5bG9hZDogUmVjb3JkPHN0cmluZywgdW5rbm93bj4pID0+IHZvaWQ7XG59XG5cbmV4cG9ydCBmdW5jdGlvbiBXYWxrV2lkZ2V0KHsgcHJvbXB0LCBtaW5NaW51dGVzID0gNSwgb25Db21wbGV0ZSB9OiBQcm9wcykge1xuICBjb25zdCBbd2F0Y2hpbmcsIHNldFdhdGNoaW5nXSA9IHVzZVN0YXRlKGZhbHNlKTtcbiAgY29uc3QgW2RlbmllZCwgc2V0RGVuaWVkXSA9IHVzZVN0YXRlKGZhbHNlKTtcbiAgY29uc3QgW3NlY29uZHMsIHNldFNlY29uZHNdID0gdXNlU3RhdGUoMCk7XG4gIGNvbnN0IFttZXRlcnMsIHNldE1ldGVyc10gPSB1c2VTdGF0ZSgwKTtcbiAgY29uc3QgW3NhbXBsZXMsIHNldFNhbXBsZXNdID0gdXNlU3RhdGUoMCk7XG4gIGNvbnN0IHdhdGNoSWRSZWYgPSB1c2VSZWY8bnVtYmVyIHwgbnVsbD4obnVsbCk7XG4gIGNvbnN0IGxhc3RGaXhSZWYgPSB1c2VSZWY8eyBsYXQ6IG51bWJlcjsgbG9uOiBudW1iZXI7IHQ6IG51bWJlciB9IHwgbnVsbD4obnVsbCk7XG4gIGNvbnN0IHN0YXJ0ZWRSZWYgPSB1c2VSZWY8bnVtYmVyIHwgbnVsbD4obnVsbCk7XG5cbiAgdXNlRWZmZWN0KCgpID0+IHtcbiAgICBjb25zdCB0ID0gd2luZG93LnNldEludGVydmFsKCgpID0+IHtcbiAgICAgIGlmIChzdGFydGVkUmVmLmN1cnJlbnQgIT09IG51bGwpIHNldFNlY29uZHMoTWF0aC5yb3VuZCgoRGF0ZS5ub3coKSAtIHN0YXJ0ZWRSZWYuY3VycmVudCkgLyAxMDAwKSk7XG4gICAgfSwgMTAwMCk7XG4gICAgcmV0dXJuICgpID0+IHdpbmRvdy5jbGVhckludGVydmFsKHQpO1xuICB9LCBbXSk7XG5cbiAgdXNlRWZmZWN0KFxuICAgICgpID0+ICgpID0+IHtcbiAgICAgIGlmICh3YXRjaElkUmVmLmN1cnJlbnQgIT09IG51bGwpIG5hdmlnYXRvci5nZW9sb2NhdGlvbi5jbGVhcldhdGNoKHdhdGNoSWRSZWYuY3VycmVudCk7XG4gICAgfSxcbiAgICBbXSxcbiAgKTtcblxuICBmdW5jdGlvbiBzdGFydCgpIHtcbiAgICBzdGFydGVkUmVmLmN1cnJlbnQgPSBEYXRlLm5vdygpO1xuICAgIHNldFdhdGNoaW5nKHRydWUpO1xuICAgIGlmICghKFwiZ2VvbG9jYXRpb25cIiBpbiBuYXZpZ2F0b3IpKSB7XG4gICAgICBzZXREZW5pZWQodHJ1ZSk7XG4gICAgICByZXR1cm47XG4gICAgfVxuICAgIHdhdGNoSWRSZWYuY3VycmVudCA9IG5hdmlnYXRvci5nZW9sb2NhdGlvbi53YXRjaFBvc2l0aW9uKFxuICAgICAgKHBvcykgPT4ge1xuICAgICAgICBzZXREZW5pZWQoZmFsc2UpO1xuICAgICAgICBzZXRTYW1wbGVzKChuKSA9PiBuICsgMSk7XG4gICAgICAgIGNvbnN0IGZpeCA9IHsgbGF0OiBwb3MuY29vcmRzLmxhdGl0dWRlLCBsb246IHBvcy5jb29yZHMubG9uZ2l0dWRlLCB0OiBwb3MudGltZXN0YW1wIH07XG4gICAgICAgIGNvbnN0IGxhc3QgPSBsYXN0Rml4UmVmLmN1cnJlbnQ7XG4gICAgICAgIGlmIChsYXN0KSB7XG4gICAgICAgICAgY29uc3QgZExhdCA9ICgoZml4LmxhdCAtIGxhc3QubGF0KSAqIE1hdGguUEkpIC8gMTgwO1xuICAgICAgICAgIGNvbnN0IGRMb24gPSAoKGZpeC5sb24gLSBsYXN0LmxvbikgKiBNYXRoLlBJKSAvIDE4MDtcbiAgICAgICAgICBjb25zdCBsYXQgPSAobGFzdC5sYXQgKiBNYXRoLlBJKSAvIDE4MDtcbiAgICAgICAgICBjb25zdCBhID1cbiAgICAgICAgICAgIE1hdGguc2luKGRMYXQgLyAyKSAqKiAyICtcbiAgICAgICAgICAgIE1hdGguY29zKGxhdCkgKiBNYXRoLmNvcygoZml4LmxhdCAqIE1hdGguUEkpIC8gMTgwKSAqIE1hdGguc2luKGRMb24gLyAyKSAqKiAyO1xuICAgICAgICAgIGNvbnN0IGMgPSAyICogTWF0aC5hdGFuMihNYXRoLnNxcnQoYSksIE1hdGguc3FydCgxIC0gYSkpO1xuICAgICAgICAgIGNvbnN0IHNlZyA9IDYzNzEwMDAgKiBjOyAvLyBoYXZlcnNpbmUgbWV0ZXJzXG4gICAgICAgICAgaWYgKHNlZyA8IDIwMCkgc2V0TWV0ZXJzKChtKSA9PiBtICsgc2VnKTsgLy8gZGlzY2FyZCBHUFMganVtcHNcbiAgICAgICAgfVxuICAgICAgICBsYXN0Rml4UmVmLmN1cnJlbnQgPSBmaXg7XG4gICAgICB9LFxuICAgICAgKCkgPT4gc2V0RGVuaWVkKHRydWUpLFxuICAgICAgeyBlbmFibGVIaWdoQWNjdXJhY3k6IGZhbHNlLCBtYXhpbXVtQWdlOiA1MDAwLCB0aW1lb3V0OiAxNTAwMCB9LFxuICAgICk7XG4gIH1cblxuICBmdW5jdGlvbiBlbmQoKSB7XG4gICAgaWYgKHdhdGNoSWRSZWYuY3VycmVudCAhPT0gbnVsbCkgbmF2aWdhdG9yLmdlb2xvY2F0aW9uLmNsZWFyV2F0Y2god2F0Y2hJZFJlZi5jdXJyZW50KTtcbiAgICBvbkNvbXBsZXRlKHtcbiAgICAgIG1ldGVyczogTWF0aC5yb3VuZChtZXRlcnMpLFxuICAgICAgc2Vjb25kcyxcbiAgICAgIHNhbXBsZXMsXG4gICAgICBncHM6IHNhbXBsZXMgPiAwLFxuICAgICAgZHVyYXRpb25TZWM6IHNlY29uZHMsXG4gICAgfSk7XG4gIH1cblxuICBjb25zdCBtbSA9IFN0cmluZyhNYXRoLmZsb29yKHNlY29uZHMgLyA2MCkpLnBhZFN0YXJ0KDIsIFwiMFwiKTtcbiAgY29uc3Qgc3MgPSBTdHJpbmcoc2Vjb25kcyAlIDYwKS5wYWRTdGFydCgyLCBcIjBcIik7XG4gIGNvbnN0IG1pbkRvbmUgPSBzZWNvbmRzID49IG1pbk1pbnV0ZXMgKiA2MDtcblxuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCB3LWZ1bGwgZmxleC1jb2wgaXRlbXMtY2VudGVyIGdhcC01XCI+XG4gICAgICB7cHJvbXB0ICYmIHNlY29uZHMgPT09IDAgJiYgIXdhdGNoaW5nICYmIChcbiAgICAgICAgPHAgY2xhc3NOYW1lPVwibWF4LXcteHMgcHgtMiB0ZXh0LWNlbnRlciBmb250LWJvZHkgdGV4dC1zbSBsZWFkaW5nLXJlbGF4ZWQgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kXCI+e3Byb21wdH08L3A+XG4gICAgICApfVxuXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZmxleC1jb2wgaXRlbXMtY2VudGVyIGdhcC0xXCI+XG4gICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImZvbnQtZGlzcGxheSB0ZXh0LTV4bCB0YWJ1bGFyLW51bXMgdGV4dC1mb3JlZ3JvdW5kXCI+XG4gICAgICAgICAge21tfTp7c3N9XG4gICAgICAgIDwvc3Bhbj5cbiAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiZm9udC1ib2R5IHRleHQteHMgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kXCI+XG4gICAgICAgICAge3dhdGNoaW5nICYmICFkZW5pZWRcbiAgICAgICAgICAgID8gYCR7KG1ldGVycyAvIDEwMDApLnRvRml4ZWQoMil9IGttIHdhbGtlZGBcbiAgICAgICAgICAgIDogd2F0Y2hpbmdcbiAgICAgICAgICAgICAgPyBcIndhbGtpbmcg4oCUIEdQUyB1bmF2YWlsYWJsZSwgdGltZSBzdGlsbCBjb3VudHNcIlxuICAgICAgICAgICAgICA6IFwiYSB3YWxrLCB3aXRoIHRoZSBwaG9uZSBpbiB0aGUgcG9ja2V0XCJ9XG4gICAgICAgIDwvc3Bhbj5cbiAgICAgIDwvZGl2PlxuXG4gICAgICB7IXdhdGNoaW5nID8gKFxuICAgICAgICA8bW90aW9uLmJ1dHRvblxuICAgICAgICAgIHR5cGU9XCJidXR0b25cIlxuICAgICAgICAgIG9uQ2xpY2s9e3N0YXJ0fVxuICAgICAgICAgIHdoaWxlVGFwPXt7IHNjYWxlOiAwLjk2IH19XG4gICAgICAgICAgY2xhc3NOYW1lPVwiaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHJvdW5kZWQtZnVsbCBiZy1wcmltYXJ5IHB4LTUgcHktMi41IHRleHQteHMgZm9udC1kaXNwbGF5IGZvbnQtc2VtaWJvbGQgdGV4dC1wcmltYXJ5LWZvcmVncm91bmQgdHJhbnNpdGlvbi1vcGFjaXR5IGhvdmVyOm9wYWNpdHktOTBcIlxuICAgICAgICA+XG4gICAgICAgICAgPE5hdmlnYXRpb24gY2xhc3NOYW1lPVwiaC00IHctNFwiIC8+IEJlZ2luIHRoZSB3YWxrXG4gICAgICAgIDwvbW90aW9uLmJ1dHRvbj5cbiAgICAgICkgOiAoXG4gICAgICAgIDxtb3Rpb24uZGl2XG4gICAgICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiBbMC41NSwgMSwgMC41NV0gfX1cbiAgICAgICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAyLjYsIHJlcGVhdDogSW5maW5pdHksIGVhc2U6IFwiZWFzZUluT3V0XCIgfX1cbiAgICAgICAgICBjbGFzc05hbWU9XCJmbGV4IGZsZXgtY29sIGl0ZW1zLWNlbnRlciBnYXAtNFwiXG4gICAgICAgID5cbiAgICAgICAgICA8cCBjbGFzc05hbWU9XCJtYXgtdy14cyBweC00IHRleHQtY2VudGVyIGZvbnQtYm9keSB0ZXh0LXhzIHRleHQtbXV0ZWQtZm9yZWdyb3VuZFwiPlxuICAgICAgICAgICAge21pbkRvbmVcbiAgICAgICAgICAgICAgPyBcIlRoZSB3YWxrIGNhbiBlbmQgd2hlbmV2ZXIgaXQgZmVlbHMgY29tcGxldGUuXCJcbiAgICAgICAgICAgICAgOiBcIkxldCB0aGUgbGVncyBzZXQgdGhlIHBhY2Ug4oCUIHRoZSBwb2ludCBpcyBtb3ZlbWVudCwgbm90IGRpc3RhbmNlLlwifVxuICAgICAgICAgIDwvcD5cbiAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgIG9uQ2xpY2s9e2VuZH1cbiAgICAgICAgICAgIGRpc2FibGVkPXtzZWNvbmRzIDwgMzB9XG4gICAgICAgICAgICBjbGFzc05hbWU9XCJpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgcm91bmRlZC1mdWxsIGJvcmRlciBib3JkZXItcHJpbWFyeS80MCBiZy1wcmltYXJ5LzEwIHB4LTUgcHktMi41IHRleHQteHMgZm9udC1kaXNwbGF5IHRleHQtcHJpbWFyeSB0cmFuc2l0aW9uLWNvbG9ycyBob3ZlcjpiZy1wcmltYXJ5LzIwIGRpc2FibGVkOm9wYWNpdHktNDBcIlxuICAgICAgICAgID5cbiAgICAgICAgICAgIDxGbGFnIGNsYXNzTmFtZT1cImgtNCB3LTRcIiAvPiBFbmQgdGhlIHdhbGtcbiAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICB7ZGVuaWVkICYmIChcbiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT1cImlubGluZS1mbGV4IGl0ZW1zLWNlbnRlciBnYXAtMS41IHRleHQtWzAuNjhyZW1dIHRleHQtbXV0ZWQtZm9yZWdyb3VuZC83MCBmb250LWJvZHlcIj5cbiAgICAgICAgICAgICAgPExvYWRlcjIgY2xhc3NOYW1lPVwiaC0zIHctM1wiIC8+IEdQUyBvZmYg4oCUIHRoZSB0aW1lciBpcyB0aGUgaG9uZXN0IHJlY29yZC5cbiAgICAgICAgICAgIDwvcD5cbiAgICAgICAgICApfVxuICAgICAgICA8L21vdGlvbi5kaXY+XG4gICAgICApfVxuICAgIDwvZGl2PlxuICApO1xufVxuIl0sImZpbGUiOiIvc3JjL2NvbXBvbmVudHMvc2Vzc2lvbi1zaGVsbC93aWRnZXRzL3JpY2gvV2Fsa1dpZGdldC50c3gifQ==

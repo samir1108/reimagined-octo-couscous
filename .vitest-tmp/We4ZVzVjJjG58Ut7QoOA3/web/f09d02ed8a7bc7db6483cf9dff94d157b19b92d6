@@ -1,0 +1,81 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/advaita.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/03-trace-i.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/04-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/05-arunachala-dawn.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/ambient-flame.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+const advaitaNetiNetiRecognition = {
+    key: "advaita:neti-neti-recognition",
+    guruId: "advaita",
+    practiceMatch: "neti neti recognition",
+    title: "Neti Neti — Advaita Recognition",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_5__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 12,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. The Upanishads gave the method: Neti Neti — not this, not this. Not the body. Not the mind. Not the personality. Not the world. Whatever you point to is not you. Keep negating until there is nothing left to negate. What remains is you. Not as a thing. As the space in which all things appear.",
+            caption: "Neti Neti — not this. Not this.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "negate-body",
+            modality: "narrate",
+            narration: "Say inwardly: I am not the body. The body is born. The body will die. The body changes. You do not change. You are the witness of the body. The body is a vehicle. You are the driver. Not the driver. The one who knows there is a driver. Negate the body. It is not you.",
+            caption: "I am not the body. Negate it.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 30000
+        },
+        {
+            id: "negate-mind",
+            modality: "narrate",
+            narration: "Say: I am not the mind. The thoughts come and go. The mind is a factory. You are not the factory. You are the one who watches the factory. The thoughts are not yours. They are visitors. Let them visit. Do not claim them. Negate the mind. It is not you.",
+            caption: "I am not the mind. Negate it.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 30000
+        },
+        {
+            id: "negate-world",
+            modality: "narrate",
+            narration: "Say: I am not the world. The world appears in consciousness. It is a dream. You are the dreamer. The dream has storms. The dream has joys. The dreamer is untouched. Negate the world. It is not you. It is an appearance in you. You are the screen. The movie is not the screen.",
+            caption: "I am not the world. Negate it.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 45000
+        },
+        {
+            id: "what-remains",
+            modality: "silence",
+            narration: "Now stop negating. What remains? Not a thing. Not a thought. Not a presence. Not an absence. Just the prior to all of it. The screen before the movie. The space before the object. You are that. You cannot point to it. You cannot think it. You can only be it. Sit as that being. No adjective. No description. Just the 'I am' without 'this.'",
+            caption: "What remains? Just I am. Without this.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 240000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly return. The world of 'this' awaits. But you know now: you are not any 'this.' You are the 'I am' that was there before any 'this' was added. You can live in the world of 'this' without being fooled by it. The body is yours to use. The mind is yours to enjoy. But they are not you. You are the one who knows they are yours. Carry that knowing.",
+            caption: "Return. You are the I am. Not any this.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 25000
+        }
+    ],
+    closing: "The Upanishads said: Neti Neti. Not this. Not this. The Buddha said: Anatman. No self. Nagarjuna said: Shunyata. Emptiness. They were all pointing to the same nothing that is actually everything. You sat in that nothing. It is not empty. It is full of everything. You are that fullness. Negate everything else. Keep that."
+};
+Object.defineProperty(__vite_ssr_exports__, "advaitaNetiNetiRecognition", { enumerable: true, configurable: true, get(){ return advaitaNetiNetiRecognition }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQ3NEO0FBQ087QUFDQztBQUNMO0FBQ1c7QUFDYztBQUUzRSxNQUFNQSw2QkFBZ0Q7SUFDM0RDLEtBQUs7SUFDTEMsUUFBUTtJQUNSQyxlQUFlO0lBQ2ZDLE9BQU87SUFDUEMsU0FBUztJQUNUQyxVQUFVLDZCQUFDQyxDQUFpQ0MsR0FBRztJQUMvQ0MsZUFBZUM7SUFDZkMsU0FBUztRQUFFQyxLQUFLO1FBQU9DLFFBQVE7SUFBTTtJQUNyQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFBRUMsSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBbUNDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUM5RTtZQUFFTixJQUFJO1lBQWVDLFVBQVU7WUFDN0JDLFdBQVc7WUFDWEMsU0FBUztZQUFpQ0MsVUFBVUc7WUFBUUQsUUFBUTtRQUFNO1FBQzVFO1lBQUVOLElBQUk7WUFBZUMsVUFBVTtZQUM3QkMsV0FBVztZQUNYQyxTQUFTO1lBQWlDQyxVQUFVRztZQUFRRCxRQUFRO1FBQU07UUFDNUU7WUFBRU4sSUFBSTtZQUFnQkMsVUFBVTtZQUM5QkMsV0FBVztZQUNYQyxTQUFTO1lBQWtDQyxVQUFVSTtZQUFNRixRQUFRO1FBQU07UUFDM0U7WUFBRU4sSUFBSTtZQUFnQkMsVUFBVTtZQUM5QkMsV0FBVztZQUNYQyxTQUFTO1lBQTBDQyxVQUFVSztZQUFNSCxRQUFRO1FBQU87UUFDcEY7WUFBRU4sSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBMkNDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtLQUN2RjtJQUNESSxTQUFTO0FBQ1g7K0pBQUUiLCJuYW1lcyI6WyJhZHZhaXRhTmV0aU5ldGlSZWNvZ25pdGlvbiIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJ2aWRlb1VybCIsImFtYmllbnRGbGFtZSIsInVybCIsImJhY2tkcm9wSW1hZ2UiLCJhZHZhaXRhSW1nIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsInRyYWNlSSIsImRhd24iLCJyZXN0IiwiY2xvc2luZyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJhZHZhaXRhLW5ldGktbmV0aS1yZWNvZ25pdGlvbi50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFNlbnNvcmlhbE1hbmlmZXN0IH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuaW1wb3J0IGFkdmFpdGFJbWcgZnJvbSBcIkAvYXNzZXRzL21hc3RlcnMvYWR2YWl0YS5qcGdcIjtcclxuaW1wb3J0IGFycml2ZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCB0cmFjZUkgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9yYW1hbmEvMDMtdHJhY2UtaS5qcGdcIjtcclxuaW1wb3J0IHJlc3QgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9yYW1hbmEvMDQtcmVzdC5qcGdcIjtcclxuaW1wb3J0IGRhd24gZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9yYW1hbmEvMDUtYXJ1bmFjaGFsYS1kYXduLmpwZ1wiO1xyXG5pbXBvcnQgYW1iaWVudEZsYW1lIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hL2FtYmllbnQtZmxhbWUubXA0LmFzc2V0Lmpzb25cIjtcclxuXHJcbmV4cG9ydCBjb25zdCBhZHZhaXRhTmV0aU5ldGlSZWNvZ25pdGlvbjogU2Vuc29yaWFsTWFuaWZlc3QgPSB7XHJcbiAga2V5OiBcImFkdmFpdGE6bmV0aS1uZXRpLXJlY29nbml0aW9uXCIsXHJcbiAgZ3VydUlkOiBcImFkdmFpdGFcIixcclxuICBwcmFjdGljZU1hdGNoOiBcIm5ldGkgbmV0aSByZWNvZ25pdGlvblwiLFxyXG4gIHRpdGxlOiBcIk5ldGkgTmV0aSDigJQgQWR2YWl0YSBSZWNvZ25pdGlvblwiLFxyXG4gIHZvaWNlSWQ6IFwib253SzRlOVpMdVRBS3FXVzAzRjlcIixcclxuICB2aWRlb1VybDogKGFtYmllbnRGbGFtZSBhcyB7IHVybDogc3RyaW5nIH0pLnVybCxcclxuICBiYWNrZHJvcEltYWdlOiBhZHZhaXRhSW1nLFxyXG4gIHNlbnNvcnM6IHsgbWljOiBmYWxzZSwgY2FtZXJhOiBmYWxzZSB9LFxyXG4gIHRvdGFsTWludXRlczogMTIsXHJcbiAgc3RlcHM6IFtcclxuICAgIHsgaWQ6IFwiYXJyaXZlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNpdC4gVGhlIFVwYW5pc2hhZHMgZ2F2ZSB0aGUgbWV0aG9kOiBOZXRpIE5ldGkg4oCUIG5vdCB0aGlzLCBub3QgdGhpcy4gTm90IHRoZSBib2R5LiBOb3QgdGhlIG1pbmQuIE5vdCB0aGUgcGVyc29uYWxpdHkuIE5vdCB0aGUgd29ybGQuIFdoYXRldmVyIHlvdSBwb2ludCB0byBpcyBub3QgeW91LiBLZWVwIG5lZ2F0aW5nIHVudGlsIHRoZXJlIGlzIG5vdGhpbmcgbGVmdCB0byBuZWdhdGUuIFdoYXQgcmVtYWlucyBpcyB5b3UuIE5vdCBhcyBhIHRoaW5nLiBBcyB0aGUgc3BhY2UgaW4gd2hpY2ggYWxsIHRoaW5ncyBhcHBlYXIuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmV0aSBOZXRpIOKAlCBub3QgdGhpcy4gTm90IHRoaXMuXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogMjAwMDAgfSxcclxuICAgIHsgaWQ6IFwibmVnYXRlLWJvZHlcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2F5IGlud2FyZGx5OiBJIGFtIG5vdCB0aGUgYm9keS4gVGhlIGJvZHkgaXMgYm9ybi4gVGhlIGJvZHkgd2lsbCBkaWUuIFRoZSBib2R5IGNoYW5nZXMuIFlvdSBkbyBub3QgY2hhbmdlLiBZb3UgYXJlIHRoZSB3aXRuZXNzIG9mIHRoZSBib2R5LiBUaGUgYm9keSBpcyBhIHZlaGljbGUuIFlvdSBhcmUgdGhlIGRyaXZlci4gTm90IHRoZSBkcml2ZXIuIFRoZSBvbmUgd2hvIGtub3dzIHRoZXJlIGlzIGEgZHJpdmVyLiBOZWdhdGUgdGhlIGJvZHkuIEl0IGlzIG5vdCB5b3UuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiSSBhbSBub3QgdGhlIGJvZHkuIE5lZ2F0ZSBpdC5cIiwgaW1hZ2VVcmw6IHRyYWNlSSwgaG9sZE1zOiAzMDAwMCB9LFxyXG4gICAgeyBpZDogXCJuZWdhdGUtbWluZFwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTYXk6IEkgYW0gbm90IHRoZSBtaW5kLiBUaGUgdGhvdWdodHMgY29tZSBhbmQgZ28uIFRoZSBtaW5kIGlzIGEgZmFjdG9yeS4gWW91IGFyZSBub3QgdGhlIGZhY3RvcnkuIFlvdSBhcmUgdGhlIG9uZSB3aG8gd2F0Y2hlcyB0aGUgZmFjdG9yeS4gVGhlIHRob3VnaHRzIGFyZSBub3QgeW91cnMuIFRoZXkgYXJlIHZpc2l0b3JzLiBMZXQgdGhlbSB2aXNpdC4gRG8gbm90IGNsYWltIHRoZW0uIE5lZ2F0ZSB0aGUgbWluZC4gSXQgaXMgbm90IHlvdS5cIixcclxuICAgICAgY2FwdGlvbjogXCJJIGFtIG5vdCB0aGUgbWluZC4gTmVnYXRlIGl0LlwiLCBpbWFnZVVybDogdHJhY2VJLCBob2xkTXM6IDMwMDAwIH0sXHJcbiAgICB7IGlkOiBcIm5lZ2F0ZS13b3JsZFwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTYXk6IEkgYW0gbm90IHRoZSB3b3JsZC4gVGhlIHdvcmxkIGFwcGVhcnMgaW4gY29uc2Npb3VzbmVzcy4gSXQgaXMgYSBkcmVhbS4gWW91IGFyZSB0aGUgZHJlYW1lci4gVGhlIGRyZWFtIGhhcyBzdG9ybXMuIFRoZSBkcmVhbSBoYXMgam95cy4gVGhlIGRyZWFtZXIgaXMgdW50b3VjaGVkLiBOZWdhdGUgdGhlIHdvcmxkLiBJdCBpcyBub3QgeW91LiBJdCBpcyBhbiBhcHBlYXJhbmNlIGluIHlvdS4gWW91IGFyZSB0aGUgc2NyZWVuLiBUaGUgbW92aWUgaXMgbm90IHRoZSBzY3JlZW4uXCIsXHJcbiAgICAgIGNhcHRpb246IFwiSSBhbSBub3QgdGhlIHdvcmxkLiBOZWdhdGUgaXQuXCIsIGltYWdlVXJsOiBkYXduLCBob2xkTXM6IDQ1MDAwIH0sXHJcbiAgICB7IGlkOiBcIndoYXQtcmVtYWluc1wiLCBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cgc3RvcCBuZWdhdGluZy4gV2hhdCByZW1haW5zPyBOb3QgYSB0aGluZy4gTm90IGEgdGhvdWdodC4gTm90IGEgcHJlc2VuY2UuIE5vdCBhbiBhYnNlbmNlLiBKdXN0IHRoZSBwcmlvciB0byBhbGwgb2YgaXQuIFRoZSBzY3JlZW4gYmVmb3JlIHRoZSBtb3ZpZS4gVGhlIHNwYWNlIGJlZm9yZSB0aGUgb2JqZWN0LiBZb3UgYXJlIHRoYXQuIFlvdSBjYW5ub3QgcG9pbnQgdG8gaXQuIFlvdSBjYW5ub3QgdGhpbmsgaXQuIFlvdSBjYW4gb25seSBiZSBpdC4gU2l0IGFzIHRoYXQgYmVpbmcuIE5vIGFkamVjdGl2ZS4gTm8gZGVzY3JpcHRpb24uIEp1c3QgdGhlICdJIGFtJyB3aXRob3V0ICd0aGlzLidcIixcclxuICAgICAgY2FwdGlvbjogXCJXaGF0IHJlbWFpbnM/IEp1c3QgSSBhbS4gV2l0aG91dCB0aGlzLlwiLCBpbWFnZVVybDogcmVzdCwgaG9sZE1zOiAyNDAwMDAgfSxcclxuICAgIHsgaWQ6IFwicmV0dXJuXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNsb3dseSByZXR1cm4uIFRoZSB3b3JsZCBvZiAndGhpcycgYXdhaXRzLiBCdXQgeW91IGtub3cgbm93OiB5b3UgYXJlIG5vdCBhbnkgJ3RoaXMuJyBZb3UgYXJlIHRoZSAnSSBhbScgdGhhdCB3YXMgdGhlcmUgYmVmb3JlIGFueSAndGhpcycgd2FzIGFkZGVkLiBZb3UgY2FuIGxpdmUgaW4gdGhlIHdvcmxkIG9mICd0aGlzJyB3aXRob3V0IGJlaW5nIGZvb2xlZCBieSBpdC4gVGhlIGJvZHkgaXMgeW91cnMgdG8gdXNlLiBUaGUgbWluZCBpcyB5b3VycyB0byBlbmpveS4gQnV0IHRoZXkgYXJlIG5vdCB5b3UuIFlvdSBhcmUgdGhlIG9uZSB3aG8ga25vd3MgdGhleSBhcmUgeW91cnMuIENhcnJ5IHRoYXQga25vd2luZy5cIixcclxuICAgICAgY2FwdGlvbjogXCJSZXR1cm4uIFlvdSBhcmUgdGhlIEkgYW0uIE5vdCBhbnkgdGhpcy5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAyNTAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJUaGUgVXBhbmlzaGFkcyBzYWlkOiBOZXRpIE5ldGkuIE5vdCB0aGlzLiBOb3QgdGhpcy4gVGhlIEJ1ZGRoYSBzYWlkOiBBbmF0bWFuLiBObyBzZWxmLiBOYWdhcmp1bmEgc2FpZDogU2h1bnlhdGEuIEVtcHRpbmVzcy4gVGhleSB3ZXJlIGFsbCBwb2ludGluZyB0byB0aGUgc2FtZSBub3RoaW5nIHRoYXQgaXMgYWN0dWFsbHkgZXZlcnl0aGluZy4gWW91IHNhdCBpbiB0aGF0IG5vdGhpbmcuIEl0IGlzIG5vdCBlbXB0eS4gSXQgaXMgZnVsbCBvZiBldmVyeXRoaW5nLiBZb3UgYXJlIHRoYXQgZnVsbG5lc3MuIE5lZ2F0ZSBldmVyeXRoaW5nIGVsc2UuIEtlZXAgdGhhdC5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL2FkdmFpdGEtbmV0aS1uZXRpLXJlY29nbml0aW9uLnRzIn0=

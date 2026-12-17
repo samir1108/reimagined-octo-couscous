@@ -1,0 +1,27 @@
+/** Config readers shared by the kit, so molecules never hand-roll coercion. */ function text(config, key, fallback = "") {
+    const value = config?.[key];
+    return typeof value === "string" ? value : fallback;
+}
+Object.defineProperty(__vite_ssr_exports__, "text", { enumerable: true, configurable: true, get(){ return text }});
+function num(config, key, fallback = 0) {
+    const value = Number(config?.[key]);
+    return Number.isFinite(value) ? value : fallback;
+}
+Object.defineProperty(__vite_ssr_exports__, "num", { enumerable: true, configurable: true, get(){ return num }});
+function bool(config, key, fallback = false) {
+    const value = config?.[key];
+    return typeof value === "boolean" ? value : fallback;
+}
+Object.defineProperty(__vite_ssr_exports__, "bool", { enumerable: true, configurable: true, get(){ return bool }});
+function list(config, key) {
+    const value = config?.[key];
+    return Array.isArray(value) ? value : [];
+}
+Object.defineProperty(__vite_ssr_exports__, "list", { enumerable: true, configurable: true, get(){ return list }});
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
+Object.defineProperty(__vite_ssr_exports__, "clamp", { enumerable: true, configurable: true, get(){ return clamp }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsNkVBQTZFLEdBSXRFLFNBQVNBLEtBQUtDLE1BQWMsRUFBRUMsR0FBVyxFQUFFQyxXQUFXLEVBQUU7SUFDN0QsTUFBTUMsUUFBUUgsUUFBUSxDQUFDQyxJQUFJO0lBQzNCLE9BQU8sT0FBT0UsVUFBVSxXQUFXQSxRQUFRRDtBQUM3QzttSEFBQTtBQUVPLFNBQVNFLElBQUlKLE1BQWMsRUFBRUMsR0FBVyxFQUFFQyxXQUFXLENBQUM7SUFDM0QsTUFBTUMsUUFBUUUsT0FBT0wsUUFBUSxDQUFDQyxJQUFJO0lBQ2xDLE9BQU9JLE9BQU9DLFFBQVEsQ0FBQ0gsU0FBU0EsUUFBUUQ7QUFDMUM7aUhBQUE7QUFFTyxTQUFTSyxLQUFLUCxNQUFjLEVBQUVDLEdBQVcsRUFBRUMsV0FBVyxLQUFLO0lBQ2hFLE1BQU1DLFFBQVFILFFBQVEsQ0FBQ0MsSUFBSTtJQUMzQixPQUFPLE9BQU9FLFVBQVUsWUFBWUEsUUFBUUQ7QUFDOUM7bUhBQUE7QUFFTyxTQUFTTSxLQUFpQlIsTUFBYyxFQUFFQyxHQUFXO0lBQzFELE1BQU1FLFFBQVFILFFBQVEsQ0FBQ0MsSUFBSTtJQUMzQixPQUFPUSxNQUFNQyxPQUFPLENBQUNQLFNBQVVBLFFBQWdCLEVBQUU7QUFDbkQ7bUhBQUE7QUFFTyxTQUFTUSxNQUFNUixLQUFhLEVBQUVTLEdBQVcsRUFBRUMsR0FBVztJQUMzRCxPQUFPQyxLQUFLRCxHQUFHLENBQUNELEtBQUtFLEtBQUtGLEdBQUcsQ0FBQ0MsS0FBS1Y7QUFDckM7cUhBQUEiLCJuYW1lcyI6WyJ0ZXh0IiwiY29uZmlnIiwia2V5IiwiZmFsbGJhY2siLCJ2YWx1ZSIsIm51bSIsIk51bWJlciIsImlzRmluaXRlIiwiYm9vbCIsImxpc3QiLCJBcnJheSIsImlzQXJyYXkiLCJjbGFtcCIsIm1pbiIsIm1heCIsIk1hdGgiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiY29uZmlnLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKiBDb25maWcgcmVhZGVycyBzaGFyZWQgYnkgdGhlIGtpdCwgc28gbW9sZWN1bGVzIG5ldmVyIGhhbmQtcm9sbCBjb2VyY2lvbi4gKi9cblxuZXhwb3J0IHR5cGUgQ29uZmlnID0gUmVjb3JkPHN0cmluZywgdW5rbm93bj4gfCBudWxsIHwgdW5kZWZpbmVkO1xuXG5leHBvcnQgZnVuY3Rpb24gdGV4dChjb25maWc6IENvbmZpZywga2V5OiBzdHJpbmcsIGZhbGxiYWNrID0gXCJcIik6IHN0cmluZyB7XG4gIGNvbnN0IHZhbHVlID0gY29uZmlnPy5ba2V5XTtcbiAgcmV0dXJuIHR5cGVvZiB2YWx1ZSA9PT0gXCJzdHJpbmdcIiA/IHZhbHVlIDogZmFsbGJhY2s7XG59XG5cbmV4cG9ydCBmdW5jdGlvbiBudW0oY29uZmlnOiBDb25maWcsIGtleTogc3RyaW5nLCBmYWxsYmFjayA9IDApOiBudW1iZXIge1xuICBjb25zdCB2YWx1ZSA9IE51bWJlcihjb25maWc/LltrZXldKTtcbiAgcmV0dXJuIE51bWJlci5pc0Zpbml0ZSh2YWx1ZSkgPyB2YWx1ZSA6IGZhbGxiYWNrO1xufVxuXG5leHBvcnQgZnVuY3Rpb24gYm9vbChjb25maWc6IENvbmZpZywga2V5OiBzdHJpbmcsIGZhbGxiYWNrID0gZmFsc2UpOiBib29sZWFuIHtcbiAgY29uc3QgdmFsdWUgPSBjb25maWc/LltrZXldO1xuICByZXR1cm4gdHlwZW9mIHZhbHVlID09PSBcImJvb2xlYW5cIiA/IHZhbHVlIDogZmFsbGJhY2s7XG59XG5cbmV4cG9ydCBmdW5jdGlvbiBsaXN0PFQgPSBzdHJpbmc+KGNvbmZpZzogQ29uZmlnLCBrZXk6IHN0cmluZyk6IFRbXSB7XG4gIGNvbnN0IHZhbHVlID0gY29uZmlnPy5ba2V5XTtcbiAgcmV0dXJuIEFycmF5LmlzQXJyYXkodmFsdWUpID8gKHZhbHVlIGFzIFRbXSkgOiBbXTtcbn1cblxuZXhwb3J0IGZ1bmN0aW9uIGNsYW1wKHZhbHVlOiBudW1iZXIsIG1pbjogbnVtYmVyLCBtYXg6IG51bWJlcik6IG51bWJlciB7XG4gIHJldHVybiBNYXRoLm1heChtaW4sIE1hdGgubWluKG1heCwgdmFsdWUpKTtcbn0iXSwiZmlsZSI6Ii9zcmMvY29tcG9uZW50cy9zZXNzaW9uLXNoZWxsL2tpdC9jb25maWcudHMifQ==

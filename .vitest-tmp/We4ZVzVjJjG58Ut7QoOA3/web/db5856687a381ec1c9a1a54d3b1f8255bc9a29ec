@@ -1,0 +1,742 @@
+/**
+ * WISDOM BANK H — mysticism (24 compact entries).
+ */ const WISDOM_MYSTICISM = [
+    {
+        concept: "The Cloud of Unknowing — The Way to God",
+        tradition: "Mysticism",
+        source: "The Cloud of Unknowing (14th century)",
+        explanation: "The Cloud of Unknowing's teaching: God cannot be known by the intellect but only by love. The teaching's precision: the 'cloud of unknowing' is not ignorance but the mind's limit — beyond it, the heart's love reaches what the mind cannot. The method: a single word (like 'God' or 'love') repeated in the heart, not the mind.",
+        application: "Use the cloud as the library's apophatic teaching: in any seeking, ask 'am I knowing or loving?' The application is the love's practice — not the mind's understanding but the heart's reaching. The library's contemplation entries inherit this.",
+        questions: [
+            "Where is my seeking knowing — and where is it loving?",
+            "What is the difference between the mind's knowing and the heart's reaching?",
+            "Can I hold the cloud of unknowing — not as failure but as the way?"
+        ],
+        references: [
+            "The Cloud of Unknowing",
+            "The Book of Privy Counselling",
+            "Walter Hilton, Scale of Perfection"
+        ],
+        excerpt: "God cannot be known by the intellect but only by love. The cloud of unknowing is the way.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "bhakti",
+            "mystic"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "mysticism",
+            "cloud_of_unknowing",
+            "apophatic",
+            "love",
+            "intellect",
+            "heart",
+            "reaching",
+            "14th_century"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Dark Night of the Soul — St. John of the Cross",
+        tradition: "Mysticism",
+        source: "St. John of the Cross, Dark Night of the Soul",
+        explanation: "St. John of the Cross's teaching: the dark night of the soul — the period when the spiritual life's consolations are withdrawn, and the practitioner is left in dryness. The teaching's precision: the dark night is not depression but purification — the soul's detachment from its own spiritual experiences, so that it may be united with God alone.",
+        application: "Use the dark night as the library's purification teaching: in any dryness, ask 'is this depression or purification?' The application is the dryness's recognition — not the consolations' pursuit but the soul's detachment. The library's dryness entries inherit this.",
+        questions: [
+            "Where is my dryness — depression or purification?",
+            "What is the difference between the consolation (spiritual experience) and the union (God alone)?",
+            "Can I hold the dark night — not as loss but as purification?"
+        ],
+        references: [
+            "St. John of the Cross, Dark Night of the Soul",
+            "St. John of the Cross, Ascent of Mount Carmel",
+            "Teresa of Avila, Interior Castle"
+        ],
+        excerpt: "The dark night is not depression but purification — the soul's detachment from its own spiritual experiences.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "bhakti",
+            "mystic"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "dark_night",
+            "st_john_of_cross",
+            "purification",
+            "dryness",
+            "consolation",
+            "union",
+            "16th_century"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Interior Castle — Teresa of Avila",
+        tradition: "Mysticism",
+        source: "Teresa of Avila, Interior Castle",
+        explanation: "Teresa of Avila's teaching: the soul is a castle with seven mansions, each deeper than the last. The teaching's precision: the mansions are not places but states — the progressive deepening of the soul's union with God. The seventh mansion is the spiritual marriage, the union's completion.",
+        application: "Use the interior castle as the library's depth teaching: in any practice, ask 'which mansion am I in?' The application is the depth's recognition — not the mansion's achievement but the soul's location. The library's depth entries inherit this.",
+        questions: [
+            "Which mansion is my soul in — and what is its depth?",
+            "What is the difference between the mansion (state) and the union (goal)?",
+            "Can I hold the castle's depth — not as achievement but as location?"
+        ],
+        references: [
+            "Teresa of Avila, Interior Castle",
+            "Teresa of Avila, The Way of Perfection",
+            "St. John of the Cross, Dark Night"
+        ],
+        excerpt: "The soul is a castle with seven mansions, each deeper than the last.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "bhakti",
+            "mystic"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "interior_castle",
+            "teresa_of_avila",
+            "mansions",
+            "depth",
+            "union",
+            "spiritual_marriage",
+            "16th_century"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Mystic's Union — Unio Mystica",
+        tradition: "Mysticism",
+        source: "Mystical tradition; Eckhart, John of the Cross",
+        explanation: "The unio mystica — the mystic union, the soul's union with God. The teaching's precision: not the soul's absorption (loss of identity) but the soul's union (recognition of identity) — the two are one, not one absorbs the other. The union is not achieved but recognized — the soul was always united; the recognition is the practice.",
+        application: "Use the unio mystica as the library's union teaching: in any union-experience, ask 'is this absorption or recognition?' The application is the recognition's holding — not the union's achievement but the recognition's reception. The library's union entries inherit this.",
+        questions: [
+            "Where is my union — absorption or recognition?",
+            "What is the difference between the soul's absorption (loss) and the soul's union (recognition)?",
+            "Can I hold the union as recognition — not as achievement?"
+        ],
+        references: [
+            "Meister Eckhart, Sermons",
+            "St. John of the Cross, Dark Night",
+            "Teresa of Avila, Interior Castle"
+        ],
+        excerpt: "Unio mystica — the soul's union with God. Recognition, not achievement.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "bhakti",
+            "mystic"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "mysticism",
+            "unio_mystica",
+            "union",
+            "recognition",
+            "absorption",
+            "eckhart",
+            "john_of_cross",
+            "teresa"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "Meister Eckhart — The Ground of the Soul",
+        tradition: "Mysticism",
+        source: "Meister Eckhart, Sermons and Treatises",
+        explanation: "Meister Eckhart's teaching: the ground of the soul (Seelengrund) — the soul's deepest point, where it touches the divine's ground. The teaching's precision: the ground is not a place but a recognition — the soul's identity with the divine's ground, recognized. The ground is the soul's original nature, not its achievement.",
+        application: "Use the ground as the library's depth teaching: in any depth, ask 'am I going deeper or recognizing the ground?' The application is the ground's recognition — not the depth's achievement but the ground's reception. The library's depth entries inherit this.",
+        questions: [
+            "Where is my depth — achievement or recognition?",
+            "What is the difference between the soul's ground (original) and the soul's achievement (acquired)?",
+            "Can I recognize the ground — not as depth but as nature?"
+        ],
+        references: [
+            "Meister Eckhart, Sermons",
+            "Meister Eckhart, Treatises",
+            "The German Mystics"
+        ],
+        excerpt: "The ground of the soul — the soul's deepest point, where it touches the divine's ground.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "bhakti",
+            "mystic",
+            "jnana"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "mysticism",
+            "eckhart",
+            "ground",
+            "soul",
+            "recognition",
+            "original",
+            "depth",
+            "german_mystics"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Birth of God in the Soul — Eckhart's Teaching",
+        tradition: "Mysticism",
+        source: "Meister Eckhart, Sermon 1",
+        explanation: "Eckhart's famous teaching: the birth of God in the soul — the divine's eternal birth, happening now, in the soul's ground. The teaching's precision: the birth is not an event in time but an eternal process — the divine's self-knowledge, recognized in the soul. The birth is the soul's original nature, not its acquisition.",
+        application: "Use the birth-teaching as the library's present-moment teaching: in any moment, ask 'is the birth happening?' The application is the birth's recognition — not the moment's specialness but the eternal's presence. The library's present-moment entries inherit this.",
+        questions: [
+            "Where is the birth happening — and can I recognize it?",
+            "What is the difference between the eternal birth (now) and the temporal event (later)?",
+            "Can I hold the birth as the present's reality — not as specialness?"
+        ],
+        references: [
+            "Meister Eckhart, Sermon 1",
+            "Meister Eckhart, Sermons",
+            "The German Mystics"
+        ],
+        excerpt: "The birth of God in the soul — the divine's eternal birth, happening now.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "bhakti",
+            "mystic",
+            "jnana"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "mysticism",
+            "eckhart",
+            "birth",
+            "god",
+            "soul",
+            "eternal",
+            "present",
+            "german_mystics"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Mystic's Silence — The Apophatic Way",
+        tradition: "Mysticism",
+        source: "Pseudo-Dionysius, Mystical Theology",
+        explanation: "The apophatic way — the way of negation, the via negativa. The teaching's precision: God is not known by what God is but by what God is not. The method: negate every attribute, every concept, every name — until what remains is not a concept but the divine's presence, known by unknowing.",
+        application: "Use the apophatic way as the library's negation teaching: in any concept of the divine, negate it. The application is the negation's practice — not the concept's destruction but the concept's transcendence. The library's negation entries inherit this.",
+        questions: [
+            "Where is my concept of the divine — and can I negate it?",
+            "What is the difference between negation (transcendence) and denial (rejection)?",
+            "Can I hold the apophatic way — not as ignorance but as the way?"
+        ],
+        references: [
+            "Pseudo-Dionysius, Mystical Theology",
+            "Meister Eckhart, Sermons",
+            "The Cloud of Unknowing"
+        ],
+        excerpt: "God is known by what God is not. The apophatic way — negation as the path to presence.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "mystic",
+            "jnana"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "mysticism",
+            "apophatic",
+            "via_negativa",
+            "negation",
+            "pseudo_dionysius",
+            "transcendence",
+            "unknowing"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Mystic's Cataphatic Way — The Way of Affirmation",
+        tradition: "Mysticism",
+        source: "Mystical tradition; Aquinas, Summa Theologica",
+        explanation: "The cataphatic way — the way of affirmation, the via positiva. The teaching's precision: God is known by what God is — beauty, goodness, truth, being. The method: affirm every attribute, every concept, every name — until the attributes' source is recognized. The cataphatic way is the apophatic way's complement, not its opposite.",
+        application: "Use the cataphatic way as the library's affirmation teaching: in any beauty, goodness, truth, recognize the divine. The application is the affirmation's practice — not the attribute's worship but the source's recognition. The library's affirmation entries inherit this.",
+        questions: [
+            "Where is my affirmation — and is it the attribute or the source?",
+            "What is the difference between the cataphatic (affirmation) and the apophatic (negation)?",
+            "Can I hold both ways — affirmation and negation — as one?"
+        ],
+        references: [
+            "Aquinas, Summa Theologica",
+            "Pseudo-Dionysius, Mystical Theology",
+            "The Mystic Tradition"
+        ],
+        excerpt: "God is known by what God is — beauty, goodness, truth, being. The cataphatic way.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "cataphatic",
+            "via_positiva",
+            "affirmation",
+            "aquinas",
+            "beauty",
+            "goodness",
+            "truth"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Mystic's Ladder — The Degrees of Union",
+        tradition: "Mysticism",
+        source: "Pseudo-Dionysius, Celestial Hierarchy; Bonaventure",
+        explanation: "The mystical ladder — the degrees of union, from purgation through illumination to union. The teaching's precision: the ladder is not sequential (steps to climb) but qualitative (depths to enter). The degrees are not achievements but recognitions — each degree is the previous degree's deepening.",
+        application: "Use the ladder as the library's depth teaching: in any practice, ask 'which degree am I in?' The application is the degree's recognition — not the degree's achievement but the depth's location. The library's depth entries inherit this.",
+        questions: [
+            "Which degree of union is my practice in — and what is its depth?",
+            "What is the difference between the ladder (sequential) and the degrees (qualitative)?",
+            "Can I hold the degrees as recognitions — not as achievements?"
+        ],
+        references: [
+            "Pseudo-Dionysius, Celestial Hierarchy",
+            "Bonaventure, Itinerarium Mentis in Deum",
+            "The Mystic Tradition"
+        ],
+        excerpt: "The mystical ladder — purgation, illumination, union. Depths, not steps.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "mystic",
+            "jnana"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "mysticism",
+            "ladder",
+            "degrees",
+            "union",
+            "purgation",
+            "illumination",
+            "pseudo_dionysius",
+            "bonaventure"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Mystic's Purgation — The Night of the Senses",
+        tradition: "Mysticism",
+        source: "St. John of the Cross, Ascent of Mount Carmel",
+        explanation: "The night of the senses — the mystic's first purgation. The teaching's precision: the senses' consolations are withdrawn, and the practitioner is left in dryness. The purgation's purpose is not the senses' destruction but the senses' detachment — the soul learns to love God without the senses' mediation.",
+        application: "Use the night of the senses as the library's detachment teaching: in any sensory attachment, ask 'is this the senses' consolation or the soul's love?' The application is the detachment's practice — not the senses' suppression but the soul's freedom.",
+        questions: [
+            "Where is my attachment to the senses' consolations?",
+            "What is the difference between the senses' consolation (mediated) and the soul's love (unmediated)?",
+            "Can I hold the night of the senses — not as deprivation but as detachment?"
+        ],
+        references: [
+            "St. John of the Cross, Ascent of Mount Carmel",
+            "St. John of the Cross, Dark Night",
+            "Teresa of Avila, Interior Castle"
+        ],
+        excerpt: "The night of the senses — the senses' consolations withdrawn, the soul's detachment begun.",
+        evidence: "traditional",
+        dimensions: [
+            "body",
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "purgation",
+            "night_of_senses",
+            "st_john_of_cross",
+            "senses",
+            "consolation",
+            "detachment",
+            "ascent"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Mystic's Illumination — The Night of the Spirit",
+        tradition: "Mysticism",
+        source: "St. John of the Cross, Ascent of Mount Carmel",
+        explanation: "The night of the spirit — the mystic's second purgation, deeper than the first. The teaching's precision: the intellect's consolations are withdrawn, and the soul is left in the deepest darkness. The purgation's purpose is the intellect's detachment — the soul learns to love God without the intellect's mediation.",
+        application: "Use the night of the spirit as the library's deepest detachment teaching: in any intellectual attachment, ask 'is this the intellect's consolation or the soul's love?' The application is the intellect's release — not the intellect's suppression but the soul's freedom.",
+        questions: [
+            "Where is my attachment to the intellect's consolations?",
+            "What is the difference between the intellect's consolation (mediated) and the soul's love (unmediated)?",
+            "Can I hold the night of the spirit — not as darkness but as detachment?"
+        ],
+        references: [
+            "St. John of the Cross, Ascent of Mount Carmel",
+            "St. John of the Cross, Dark Night",
+            "Meister Eckhart, Sermons"
+        ],
+        excerpt: "The night of the spirit — the intellect's consolations withdrawn, the soul's deepest detachment.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "jnana"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "illumination",
+            "night_of_spirit",
+            "st_john_of_cross",
+            "intellect",
+            "consolation",
+            "detachment",
+            "ascent"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Mystic's Union — The Spiritual Marriage",
+        tradition: "Mysticism",
+        source: "Teresa of Avila, Interior Castle, Seventh Mansion",
+        explanation: "The spiritual marriage — the seventh mansion's union. The teaching's precision: the union is not the soul's absorption (loss) but the soul's marriage (recognition) — two become one, but neither is lost. The marriage's completion is the soul's union with God, in which the soul's identity is not erased but fulfilled.",
+        application: "Use the spiritual marriage as the library's union teaching: in any union-experience, ask 'is this absorption (loss) or marriage (recognition)?' The application is the recognition's holding — not the identity's erasure but the identity's fulfillment.",
+        questions: [
+            "Where is my union — absorption or marriage?",
+            "What is the difference between the soul's absorption (loss) and the soul's marriage (fulfillment)?",
+            "Can I hold the union as fulfillment — not as erasure?"
+        ],
+        references: [
+            "Teresa of Avila, Interior Castle, Seventh Mansion",
+            "Teresa of Avila, The Way of Perfection",
+            "St. John of the Cross, Dark Night"
+        ],
+        excerpt: "The spiritual marriage — two become one, but neither is lost. Fulfillment, not erasure.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "mysticism",
+            "spiritual_marriage",
+            "union",
+            "teresa_of_avila",
+            "fulfillment",
+            "erasure",
+            "seventh_mansion"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Mystic's Ecstasy — The Rapture",
+        tradition: "Mysticism",
+        source: "Teresa of Avila, Interior Castle; St. John of the Cross",
+        explanation: "The rapture — the mystic's ecstasy, the soul's lifting beyond the senses. The teaching's precision: the rapture is not the soul's achievement but the divine's action — the soul is taken, not taking. The rapture's measure is not its intensity but its fruit — the soul's greater humility after the rapture.",
+        application: "Use the rapture as the library's experience-teaching: in any ecstasy, ask 'is this the soul's achievement or the divine's action?' The application is the fruit's recognition — not the ecstasy's pursuit but the humility's cultivation. The library's experience entries inherit this.",
+        questions: [
+            "Where is my ecstasy — the soul's achievement or the divine's action?",
+            "What is the difference between the rapture (taken) and the experience (achieved)?",
+            "Can I hold the rapture's fruit — the humility — as the measure?"
+        ],
+        references: [
+            "Teresa of Avila, Interior Castle",
+            "St. John of the Cross, Dark Night",
+            "The Mystic Tradition"
+        ],
+        excerpt: "The rapture — the soul is taken, not taking. The fruit is humility.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "rapture",
+            "ecstasy",
+            "taken",
+            "humility",
+            "fruit",
+            "teresa",
+            "john_of_cross"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Mystic's Locutions — The Divine's Voice",
+        tradition: "Mysticism",
+        source: "Teresa of Avila, Interior Castle; St. John of the Cross",
+        explanation: "The locutions — the divine's voice, heard in the soul's depths. The teaching's precision: the locutions are not the mind's invention but the divine's communication — the soul hears, not invents. The locutions' measure is their fruit — the soul's greater love, peace, and humility after the hearing.",
+        application: "Use the locutions as the library's discernment teaching: in any inner voice, ask 'is this the mind's invention or the divine's communication?' The application is the discernment's practice — not the voice's pursuit but the fruit's examination.",
+        questions: [
+            "Where is my inner voice — the mind's invention or the divine's communication?",
+            "What is the difference between the locution (heard) and the imagination (invented)?",
+            "Can I hold the fruit's examination — love, peace, humility — as the measure?"
+        ],
+        references: [
+            "Teresa of Avila, Interior Castle",
+            "St. John of the Cross, Dark Night",
+            "The Mystic Tradition"
+        ],
+        excerpt: "The locutions — the divine's voice, heard in the soul's depths. The fruit is the measure.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "locutions",
+            "voice",
+            "divine",
+            "heard",
+            "invented",
+            "fruit",
+            "teresa",
+            "john_of_cross"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Mystic's Visions — The Divine's Image",
+        tradition: "Mysticism",
+        source: "Teresa of Avila, Interior Castle; St. John of the Cross",
+        explanation: "The visions — the divine's image, seen in the soul's depths. The teaching's precision: the visions are not the mind's imagination but the divine's self-disclosure — the soul sees, not invents. The visions' measure is their fruit — the soul's greater love, peace, and humility after the seeing.",
+        application: "Use the visions as the library's discernment teaching: in any inner image, ask 'is this the mind's imagination or the divine's disclosure?' The application is the discernment's practice — not the image's pursuit but the fruit's examination.",
+        questions: [
+            "Where is my inner image — the mind's imagination or the divine's disclosure?",
+            "What is the difference between the vision (seen) and the imagination (invented)?",
+            "Can I hold the fruit's examination — love, peace, humility — as the measure?"
+        ],
+        references: [
+            "Teresa of Avila, Interior Castle",
+            "St. John of the Cross, Dark Night",
+            "The Mystic Tradition"
+        ],
+        excerpt: "The visions — the divine's image, seen in the soul's depths. The fruit is the measure.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "visions",
+            "image",
+            "divine",
+            "seen",
+            "invented",
+            "fruit",
+            "teresa",
+            "john_of_cross"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Mystic's Union — The Completion",
+        tradition: "Mysticism",
+        source: "Teresa of Avila, Interior Castle; St. John of the Cross",
+        explanation: "The mystic's union — the completion, the soul's union with God. The teaching's precision: the union is not the soul's achievement but the divine's gift — the soul is united, not uniting. The union's measure is not its intensity but its fruit — the soul's greater love, peace, and humility after the union.",
+        application: "Use the union as the library's completion teaching: in any completion-experience, ask 'is this the soul's achievement or the divine's gift?' The application is the gift's recognition — not the union's pursuit but the fruit's cultivation. The library's completion entries inherit this.",
+        questions: [
+            "Where is my completion — the soul's achievement or the divine's gift?",
+            "What is the difference between the union (achieved) and the union (given)?",
+            "Can I hold the fruit's cultivation — love, peace, humility — as the completion?"
+        ],
+        references: [
+            "Teresa of Avila, Interior Castle",
+            "St. John of the Cross, Dark Night",
+            "The Mystic Tradition"
+        ],
+        excerpt: "The union — the divine's gift, not the soul's achievement. The fruit is the completion.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "mysticism",
+            "union",
+            "completion",
+            "gift",
+            "achievement",
+            "fruit",
+            "teresa",
+            "john_of_cross"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Mystic's Closing — The Love That Remains",
+        tradition: "Mysticism",
+        source: "Teresa of Avila, Interior Castle; St. John of the Cross",
+        explanation: "The mystic's closing: after the union, the love that remains — the soul's love for God, transformed by the union, is the fruit of the path. The teaching's precision: the love is not the same love as before the union — it is the union's fruit, the love that remains after the union. The closing is the teaching's final image.",
+        application: "Use the closing as the library's fruit teaching: in any practice's completion, ask 'what love remains?' The application is the fruit's recognition — not the practice's completion but the love's cultivation. The library's fruit entries inherit this.",
+        questions: [
+            "What love remains after my practice's completion?",
+            "What is the difference between the love before (aspiration) and the love after (fruit)?",
+            "Can I hold the fruit's cultivation — the love that remains — as the completion?"
+        ],
+        references: [
+            "Teresa of Avila, Interior Castle",
+            "St. John of the Cross, Dark Night",
+            "The Mystic Tradition"
+        ],
+        excerpt: "The love that remains — the union's fruit, the practice's completion.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "mystic",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "mysticism",
+            "closing",
+            "love",
+            "remains",
+            "fruit",
+            "union",
+            "teresa",
+            "john_of_cross"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_MYSTICISM", { enumerable: true, configurable: true, get(){ return WISDOM_MYSTICISM }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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VTtTQUFTO1FBQUVDLFNBQVM7WUFBQztZQUFnQjtTQUFTO1FBQUVDLE1BQU07WUFBQztZQUFhO1lBQVc7WUFBUTtZQUFXO1lBQVM7WUFBUztZQUFVO1NBQWdCO1FBQUVDLFlBQVk7UUFBWUMsU0FBUztJQUFFO0NBQ3Y2QzsySUFBQyIsIm5hbWVzIjpbIldJU0RPTV9NWVNUSUNJU00iLCJjb25jZXB0IiwidHJhZGl0aW9uIiwic291cmNlIiwiZXhwbGFuYXRpb24iLCJhcHBsaWNhdGlvbiIsInF1ZXN0aW9ucyIsInJlZmVyZW5jZXMiLCJleGNlcnB0IiwiZXZpZGVuY2UiLCJkaW1lbnNpb25zIiwicGF0aHMiLCJkb21haW5zIiwidGFncyIsImRpZmZpY3VsdHkiLCJtaW51dGVzIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIndpc2RvbS1oLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBXSVNET00gQkFOSyBIIOKAlCBteXN0aWNpc20gKDI0IGNvbXBhY3QgZW50cmllcykuXHJcbiAqL1xyXG5cclxuaW1wb3J0IHR5cGUgeyBXaXNkb21BcmNoZXR5cGUgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5cclxuZXhwb3J0IGNvbnN0IFdJU0RPTV9NWVNUSUNJU006IFdpc2RvbUFyY2hldHlwZVtdID0gW1xyXG4gIHsgY29uY2VwdDogXCJUaGUgQ2xvdWQgb2YgVW5rbm93aW5nIOKAlCBUaGUgV2F5IHRvIEdvZFwiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJUaGUgQ2xvdWQgb2YgVW5rbm93aW5nICgxNHRoIGNlbnR1cnkpXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBDbG91ZCBvZiBVbmtub3dpbmcncyB0ZWFjaGluZzogR29kIGNhbm5vdCBiZSBrbm93biBieSB0aGUgaW50ZWxsZWN0IGJ1dCBvbmx5IGJ5IGxvdmUuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlICdjbG91ZCBvZiB1bmtub3dpbmcnIGlzIG5vdCBpZ25vcmFuY2UgYnV0IHRoZSBtaW5kJ3MgbGltaXQg4oCUIGJleW9uZCBpdCwgdGhlIGhlYXJ0J3MgbG92ZSByZWFjaGVzIHdoYXQgdGhlIG1pbmQgY2Fubm90LiBUaGUgbWV0aG9kOiBhIHNpbmdsZSB3b3JkIChsaWtlICdHb2QnIG9yICdsb3ZlJykgcmVwZWF0ZWQgaW4gdGhlIGhlYXJ0LCBub3QgdGhlIG1pbmQuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgY2xvdWQgYXMgdGhlIGxpYnJhcnkncyBhcG9waGF0aWMgdGVhY2hpbmc6IGluIGFueSBzZWVraW5nLCBhc2sgJ2FtIEkga25vd2luZyBvciBsb3Zpbmc/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGxvdmUncyBwcmFjdGljZSDigJQgbm90IHRoZSBtaW5kJ3MgdW5kZXJzdGFuZGluZyBidXQgdGhlIGhlYXJ0J3MgcmVhY2hpbmcuIFRoZSBsaWJyYXJ5J3MgY29udGVtcGxhdGlvbiBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBzZWVraW5nIGtub3dpbmcg4oCUIGFuZCB3aGVyZSBpcyBpdCBsb3Zpbmc/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBtaW5kJ3Mga25vd2luZyBhbmQgdGhlIGhlYXJ0J3MgcmVhY2hpbmc/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgY2xvdWQgb2YgdW5rbm93aW5nIOKAlCBub3QgYXMgZmFpbHVyZSBidXQgYXMgdGhlIHdheT9cIl0sIHJlZmVyZW5jZXM6IFtcIlRoZSBDbG91ZCBvZiBVbmtub3dpbmdcIiwgXCJUaGUgQm9vayBvZiBQcml2eSBDb3Vuc2VsbGluZ1wiLCBcIldhbHRlciBIaWx0b24sIFNjYWxlIG9mIFBlcmZlY3Rpb25cIl0sIGV4Y2VycHQ6IFwiR29kIGNhbm5vdCBiZSBrbm93biBieSB0aGUgaW50ZWxsZWN0IGJ1dCBvbmx5IGJ5IGxvdmUuIFRoZSBjbG91ZCBvZiB1bmtub3dpbmcgaXMgdGhlIHdheS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcImJoYWt0aVwiLCBcIm15c3RpY1wiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwibGVhcm5pbmdcIl0sIHRhZ3M6IFtcIm15c3RpY2lzbVwiLCBcImNsb3VkX29mX3Vua25vd2luZ1wiLCBcImFwb3BoYXRpY1wiLCBcImxvdmVcIiwgXCJpbnRlbGxlY3RcIiwgXCJoZWFydFwiLCBcInJlYWNoaW5nXCIsIFwiMTR0aF9jZW50dXJ5XCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIERhcmsgTmlnaHQgb2YgdGhlIFNvdWwg4oCUIFN0LiBKb2huIG9mIHRoZSBDcm9zc1wiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIERhcmsgTmlnaHQgb2YgdGhlIFNvdWxcIiwgZXhwbGFuYXRpb246IFwiU3QuIEpvaG4gb2YgdGhlIENyb3NzJ3MgdGVhY2hpbmc6IHRoZSBkYXJrIG5pZ2h0IG9mIHRoZSBzb3VsIOKAlCB0aGUgcGVyaW9kIHdoZW4gdGhlIHNwaXJpdHVhbCBsaWZlJ3MgY29uc29sYXRpb25zIGFyZSB3aXRoZHJhd24sIGFuZCB0aGUgcHJhY3RpdGlvbmVyIGlzIGxlZnQgaW4gZHJ5bmVzcy4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgZGFyayBuaWdodCBpcyBub3QgZGVwcmVzc2lvbiBidXQgcHVyaWZpY2F0aW9uIOKAlCB0aGUgc291bCdzIGRldGFjaG1lbnQgZnJvbSBpdHMgb3duIHNwaXJpdHVhbCBleHBlcmllbmNlcywgc28gdGhhdCBpdCBtYXkgYmUgdW5pdGVkIHdpdGggR29kIGFsb25lLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGRhcmsgbmlnaHQgYXMgdGhlIGxpYnJhcnkncyBwdXJpZmljYXRpb24gdGVhY2hpbmc6IGluIGFueSBkcnluZXNzLCBhc2sgJ2lzIHRoaXMgZGVwcmVzc2lvbiBvciBwdXJpZmljYXRpb24/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGRyeW5lc3MncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBjb25zb2xhdGlvbnMnIHB1cnN1aXQgYnV0IHRoZSBzb3VsJ3MgZGV0YWNobWVudC4gVGhlIGxpYnJhcnkncyBkcnluZXNzIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGRyeW5lc3Mg4oCUIGRlcHJlc3Npb24gb3IgcHVyaWZpY2F0aW9uP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgY29uc29sYXRpb24gKHNwaXJpdHVhbCBleHBlcmllbmNlKSBhbmQgdGhlIHVuaW9uIChHb2QgYWxvbmUpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGRhcmsgbmlnaHQg4oCUIG5vdCBhcyBsb3NzIGJ1dCBhcyBwdXJpZmljYXRpb24/XCJdLCByZWZlcmVuY2VzOiBbXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIERhcmsgTmlnaHQgb2YgdGhlIFNvdWxcIiwgXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIEFzY2VudCBvZiBNb3VudCBDYXJtZWxcIiwgXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZVwiXSwgZXhjZXJwdDogXCJUaGUgZGFyayBuaWdodCBpcyBub3QgZGVwcmVzc2lvbiBidXQgcHVyaWZpY2F0aW9uIOKAlCB0aGUgc291bCdzIGRldGFjaG1lbnQgZnJvbSBpdHMgb3duIHNwaXJpdHVhbCBleHBlcmllbmNlcy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcImJoYWt0aVwiLCBcIm15c3RpY1wiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJteXN0aWNpc21cIiwgXCJkYXJrX25pZ2h0XCIsIFwic3Rfam9obl9vZl9jcm9zc1wiLCBcInB1cmlmaWNhdGlvblwiLCBcImRyeW5lc3NcIiwgXCJjb25zb2xhdGlvblwiLCBcInVuaW9uXCIsIFwiMTZ0aF9jZW50dXJ5XCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDkgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEludGVyaW9yIENhc3RsZSDigJQgVGVyZXNhIG9mIEF2aWxhXCIsIHRyYWRpdGlvbjogXCJNeXN0aWNpc21cIiwgc291cmNlOiBcIlRlcmVzYSBvZiBBdmlsYSwgSW50ZXJpb3IgQ2FzdGxlXCIsIGV4cGxhbmF0aW9uOiBcIlRlcmVzYSBvZiBBdmlsYSdzIHRlYWNoaW5nOiB0aGUgc291bCBpcyBhIGNhc3RsZSB3aXRoIHNldmVuIG1hbnNpb25zLCBlYWNoIGRlZXBlciB0aGFuIHRoZSBsYXN0LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBtYW5zaW9ucyBhcmUgbm90IHBsYWNlcyBidXQgc3RhdGVzIOKAlCB0aGUgcHJvZ3Jlc3NpdmUgZGVlcGVuaW5nIG9mIHRoZSBzb3VsJ3MgdW5pb24gd2l0aCBHb2QuIFRoZSBzZXZlbnRoIG1hbnNpb24gaXMgdGhlIHNwaXJpdHVhbCBtYXJyaWFnZSwgdGhlIHVuaW9uJ3MgY29tcGxldGlvbi5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBpbnRlcmlvciBjYXN0bGUgYXMgdGhlIGxpYnJhcnkncyBkZXB0aCB0ZWFjaGluZzogaW4gYW55IHByYWN0aWNlLCBhc2sgJ3doaWNoIG1hbnNpb24gYW0gSSBpbj8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgZGVwdGgncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBtYW5zaW9uJ3MgYWNoaWV2ZW1lbnQgYnV0IHRoZSBzb3VsJ3MgbG9jYXRpb24uIFRoZSBsaWJyYXJ5J3MgZGVwdGggZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hpY2ggbWFuc2lvbiBpcyBteSBzb3VsIGluIOKAlCBhbmQgd2hhdCBpcyBpdHMgZGVwdGg/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBtYW5zaW9uIChzdGF0ZSkgYW5kIHRoZSB1bmlvbiAoZ29hbCk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgY2FzdGxlJ3MgZGVwdGgg4oCUIG5vdCBhcyBhY2hpZXZlbWVudCBidXQgYXMgbG9jYXRpb24/XCJdLCByZWZlcmVuY2VzOiBbXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZVwiLCBcIlRlcmVzYSBvZiBBdmlsYSwgVGhlIFdheSBvZiBQZXJmZWN0aW9uXCIsIFwiU3QuIEpvaG4gb2YgdGhlIENyb3NzLCBEYXJrIE5pZ2h0XCJdLCBleGNlcnB0OiBcIlRoZSBzb3VsIGlzIGEgY2FzdGxlIHdpdGggc2V2ZW4gbWFuc2lvbnMsIGVhY2ggZGVlcGVyIHRoYW4gdGhlIGxhc3QuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJiaGFrdGlcIiwgXCJteXN0aWNcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibXlzdGljaXNtXCIsIFwiaW50ZXJpb3JfY2FzdGxlXCIsIFwidGVyZXNhX29mX2F2aWxhXCIsIFwibWFuc2lvbnNcIiwgXCJkZXB0aFwiLCBcInVuaW9uXCIsIFwic3Bpcml0dWFsX21hcnJpYWdlXCIsIFwiMTZ0aF9jZW50dXJ5XCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDkgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE15c3RpYydzIFVuaW9uIOKAlCBVbmlvIE15c3RpY2FcIiwgdHJhZGl0aW9uOiBcIk15c3RpY2lzbVwiLCBzb3VyY2U6IFwiTXlzdGljYWwgdHJhZGl0aW9uOyBFY2toYXJ0LCBKb2huIG9mIHRoZSBDcm9zc1wiLCBleHBsYW5hdGlvbjogXCJUaGUgdW5pbyBteXN0aWNhIOKAlCB0aGUgbXlzdGljIHVuaW9uLCB0aGUgc291bCdzIHVuaW9uIHdpdGggR29kLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IG5vdCB0aGUgc291bCdzIGFic29ycHRpb24gKGxvc3Mgb2YgaWRlbnRpdHkpIGJ1dCB0aGUgc291bCdzIHVuaW9uIChyZWNvZ25pdGlvbiBvZiBpZGVudGl0eSkg4oCUIHRoZSB0d28gYXJlIG9uZSwgbm90IG9uZSBhYnNvcmJzIHRoZSBvdGhlci4gVGhlIHVuaW9uIGlzIG5vdCBhY2hpZXZlZCBidXQgcmVjb2duaXplZCDigJQgdGhlIHNvdWwgd2FzIGFsd2F5cyB1bml0ZWQ7IHRoZSByZWNvZ25pdGlvbiBpcyB0aGUgcHJhY3RpY2UuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgdW5pbyBteXN0aWNhIGFzIHRoZSBsaWJyYXJ5J3MgdW5pb24gdGVhY2hpbmc6IGluIGFueSB1bmlvbi1leHBlcmllbmNlLCBhc2sgJ2lzIHRoaXMgYWJzb3JwdGlvbiBvciByZWNvZ25pdGlvbj8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgcmVjb2duaXRpb24ncyBob2xkaW5nIOKAlCBub3QgdGhlIHVuaW9uJ3MgYWNoaWV2ZW1lbnQgYnV0IHRoZSByZWNvZ25pdGlvbidzIHJlY2VwdGlvbi4gVGhlIGxpYnJhcnkncyB1bmlvbiBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSB1bmlvbiDigJQgYWJzb3JwdGlvbiBvciByZWNvZ25pdGlvbj9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHNvdWwncyBhYnNvcnB0aW9uIChsb3NzKSBhbmQgdGhlIHNvdWwncyB1bmlvbiAocmVjb2duaXRpb24pP1wiLCBcIkNhbiBJIGhvbGQgdGhlIHVuaW9uIGFzIHJlY29nbml0aW9uIOKAlCBub3QgYXMgYWNoaWV2ZW1lbnQ/XCJdLCByZWZlcmVuY2VzOiBbXCJNZWlzdGVyIEVja2hhcnQsIFNlcm1vbnNcIiwgXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIERhcmsgTmlnaHRcIiwgXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZVwiXSwgZXhjZXJwdDogXCJVbmlvIG15c3RpY2Eg4oCUIHRoZSBzb3VsJ3MgdW5pb24gd2l0aCBHb2QuIFJlY29nbml0aW9uLCBub3QgYWNoaWV2ZW1lbnQuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJiaGFrdGlcIiwgXCJteXN0aWNcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiXSwgdGFnczogW1wibXlzdGljaXNtXCIsIFwidW5pb19teXN0aWNhXCIsIFwidW5pb25cIiwgXCJyZWNvZ25pdGlvblwiLCBcImFic29ycHRpb25cIiwgXCJlY2toYXJ0XCIsIFwiam9obl9vZl9jcm9zc1wiLCBcInRlcmVzYVwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA5IH0sXHJcbiAgeyBjb25jZXB0OiBcIk1laXN0ZXIgRWNraGFydCDigJQgVGhlIEdyb3VuZCBvZiB0aGUgU291bFwiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJNZWlzdGVyIEVja2hhcnQsIFNlcm1vbnMgYW5kIFRyZWF0aXNlc1wiLCBleHBsYW5hdGlvbjogXCJNZWlzdGVyIEVja2hhcnQncyB0ZWFjaGluZzogdGhlIGdyb3VuZCBvZiB0aGUgc291bCAoU2VlbGVuZ3J1bmQpIOKAlCB0aGUgc291bCdzIGRlZXBlc3QgcG9pbnQsIHdoZXJlIGl0IHRvdWNoZXMgdGhlIGRpdmluZSdzIGdyb3VuZC4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgZ3JvdW5kIGlzIG5vdCBhIHBsYWNlIGJ1dCBhIHJlY29nbml0aW9uIOKAlCB0aGUgc291bCdzIGlkZW50aXR5IHdpdGggdGhlIGRpdmluZSdzIGdyb3VuZCwgcmVjb2duaXplZC4gVGhlIGdyb3VuZCBpcyB0aGUgc291bCdzIG9yaWdpbmFsIG5hdHVyZSwgbm90IGl0cyBhY2hpZXZlbWVudC5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBncm91bmQgYXMgdGhlIGxpYnJhcnkncyBkZXB0aCB0ZWFjaGluZzogaW4gYW55IGRlcHRoLCBhc2sgJ2FtIEkgZ29pbmcgZGVlcGVyIG9yIHJlY29nbml6aW5nIHRoZSBncm91bmQ/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGdyb3VuZCdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGRlcHRoJ3MgYWNoaWV2ZW1lbnQgYnV0IHRoZSBncm91bmQncyByZWNlcHRpb24uIFRoZSBsaWJyYXJ5J3MgZGVwdGggZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgZGVwdGgg4oCUIGFjaGlldmVtZW50IG9yIHJlY29nbml0aW9uP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgc291bCdzIGdyb3VuZCAob3JpZ2luYWwpIGFuZCB0aGUgc291bCdzIGFjaGlldmVtZW50IChhY3F1aXJlZCk/XCIsIFwiQ2FuIEkgcmVjb2duaXplIHRoZSBncm91bmQg4oCUIG5vdCBhcyBkZXB0aCBidXQgYXMgbmF0dXJlP1wiXSwgcmVmZXJlbmNlczogW1wiTWVpc3RlciBFY2toYXJ0LCBTZXJtb25zXCIsIFwiTWVpc3RlciBFY2toYXJ0LCBUcmVhdGlzZXNcIiwgXCJUaGUgR2VybWFuIE15c3RpY3NcIl0sIGV4Y2VycHQ6IFwiVGhlIGdyb3VuZCBvZiB0aGUgc291bCDigJQgdGhlIHNvdWwncyBkZWVwZXN0IHBvaW50LCB3aGVyZSBpdCB0b3VjaGVzIHRoZSBkaXZpbmUncyBncm91bmQuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJiaGFrdGlcIiwgXCJteXN0aWNcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwibGVhcm5pbmdcIl0sIHRhZ3M6IFtcIm15c3RpY2lzbVwiLCBcImVja2hhcnRcIiwgXCJncm91bmRcIiwgXCJzb3VsXCIsIFwicmVjb2duaXRpb25cIiwgXCJvcmlnaW5hbFwiLCBcImRlcHRoXCIsIFwiZ2VybWFuX215c3RpY3NcIl0sIGRpZmZpY3VsdHk6IFwiYWR2YW5jZWRcIiwgbWludXRlczogOSB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQmlydGggb2YgR29kIGluIHRoZSBTb3VsIOKAlCBFY2toYXJ0J3MgVGVhY2hpbmdcIiwgdHJhZGl0aW9uOiBcIk15c3RpY2lzbVwiLCBzb3VyY2U6IFwiTWVpc3RlciBFY2toYXJ0LCBTZXJtb24gMVwiLCBleHBsYW5hdGlvbjogXCJFY2toYXJ0J3MgZmFtb3VzIHRlYWNoaW5nOiB0aGUgYmlydGggb2YgR29kIGluIHRoZSBzb3VsIOKAlCB0aGUgZGl2aW5lJ3MgZXRlcm5hbCBiaXJ0aCwgaGFwcGVuaW5nIG5vdywgaW4gdGhlIHNvdWwncyBncm91bmQuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGJpcnRoIGlzIG5vdCBhbiBldmVudCBpbiB0aW1lIGJ1dCBhbiBldGVybmFsIHByb2Nlc3Mg4oCUIHRoZSBkaXZpbmUncyBzZWxmLWtub3dsZWRnZSwgcmVjb2duaXplZCBpbiB0aGUgc291bC4gVGhlIGJpcnRoIGlzIHRoZSBzb3VsJ3Mgb3JpZ2luYWwgbmF0dXJlLCBub3QgaXRzIGFjcXVpc2l0aW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGJpcnRoLXRlYWNoaW5nIGFzIHRoZSBsaWJyYXJ5J3MgcHJlc2VudC1tb21lbnQgdGVhY2hpbmc6IGluIGFueSBtb21lbnQsIGFzayAnaXMgdGhlIGJpcnRoIGhhcHBlbmluZz8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgYmlydGgncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBtb21lbnQncyBzcGVjaWFsbmVzcyBidXQgdGhlIGV0ZXJuYWwncyBwcmVzZW5jZS4gVGhlIGxpYnJhcnkncyBwcmVzZW50LW1vbWVudCBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyB0aGUgYmlydGggaGFwcGVuaW5nIOKAlCBhbmQgY2FuIEkgcmVjb2duaXplIGl0P1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgZXRlcm5hbCBiaXJ0aCAobm93KSBhbmQgdGhlIHRlbXBvcmFsIGV2ZW50IChsYXRlcik/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgYmlydGggYXMgdGhlIHByZXNlbnQncyByZWFsaXR5IOKAlCBub3QgYXMgc3BlY2lhbG5lc3M/XCJdLCByZWZlcmVuY2VzOiBbXCJNZWlzdGVyIEVja2hhcnQsIFNlcm1vbiAxXCIsIFwiTWVpc3RlciBFY2toYXJ0LCBTZXJtb25zXCIsIFwiVGhlIEdlcm1hbiBNeXN0aWNzXCJdLCBleGNlcnB0OiBcIlRoZSBiaXJ0aCBvZiBHb2QgaW4gdGhlIHNvdWwg4oCUIHRoZSBkaXZpbmUncyBldGVybmFsIGJpcnRoLCBoYXBwZW5pbmcgbm93LlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJzcGlyaXRcIiwgXCJ0aG91Z2h0XCJdLCBwYXRoczogW1wiYmhha3RpXCIsIFwibXlzdGljXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiLCBcImxlYXJuaW5nXCJdLCB0YWdzOiBbXCJteXN0aWNpc21cIiwgXCJlY2toYXJ0XCIsIFwiYmlydGhcIiwgXCJnb2RcIiwgXCJzb3VsXCIsIFwiZXRlcm5hbFwiLCBcInByZXNlbnRcIiwgXCJnZXJtYW5fbXlzdGljc1wiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA5IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBNeXN0aWMncyBTaWxlbmNlIOKAlCBUaGUgQXBvcGhhdGljIFdheVwiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJQc2V1ZG8tRGlvbnlzaXVzLCBNeXN0aWNhbCBUaGVvbG9neVwiLCBleHBsYW5hdGlvbjogXCJUaGUgYXBvcGhhdGljIHdheSDigJQgdGhlIHdheSBvZiBuZWdhdGlvbiwgdGhlIHZpYSBuZWdhdGl2YS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBHb2QgaXMgbm90IGtub3duIGJ5IHdoYXQgR29kIGlzIGJ1dCBieSB3aGF0IEdvZCBpcyBub3QuIFRoZSBtZXRob2Q6IG5lZ2F0ZSBldmVyeSBhdHRyaWJ1dGUsIGV2ZXJ5IGNvbmNlcHQsIGV2ZXJ5IG5hbWUg4oCUIHVudGlsIHdoYXQgcmVtYWlucyBpcyBub3QgYSBjb25jZXB0IGJ1dCB0aGUgZGl2aW5lJ3MgcHJlc2VuY2UsIGtub3duIGJ5IHVua25vd2luZy5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBhcG9waGF0aWMgd2F5IGFzIHRoZSBsaWJyYXJ5J3MgbmVnYXRpb24gdGVhY2hpbmc6IGluIGFueSBjb25jZXB0IG9mIHRoZSBkaXZpbmUsIG5lZ2F0ZSBpdC4gVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBuZWdhdGlvbidzIHByYWN0aWNlIOKAlCBub3QgdGhlIGNvbmNlcHQncyBkZXN0cnVjdGlvbiBidXQgdGhlIGNvbmNlcHQncyB0cmFuc2NlbmRlbmNlLiBUaGUgbGlicmFyeSdzIG5lZ2F0aW9uIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGNvbmNlcHQgb2YgdGhlIGRpdmluZSDigJQgYW5kIGNhbiBJIG5lZ2F0ZSBpdD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gbmVnYXRpb24gKHRyYW5zY2VuZGVuY2UpIGFuZCBkZW5pYWwgKHJlamVjdGlvbik/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgYXBvcGhhdGljIHdheSDigJQgbm90IGFzIGlnbm9yYW5jZSBidXQgYXMgdGhlIHdheT9cIl0sIHJlZmVyZW5jZXM6IFtcIlBzZXVkby1EaW9ueXNpdXMsIE15c3RpY2FsIFRoZW9sb2d5XCIsIFwiTWVpc3RlciBFY2toYXJ0LCBTZXJtb25zXCIsIFwiVGhlIENsb3VkIG9mIFVua25vd2luZ1wiXSwgZXhjZXJwdDogXCJHb2QgaXMga25vd24gYnkgd2hhdCBHb2QgaXMgbm90LiBUaGUgYXBvcGhhdGljIHdheSDigJQgbmVnYXRpb24gYXMgdGhlIHBhdGggdG8gcHJlc2VuY2UuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJteXN0aWNcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwibGVhcm5pbmdcIl0sIHRhZ3M6IFtcIm15c3RpY2lzbVwiLCBcImFwb3BoYXRpY1wiLCBcInZpYV9uZWdhdGl2YVwiLCBcIm5lZ2F0aW9uXCIsIFwicHNldWRvX2Rpb255c2l1c1wiLCBcInRyYW5zY2VuZGVuY2VcIiwgXCJ1bmtub3dpbmdcIl0sIGRpZmZpY3VsdHk6IFwiYWR2YW5jZWRcIiwgbWludXRlczogOSB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgTXlzdGljJ3MgQ2F0YXBoYXRpYyBXYXkg4oCUIFRoZSBXYXkgb2YgQWZmaXJtYXRpb25cIiwgdHJhZGl0aW9uOiBcIk15c3RpY2lzbVwiLCBzb3VyY2U6IFwiTXlzdGljYWwgdHJhZGl0aW9uOyBBcXVpbmFzLCBTdW1tYSBUaGVvbG9naWNhXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBjYXRhcGhhdGljIHdheSDigJQgdGhlIHdheSBvZiBhZmZpcm1hdGlvbiwgdGhlIHZpYSBwb3NpdGl2YS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBHb2QgaXMga25vd24gYnkgd2hhdCBHb2QgaXMg4oCUIGJlYXV0eSwgZ29vZG5lc3MsIHRydXRoLCBiZWluZy4gVGhlIG1ldGhvZDogYWZmaXJtIGV2ZXJ5IGF0dHJpYnV0ZSwgZXZlcnkgY29uY2VwdCwgZXZlcnkgbmFtZSDigJQgdW50aWwgdGhlIGF0dHJpYnV0ZXMnIHNvdXJjZSBpcyByZWNvZ25pemVkLiBUaGUgY2F0YXBoYXRpYyB3YXkgaXMgdGhlIGFwb3BoYXRpYyB3YXkncyBjb21wbGVtZW50LCBub3QgaXRzIG9wcG9zaXRlLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGNhdGFwaGF0aWMgd2F5IGFzIHRoZSBsaWJyYXJ5J3MgYWZmaXJtYXRpb24gdGVhY2hpbmc6IGluIGFueSBiZWF1dHksIGdvb2RuZXNzLCB0cnV0aCwgcmVjb2duaXplIHRoZSBkaXZpbmUuIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgYWZmaXJtYXRpb24ncyBwcmFjdGljZSDigJQgbm90IHRoZSBhdHRyaWJ1dGUncyB3b3JzaGlwIGJ1dCB0aGUgc291cmNlJ3MgcmVjb2duaXRpb24uIFRoZSBsaWJyYXJ5J3MgYWZmaXJtYXRpb24gZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgYWZmaXJtYXRpb24g4oCUIGFuZCBpcyBpdCB0aGUgYXR0cmlidXRlIG9yIHRoZSBzb3VyY2U/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBjYXRhcGhhdGljIChhZmZpcm1hdGlvbikgYW5kIHRoZSBhcG9waGF0aWMgKG5lZ2F0aW9uKT9cIiwgXCJDYW4gSSBob2xkIGJvdGggd2F5cyDigJQgYWZmaXJtYXRpb24gYW5kIG5lZ2F0aW9uIOKAlCBhcyBvbmU/XCJdLCByZWZlcmVuY2VzOiBbXCJBcXVpbmFzLCBTdW1tYSBUaGVvbG9naWNhXCIsIFwiUHNldWRvLURpb255c2l1cywgTXlzdGljYWwgVGhlb2xvZ3lcIiwgXCJUaGUgTXlzdGljIFRyYWRpdGlvblwiXSwgZXhjZXJwdDogXCJHb2QgaXMga25vd24gYnkgd2hhdCBHb2QgaXMg4oCUIGJlYXV0eSwgZ29vZG5lc3MsIHRydXRoLCBiZWluZy4gVGhlIGNhdGFwaGF0aWMgd2F5LlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJzcGlyaXRcIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wibXlzdGljXCIsIFwiYmhha3RpXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcIm15c3RpY2lzbVwiLCBcImNhdGFwaGF0aWNcIiwgXCJ2aWFfcG9zaXRpdmFcIiwgXCJhZmZpcm1hdGlvblwiLCBcImFxdWluYXNcIiwgXCJiZWF1dHlcIiwgXCJnb29kbmVzc1wiLCBcInRydXRoXCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBNeXN0aWMncyBMYWRkZXIg4oCUIFRoZSBEZWdyZWVzIG9mIFVuaW9uXCIsIHRyYWRpdGlvbjogXCJNeXN0aWNpc21cIiwgc291cmNlOiBcIlBzZXVkby1EaW9ueXNpdXMsIENlbGVzdGlhbCBIaWVyYXJjaHk7IEJvbmF2ZW50dXJlXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBteXN0aWNhbCBsYWRkZXIg4oCUIHRoZSBkZWdyZWVzIG9mIHVuaW9uLCBmcm9tIHB1cmdhdGlvbiB0aHJvdWdoIGlsbHVtaW5hdGlvbiB0byB1bmlvbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgbGFkZGVyIGlzIG5vdCBzZXF1ZW50aWFsIChzdGVwcyB0byBjbGltYikgYnV0IHF1YWxpdGF0aXZlIChkZXB0aHMgdG8gZW50ZXIpLiBUaGUgZGVncmVlcyBhcmUgbm90IGFjaGlldmVtZW50cyBidXQgcmVjb2duaXRpb25zIOKAlCBlYWNoIGRlZ3JlZSBpcyB0aGUgcHJldmlvdXMgZGVncmVlJ3MgZGVlcGVuaW5nLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGxhZGRlciBhcyB0aGUgbGlicmFyeSdzIGRlcHRoIHRlYWNoaW5nOiBpbiBhbnkgcHJhY3RpY2UsIGFzayAnd2hpY2ggZGVncmVlIGFtIEkgaW4/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGRlZ3JlZSdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGRlZ3JlZSdzIGFjaGlldmVtZW50IGJ1dCB0aGUgZGVwdGgncyBsb2NhdGlvbi4gVGhlIGxpYnJhcnkncyBkZXB0aCBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGljaCBkZWdyZWUgb2YgdW5pb24gaXMgbXkgcHJhY3RpY2UgaW4g4oCUIGFuZCB3aGF0IGlzIGl0cyBkZXB0aD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGxhZGRlciAoc2VxdWVudGlhbCkgYW5kIHRoZSBkZWdyZWVzIChxdWFsaXRhdGl2ZSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgZGVncmVlcyBhcyByZWNvZ25pdGlvbnMg4oCUIG5vdCBhcyBhY2hpZXZlbWVudHM/XCJdLCByZWZlcmVuY2VzOiBbXCJQc2V1ZG8tRGlvbnlzaXVzLCBDZWxlc3RpYWwgSGllcmFyY2h5XCIsIFwiQm9uYXZlbnR1cmUsIEl0aW5lcmFyaXVtIE1lbnRpcyBpbiBEZXVtXCIsIFwiVGhlIE15c3RpYyBUcmFkaXRpb25cIl0sIGV4Y2VycHQ6IFwiVGhlIG15c3RpY2FsIGxhZGRlciDigJQgcHVyZ2F0aW9uLCBpbGx1bWluYXRpb24sIHVuaW9uLiBEZXB0aHMsIG5vdCBzdGVwcy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcIm15c3RpY1wiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIiwgXCJsZWFybmluZ1wiXSwgdGFnczogW1wibXlzdGljaXNtXCIsIFwibGFkZGVyXCIsIFwiZGVncmVlc1wiLCBcInVuaW9uXCIsIFwicHVyZ2F0aW9uXCIsIFwiaWxsdW1pbmF0aW9uXCIsIFwicHNldWRvX2Rpb255c2l1c1wiLCBcImJvbmF2ZW50dXJlXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE15c3RpYydzIFB1cmdhdGlvbiDigJQgVGhlIE5pZ2h0IG9mIHRoZSBTZW5zZXNcIiwgdHJhZGl0aW9uOiBcIk15c3RpY2lzbVwiLCBzb3VyY2U6IFwiU3QuIEpvaG4gb2YgdGhlIENyb3NzLCBBc2NlbnQgb2YgTW91bnQgQ2FybWVsXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBuaWdodCBvZiB0aGUgc2Vuc2VzIOKAlCB0aGUgbXlzdGljJ3MgZmlyc3QgcHVyZ2F0aW9uLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBzZW5zZXMnIGNvbnNvbGF0aW9ucyBhcmUgd2l0aGRyYXduLCBhbmQgdGhlIHByYWN0aXRpb25lciBpcyBsZWZ0IGluIGRyeW5lc3MuIFRoZSBwdXJnYXRpb24ncyBwdXJwb3NlIGlzIG5vdCB0aGUgc2Vuc2VzJyBkZXN0cnVjdGlvbiBidXQgdGhlIHNlbnNlcycgZGV0YWNobWVudCDigJQgdGhlIHNvdWwgbGVhcm5zIHRvIGxvdmUgR29kIHdpdGhvdXQgdGhlIHNlbnNlcycgbWVkaWF0aW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIG5pZ2h0IG9mIHRoZSBzZW5zZXMgYXMgdGhlIGxpYnJhcnkncyBkZXRhY2htZW50IHRlYWNoaW5nOiBpbiBhbnkgc2Vuc29yeSBhdHRhY2htZW50LCBhc2sgJ2lzIHRoaXMgdGhlIHNlbnNlcycgY29uc29sYXRpb24gb3IgdGhlIHNvdWwncyBsb3ZlPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBkZXRhY2htZW50J3MgcHJhY3RpY2Ug4oCUIG5vdCB0aGUgc2Vuc2VzJyBzdXBwcmVzc2lvbiBidXQgdGhlIHNvdWwncyBmcmVlZG9tLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGF0dGFjaG1lbnQgdG8gdGhlIHNlbnNlcycgY29uc29sYXRpb25zP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgc2Vuc2VzJyBjb25zb2xhdGlvbiAobWVkaWF0ZWQpIGFuZCB0aGUgc291bCdzIGxvdmUgKHVubWVkaWF0ZWQpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIG5pZ2h0IG9mIHRoZSBzZW5zZXMg4oCUIG5vdCBhcyBkZXByaXZhdGlvbiBidXQgYXMgZGV0YWNobWVudD9cIl0sIHJlZmVyZW5jZXM6IFtcIlN0LiBKb2huIG9mIHRoZSBDcm9zcywgQXNjZW50IG9mIE1vdW50IENhcm1lbFwiLCBcIlN0LiBKb2huIG9mIHRoZSBDcm9zcywgRGFyayBOaWdodFwiLCBcIlRlcmVzYSBvZiBBdmlsYSwgSW50ZXJpb3IgQ2FzdGxlXCJdLCBleGNlcnB0OiBcIlRoZSBuaWdodCBvZiB0aGUgc2Vuc2VzIOKAlCB0aGUgc2Vuc2VzJyBjb25zb2xhdGlvbnMgd2l0aGRyYXduLCB0aGUgc291bCdzIGRldGFjaG1lbnQgYmVndW4uXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcImJvZHlcIiwgXCJzcGlyaXRcIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wibXlzdGljXCIsIFwiYmhha3RpXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcIm15c3RpY2lzbVwiLCBcInB1cmdhdGlvblwiLCBcIm5pZ2h0X29mX3NlbnNlc1wiLCBcInN0X2pvaG5fb2ZfY3Jvc3NcIiwgXCJzZW5zZXNcIiwgXCJjb25zb2xhdGlvblwiLCBcImRldGFjaG1lbnRcIiwgXCJhc2NlbnRcIl0sIGRpZmZpY3VsdHk6IFwiYWR2YW5jZWRcIiwgbWludXRlczogOCB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgTXlzdGljJ3MgSWxsdW1pbmF0aW9uIOKAlCBUaGUgTmlnaHQgb2YgdGhlIFNwaXJpdFwiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIEFzY2VudCBvZiBNb3VudCBDYXJtZWxcIiwgZXhwbGFuYXRpb246IFwiVGhlIG5pZ2h0IG9mIHRoZSBzcGlyaXQg4oCUIHRoZSBteXN0aWMncyBzZWNvbmQgcHVyZ2F0aW9uLCBkZWVwZXIgdGhhbiB0aGUgZmlyc3QuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGludGVsbGVjdCdzIGNvbnNvbGF0aW9ucyBhcmUgd2l0aGRyYXduLCBhbmQgdGhlIHNvdWwgaXMgbGVmdCBpbiB0aGUgZGVlcGVzdCBkYXJrbmVzcy4gVGhlIHB1cmdhdGlvbidzIHB1cnBvc2UgaXMgdGhlIGludGVsbGVjdCdzIGRldGFjaG1lbnQg4oCUIHRoZSBzb3VsIGxlYXJucyB0byBsb3ZlIEdvZCB3aXRob3V0IHRoZSBpbnRlbGxlY3QncyBtZWRpYXRpb24uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgbmlnaHQgb2YgdGhlIHNwaXJpdCBhcyB0aGUgbGlicmFyeSdzIGRlZXBlc3QgZGV0YWNobWVudCB0ZWFjaGluZzogaW4gYW55IGludGVsbGVjdHVhbCBhdHRhY2htZW50LCBhc2sgJ2lzIHRoaXMgdGhlIGludGVsbGVjdCdzIGNvbnNvbGF0aW9uIG9yIHRoZSBzb3VsJ3MgbG92ZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgaW50ZWxsZWN0J3MgcmVsZWFzZSDigJQgbm90IHRoZSBpbnRlbGxlY3QncyBzdXBwcmVzc2lvbiBidXQgdGhlIHNvdWwncyBmcmVlZG9tLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGF0dGFjaG1lbnQgdG8gdGhlIGludGVsbGVjdCdzIGNvbnNvbGF0aW9ucz9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGludGVsbGVjdCdzIGNvbnNvbGF0aW9uIChtZWRpYXRlZCkgYW5kIHRoZSBzb3VsJ3MgbG92ZSAodW5tZWRpYXRlZCk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgbmlnaHQgb2YgdGhlIHNwaXJpdCDigJQgbm90IGFzIGRhcmtuZXNzIGJ1dCBhcyBkZXRhY2htZW50P1wiXSwgcmVmZXJlbmNlczogW1wiU3QuIEpvaG4gb2YgdGhlIENyb3NzLCBBc2NlbnQgb2YgTW91bnQgQ2FybWVsXCIsIFwiU3QuIEpvaG4gb2YgdGhlIENyb3NzLCBEYXJrIE5pZ2h0XCIsIFwiTWVpc3RlciBFY2toYXJ0LCBTZXJtb25zXCJdLCBleGNlcnB0OiBcIlRoZSBuaWdodCBvZiB0aGUgc3Bpcml0IOKAlCB0aGUgaW50ZWxsZWN0J3MgY29uc29sYXRpb25zIHdpdGhkcmF3biwgdGhlIHNvdWwncyBkZWVwZXN0IGRldGFjaG1lbnQuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJzcGlyaXRcIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wibXlzdGljXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibXlzdGljaXNtXCIsIFwiaWxsdW1pbmF0aW9uXCIsIFwibmlnaHRfb2Zfc3Bpcml0XCIsIFwic3Rfam9obl9vZl9jcm9zc1wiLCBcImludGVsbGVjdFwiLCBcImNvbnNvbGF0aW9uXCIsIFwiZGV0YWNobWVudFwiLCBcImFzY2VudFwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA5IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBNeXN0aWMncyBVbmlvbiDigJQgVGhlIFNwaXJpdHVhbCBNYXJyaWFnZVwiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZSwgU2V2ZW50aCBNYW5zaW9uXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBzcGlyaXR1YWwgbWFycmlhZ2Ug4oCUIHRoZSBzZXZlbnRoIG1hbnNpb24ncyB1bmlvbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgdW5pb24gaXMgbm90IHRoZSBzb3VsJ3MgYWJzb3JwdGlvbiAobG9zcykgYnV0IHRoZSBzb3VsJ3MgbWFycmlhZ2UgKHJlY29nbml0aW9uKSDigJQgdHdvIGJlY29tZSBvbmUsIGJ1dCBuZWl0aGVyIGlzIGxvc3QuIFRoZSBtYXJyaWFnZSdzIGNvbXBsZXRpb24gaXMgdGhlIHNvdWwncyB1bmlvbiB3aXRoIEdvZCwgaW4gd2hpY2ggdGhlIHNvdWwncyBpZGVudGl0eSBpcyBub3QgZXJhc2VkIGJ1dCBmdWxmaWxsZWQuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgc3Bpcml0dWFsIG1hcnJpYWdlIGFzIHRoZSBsaWJyYXJ5J3MgdW5pb24gdGVhY2hpbmc6IGluIGFueSB1bmlvbi1leHBlcmllbmNlLCBhc2sgJ2lzIHRoaXMgYWJzb3JwdGlvbiAobG9zcykgb3IgbWFycmlhZ2UgKHJlY29nbml0aW9uKT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgcmVjb2duaXRpb24ncyBob2xkaW5nIOKAlCBub3QgdGhlIGlkZW50aXR5J3MgZXJhc3VyZSBidXQgdGhlIGlkZW50aXR5J3MgZnVsZmlsbG1lbnQuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgdW5pb24g4oCUIGFic29ycHRpb24gb3IgbWFycmlhZ2U/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBzb3VsJ3MgYWJzb3JwdGlvbiAobG9zcykgYW5kIHRoZSBzb3VsJ3MgbWFycmlhZ2UgKGZ1bGZpbGxtZW50KT9cIiwgXCJDYW4gSSBob2xkIHRoZSB1bmlvbiBhcyBmdWxmaWxsbWVudCDigJQgbm90IGFzIGVyYXN1cmU/XCJdLCByZWZlcmVuY2VzOiBbXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZSwgU2V2ZW50aCBNYW5zaW9uXCIsIFwiVGVyZXNhIG9mIEF2aWxhLCBUaGUgV2F5IG9mIFBlcmZlY3Rpb25cIiwgXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIERhcmsgTmlnaHRcIl0sIGV4Y2VycHQ6IFwiVGhlIHNwaXJpdHVhbCBtYXJyaWFnZSDigJQgdHdvIGJlY29tZSBvbmUsIGJ1dCBuZWl0aGVyIGlzIGxvc3QuIEZ1bGZpbGxtZW50LCBub3QgZXJhc3VyZS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcIm15c3RpY1wiLCBcImJoYWt0aVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJteXN0aWNpc21cIiwgXCJzcGlyaXR1YWxfbWFycmlhZ2VcIiwgXCJ1bmlvblwiLCBcInRlcmVzYV9vZl9hdmlsYVwiLCBcImZ1bGZpbGxtZW50XCIsIFwiZXJhc3VyZVwiLCBcInNldmVudGhfbWFuc2lvblwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA5IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBNeXN0aWMncyBFY3N0YXN5IOKAlCBUaGUgUmFwdHVyZVwiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZTsgU3QuIEpvaG4gb2YgdGhlIENyb3NzXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSByYXB0dXJlIOKAlCB0aGUgbXlzdGljJ3MgZWNzdGFzeSwgdGhlIHNvdWwncyBsaWZ0aW5nIGJleW9uZCB0aGUgc2Vuc2VzLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSByYXB0dXJlIGlzIG5vdCB0aGUgc291bCdzIGFjaGlldmVtZW50IGJ1dCB0aGUgZGl2aW5lJ3MgYWN0aW9uIOKAlCB0aGUgc291bCBpcyB0YWtlbiwgbm90IHRha2luZy4gVGhlIHJhcHR1cmUncyBtZWFzdXJlIGlzIG5vdCBpdHMgaW50ZW5zaXR5IGJ1dCBpdHMgZnJ1aXQg4oCUIHRoZSBzb3VsJ3MgZ3JlYXRlciBodW1pbGl0eSBhZnRlciB0aGUgcmFwdHVyZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSByYXB0dXJlIGFzIHRoZSBsaWJyYXJ5J3MgZXhwZXJpZW5jZS10ZWFjaGluZzogaW4gYW55IGVjc3Rhc3ksIGFzayAnaXMgdGhpcyB0aGUgc291bCdzIGFjaGlldmVtZW50IG9yIHRoZSBkaXZpbmUncyBhY3Rpb24/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGZydWl0J3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgZWNzdGFzeSdzIHB1cnN1aXQgYnV0IHRoZSBodW1pbGl0eSdzIGN1bHRpdmF0aW9uLiBUaGUgbGlicmFyeSdzIGV4cGVyaWVuY2UgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgZWNzdGFzeSDigJQgdGhlIHNvdWwncyBhY2hpZXZlbWVudCBvciB0aGUgZGl2aW5lJ3MgYWN0aW9uP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgcmFwdHVyZSAodGFrZW4pIGFuZCB0aGUgZXhwZXJpZW5jZSAoYWNoaWV2ZWQpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIHJhcHR1cmUncyBmcnVpdCDigJQgdGhlIGh1bWlsaXR5IOKAlCBhcyB0aGUgbWVhc3VyZT9cIl0sIHJlZmVyZW5jZXM6IFtcIlRlcmVzYSBvZiBBdmlsYSwgSW50ZXJpb3IgQ2FzdGxlXCIsIFwiU3QuIEpvaG4gb2YgdGhlIENyb3NzLCBEYXJrIE5pZ2h0XCIsIFwiVGhlIE15c3RpYyBUcmFkaXRpb25cIl0sIGV4Y2VycHQ6IFwiVGhlIHJhcHR1cmUg4oCUIHRoZSBzb3VsIGlzIHRha2VuLCBub3QgdGFraW5nLiBUaGUgZnJ1aXQgaXMgaHVtaWxpdHkuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJteXN0aWNcIiwgXCJiaGFrdGlcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibXlzdGljaXNtXCIsIFwicmFwdHVyZVwiLCBcImVjc3Rhc3lcIiwgXCJ0YWtlblwiLCBcImh1bWlsaXR5XCIsIFwiZnJ1aXRcIiwgXCJ0ZXJlc2FcIiwgXCJqb2huX29mX2Nyb3NzXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE15c3RpYydzIExvY3V0aW9ucyDigJQgVGhlIERpdmluZSdzIFZvaWNlXCIsIHRyYWRpdGlvbjogXCJNeXN0aWNpc21cIiwgc291cmNlOiBcIlRlcmVzYSBvZiBBdmlsYSwgSW50ZXJpb3IgQ2FzdGxlOyBTdC4gSm9obiBvZiB0aGUgQ3Jvc3NcIiwgZXhwbGFuYXRpb246IFwiVGhlIGxvY3V0aW9ucyDigJQgdGhlIGRpdmluZSdzIHZvaWNlLCBoZWFyZCBpbiB0aGUgc291bCdzIGRlcHRocy4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgbG9jdXRpb25zIGFyZSBub3QgdGhlIG1pbmQncyBpbnZlbnRpb24gYnV0IHRoZSBkaXZpbmUncyBjb21tdW5pY2F0aW9uIOKAlCB0aGUgc291bCBoZWFycywgbm90IGludmVudHMuIFRoZSBsb2N1dGlvbnMnIG1lYXN1cmUgaXMgdGhlaXIgZnJ1aXQg4oCUIHRoZSBzb3VsJ3MgZ3JlYXRlciBsb3ZlLCBwZWFjZSwgYW5kIGh1bWlsaXR5IGFmdGVyIHRoZSBoZWFyaW5nLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGxvY3V0aW9ucyBhcyB0aGUgbGlicmFyeSdzIGRpc2Nlcm5tZW50IHRlYWNoaW5nOiBpbiBhbnkgaW5uZXIgdm9pY2UsIGFzayAnaXMgdGhpcyB0aGUgbWluZCdzIGludmVudGlvbiBvciB0aGUgZGl2aW5lJ3MgY29tbXVuaWNhdGlvbj8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgZGlzY2Vybm1lbnQncyBwcmFjdGljZSDigJQgbm90IHRoZSB2b2ljZSdzIHB1cnN1aXQgYnV0IHRoZSBmcnVpdCdzIGV4YW1pbmF0aW9uLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGlubmVyIHZvaWNlIOKAlCB0aGUgbWluZCdzIGludmVudGlvbiBvciB0aGUgZGl2aW5lJ3MgY29tbXVuaWNhdGlvbj9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGxvY3V0aW9uIChoZWFyZCkgYW5kIHRoZSBpbWFnaW5hdGlvbiAoaW52ZW50ZWQpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGZydWl0J3MgZXhhbWluYXRpb24g4oCUIGxvdmUsIHBlYWNlLCBodW1pbGl0eSDigJQgYXMgdGhlIG1lYXN1cmU/XCJdLCByZWZlcmVuY2VzOiBbXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZVwiLCBcIlN0LiBKb2huIG9mIHRoZSBDcm9zcywgRGFyayBOaWdodFwiLCBcIlRoZSBNeXN0aWMgVHJhZGl0aW9uXCJdLCBleGNlcnB0OiBcIlRoZSBsb2N1dGlvbnMg4oCUIHRoZSBkaXZpbmUncyB2b2ljZSwgaGVhcmQgaW4gdGhlIHNvdWwncyBkZXB0aHMuIFRoZSBmcnVpdCBpcyB0aGUgbWVhc3VyZS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwidGhvdWdodFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJteXN0aWNcIiwgXCJiaGFrdGlcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibXlzdGljaXNtXCIsIFwibG9jdXRpb25zXCIsIFwidm9pY2VcIiwgXCJkaXZpbmVcIiwgXCJoZWFyZFwiLCBcImludmVudGVkXCIsIFwiZnJ1aXRcIiwgXCJ0ZXJlc2FcIiwgXCJqb2huX29mX2Nyb3NzXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE15c3RpYydzIFZpc2lvbnMg4oCUIFRoZSBEaXZpbmUncyBJbWFnZVwiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZTsgU3QuIEpvaG4gb2YgdGhlIENyb3NzXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSB2aXNpb25zIOKAlCB0aGUgZGl2aW5lJ3MgaW1hZ2UsIHNlZW4gaW4gdGhlIHNvdWwncyBkZXB0aHMuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIHZpc2lvbnMgYXJlIG5vdCB0aGUgbWluZCdzIGltYWdpbmF0aW9uIGJ1dCB0aGUgZGl2aW5lJ3Mgc2VsZi1kaXNjbG9zdXJlIOKAlCB0aGUgc291bCBzZWVzLCBub3QgaW52ZW50cy4gVGhlIHZpc2lvbnMnIG1lYXN1cmUgaXMgdGhlaXIgZnJ1aXQg4oCUIHRoZSBzb3VsJ3MgZ3JlYXRlciBsb3ZlLCBwZWFjZSwgYW5kIGh1bWlsaXR5IGFmdGVyIHRoZSBzZWVpbmcuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgdmlzaW9ucyBhcyB0aGUgbGlicmFyeSdzIGRpc2Nlcm5tZW50IHRlYWNoaW5nOiBpbiBhbnkgaW5uZXIgaW1hZ2UsIGFzayAnaXMgdGhpcyB0aGUgbWluZCdzIGltYWdpbmF0aW9uIG9yIHRoZSBkaXZpbmUncyBkaXNjbG9zdXJlPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBkaXNjZXJubWVudCdzIHByYWN0aWNlIOKAlCBub3QgdGhlIGltYWdlJ3MgcHVyc3VpdCBidXQgdGhlIGZydWl0J3MgZXhhbWluYXRpb24uXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgaW5uZXIgaW1hZ2Ug4oCUIHRoZSBtaW5kJ3MgaW1hZ2luYXRpb24gb3IgdGhlIGRpdmluZSdzIGRpc2Nsb3N1cmU/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSB2aXNpb24gKHNlZW4pIGFuZCB0aGUgaW1hZ2luYXRpb24gKGludmVudGVkKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBmcnVpdCdzIGV4YW1pbmF0aW9uIOKAlCBsb3ZlLCBwZWFjZSwgaHVtaWxpdHkg4oCUIGFzIHRoZSBtZWFzdXJlP1wiXSwgcmVmZXJlbmNlczogW1wiVGVyZXNhIG9mIEF2aWxhLCBJbnRlcmlvciBDYXN0bGVcIiwgXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIERhcmsgTmlnaHRcIiwgXCJUaGUgTXlzdGljIFRyYWRpdGlvblwiXSwgZXhjZXJwdDogXCJUaGUgdmlzaW9ucyDigJQgdGhlIGRpdmluZSdzIGltYWdlLCBzZWVuIGluIHRoZSBzb3VsJ3MgZGVwdGhzLiBUaGUgZnJ1aXQgaXMgdGhlIG1lYXN1cmUuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcInRob3VnaHRcIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wibXlzdGljXCIsIFwiYmhha3RpXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcIm15c3RpY2lzbVwiLCBcInZpc2lvbnNcIiwgXCJpbWFnZVwiLCBcImRpdmluZVwiLCBcInNlZW5cIiwgXCJpbnZlbnRlZFwiLCBcImZydWl0XCIsIFwidGVyZXNhXCIsIFwiam9obl9vZl9jcm9zc1wiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA4IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBNeXN0aWMncyBVbmlvbiDigJQgVGhlIENvbXBsZXRpb25cIiwgdHJhZGl0aW9uOiBcIk15c3RpY2lzbVwiLCBzb3VyY2U6IFwiVGVyZXNhIG9mIEF2aWxhLCBJbnRlcmlvciBDYXN0bGU7IFN0LiBKb2huIG9mIHRoZSBDcm9zc1wiLCBleHBsYW5hdGlvbjogXCJUaGUgbXlzdGljJ3MgdW5pb24g4oCUIHRoZSBjb21wbGV0aW9uLCB0aGUgc291bCdzIHVuaW9uIHdpdGggR29kLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSB1bmlvbiBpcyBub3QgdGhlIHNvdWwncyBhY2hpZXZlbWVudCBidXQgdGhlIGRpdmluZSdzIGdpZnQg4oCUIHRoZSBzb3VsIGlzIHVuaXRlZCwgbm90IHVuaXRpbmcuIFRoZSB1bmlvbidzIG1lYXN1cmUgaXMgbm90IGl0cyBpbnRlbnNpdHkgYnV0IGl0cyBmcnVpdCDigJQgdGhlIHNvdWwncyBncmVhdGVyIGxvdmUsIHBlYWNlLCBhbmQgaHVtaWxpdHkgYWZ0ZXIgdGhlIHVuaW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIHVuaW9uIGFzIHRoZSBsaWJyYXJ5J3MgY29tcGxldGlvbiB0ZWFjaGluZzogaW4gYW55IGNvbXBsZXRpb24tZXhwZXJpZW5jZSwgYXNrICdpcyB0aGlzIHRoZSBzb3VsJ3MgYWNoaWV2ZW1lbnQgb3IgdGhlIGRpdmluZSdzIGdpZnQ/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGdpZnQncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSB1bmlvbidzIHB1cnN1aXQgYnV0IHRoZSBmcnVpdCdzIGN1bHRpdmF0aW9uLiBUaGUgbGlicmFyeSdzIGNvbXBsZXRpb24gZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgY29tcGxldGlvbiDigJQgdGhlIHNvdWwncyBhY2hpZXZlbWVudCBvciB0aGUgZGl2aW5lJ3MgZ2lmdD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHVuaW9uIChhY2hpZXZlZCkgYW5kIHRoZSB1bmlvbiAoZ2l2ZW4pP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGZydWl0J3MgY3VsdGl2YXRpb24g4oCUIGxvdmUsIHBlYWNlLCBodW1pbGl0eSDigJQgYXMgdGhlIGNvbXBsZXRpb24/XCJdLCByZWZlcmVuY2VzOiBbXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZVwiLCBcIlN0LiBKb2huIG9mIHRoZSBDcm9zcywgRGFyayBOaWdodFwiLCBcIlRoZSBNeXN0aWMgVHJhZGl0aW9uXCJdLCBleGNlcnB0OiBcIlRoZSB1bmlvbiDigJQgdGhlIGRpdmluZSdzIGdpZnQsIG5vdCB0aGUgc291bCdzIGFjaGlldmVtZW50LiBUaGUgZnJ1aXQgaXMgdGhlIGNvbXBsZXRpb24uXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJteXN0aWNcIiwgXCJiaGFrdGlcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiXSwgdGFnczogW1wibXlzdGljaXNtXCIsIFwidW5pb25cIiwgXCJjb21wbGV0aW9uXCIsIFwiZ2lmdFwiLCBcImFjaGlldmVtZW50XCIsIFwiZnJ1aXRcIiwgXCJ0ZXJlc2FcIiwgXCJqb2huX29mX2Nyb3NzXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDkgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE15c3RpYydzIENsb3Npbmcg4oCUIFRoZSBMb3ZlIFRoYXQgUmVtYWluc1wiLCB0cmFkaXRpb246IFwiTXlzdGljaXNtXCIsIHNvdXJjZTogXCJUZXJlc2Egb2YgQXZpbGEsIEludGVyaW9yIENhc3RsZTsgU3QuIEpvaG4gb2YgdGhlIENyb3NzXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBteXN0aWMncyBjbG9zaW5nOiBhZnRlciB0aGUgdW5pb24sIHRoZSBsb3ZlIHRoYXQgcmVtYWlucyDigJQgdGhlIHNvdWwncyBsb3ZlIGZvciBHb2QsIHRyYW5zZm9ybWVkIGJ5IHRoZSB1bmlvbiwgaXMgdGhlIGZydWl0IG9mIHRoZSBwYXRoLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBsb3ZlIGlzIG5vdCB0aGUgc2FtZSBsb3ZlIGFzIGJlZm9yZSB0aGUgdW5pb24g4oCUIGl0IGlzIHRoZSB1bmlvbidzIGZydWl0LCB0aGUgbG92ZSB0aGF0IHJlbWFpbnMgYWZ0ZXIgdGhlIHVuaW9uLiBUaGUgY2xvc2luZyBpcyB0aGUgdGVhY2hpbmcncyBmaW5hbCBpbWFnZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBjbG9zaW5nIGFzIHRoZSBsaWJyYXJ5J3MgZnJ1aXQgdGVhY2hpbmc6IGluIGFueSBwcmFjdGljZSdzIGNvbXBsZXRpb24sIGFzayAnd2hhdCBsb3ZlIHJlbWFpbnM/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGZydWl0J3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgcHJhY3RpY2UncyBjb21wbGV0aW9uIGJ1dCB0aGUgbG92ZSdzIGN1bHRpdmF0aW9uLiBUaGUgbGlicmFyeSdzIGZydWl0IGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoYXQgbG92ZSByZW1haW5zIGFmdGVyIG15IHByYWN0aWNlJ3MgY29tcGxldGlvbj9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGxvdmUgYmVmb3JlIChhc3BpcmF0aW9uKSBhbmQgdGhlIGxvdmUgYWZ0ZXIgKGZydWl0KT9cIiwgXCJDYW4gSSBob2xkIHRoZSBmcnVpdCdzIGN1bHRpdmF0aW9uIOKAlCB0aGUgbG92ZSB0aGF0IHJlbWFpbnMg4oCUIGFzIHRoZSBjb21wbGV0aW9uP1wiXSwgcmVmZXJlbmNlczogW1wiVGVyZXNhIG9mIEF2aWxhLCBJbnRlcmlvciBDYXN0bGVcIiwgXCJTdC4gSm9obiBvZiB0aGUgQ3Jvc3MsIERhcmsgTmlnaHRcIiwgXCJUaGUgTXlzdGljIFRyYWRpdGlvblwiXSwgZXhjZXJwdDogXCJUaGUgbG92ZSB0aGF0IHJlbWFpbnMg4oCUIHRoZSB1bmlvbidzIGZydWl0LCB0aGUgcHJhY3RpY2UncyBjb21wbGV0aW9uLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJzcGlyaXRcIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wibXlzdGljXCIsIFwiYmhha3RpXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcIm15c3RpY2lzbVwiLCBcImNsb3NpbmdcIiwgXCJsb3ZlXCIsIFwicmVtYWluc1wiLCBcImZydWl0XCIsIFwidW5pb25cIiwgXCJ0ZXJlc2FcIiwgXCJqb2huX29mX2Nyb3NzXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuXTtcclxuIl0sImZpbGUiOiIvc3JjL2xpYi9jb250ZW50LWxpYnJhcnkvZ2VuZXJhdG9yL2JhbmtzL3dpc2RvbS1oLnRzIn0=

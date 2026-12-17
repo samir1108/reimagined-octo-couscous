@@ -151,6 +151,14 @@ export const widgetBlockSchema = z.discriminatedUnion("type", [
     type: z.literal("weather"),
     prompt: z.string().trim().min(1).max(400).optional(),
   }),
+  z.object({
+    id: z.string().trim().min(1).max(40).optional(),
+    when: z.union([z.object({ block: z.string().trim().min(1).max(40), equals: z.union([z.string(), z.number()]) }), z.object({ afterSeconds: z.number().int().min(1).max(1800) })]).optional(),
+    type: z.literal("figure"),
+    figure: z.enum(["meditator", "mind-field", "body-outline", "breath-orb"]),
+    caption: z.string().trim().max(120).optional(),
+    tint: z.string().trim().max(20).optional(),
+  }),
 ]);
 
 export const widgetSpecSchema = z
@@ -294,6 +302,7 @@ constellation{prompt,people[2-8]},
 timeline{prompt,days? 3-14,labels?},
 hold{seconds:3-60,prompt?} (press-and-hold attention anchor),
 sort{prompt,items[3-10]} (order by truth — top is most true),
-weather{prompt?} (build the inner climate as a live sky scene).
+weather{prompt?} (build the inner climate as a live sky scene),
+figure{figure:meditator|mind-field|body-outline|breath-orb,caption?} (living SVG illustration).
 No exclamation marks. No streaks, scores, or gamified language. Always include a way to stop.`;
 

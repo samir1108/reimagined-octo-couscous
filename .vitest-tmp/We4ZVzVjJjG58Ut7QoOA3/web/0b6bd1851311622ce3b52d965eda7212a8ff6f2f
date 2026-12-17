@@ -1,0 +1,227 @@
+/**
+ * COURSES + STORIES BANKS — compact archetypes with real content.
+ */ function C(type, concept, explanation, application, tags, difficulty = "beginner", minutes = 30) {
+    return {
+        concept,
+        tradition: "Courses",
+        source: "ConsciousOS original course",
+        explanation,
+        application,
+        questions: [
+            "What is the learning objective?",
+            "What is the course's structure?"
+        ],
+        references: [
+            "ConsciousOS original course"
+        ],
+        excerpt: undefined,
+        evidence: "original",
+        dimensions: [
+            "thought",
+            "learning"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags,
+        difficulty,
+        minutes,
+        courseType: type
+    };
+}
+const COURSES = [
+    C("foundation", "Foundation of Awareness", "A foundation course: the basics of awareness — observation, breath, body, mind. The course is the practice's groundwork.", "Use as an 8-week course. The foundation is the practice's base.", [
+        "course",
+        "foundation",
+        "awareness",
+        "basics",
+        "observation",
+        "breath",
+        "body",
+        "mind"
+    ], "beginner", 30),
+    C("advanced", "Advanced Practices", "An advanced course: the advanced practices — samadhi, kundalini, nada. The course is the practice's deepening.", "Use as an 8-week course. The advanced is the practice's deepening.", [
+        "course",
+        "advanced",
+        "samadhi",
+        "kundalini",
+        "nada",
+        "deepening"
+    ], "advanced", 45),
+    C("specialty", "Specialty Topics", "A specialty course: specialized topics — trauma, anxiety, sleep. The course is the practice's specialization.", "Use as a 4-week course. The specialty is the practice's focus.", [
+        "course",
+        "specialty",
+        "trauma",
+        "anxiety",
+        "sleep",
+        "focus"
+    ], "intermediate", 30),
+    C("certification", "Certification Programs", "A certification course: certified training — teacher training, advanced practice. The course is the practice's credential.", "Use as a 12-week course. The certification is the practice's credential.", [
+        "course",
+        "certification",
+        "teacher_training",
+        "advanced",
+        "credential"
+    ], "advanced", 60),
+    C("workshop", "Workshops", "A workshop: single-topic deep dive — one weekend, one topic. The workshop is the practice's intensive.", "Use as a weekend course. The workshop is the practice's intensive.", [
+        "course",
+        "workshop",
+        "single_topic",
+        "intensive",
+        "weekend"
+    ], "intermediate", 120),
+    C("masterclass", "Masterclasses", "A masterclass: expert-led deep dive — one topic, one expert. The masterclass is the practice's mastery.", "Use as a 4-week course. The masterclass is the practice's mastery.", [
+        "course",
+        "masterclass",
+        "expert",
+        "deep_dive",
+        "mastery"
+    ], "advanced", 45),
+    C("series", "Series", "A series: multi-part series — one topic, many parts. The series is the practice's exploration.", "Use as an 8-week course. The series is the practice's exploration.", [
+        "course",
+        "series",
+        "multi_part",
+        "exploration"
+    ], "intermediate", 30),
+    C("module", "Modules", "A module: standalone module — one topic, one module. The module is the practice's unit.", "Use as a 2-week course. The module is the practice's unit.", [
+        "course",
+        "module",
+        "standalone",
+        "unit"
+    ], "beginner", 20),
+    C("path", "Learning Paths", "A learning path: curated path — many courses, one path. The path is the practice's journey.", "Use as a 12-week course. The path is the practice's journey.", [
+        "course",
+        "path",
+        "curated",
+        "journey"
+    ], "intermediate", 30),
+    C("elective", "Electives", "An elective: optional elective — one topic, one choice. The elective is the practice's option.", "Use as a 2-week course. The elective is the practice's option.", [
+        "course",
+        "elective",
+        "optional",
+        "choice"
+    ], "beginner", 20)
+];
+Object.defineProperty(__vite_ssr_exports__, "COURSES", { enumerable: true, configurable: true, get(){ return COURSES }});
+function St(type, concept, explanation, application, tags, difficulty = "beginner", minutes = 8) {
+    return {
+        concept,
+        tradition: "Stories",
+        source: "ConsciousOS original story",
+        explanation,
+        application,
+        questions: [
+            "What is the story's teaching?",
+            "What is the story's moral?"
+        ],
+        references: [
+            "ConsciousOS original story"
+        ],
+        excerpt: undefined,
+        evidence: "original",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "growth",
+            "learning"
+        ],
+        tags,
+        difficulty,
+        minutes,
+        storyType: type
+    };
+}
+const STORIES = [
+    St("indian", "The Seeker and the Master", "An Indian story: the seeker and the master — the seeker asks, the master points. The story is the teaching's form; the pointing is the teaching's content.", "Use as a teaching story. The seeker-master is the tradition's form.", [
+        "story",
+        "indian",
+        "seeker",
+        "master",
+        "pointing",
+        "teaching"
+    ], "beginner", 8),
+    St("zen", "The Empty Cup", "A Zen story: the empty cup — Nan-in pours tea until it overflows. The story is the teaching's form; the overflow is the teaching's content.", "Use as a teaching story. The empty cup is the tradition's form.", [
+        "story",
+        "zen",
+        "empty_cup",
+        "nan_in",
+        "overflow",
+        "teaching"
+    ], "beginner", 5),
+    St("sufi", "The Guest House", "A Sufi story: the guest house — Rumi's poem. The story is the teaching's form; the welcome is the teaching's content.", "Use as a teaching story. The guest house is the tradition's form.", [
+        "story",
+        "sufi",
+        "guest_house",
+        "rumi",
+        "welcome",
+        "teaching"
+    ], "beginner", 5),
+    St("taoist", "The Butterfly Dream", "A Taoist story: the butterfly dream — Zhuangzi's dream. The story is the teaching's form; the dream is the teaching's content.", "Use as a teaching story. The butterfly dream is the tradition's form.", [
+        "story",
+        "taoist",
+        "butterfly",
+        "dream",
+        "zhuangzi",
+        "teaching"
+    ], "intermediate", 7),
+    St("modern", "The Modern Seeker", "A modern story: the modern seeker — the contemporary practitioner. The story is the teaching's form; the seeking is the teaching's content.", "Use as a teaching story. The modern seeker is the tradition's form.", [
+        "story",
+        "modern",
+        "seeker",
+        "contemporary",
+        "practice",
+        "teaching"
+    ], "beginner", 8),
+    St("personal", "The Personal Anecdote", "A personal story: the personal anecdote — the practitioner's experience. The story is the teaching's form; the experience is the teaching's content.", "Use as a teaching story. The personal anecdote is the tradition's form.", [
+        "story",
+        "personal",
+        "anecdote",
+        "experience",
+        "teaching"
+    ], "beginner", 6),
+    St("mythological", "The Mythic Tale", "A mythological story: the mythic tale — the archetype's story. The story is the teaching's form; the archetype is the teaching's content.", "Use as a teaching story. The mythic tale is the tradition's form.", [
+        "story",
+        "mythological",
+        "myth",
+        "archetype",
+        "teaching"
+    ], "intermediate", 10),
+    St("historical", "The Historical Figure", "A historical story: the historical figure — the master's life. The story is the teaching's form; the life is the teaching's content.", "Use as a teaching story. The historical figure is the tradition's form.", [
+        "story",
+        "historical",
+        "figure",
+        "master",
+        "life",
+        "teaching"
+    ], "intermediate", 10),
+    St("fictional", "The Fictional Tale", "A fictional story: the fictional tale — the created narrative. The story is the teaching's form; the narrative is the teaching's content.", "Use as a teaching story. The fictional tale is the tradition's form.", [
+        "story",
+        "fictional",
+        "narrative",
+        "created",
+        "teaching"
+    ], "beginner", 8),
+    St("biographical", "The Master's Life", "A biographical story: the master's life — the teacher's biography. The story is the teaching's form; the life is the teaching's content.", "Use as a teaching story. The master's life is the tradition's form.", [
+        "story",
+        "biographical",
+        "master",
+        "life",
+        "teacher",
+        "teaching"
+    ], "intermediate", 10)
+];
+Object.defineProperty(__vite_ssr_exports__, "STORIES", { enumerable: true, configurable: true, get(){ return STORIES }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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QVc7S0FBVyxFQUFFLFlBQVk7SUFDelNBLEdBQUcsVUFBVSx1QkFBdUIsa0lBQWtJLHlFQUF5RTtRQUFDO1FBQVM7UUFBVTtRQUFhO1FBQVM7UUFBWTtLQUFXLEVBQUUsZ0JBQWdCO0lBQ2xVQSxHQUFHLFVBQVUscUJBQXFCLCtJQUErSSx1RUFBdUU7UUFBQztRQUFTO1FBQVU7UUFBVTtRQUFnQjtRQUFZO0tBQVcsRUFBRSxZQUFZO0lBQzNVQSxHQUFHLFlBQVkseUJBQXlCLHdKQUF3SiwyRUFBMkU7UUFBQztRQUFTO1FBQVk7UUFBWTtRQUFjO0tBQVcsRUFBRSxZQUFZO0lBQ3BWQSxHQUFHLGdCQUFnQixtQkFBbUIsNklBQTZJLHFFQUFxRTtRQUFDO1FBQVM7UUFBZ0I7UUFBUTtRQUFhO0tBQVcsRUFBRSxnQkFBZ0I7SUFDcFVBLEdBQUcsY0FBYyx5QkFBeUIsd0lBQXdJLDJFQUEyRTtRQUFDO1FBQVM7UUFBYztRQUFVO1FBQVU7UUFBUTtLQUFXLEVBQUUsZ0JBQWdCO0lBQzlVQSxHQUFHLGFBQWEsc0JBQXNCLDZJQUE2SSx3RUFBd0U7UUFBQztRQUFTO1FBQWE7UUFBYTtRQUFXO0tBQVcsRUFBRSxZQUFZO0lBQ25VQSxHQUFHLGdCQUFnQixxQkFBcUIsNElBQTRJLHVFQUF1RTtRQUFDO1FBQVM7UUFBZ0I7UUFBVTtRQUFRO1FBQVc7S0FBVyxFQUFFLGdCQUFnQjtDQUNoVjt5SEFBQyIsIm5hbWVzIjpbIkMiLCJ0eXBlIiwiY29uY2VwdCIsImV4cGxhbmF0aW9uIiwiYXBwbGljYXRpb24iLCJ0YWdzIiwiZGlmZmljdWx0eSIsIm1pbnV0ZXMiLCJ0cmFkaXRpb24iLCJzb3VyY2UiLCJxdWVzdGlvbnMiLCJyZWZlcmVuY2VzIiwiZXhjZXJwdCIsInVuZGVmaW5lZCIsImV2aWRlbmNlIiwiZGltZW5zaW9ucyIsInBhdGhzIiwiZG9tYWlucyIsImNvdXJzZVR5cGUiLCJDT1VSU0VTIiwiU3QiLCJzdG9yeVR5cGUiLCJTVE9SSUVTIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImNvdXJzZXMtc3Rvcmllcy50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcclxuICogQ09VUlNFUyArIFNUT1JJRVMgQkFOS1Mg4oCUIGNvbXBhY3QgYXJjaGV0eXBlcyB3aXRoIHJlYWwgY29udGVudC5cclxuICovXHJcblxyXG5pbXBvcnQgdHlwZSB7IFdpc2RvbUFyY2hldHlwZSB9IGZyb20gXCIuL3R5cGVzXCI7XHJcblxyXG5leHBvcnQgdHlwZSBDb3Vyc2VBcmNoZXR5cGUgPSBXaXNkb21BcmNoZXR5cGUgJiB7IGNvdXJzZVR5cGU6IHN0cmluZyB9O1xyXG5leHBvcnQgdHlwZSBTdG9yeUFyY2hldHlwZSA9IFdpc2RvbUFyY2hldHlwZSAmIHsgc3RvcnlUeXBlOiBzdHJpbmcgfTtcclxuXHJcbmZ1bmN0aW9uIEModHlwZTogc3RyaW5nLCBjb25jZXB0OiBzdHJpbmcsIGV4cGxhbmF0aW9uOiBzdHJpbmcsIGFwcGxpY2F0aW9uOiBzdHJpbmcsIHRhZ3M6IHN0cmluZ1tdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIgfCBcImludGVybWVkaWF0ZVwiIHwgXCJhZHZhbmNlZFwiID0gXCJiZWdpbm5lclwiLCBtaW51dGVzID0gMzApOiBDb3Vyc2VBcmNoZXR5cGUge1xyXG4gIHJldHVybiB7IGNvbmNlcHQsIHRyYWRpdGlvbjogXCJDb3Vyc2VzXCIsIHNvdXJjZTogXCJDb25zY2lvdXNPUyBvcmlnaW5hbCBjb3Vyc2VcIiwgZXhwbGFuYXRpb24sIGFwcGxpY2F0aW9uLCBxdWVzdGlvbnM6IFtcIldoYXQgaXMgdGhlIGxlYXJuaW5nIG9iamVjdGl2ZT9cIiwgXCJXaGF0IGlzIHRoZSBjb3Vyc2UncyBzdHJ1Y3R1cmU/XCJdLCByZWZlcmVuY2VzOiBbXCJDb25zY2lvdXNPUyBvcmlnaW5hbCBjb3Vyc2VcIl0sIGV4Y2VycHQ6IHVuZGVmaW5lZCwgZXZpZGVuY2U6IFwib3JpZ2luYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImxlYXJuaW5nXCJdLCBwYXRoczogW1wicmFqYVwiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcImdyb3d0aFwiXSwgdGFncywgZGlmZmljdWx0eSwgbWludXRlcywgY291cnNlVHlwZTogdHlwZSB9IGFzIENvdXJzZUFyY2hldHlwZTtcclxufVxyXG5cclxuZXhwb3J0IGNvbnN0IENPVVJTRVM6IENvdXJzZUFyY2hldHlwZVtdID0gW1xyXG4gIEMoXCJmb3VuZGF0aW9uXCIsIFwiRm91bmRhdGlvbiBvZiBBd2FyZW5lc3NcIiwgXCJBIGZvdW5kYXRpb24gY291cnNlOiB0aGUgYmFzaWNzIG9mIGF3YXJlbmVzcyDigJQgb2JzZXJ2YXRpb24sIGJyZWF0aCwgYm9keSwgbWluZC4gVGhlIGNvdXJzZSBpcyB0aGUgcHJhY3RpY2UncyBncm91bmR3b3JrLlwiLCBcIlVzZSBhcyBhbiA4LXdlZWsgY291cnNlLiBUaGUgZm91bmRhdGlvbiBpcyB0aGUgcHJhY3RpY2UncyBiYXNlLlwiLCBbXCJjb3Vyc2VcIiwgXCJmb3VuZGF0aW9uXCIsIFwiYXdhcmVuZXNzXCIsIFwiYmFzaWNzXCIsIFwib2JzZXJ2YXRpb25cIiwgXCJicmVhdGhcIiwgXCJib2R5XCIsIFwibWluZFwiXSwgXCJiZWdpbm5lclwiLCAzMCksXHJcbiAgQyhcImFkdmFuY2VkXCIsIFwiQWR2YW5jZWQgUHJhY3RpY2VzXCIsIFwiQW4gYWR2YW5jZWQgY291cnNlOiB0aGUgYWR2YW5jZWQgcHJhY3RpY2VzIOKAlCBzYW1hZGhpLCBrdW5kYWxpbmksIG5hZGEuIFRoZSBjb3Vyc2UgaXMgdGhlIHByYWN0aWNlJ3MgZGVlcGVuaW5nLlwiLCBcIlVzZSBhcyBhbiA4LXdlZWsgY291cnNlLiBUaGUgYWR2YW5jZWQgaXMgdGhlIHByYWN0aWNlJ3MgZGVlcGVuaW5nLlwiLCBbXCJjb3Vyc2VcIiwgXCJhZHZhbmNlZFwiLCBcInNhbWFkaGlcIiwgXCJrdW5kYWxpbmlcIiwgXCJuYWRhXCIsIFwiZGVlcGVuaW5nXCJdLCBcImFkdmFuY2VkXCIsIDQ1KSxcclxuICBDKFwic3BlY2lhbHR5XCIsIFwiU3BlY2lhbHR5IFRvcGljc1wiLCBcIkEgc3BlY2lhbHR5IGNvdXJzZTogc3BlY2lhbGl6ZWQgdG9waWNzIOKAlCB0cmF1bWEsIGFueGlldHksIHNsZWVwLiBUaGUgY291cnNlIGlzIHRoZSBwcmFjdGljZSdzIHNwZWNpYWxpemF0aW9uLlwiLCBcIlVzZSBhcyBhIDQtd2VlayBjb3Vyc2UuIFRoZSBzcGVjaWFsdHkgaXMgdGhlIHByYWN0aWNlJ3MgZm9jdXMuXCIsIFtcImNvdXJzZVwiLCBcInNwZWNpYWx0eVwiLCBcInRyYXVtYVwiLCBcImFueGlldHlcIiwgXCJzbGVlcFwiLCBcImZvY3VzXCJdLCBcImludGVybWVkaWF0ZVwiLCAzMCksXHJcbiAgQyhcImNlcnRpZmljYXRpb25cIiwgXCJDZXJ0aWZpY2F0aW9uIFByb2dyYW1zXCIsIFwiQSBjZXJ0aWZpY2F0aW9uIGNvdXJzZTogY2VydGlmaWVkIHRyYWluaW5nIOKAlCB0ZWFjaGVyIHRyYWluaW5nLCBhZHZhbmNlZCBwcmFjdGljZS4gVGhlIGNvdXJzZSBpcyB0aGUgcHJhY3RpY2UncyBjcmVkZW50aWFsLlwiLCBcIlVzZSBhcyBhIDEyLXdlZWsgY291cnNlLiBUaGUgY2VydGlmaWNhdGlvbiBpcyB0aGUgcHJhY3RpY2UncyBjcmVkZW50aWFsLlwiLCBbXCJjb3Vyc2VcIiwgXCJjZXJ0aWZpY2F0aW9uXCIsIFwidGVhY2hlcl90cmFpbmluZ1wiLCBcImFkdmFuY2VkXCIsIFwiY3JlZGVudGlhbFwiXSwgXCJhZHZhbmNlZFwiLCA2MCksXHJcbiAgQyhcIndvcmtzaG9wXCIsIFwiV29ya3Nob3BzXCIsIFwiQSB3b3Jrc2hvcDogc2luZ2xlLXRvcGljIGRlZXAgZGl2ZSDigJQgb25lIHdlZWtlbmQsIG9uZSB0b3BpYy4gVGhlIHdvcmtzaG9wIGlzIHRoZSBwcmFjdGljZSdzIGludGVuc2l2ZS5cIiwgXCJVc2UgYXMgYSB3ZWVrZW5kIGNvdXJzZS4gVGhlIHdvcmtzaG9wIGlzIHRoZSBwcmFjdGljZSdzIGludGVuc2l2ZS5cIiwgW1wiY291cnNlXCIsIFwid29ya3Nob3BcIiwgXCJzaW5nbGVfdG9waWNcIiwgXCJpbnRlbnNpdmVcIiwgXCJ3ZWVrZW5kXCJdLCBcImludGVybWVkaWF0ZVwiLCAxMjApLFxyXG4gIEMoXCJtYXN0ZXJjbGFzc1wiLCBcIk1hc3RlcmNsYXNzZXNcIiwgXCJBIG1hc3RlcmNsYXNzOiBleHBlcnQtbGVkIGRlZXAgZGl2ZSDigJQgb25lIHRvcGljLCBvbmUgZXhwZXJ0LiBUaGUgbWFzdGVyY2xhc3MgaXMgdGhlIHByYWN0aWNlJ3MgbWFzdGVyeS5cIiwgXCJVc2UgYXMgYSA0LXdlZWsgY291cnNlLiBUaGUgbWFzdGVyY2xhc3MgaXMgdGhlIHByYWN0aWNlJ3MgbWFzdGVyeS5cIiwgW1wiY291cnNlXCIsIFwibWFzdGVyY2xhc3NcIiwgXCJleHBlcnRcIiwgXCJkZWVwX2RpdmVcIiwgXCJtYXN0ZXJ5XCJdLCBcImFkdmFuY2VkXCIsIDQ1KSxcclxuICBDKFwic2VyaWVzXCIsIFwiU2VyaWVzXCIsIFwiQSBzZXJpZXM6IG11bHRpLXBhcnQgc2VyaWVzIOKAlCBvbmUgdG9waWMsIG1hbnkgcGFydHMuIFRoZSBzZXJpZXMgaXMgdGhlIHByYWN0aWNlJ3MgZXhwbG9yYXRpb24uXCIsIFwiVXNlIGFzIGFuIDgtd2VlayBjb3Vyc2UuIFRoZSBzZXJpZXMgaXMgdGhlIHByYWN0aWNlJ3MgZXhwbG9yYXRpb24uXCIsIFtcImNvdXJzZVwiLCBcInNlcmllc1wiLCBcIm11bHRpX3BhcnRcIiwgXCJleHBsb3JhdGlvblwiXSwgXCJpbnRlcm1lZGlhdGVcIiwgMzApLFxyXG4gIEMoXCJtb2R1bGVcIiwgXCJNb2R1bGVzXCIsIFwiQSBtb2R1bGU6IHN0YW5kYWxvbmUgbW9kdWxlIOKAlCBvbmUgdG9waWMsIG9uZSBtb2R1bGUuIFRoZSBtb2R1bGUgaXMgdGhlIHByYWN0aWNlJ3MgdW5pdC5cIiwgXCJVc2UgYXMgYSAyLXdlZWsgY291cnNlLiBUaGUgbW9kdWxlIGlzIHRoZSBwcmFjdGljZSdzIHVuaXQuXCIsIFtcImNvdXJzZVwiLCBcIm1vZHVsZVwiLCBcInN0YW5kYWxvbmVcIiwgXCJ1bml0XCJdLCBcImJlZ2lubmVyXCIsIDIwKSxcclxuICBDKFwicGF0aFwiLCBcIkxlYXJuaW5nIFBhdGhzXCIsIFwiQSBsZWFybmluZyBwYXRoOiBjdXJhdGVkIHBhdGgg4oCUIG1hbnkgY291cnNlcywgb25lIHBhdGguIFRoZSBwYXRoIGlzIHRoZSBwcmFjdGljZSdzIGpvdXJuZXkuXCIsIFwiVXNlIGFzIGEgMTItd2VlayBjb3Vyc2UuIFRoZSBwYXRoIGlzIHRoZSBwcmFjdGljZSdzIGpvdXJuZXkuXCIsIFtcImNvdXJzZVwiLCBcInBhdGhcIiwgXCJjdXJhdGVkXCIsIFwiam91cm5leVwiXSwgXCJpbnRlcm1lZGlhdGVcIiwgMzApLFxyXG4gIEMoXCJlbGVjdGl2ZVwiLCBcIkVsZWN0aXZlc1wiLCBcIkFuIGVsZWN0aXZlOiBvcHRpb25hbCBlbGVjdGl2ZSDigJQgb25lIHRvcGljLCBvbmUgY2hvaWNlLiBUaGUgZWxlY3RpdmUgaXMgdGhlIHByYWN0aWNlJ3Mgb3B0aW9uLlwiLCBcIlVzZSBhcyBhIDItd2VlayBjb3Vyc2UuIFRoZSBlbGVjdGl2ZSBpcyB0aGUgcHJhY3RpY2UncyBvcHRpb24uXCIsIFtcImNvdXJzZVwiLCBcImVsZWN0aXZlXCIsIFwib3B0aW9uYWxcIiwgXCJjaG9pY2VcIl0sIFwiYmVnaW5uZXJcIiwgMjApLFxyXG5dO1xyXG5cclxuZnVuY3Rpb24gU3QodHlwZTogc3RyaW5nLCBjb25jZXB0OiBzdHJpbmcsIGV4cGxhbmF0aW9uOiBzdHJpbmcsIGFwcGxpY2F0aW9uOiBzdHJpbmcsIHRhZ3M6IHN0cmluZ1tdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIgfCBcImludGVybWVkaWF0ZVwiIHwgXCJhZHZhbmNlZFwiID0gXCJiZWdpbm5lclwiLCBtaW51dGVzID0gOCk6IFN0b3J5QXJjaGV0eXBlIHtcclxuICByZXR1cm4geyBjb25jZXB0LCB0cmFkaXRpb246IFwiU3Rvcmllc1wiLCBzb3VyY2U6IFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWwgc3RvcnlcIiwgZXhwbGFuYXRpb24sIGFwcGxpY2F0aW9uLCBxdWVzdGlvbnM6IFtcIldoYXQgaXMgdGhlIHN0b3J5J3MgdGVhY2hpbmc/XCIsIFwiV2hhdCBpcyB0aGUgc3RvcnkncyBtb3JhbD9cIl0sIHJlZmVyZW5jZXM6IFtcIkNvbnNjaW91c09TIG9yaWdpbmFsIHN0b3J5XCJdLCBleGNlcnB0OiB1bmRlZmluZWQsIGV2aWRlbmNlOiBcIm9yaWdpbmFsXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcImxlYXJuaW5nXCJdLCB0YWdzLCBkaWZmaWN1bHR5LCBtaW51dGVzLCBzdG9yeVR5cGU6IHR5cGUgfSBhcyBTdG9yeUFyY2hldHlwZTtcclxufVxyXG5cclxuZXhwb3J0IGNvbnN0IFNUT1JJRVM6IFN0b3J5QXJjaGV0eXBlW10gPSBbXHJcbiAgU3QoXCJpbmRpYW5cIiwgXCJUaGUgU2Vla2VyIGFuZCB0aGUgTWFzdGVyXCIsIFwiQW4gSW5kaWFuIHN0b3J5OiB0aGUgc2Vla2VyIGFuZCB0aGUgbWFzdGVyIOKAlCB0aGUgc2Vla2VyIGFza3MsIHRoZSBtYXN0ZXIgcG9pbnRzLiBUaGUgc3RvcnkgaXMgdGhlIHRlYWNoaW5nJ3MgZm9ybTsgdGhlIHBvaW50aW5nIGlzIHRoZSB0ZWFjaGluZydzIGNvbnRlbnQuXCIsIFwiVXNlIGFzIGEgdGVhY2hpbmcgc3RvcnkuIFRoZSBzZWVrZXItbWFzdGVyIGlzIHRoZSB0cmFkaXRpb24ncyBmb3JtLlwiLCBbXCJzdG9yeVwiLCBcImluZGlhblwiLCBcInNlZWtlclwiLCBcIm1hc3RlclwiLCBcInBvaW50aW5nXCIsIFwidGVhY2hpbmdcIl0sIFwiYmVnaW5uZXJcIiwgOCksXHJcbiAgU3QoXCJ6ZW5cIiwgXCJUaGUgRW1wdHkgQ3VwXCIsIFwiQSBaZW4gc3Rvcnk6IHRoZSBlbXB0eSBjdXAg4oCUIE5hbi1pbiBwb3VycyB0ZWEgdW50aWwgaXQgb3ZlcmZsb3dzLiBUaGUgc3RvcnkgaXMgdGhlIHRlYWNoaW5nJ3MgZm9ybTsgdGhlIG92ZXJmbG93IGlzIHRoZSB0ZWFjaGluZydzIGNvbnRlbnQuXCIsIFwiVXNlIGFzIGEgdGVhY2hpbmcgc3RvcnkuIFRoZSBlbXB0eSBjdXAgaXMgdGhlIHRyYWRpdGlvbidzIGZvcm0uXCIsIFtcInN0b3J5XCIsIFwiemVuXCIsIFwiZW1wdHlfY3VwXCIsIFwibmFuX2luXCIsIFwib3ZlcmZsb3dcIiwgXCJ0ZWFjaGluZ1wiXSwgXCJiZWdpbm5lclwiLCA1KSxcclxuICBTdChcInN1ZmlcIiwgXCJUaGUgR3Vlc3QgSG91c2VcIiwgXCJBIFN1Zmkgc3Rvcnk6IHRoZSBndWVzdCBob3VzZSDigJQgUnVtaSdzIHBvZW0uIFRoZSBzdG9yeSBpcyB0aGUgdGVhY2hpbmcncyBmb3JtOyB0aGUgd2VsY29tZSBpcyB0aGUgdGVhY2hpbmcncyBjb250ZW50LlwiLCBcIlVzZSBhcyBhIHRlYWNoaW5nIHN0b3J5LiBUaGUgZ3Vlc3QgaG91c2UgaXMgdGhlIHRyYWRpdGlvbidzIGZvcm0uXCIsIFtcInN0b3J5XCIsIFwic3VmaVwiLCBcImd1ZXN0X2hvdXNlXCIsIFwicnVtaVwiLCBcIndlbGNvbWVcIiwgXCJ0ZWFjaGluZ1wiXSwgXCJiZWdpbm5lclwiLCA1KSxcclxuICBTdChcInRhb2lzdFwiLCBcIlRoZSBCdXR0ZXJmbHkgRHJlYW1cIiwgXCJBIFRhb2lzdCBzdG9yeTogdGhlIGJ1dHRlcmZseSBkcmVhbSDigJQgWmh1YW5nemkncyBkcmVhbS4gVGhlIHN0b3J5IGlzIHRoZSB0ZWFjaGluZydzIGZvcm07IHRoZSBkcmVhbSBpcyB0aGUgdGVhY2hpbmcncyBjb250ZW50LlwiLCBcIlVzZSBhcyBhIHRlYWNoaW5nIHN0b3J5LiBUaGUgYnV0dGVyZmx5IGRyZWFtIGlzIHRoZSB0cmFkaXRpb24ncyBmb3JtLlwiLCBbXCJzdG9yeVwiLCBcInRhb2lzdFwiLCBcImJ1dHRlcmZseVwiLCBcImRyZWFtXCIsIFwiemh1YW5nemlcIiwgXCJ0ZWFjaGluZ1wiXSwgXCJpbnRlcm1lZGlhdGVcIiwgNyksXHJcbiAgU3QoXCJtb2Rlcm5cIiwgXCJUaGUgTW9kZXJuIFNlZWtlclwiLCBcIkEgbW9kZXJuIHN0b3J5OiB0aGUgbW9kZXJuIHNlZWtlciDigJQgdGhlIGNvbnRlbXBvcmFyeSBwcmFjdGl0aW9uZXIuIFRoZSBzdG9yeSBpcyB0aGUgdGVhY2hpbmcncyBmb3JtOyB0aGUgc2Vla2luZyBpcyB0aGUgdGVhY2hpbmcncyBjb250ZW50LlwiLCBcIlVzZSBhcyBhIHRlYWNoaW5nIHN0b3J5LiBUaGUgbW9kZXJuIHNlZWtlciBpcyB0aGUgdHJhZGl0aW9uJ3MgZm9ybS5cIiwgW1wic3RvcnlcIiwgXCJtb2Rlcm5cIiwgXCJzZWVrZXJcIiwgXCJjb250ZW1wb3JhcnlcIiwgXCJwcmFjdGljZVwiLCBcInRlYWNoaW5nXCJdLCBcImJlZ2lubmVyXCIsIDgpLFxyXG4gIFN0KFwicGVyc29uYWxcIiwgXCJUaGUgUGVyc29uYWwgQW5lY2RvdGVcIiwgXCJBIHBlcnNvbmFsIHN0b3J5OiB0aGUgcGVyc29uYWwgYW5lY2RvdGUg4oCUIHRoZSBwcmFjdGl0aW9uZXIncyBleHBlcmllbmNlLiBUaGUgc3RvcnkgaXMgdGhlIHRlYWNoaW5nJ3MgZm9ybTsgdGhlIGV4cGVyaWVuY2UgaXMgdGhlIHRlYWNoaW5nJ3MgY29udGVudC5cIiwgXCJVc2UgYXMgYSB0ZWFjaGluZyBzdG9yeS4gVGhlIHBlcnNvbmFsIGFuZWNkb3RlIGlzIHRoZSB0cmFkaXRpb24ncyBmb3JtLlwiLCBbXCJzdG9yeVwiLCBcInBlcnNvbmFsXCIsIFwiYW5lY2RvdGVcIiwgXCJleHBlcmllbmNlXCIsIFwidGVhY2hpbmdcIl0sIFwiYmVnaW5uZXJcIiwgNiksXHJcbiAgU3QoXCJteXRob2xvZ2ljYWxcIiwgXCJUaGUgTXl0aGljIFRhbGVcIiwgXCJBIG15dGhvbG9naWNhbCBzdG9yeTogdGhlIG15dGhpYyB0YWxlIOKAlCB0aGUgYXJjaGV0eXBlJ3Mgc3RvcnkuIFRoZSBzdG9yeSBpcyB0aGUgdGVhY2hpbmcncyBmb3JtOyB0aGUgYXJjaGV0eXBlIGlzIHRoZSB0ZWFjaGluZydzIGNvbnRlbnQuXCIsIFwiVXNlIGFzIGEgdGVhY2hpbmcgc3RvcnkuIFRoZSBteXRoaWMgdGFsZSBpcyB0aGUgdHJhZGl0aW9uJ3MgZm9ybS5cIiwgW1wic3RvcnlcIiwgXCJteXRob2xvZ2ljYWxcIiwgXCJteXRoXCIsIFwiYXJjaGV0eXBlXCIsIFwidGVhY2hpbmdcIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDEwKSxcclxuICBTdChcImhpc3RvcmljYWxcIiwgXCJUaGUgSGlzdG9yaWNhbCBGaWd1cmVcIiwgXCJBIGhpc3RvcmljYWwgc3Rvcnk6IHRoZSBoaXN0b3JpY2FsIGZpZ3VyZSDigJQgdGhlIG1hc3RlcidzIGxpZmUuIFRoZSBzdG9yeSBpcyB0aGUgdGVhY2hpbmcncyBmb3JtOyB0aGUgbGlmZSBpcyB0aGUgdGVhY2hpbmcncyBjb250ZW50LlwiLCBcIlVzZSBhcyBhIHRlYWNoaW5nIHN0b3J5LiBUaGUgaGlzdG9yaWNhbCBmaWd1cmUgaXMgdGhlIHRyYWRpdGlvbidzIGZvcm0uXCIsIFtcInN0b3J5XCIsIFwiaGlzdG9yaWNhbFwiLCBcImZpZ3VyZVwiLCBcIm1hc3RlclwiLCBcImxpZmVcIiwgXCJ0ZWFjaGluZ1wiXSwgXCJpbnRlcm1lZGlhdGVcIiwgMTApLFxyXG4gIFN0KFwiZmljdGlvbmFsXCIsIFwiVGhlIEZpY3Rpb25hbCBUYWxlXCIsIFwiQSBmaWN0aW9uYWwgc3Rvcnk6IHRoZSBmaWN0aW9uYWwgdGFsZSDigJQgdGhlIGNyZWF0ZWQgbmFycmF0aXZlLiBUaGUgc3RvcnkgaXMgdGhlIHRlYWNoaW5nJ3MgZm9ybTsgdGhlIG5hcnJhdGl2ZSBpcyB0aGUgdGVhY2hpbmcncyBjb250ZW50LlwiLCBcIlVzZSBhcyBhIHRlYWNoaW5nIHN0b3J5LiBUaGUgZmljdGlvbmFsIHRhbGUgaXMgdGhlIHRyYWRpdGlvbidzIGZvcm0uXCIsIFtcInN0b3J5XCIsIFwiZmljdGlvbmFsXCIsIFwibmFycmF0aXZlXCIsIFwiY3JlYXRlZFwiLCBcInRlYWNoaW5nXCJdLCBcImJlZ2lubmVyXCIsIDgpLFxyXG4gIFN0KFwiYmlvZ3JhcGhpY2FsXCIsIFwiVGhlIE1hc3RlcidzIExpZmVcIiwgXCJBIGJpb2dyYXBoaWNhbCBzdG9yeTogdGhlIG1hc3RlcidzIGxpZmUg4oCUIHRoZSB0ZWFjaGVyJ3MgYmlvZ3JhcGh5LiBUaGUgc3RvcnkgaXMgdGhlIHRlYWNoaW5nJ3MgZm9ybTsgdGhlIGxpZmUgaXMgdGhlIHRlYWNoaW5nJ3MgY29udGVudC5cIiwgXCJVc2UgYXMgYSB0ZWFjaGluZyBzdG9yeS4gVGhlIG1hc3RlcidzIGxpZmUgaXMgdGhlIHRyYWRpdGlvbidzIGZvcm0uXCIsIFtcInN0b3J5XCIsIFwiYmlvZ3JhcGhpY2FsXCIsIFwibWFzdGVyXCIsIFwibGlmZVwiLCBcInRlYWNoZXJcIiwgXCJ0ZWFjaGluZ1wiXSwgXCJpbnRlcm1lZGlhdGVcIiwgMTApLFxyXG5dO1xyXG4iXSwiZmlsZSI6Ii9zcmMvbGliL2NvbnRlbnQtbGlicmFyeS9nZW5lcmF0b3IvYmFua3MvY291cnNlcy1zdG9yaWVzLnRzIn0=

@@ -1,0 +1,25 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/lib/utils.ts", {"importedNames":["cn"]});
+
+
+/**
+ * Base Skeleton — uses the brand `skeleton-shimmer` class defined in
+ * `src/index.css` for a consistent, on-brand loading shimmer across the app.
+ *
+ * Falls back to an `animate-pulse` muted block if the shimmer class is
+ * unavailable so it still degrades gracefully.
+ */ function Skeleton({ className, ...props }) {
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: __vite_ssr_import_1__.cn("skeleton-shimmer rounded-lg bg-muted/50", "motion-reduce:animate-pulse motion-reduce:bg-muted/60", className),
+        ...props
+    }, void 0, false, {
+        fileName: "D:/pari/sat-yug/src/components/ui/skeleton.tsx",
+        lineNumber: 12,
+        columnNumber: 5
+    }, this);
+}
+
+Object.defineProperty(__vite_ssr_exports__, "Skeleton", { enumerable: true, configurable: true, get(){ return Skeleton }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7O0FBQWlDO0FBRWpDOzs7Ozs7Q0FNQyxHQUNELFNBQVNBLFNBQVMsRUFBRUMsU0FBUyxFQUFFLEdBQUdDLE9BQTZDO0lBQzdFLHFCQUNFLDZCQUFDQztRQUNDRixXQUFXRyx5QkFDVCwyQ0FDQSx5REFDQUg7UUFFRCxHQUFHQyxLQUFLOzs7Ozs7QUFHZjs7MkhBRW9CIiwibmFtZXMiOlsiU2tlbGV0b24iLCJjbGFzc05hbWUiLCJwcm9wcyIsImRpdiIsImNuIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInNrZWxldG9uLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBjbiB9IGZyb20gXCJAL2xpYi91dGlsc1wiO1xyXG5cclxuLyoqXHJcbiAqIEJhc2UgU2tlbGV0b24g4oCUIHVzZXMgdGhlIGJyYW5kIGBza2VsZXRvbi1zaGltbWVyYCBjbGFzcyBkZWZpbmVkIGluXHJcbiAqIGBzcmMvaW5kZXguY3NzYCBmb3IgYSBjb25zaXN0ZW50LCBvbi1icmFuZCBsb2FkaW5nIHNoaW1tZXIgYWNyb3NzIHRoZSBhcHAuXHJcbiAqXHJcbiAqIEZhbGxzIGJhY2sgdG8gYW4gYGFuaW1hdGUtcHVsc2VgIG11dGVkIGJsb2NrIGlmIHRoZSBzaGltbWVyIGNsYXNzIGlzXHJcbiAqIHVuYXZhaWxhYmxlIHNvIGl0IHN0aWxsIGRlZ3JhZGVzIGdyYWNlZnVsbHkuXHJcbiAqL1xyXG5mdW5jdGlvbiBTa2VsZXRvbih7IGNsYXNzTmFtZSwgLi4ucHJvcHMgfTogUmVhY3QuSFRNTEF0dHJpYnV0ZXM8SFRNTERpdkVsZW1lbnQ+KSB7XHJcbiAgcmV0dXJuIChcclxuICAgIDxkaXZcclxuICAgICAgY2xhc3NOYW1lPXtjbihcclxuICAgICAgICBcInNrZWxldG9uLXNoaW1tZXIgcm91bmRlZC1sZyBiZy1tdXRlZC81MFwiLFxyXG4gICAgICAgIFwibW90aW9uLXJlZHVjZTphbmltYXRlLXB1bHNlIG1vdGlvbi1yZWR1Y2U6YmctbXV0ZWQvNjBcIixcclxuICAgICAgICBjbGFzc05hbWUsXHJcbiAgICAgICl9XHJcbiAgICAgIHsuLi5wcm9wc31cclxuICAgIC8+XHJcbiAgKTtcclxufVxyXG5cclxuZXhwb3J0IHsgU2tlbGV0b24gfTtcclxuIl0sImZpbGUiOiIvc3JjL2NvbXBvbmVudHMvdWkvc2tlbGV0b24udHN4In0=

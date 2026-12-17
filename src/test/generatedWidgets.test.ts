@@ -50,8 +50,17 @@ describe("generated expansion", () => {
       if (!spec) continue;
       for (const block of spec.blocks) kinds.add(block.type);
     }
-    for (const atom of ["breath", "timer", "hold", "sort", "weather", "scale", "choice", "input"]) {
+    for (const atom of ["breath", "timer", "hold", "sort", "weather", "scale", "choice", "input", "figure"]) {
       expect(kinds.has(atom), `atom "${atom}" unused by any generated spec`).toBe(true);
+    }
+  });
+
+  it("opens every spec with its family figure", () => {
+    for (const widget of GENERATED_WIDGETS) {
+      const spec = parseWidgetSpec((widget.config as { spec?: unknown }).spec);
+      if (!spec) continue; // engine-owned archetypes keep bespoke renderers
+      const first = spec.blocks[0];
+      expect(first.type === "figure" && typeof first.tint === "string", widget.id).toBe(true);
     }
   });
 

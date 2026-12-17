@@ -1,0 +1,49 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/lib/needEngine/catalog.ts", {"importedNames":["CONCEPT_IDS"]});
+/**
+ * NEED ENGINE — familiarity
+ * ─────────────────────────
+ * Familiarity is deliberately conservative: seeing a word in a chat is not
+ * knowing a practice. Exposure, completed practice, and explicit self-report
+ * are weighted separately so the engine can say "you know OF this, but you
+ * have never SAT with it".
+ */ 
+const clamp01 = (n)=>Math.max(0, Math.min(1, Number.isFinite(n) ? n : 0));
+function computeFamiliarity(input) {
+    const exposure = clamp01((input.exposureCount ?? 0) / 3);
+    const practice = clamp01((input.practiceCount ?? 0) / 3);
+    const self = clamp01(input.selfReport ?? 0);
+    return Math.round((0.45 * exposure + 0.35 * practice + 0.2 * self) * 100) / 100;
+}
+Object.defineProperty(__vite_ssr_exports__, "computeFamiliarity", { enumerable: true, configurable: true, get(){ return computeFamiliarity }});
+function emptyConceptEvidence(conceptId) {
+    return {
+        conceptId,
+        familiarity: 0,
+        exposureCount: 0,
+        practiceCount: 0,
+        selfReport: 0,
+        lastAt: null
+    };
+}
+Object.defineProperty(__vite_ssr_exports__, "emptyConceptEvidence", { enumerable: true, configurable: true, get(){ return emptyConceptEvidence }});
+function emptyConceptEvidenceMap() {
+    return __vite_ssr_import_0__.CONCEPT_IDS.reduce((acc, id)=>{
+        acc[id] = emptyConceptEvidence(id);
+        return acc;
+    }, {});
+}
+Object.defineProperty(__vite_ssr_exports__, "emptyConceptEvidenceMap", { enumerable: true, configurable: true, get(){ return emptyConceptEvidenceMap }});
+function withFamiliarity(evidence) {
+    return {
+        ...evidence,
+        familiarity: computeFamiliarity({
+            exposureCount: evidence.exposureCount,
+            practiceCount: evidence.practiceCount,
+            selfReport: evidence.selfReport
+        })
+    };
+}
+Object.defineProperty(__vite_ssr_exports__, "withFamiliarity", { enumerable: true, configurable: true, get(){ return withFamiliarity }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTtBQUFBOzs7Ozs7O0NBT0MsR0FHdUM7QUFFeEMsTUFBTUEsVUFBVSxDQUFDQyxJQUFzQkMsS0FBS0MsR0FBRyxDQUFDLEdBQUdELEtBQUtFLEdBQUcsQ0FBQyxHQUFHQyxPQUFPQyxRQUFRLENBQUNMLEtBQUtBLElBQUk7QUFFakYsU0FBU00sbUJBQW1CQyxLQUlsQztJQUNDLE1BQU1DLFdBQVdULFFBQVEsQ0FBQ1EsTUFBTUUsYUFBYSxJQUFJLEtBQUs7SUFDdEQsTUFBTUMsV0FBV1gsUUFBUSxDQUFDUSxNQUFNSSxhQUFhLElBQUksS0FBSztJQUN0RCxNQUFNQyxPQUFPYixRQUFRUSxNQUFNTSxVQUFVLElBQUk7SUFDekMsT0FBT1osS0FBS2EsS0FBSyxDQUFDLENBQUMsT0FBT04sV0FBVyxPQUFPRSxXQUFXLE1BQU1FLElBQUcsSUFBSyxPQUFPO0FBQzlFOytJQUFBO0FBRU8sU0FBU0cscUJBQXFCQyxTQUFvQjtJQUN2RCxPQUFPO1FBQ0xBO1FBQ0FDLGFBQWE7UUFDYlIsZUFBZTtRQUNmRSxlQUFlO1FBQ2ZFLFlBQVk7UUFDWkssUUFBUTtJQUNWO0FBQ0Y7bUpBQUE7QUFFTyxTQUFTQztJQUNkLE9BQU9DLGtDQUFZQyxNQUFNLENBQUMsQ0FBQ0MsS0FBS0M7UUFDOUJELEdBQUcsQ0FBQ0MsR0FBRyxHQUFHUixxQkFBcUJRO1FBQy9CLE9BQU9EO0lBQ1QsR0FBRyxDQUFDO0FBQ047eUpBQUE7QUFFTyxTQUFTRSxnQkFBZ0JDLFFBQXlCO0lBQ3ZELE9BQU87UUFDTCxHQUFHQSxRQUFRO1FBQ1hSLGFBQWFYLG1CQUFtQjtZQUM5QkcsZUFBZWdCLFNBQVNoQixhQUFhO1lBQ3JDRSxlQUFlYyxTQUFTZCxhQUFhO1lBQ3JDRSxZQUFZWSxTQUFTWixVQUFVO1FBQ2pDO0lBQ0Y7QUFDRjt5SUFBQSIsIm5hbWVzIjpbImNsYW1wMDEiLCJuIiwiTWF0aCIsIm1heCIsIm1pbiIsIk51bWJlciIsImlzRmluaXRlIiwiY29tcHV0ZUZhbWlsaWFyaXR5IiwiaW5wdXQiLCJleHBvc3VyZSIsImV4cG9zdXJlQ291bnQiLCJwcmFjdGljZSIsInByYWN0aWNlQ291bnQiLCJzZWxmIiwic2VsZlJlcG9ydCIsInJvdW5kIiwiZW1wdHlDb25jZXB0RXZpZGVuY2UiLCJjb25jZXB0SWQiLCJmYW1pbGlhcml0eSIsImxhc3RBdCIsImVtcHR5Q29uY2VwdEV2aWRlbmNlTWFwIiwiQ09OQ0VQVF9JRFMiLCJyZWR1Y2UiLCJhY2MiLCJpZCIsIndpdGhGYW1pbGlhcml0eSIsImV2aWRlbmNlIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImZhbWlsaWFyaXR5LnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBORUVEIEVOR0lORSDigJQgZmFtaWxpYXJpdHlcclxuICog4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAXHJcbiAqIEZhbWlsaWFyaXR5IGlzIGRlbGliZXJhdGVseSBjb25zZXJ2YXRpdmU6IHNlZWluZyBhIHdvcmQgaW4gYSBjaGF0IGlzIG5vdFxyXG4gKiBrbm93aW5nIGEgcHJhY3RpY2UuIEV4cG9zdXJlLCBjb21wbGV0ZWQgcHJhY3RpY2UsIGFuZCBleHBsaWNpdCBzZWxmLXJlcG9ydFxyXG4gKiBhcmUgd2VpZ2h0ZWQgc2VwYXJhdGVseSBzbyB0aGUgZW5naW5lIGNhbiBzYXkgXCJ5b3Uga25vdyBPRiB0aGlzLCBidXQgeW91XHJcbiAqIGhhdmUgbmV2ZXIgU0FUIHdpdGggaXRcIi5cclxuICovXHJcblxyXG5pbXBvcnQgdHlwZSB7IENvbmNlcHRFdmlkZW5jZSwgQ29uY2VwdElkIH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuaW1wb3J0IHsgQ09OQ0VQVF9JRFMgfSBmcm9tIFwiLi9jYXRhbG9nXCI7XHJcblxyXG5jb25zdCBjbGFtcDAxID0gKG46IG51bWJlcik6IG51bWJlciA9PiBNYXRoLm1heCgwLCBNYXRoLm1pbigxLCBOdW1iZXIuaXNGaW5pdGUobikgPyBuIDogMCkpO1xyXG5cclxuZXhwb3J0IGZ1bmN0aW9uIGNvbXB1dGVGYW1pbGlhcml0eShpbnB1dDoge1xyXG4gIGV4cG9zdXJlQ291bnQ/OiBudW1iZXI7XHJcbiAgcHJhY3RpY2VDb3VudD86IG51bWJlcjtcclxuICBzZWxmUmVwb3J0PzogbnVtYmVyO1xyXG59KTogbnVtYmVyIHtcclxuICBjb25zdCBleHBvc3VyZSA9IGNsYW1wMDEoKGlucHV0LmV4cG9zdXJlQ291bnQgPz8gMCkgLyAzKTtcclxuICBjb25zdCBwcmFjdGljZSA9IGNsYW1wMDEoKGlucHV0LnByYWN0aWNlQ291bnQgPz8gMCkgLyAzKTtcclxuICBjb25zdCBzZWxmID0gY2xhbXAwMShpbnB1dC5zZWxmUmVwb3J0ID8/IDApO1xyXG4gIHJldHVybiBNYXRoLnJvdW5kKCgwLjQ1ICogZXhwb3N1cmUgKyAwLjM1ICogcHJhY3RpY2UgKyAwLjIgKiBzZWxmKSAqIDEwMCkgLyAxMDA7XHJcbn1cclxuXHJcbmV4cG9ydCBmdW5jdGlvbiBlbXB0eUNvbmNlcHRFdmlkZW5jZShjb25jZXB0SWQ6IENvbmNlcHRJZCk6IENvbmNlcHRFdmlkZW5jZSB7XHJcbiAgcmV0dXJuIHtcclxuICAgIGNvbmNlcHRJZCxcclxuICAgIGZhbWlsaWFyaXR5OiAwLFxyXG4gICAgZXhwb3N1cmVDb3VudDogMCxcclxuICAgIHByYWN0aWNlQ291bnQ6IDAsXHJcbiAgICBzZWxmUmVwb3J0OiAwLFxyXG4gICAgbGFzdEF0OiBudWxsLFxyXG4gIH07XHJcbn1cclxuXHJcbmV4cG9ydCBmdW5jdGlvbiBlbXB0eUNvbmNlcHRFdmlkZW5jZU1hcCgpOiBSZWNvcmQ8Q29uY2VwdElkLCBDb25jZXB0RXZpZGVuY2U+IHtcclxuICByZXR1cm4gQ09OQ0VQVF9JRFMucmVkdWNlKChhY2MsIGlkKSA9PiB7XHJcbiAgICBhY2NbaWRdID0gZW1wdHlDb25jZXB0RXZpZGVuY2UoaWQpO1xyXG4gICAgcmV0dXJuIGFjYztcclxuICB9LCB7fSBhcyBSZWNvcmQ8Q29uY2VwdElkLCBDb25jZXB0RXZpZGVuY2U+KTtcclxufVxyXG5cclxuZXhwb3J0IGZ1bmN0aW9uIHdpdGhGYW1pbGlhcml0eShldmlkZW5jZTogQ29uY2VwdEV2aWRlbmNlKTogQ29uY2VwdEV2aWRlbmNlIHtcclxuICByZXR1cm4ge1xyXG4gICAgLi4uZXZpZGVuY2UsXHJcbiAgICBmYW1pbGlhcml0eTogY29tcHV0ZUZhbWlsaWFyaXR5KHtcclxuICAgICAgZXhwb3N1cmVDb3VudDogZXZpZGVuY2UuZXhwb3N1cmVDb3VudCxcclxuICAgICAgcHJhY3RpY2VDb3VudDogZXZpZGVuY2UucHJhY3RpY2VDb3VudCxcclxuICAgICAgc2VsZlJlcG9ydDogZXZpZGVuY2Uuc2VsZlJlcG9ydCxcclxuICAgIH0pLFxyXG4gIH07XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2xpYi9uZWVkRW5naW5lL2ZhbWlsaWFyaXR5LnRzIn0=

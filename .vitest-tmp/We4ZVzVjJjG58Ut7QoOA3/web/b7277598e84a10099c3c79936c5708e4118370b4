@@ -1,0 +1,97 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/krishna.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/04-mantra.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/06-pure-awareness.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/ambient-spiritual-eye.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+/**
+ * Krishna — Karma Yoga Intent (Gita 2.47).
+ * Action without attachment to fruit. A short pre-action ritual you can
+ * also do at the start of a workday. Mic on for the spoken offering. ~11 min.
+ */ const krishnaKarmaYogaIntent = {
+    key: "krishna:karma-yoga-intent",
+    guruId: "krishna",
+    practiceMatch: "karma",
+    title: "Karma Yoga — Intent",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    videoUrl: __vite_ssr_import_5__.default.url,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 11,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit comfortably. Eyes closed. Krishna told Arjuna in the second chapter: you have a right to action only, never to its fruits. Tonight we plant exactly that line as the seed of tomorrow's day.",
+            caption: "Right to action — not to its fruit.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "settle",
+            modality: "breath",
+            narration: "Three slow breaths. Each exhale, set down something you have been carrying as outcome — a result you wanted, a praise you hoped for, a fear of failing. Just for now, set it down at the feet of the inner Krishna.",
+            caption: "Set down the outcomes.",
+            prompt: "Inhale… exhale outcomes…",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 40000
+        },
+        {
+            id: "name-tomorrow",
+            modality: "voice_reply",
+            narration: "Name aloud, briefly, the most important action you will take tomorrow. Not what you wish would happen — what you will do. One sentence is enough.",
+            caption: "Name tomorrow's main action.",
+            prompt: "Tomorrow, my action will be…",
+            imageUrl: __vite_ssr_import_2__.default,
+            maxListenMs: 40000
+        },
+        {
+            id: "release-fruit",
+            modality: "voice_reply",
+            narration: "Now name the fruit you have secretly been attached to — the result, the recognition, the avoidance of being judged. Speak it. Naming it loosens its grip.",
+            caption: "Name the fruit you secretly want.",
+            prompt: "I have been attached to…",
+            imageUrl: __vite_ssr_import_2__.default,
+            maxListenMs: 40000
+        },
+        {
+            id: "offer",
+            modality: "voice_reply",
+            narration: "Now — out loud — offer the fruit. To the Divine, to life, to the larger order, however you understand it. The exact words matter less than the willingness. Speak the offering.",
+            caption: "Offer the fruit aloud.",
+            prompt: "I offer the fruit of this action to…",
+            imageUrl: __vite_ssr_import_3__.default,
+            maxListenMs: 40000
+        },
+        {
+            id: "stand-in-it",
+            modality: "silence",
+            narration: "Sit silently with what you just spoke. Notice — the action is still yours. The energy is still yours. Only the grip on the result has been loosened. This is the entire technology of karma yoga, given in three sentences.",
+            caption: "Action mine. Result released.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 90000
+        },
+        {
+            id: "close",
+            modality: "narrate",
+            narration: "When you stand up, you will not be a different person. You will be the same person, holding tomorrow's task with one fewer layer of fear. That is enough. Krishna does not ask for more.",
+            caption: "Same person. One fewer layer of fear.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 25000
+        }
+    ],
+    closing: "Yogah karmasu kaushalam — yoga is skill in action. Skill is what is left when fear of the result steps aside. You just rehearsed that stepping-aside. Repeat tomorrow morning before the first task — the day will run differently."
+};
+Object.defineProperty(__vite_ssr_exports__, "krishnaKarmaYogaIntent", { enumerable: true, configurable: true, get(){ return krishnaKarmaYogaIntent }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQ3NEO0FBQ1U7QUFDRDtBQUNTO0FBQ1Y7QUFDNkI7QUFFM0Y7Ozs7Q0FJQyxHQUNNLE1BQU1BLHlCQUE0QztJQUN2REMsS0FBSztJQUNMQyxRQUFRO0lBQ1JDLGVBQWU7SUFDZkMsT0FBTztJQUNQQyxTQUFTO0lBQ1RDLGVBQWVDO0lBQ2ZDLFVBQVUsNkJBQUNDLENBQStCQyxHQUFHO0lBQzdDQyxTQUFTO1FBQUVDLEtBQUs7UUFBTUMsUUFBUTtJQUFNO0lBQ3BDQyxjQUFjO0lBQ2RDLE9BQU87UUFDTDtZQUFFQyxJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUF1Q0MsVUFBVUM7WUFBUUMsUUFBUTtRQUFNO1FBQ2xGO1lBQUVOLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQTBCSSxRQUFRO1lBQTRCSCxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDekc7WUFBRU4sSUFBSTtZQUFpQkMsVUFBVTtZQUMvQkMsV0FBVztZQUNYQyxTQUFTO1lBQWdDSSxRQUFRO1lBQWdDSCxVQUFVSTtZQUFPQyxhQUFhO1FBQU07UUFDdkg7WUFBRVQsSUFBSTtZQUFpQkMsVUFBVTtZQUMvQkMsV0FBVztZQUNYQyxTQUFTO1lBQXFDSSxRQUFRO1lBQTRCSCxVQUFVSTtZQUFPQyxhQUFhO1FBQU07UUFDeEg7WUFBRVQsSUFBSTtZQUFTQyxVQUFVO1lBQ3ZCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBMEJJLFFBQVE7WUFBd0NILFVBQVVNO1lBQVFELGFBQWE7UUFBTTtRQUMxSDtZQUFFVCxJQUFJO1lBQWVDLFVBQVU7WUFDN0JDLFdBQVc7WUFDWEMsU0FBUztZQUFpQ0MsVUFBVU07WUFBUUosUUFBUTtRQUFNO1FBQzVFO1lBQUVOLElBQUk7WUFBU0MsVUFBVTtZQUN2QkMsV0FBVztZQUNYQyxTQUFTO1lBQXlDQyxVQUFVTztZQUFNTCxRQUFRO1FBQU07S0FDbkY7SUFDRE0sU0FBUztBQUNYO3VKQUFFIiwibmFtZXMiOlsia3Jpc2huYUthcm1hWW9nYUludGVudCIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJiYWNrZHJvcEltYWdlIiwia3Jpc2huYUltZyIsInZpZGVvVXJsIiwiYW1iaWVudEV5ZSIsInVybCIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJwcm9tcHQiLCJvZmZlciIsIm1heExpc3Rlbk1zIiwiY2VudGVyIiwicmVzdCIsImNsb3NpbmciXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsia3Jpc2huYS1rYXJtYS15b2dhLWludGVudC50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFNlbnNvcmlhbE1hbmlmZXN0IH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuaW1wb3J0IGtyaXNobmFJbWcgZnJvbSBcIkAvYXNzZXRzL21hc3RlcnMva3Jpc2huYS5qcGdcIjtcclxuaW1wb3J0IGFycml2ZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3lvZ2FuYW5kYS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCBvZmZlciBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3lvZ2FuYW5kYS8wNC1tYW50cmEuanBnXCI7XHJcbmltcG9ydCBjZW50ZXIgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvMDYtcHVyZS1hd2FyZW5lc3MuanBnXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwveW9nYW5hbmRhLzA3LXJldHVybi5qcGdcIjtcclxuaW1wb3J0IGFtYmllbnRFeWUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvYW1iaWVudC1zcGlyaXR1YWwtZXllLm1wNC5hc3NldC5qc29uXCI7XHJcblxyXG4vKipcclxuICogS3Jpc2huYSDigJQgS2FybWEgWW9nYSBJbnRlbnQgKEdpdGEgMi40NykuXHJcbiAqIEFjdGlvbiB3aXRob3V0IGF0dGFjaG1lbnQgdG8gZnJ1aXQuIEEgc2hvcnQgcHJlLWFjdGlvbiByaXR1YWwgeW91IGNhblxyXG4gKiBhbHNvIGRvIGF0IHRoZSBzdGFydCBvZiBhIHdvcmtkYXkuIE1pYyBvbiBmb3IgdGhlIHNwb2tlbiBvZmZlcmluZy4gfjExIG1pbi5cclxuICovXHJcbmV4cG9ydCBjb25zdCBrcmlzaG5hS2FybWFZb2dhSW50ZW50OiBTZW5zb3JpYWxNYW5pZmVzdCA9IHtcclxuICBrZXk6IFwia3Jpc2huYTprYXJtYS15b2dhLWludGVudFwiLFxyXG4gIGd1cnVJZDogXCJrcmlzaG5hXCIsXHJcbiAgcHJhY3RpY2VNYXRjaDogXCJrYXJtYVwiLFxyXG4gIHRpdGxlOiBcIkthcm1hIFlvZ2Eg4oCUIEludGVudFwiLFxyXG4gIHZvaWNlSWQ6IFwib253SzRlOVpMdVRBS3FXVzAzRjlcIixcclxuICBiYWNrZHJvcEltYWdlOiBrcmlzaG5hSW1nLFxyXG4gIHZpZGVvVXJsOiAoYW1iaWVudEV5ZSBhcyB7IHVybDogc3RyaW5nIH0pLnVybCxcclxuICBzZW5zb3JzOiB7IG1pYzogdHJ1ZSwgY2FtZXJhOiBmYWxzZSB9LFxyXG4gIHRvdGFsTWludXRlczogMTEsXHJcbiAgc3RlcHM6IFtcclxuICAgIHsgaWQ6IFwiYXJyaXZlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNpdCBjb21mb3J0YWJseS4gRXllcyBjbG9zZWQuIEtyaXNobmEgdG9sZCBBcmp1bmEgaW4gdGhlIHNlY29uZCBjaGFwdGVyOiB5b3UgaGF2ZSBhIHJpZ2h0IHRvIGFjdGlvbiBvbmx5LCBuZXZlciB0byBpdHMgZnJ1aXRzLiBUb25pZ2h0IHdlIHBsYW50IGV4YWN0bHkgdGhhdCBsaW5lIGFzIHRoZSBzZWVkIG9mIHRvbW9ycm93J3MgZGF5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJpZ2h0IHRvIGFjdGlvbiDigJQgbm90IHRvIGl0cyBmcnVpdC5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJzZXR0bGVcIiwgbW9kYWxpdHk6IFwiYnJlYXRoXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJUaHJlZSBzbG93IGJyZWF0aHMuIEVhY2ggZXhoYWxlLCBzZXQgZG93biBzb21ldGhpbmcgeW91IGhhdmUgYmVlbiBjYXJyeWluZyBhcyBvdXRjb21lIOKAlCBhIHJlc3VsdCB5b3Ugd2FudGVkLCBhIHByYWlzZSB5b3UgaG9wZWQgZm9yLCBhIGZlYXIgb2YgZmFpbGluZy4gSnVzdCBmb3Igbm93LCBzZXQgaXQgZG93biBhdCB0aGUgZmVldCBvZiB0aGUgaW5uZXIgS3Jpc2huYS5cIixcclxuICAgICAgY2FwdGlvbjogXCJTZXQgZG93biB0aGUgb3V0Y29tZXMuXCIsIHByb21wdDogXCJJbmhhbGXigKYgZXhoYWxlIG91dGNvbWVz4oCmXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogNDAwMDAgfSxcclxuICAgIHsgaWQ6IFwibmFtZS10b21vcnJvd1wiLCBtb2RhbGl0eTogXCJ2b2ljZV9yZXBseVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTmFtZSBhbG91ZCwgYnJpZWZseSwgdGhlIG1vc3QgaW1wb3J0YW50IGFjdGlvbiB5b3Ugd2lsbCB0YWtlIHRvbW9ycm93LiBOb3Qgd2hhdCB5b3Ugd2lzaCB3b3VsZCBoYXBwZW4g4oCUIHdoYXQgeW91IHdpbGwgZG8uIE9uZSBzZW50ZW5jZSBpcyBlbm91Z2guXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmFtZSB0b21vcnJvdydzIG1haW4gYWN0aW9uLlwiLCBwcm9tcHQ6IFwiVG9tb3Jyb3csIG15IGFjdGlvbiB3aWxsIGJl4oCmXCIsIGltYWdlVXJsOiBvZmZlciwgbWF4TGlzdGVuTXM6IDQwMDAwIH0sXHJcbiAgICB7IGlkOiBcInJlbGVhc2UtZnJ1aXRcIiwgbW9kYWxpdHk6IFwidm9pY2VfcmVwbHlcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBuYW1lIHRoZSBmcnVpdCB5b3UgaGF2ZSBzZWNyZXRseSBiZWVuIGF0dGFjaGVkIHRvIOKAlCB0aGUgcmVzdWx0LCB0aGUgcmVjb2duaXRpb24sIHRoZSBhdm9pZGFuY2Ugb2YgYmVpbmcganVkZ2VkLiBTcGVhayBpdC4gTmFtaW5nIGl0IGxvb3NlbnMgaXRzIGdyaXAuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmFtZSB0aGUgZnJ1aXQgeW91IHNlY3JldGx5IHdhbnQuXCIsIHByb21wdDogXCJJIGhhdmUgYmVlbiBhdHRhY2hlZCB0b+KAplwiLCBpbWFnZVVybDogb2ZmZXIsIG1heExpc3Rlbk1zOiA0MDAwMCB9LFxyXG4gICAgeyBpZDogXCJvZmZlclwiLCBtb2RhbGl0eTogXCJ2b2ljZV9yZXBseVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm93IOKAlCBvdXQgbG91ZCDigJQgb2ZmZXIgdGhlIGZydWl0LiBUbyB0aGUgRGl2aW5lLCB0byBsaWZlLCB0byB0aGUgbGFyZ2VyIG9yZGVyLCBob3dldmVyIHlvdSB1bmRlcnN0YW5kIGl0LiBUaGUgZXhhY3Qgd29yZHMgbWF0dGVyIGxlc3MgdGhhbiB0aGUgd2lsbGluZ25lc3MuIFNwZWFrIHRoZSBvZmZlcmluZy5cIixcclxuICAgICAgY2FwdGlvbjogXCJPZmZlciB0aGUgZnJ1aXQgYWxvdWQuXCIsIHByb21wdDogXCJJIG9mZmVyIHRoZSBmcnVpdCBvZiB0aGlzIGFjdGlvbiB0b+KAplwiLCBpbWFnZVVybDogY2VudGVyLCBtYXhMaXN0ZW5NczogNDAwMDAgfSxcclxuICAgIHsgaWQ6IFwic3RhbmQtaW4taXRcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2l0IHNpbGVudGx5IHdpdGggd2hhdCB5b3UganVzdCBzcG9rZS4gTm90aWNlIOKAlCB0aGUgYWN0aW9uIGlzIHN0aWxsIHlvdXJzLiBUaGUgZW5lcmd5IGlzIHN0aWxsIHlvdXJzLiBPbmx5IHRoZSBncmlwIG9uIHRoZSByZXN1bHQgaGFzIGJlZW4gbG9vc2VuZWQuIFRoaXMgaXMgdGhlIGVudGlyZSB0ZWNobm9sb2d5IG9mIGthcm1hIHlvZ2EsIGdpdmVuIGluIHRocmVlIHNlbnRlbmNlcy5cIixcclxuICAgICAgY2FwdGlvbjogXCJBY3Rpb24gbWluZS4gUmVzdWx0IHJlbGVhc2VkLlwiLCBpbWFnZVVybDogY2VudGVyLCBob2xkTXM6IDkwMDAwIH0sXHJcbiAgICB7IGlkOiBcImNsb3NlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIldoZW4geW91IHN0YW5kIHVwLCB5b3Ugd2lsbCBub3QgYmUgYSBkaWZmZXJlbnQgcGVyc29uLiBZb3Ugd2lsbCBiZSB0aGUgc2FtZSBwZXJzb24sIGhvbGRpbmcgdG9tb3Jyb3cncyB0YXNrIHdpdGggb25lIGZld2VyIGxheWVyIG9mIGZlYXIuIFRoYXQgaXMgZW5vdWdoLiBLcmlzaG5hIGRvZXMgbm90IGFzayBmb3IgbW9yZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJTYW1lIHBlcnNvbi4gT25lIGZld2VyIGxheWVyIG9mIGZlYXIuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDI1MDAwIH0sXHJcbiAgXSxcclxuICBjbG9zaW5nOiBcIllvZ2FoIGthcm1hc3Uga2F1c2hhbGFtIOKAlCB5b2dhIGlzIHNraWxsIGluIGFjdGlvbi4gU2tpbGwgaXMgd2hhdCBpcyBsZWZ0IHdoZW4gZmVhciBvZiB0aGUgcmVzdWx0IHN0ZXBzIGFzaWRlLiBZb3UganVzdCByZWhlYXJzZWQgdGhhdCBzdGVwcGluZy1hc2lkZS4gUmVwZWF0IHRvbW9ycm93IG1vcm5pbmcgYmVmb3JlIHRoZSBmaXJzdCB0YXNrIOKAlCB0aGUgZGF5IHdpbGwgcnVuIGRpZmZlcmVudGx5LlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMva3Jpc2huYS1rYXJtYS15b2dhLWludGVudC50cyJ9

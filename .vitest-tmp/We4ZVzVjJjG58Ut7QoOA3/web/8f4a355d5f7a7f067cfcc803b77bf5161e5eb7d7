@@ -1,0 +1,91 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/ramakrishna.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/02-listen.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/05-observer.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/ambient-sky.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+const ramakrishnaKaliEmbracing = {
+    key: "ramakrishna:kali-embracing",
+    guruId: "ramakrishna",
+    practiceMatch: "kali embracing",
+    title: "Kali Embracing — Ramakrishna's Door",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_5__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 13,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Ramakrishna lived in the temple of Kali, not as priest, but as child. He said: 'The Mother is not far. She is closer than your own breath.' Tonight we do not worship Kali as distant. We let her come close enough to eat the fear you have been carrying. She is not outside you. She is the force that holds your hand even when you think it is empty.",
+            caption: "Kali is closer than your breath.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "name-the-fear",
+            modality: "voice_reply",
+            narration: "Whisper aloud the fear you would most like Kali to eat. Not the noble fear. The real one — the one you do not say out loud. The fear of being alone. Of being unlovable. Of being found out. Speak it. Kali does not judge fears. She devours them.",
+            caption: "Name the fear. Kali devours it.",
+            prompt: "The fear I give to Kali is…",
+            imageUrl: __vite_ssr_import_2__.default,
+            maxListenMs: 30000
+        },
+        {
+            id: "offer-body",
+            modality: "narrate",
+            narration: "Now offer your body to the Mother. Say inwardly: 'Take this body. It is yours. I have guarded it too tightly. I have made it my god. Take it back. I want you more than I want it.' The body is not the enemy. It is the first gift. The Mother receives it gently.",
+            caption: "Offer the body. She receives it.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 60000
+        },
+        {
+            id: "offer-mind",
+            modality: "narrate",
+            narration: "Offer the mind. Every plan, every defense, every clever story about why you are special or broken. She eats stories for breakfast. Say: 'Take my mind. It has been a noisy servant. Make it quiet. Or make it sing. It is yours.' The mind that is given to the Divine becomes a instrument, not a tyrant.",
+            caption: "Offer the mind. It becomes an instrument.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 90000
+        },
+        {
+            id: "mantra",
+            modality: "mantra",
+            narration: "Now let the name rise. Kali. Ma. Durga. Bhavatarini. Whatever name your throat knows. Repeat it. Not as a word. As a door. Each repetition opens the door one inch more. The Mother is standing on the threshold. She is not coming in. You are going out to meet her. The distance is one repetition.",
+            caption: "Kali. Ma. Durga. The door opens.",
+            prompt: "Kali… Ma… Durga…",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 180000
+        },
+        {
+            id: "embrace",
+            modality: "silence",
+            narration: "Stop the mantra. Feel the embrace. Not a metaphor. The Mother is holding you right now. The chest that rises and falls is her breath. The heart that beats is her drum. The tears that come are her language. You are not sitting in a room. You are sitting in the lap of the Divine. Let yourself be small. That is the only size that fits inside the embrace.",
+            caption: "You are small. She is holding you.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 180000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly return. The world will look the same. But you are not the same. You have been held by something that does not let go. Carry that holding into your next hour. When fear rises, remember: Kali is already eating it. You do not need to fight. You only need to let her.",
+            caption: "Return. Kali is already eating your fear.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 25000
+        }
+    ],
+    closing: "Ramakrishna said: 'The Mother is not far. She is in your own heart.' You sat in that heart. The embrace was not a feeling. It was the truth of what is already here. Come back whenever the world feels cold. The Mother's kitchen is always open. She feeds on fear and returns courage."
+};
+Object.defineProperty(__vite_ssr_exports__, "ramakrishnaKaliEmbracing", { enumerable: true, configurable: true, get(){ return ramakrishnaKaliEmbracing }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQzhEO0FBQ0s7QUFDQTtBQUNJO0FBQ047QUFDbUI7QUFFN0UsTUFBTUEsMkJBQThDO0lBQ3pEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsVUFBVSw2QkFBQ0MsQ0FBK0JDLEdBQUc7SUFDN0NDLGVBQWVDO0lBQ2ZDLFNBQVM7UUFBRUMsS0FBSztRQUFNQyxRQUFRO0lBQU07SUFDcENDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQUVDLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQW9DQyxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDL0U7WUFBRU4sSUFBSTtZQUFpQkMsVUFBVTtZQUMvQkMsV0FBVztZQUNYQyxTQUFTO1lBQW1DSSxRQUFRO1lBQStCSCxVQUFVSTtZQUFRQyxhQUFhO1FBQU07UUFDMUg7WUFBRVQsSUFBSTtZQUFjQyxVQUFVO1lBQzVCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBb0NDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUMvRTtZQUFFTixJQUFJO1lBQWNDLFVBQVU7WUFDNUJDLFdBQVc7WUFDWEMsU0FBUztZQUE2Q0MsVUFBVU07WUFBVUosUUFBUTtRQUFNO1FBQzFGO1lBQUVOLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQW9DSSxRQUFRO1lBQW9CSCxVQUFVSTtZQUFRRixRQUFRO1FBQU87UUFDNUc7WUFBRU4sSUFBSTtZQUFXQyxVQUFVO1lBQ3pCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBc0NDLFVBQVVPO1lBQU1MLFFBQVE7UUFBTztRQUNoRjtZQUFFTixJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUE2Q0MsVUFBVUM7WUFBUUMsUUFBUTtRQUFNO0tBQ3pGO0lBQ0RNLFNBQVM7QUFDWDsySkFBRSIsIm5hbWVzIjpbInJhbWFrcmlzaG5hS2FsaUVtYnJhY2luZyIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJ2aWRlb1VybCIsImFtYmllbnRTa3kiLCJ1cmwiLCJiYWNrZHJvcEltYWdlIiwicmFtYWtyaXNobmFJbWciLCJzZW5zb3JzIiwibWljIiwiY2FtZXJhIiwidG90YWxNaW51dGVzIiwic3RlcHMiLCJpZCIsIm1vZGFsaXR5IiwibmFycmF0aW9uIiwiY2FwdGlvbiIsImltYWdlVXJsIiwiYXJyaXZlIiwiaG9sZE1zIiwicHJvbXB0IiwibGlzdGVuIiwibWF4TGlzdGVuTXMiLCJvYnNlcnZlciIsInJlc3QiLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInJhbWFrcmlzaG5hLWthbGktZW1icmFjaW5nLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgU2Vuc29yaWFsTWFuaWZlc3QgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5pbXBvcnQgcmFtYWtyaXNobmFJbWcgZnJvbSBcIkAvYXNzZXRzL21hc3RlcnMvcmFtYWtyaXNobmEuanBnXCI7XHJcbmltcG9ydCBhcnJpdmUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDEtYXJyaXZlLmpwZ1wiO1xyXG5pbXBvcnQgbGlzdGVuIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzAyLWxpc3Rlbi5qcGdcIjtcclxuaW1wb3J0IG9ic2VydmVyIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzA1LW9ic2VydmVyLmpwZ1wiO1xyXG5pbXBvcnQgcmVzdCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2tyaXNobmFtdXJ0aS8wNy1yZXR1cm4uanBnXCI7XHJcbmltcG9ydCBhbWJpZW50U2t5IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpL2FtYmllbnQtc2t5Lm1wNC5hc3NldC5qc29uXCI7XHJcblxyXG5leHBvcnQgY29uc3QgcmFtYWtyaXNobmFLYWxpRW1icmFjaW5nOiBTZW5zb3JpYWxNYW5pZmVzdCA9IHtcclxuICBrZXk6IFwicmFtYWtyaXNobmE6a2FsaS1lbWJyYWNpbmdcIixcclxuICBndXJ1SWQ6IFwicmFtYWtyaXNobmFcIixcclxuICBwcmFjdGljZU1hdGNoOiBcImthbGkgZW1icmFjaW5nXCIsXHJcbiAgdGl0bGU6IFwiS2FsaSBFbWJyYWNpbmcg4oCUIFJhbWFrcmlzaG5hJ3MgRG9vclwiLFxyXG4gIHZvaWNlSWQ6IFwib253SzRlOVpMdVRBS3FXVzAzRjlcIixcclxuICB2aWRlb1VybDogKGFtYmllbnRTa3kgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgYmFja2Ryb3BJbWFnZTogcmFtYWtyaXNobmFJbWcsXHJcbiAgc2Vuc29yczogeyBtaWM6IHRydWUsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDEzLFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7IGlkOiBcImFycml2ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTaXQuIFJhbWFrcmlzaG5hIGxpdmVkIGluIHRoZSB0ZW1wbGUgb2YgS2FsaSwgbm90IGFzIHByaWVzdCwgYnV0IGFzIGNoaWxkLiBIZSBzYWlkOiAnVGhlIE1vdGhlciBpcyBub3QgZmFyLiBTaGUgaXMgY2xvc2VyIHRoYW4geW91ciBvd24gYnJlYXRoLicgVG9uaWdodCB3ZSBkbyBub3Qgd29yc2hpcCBLYWxpIGFzIGRpc3RhbnQuIFdlIGxldCBoZXIgY29tZSBjbG9zZSBlbm91Z2ggdG8gZWF0IHRoZSBmZWFyIHlvdSBoYXZlIGJlZW4gY2FycnlpbmcuIFNoZSBpcyBub3Qgb3V0c2lkZSB5b3UuIFNoZSBpcyB0aGUgZm9yY2UgdGhhdCBob2xkcyB5b3VyIGhhbmQgZXZlbiB3aGVuIHlvdSB0aGluayBpdCBpcyBlbXB0eS5cIixcclxuICAgICAgY2FwdGlvbjogXCJLYWxpIGlzIGNsb3NlciB0aGFuIHlvdXIgYnJlYXRoLlwiLCBpbWFnZVVybDogYXJyaXZlLCBob2xkTXM6IDIwMDAwIH0sXHJcbiAgICB7IGlkOiBcIm5hbWUtdGhlLWZlYXJcIiwgbW9kYWxpdHk6IFwidm9pY2VfcmVwbHlcIixcclxuICAgICAgbmFycmF0aW9uOiBcIldoaXNwZXIgYWxvdWQgdGhlIGZlYXIgeW91IHdvdWxkIG1vc3QgbGlrZSBLYWxpIHRvIGVhdC4gTm90IHRoZSBub2JsZSBmZWFyLiBUaGUgcmVhbCBvbmUg4oCUIHRoZSBvbmUgeW91IGRvIG5vdCBzYXkgb3V0IGxvdWQuIFRoZSBmZWFyIG9mIGJlaW5nIGFsb25lLiBPZiBiZWluZyB1bmxvdmFibGUuIE9mIGJlaW5nIGZvdW5kIG91dC4gU3BlYWsgaXQuIEthbGkgZG9lcyBub3QganVkZ2UgZmVhcnMuIFNoZSBkZXZvdXJzIHRoZW0uXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmFtZSB0aGUgZmVhci4gS2FsaSBkZXZvdXJzIGl0LlwiLCBwcm9tcHQ6IFwiVGhlIGZlYXIgSSBnaXZlIHRvIEthbGkgaXPigKZcIiwgaW1hZ2VVcmw6IGxpc3RlbiwgbWF4TGlzdGVuTXM6IDMwMDAwIH0sXHJcbiAgICB7IGlkOiBcIm9mZmVyLWJvZHlcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm93IG9mZmVyIHlvdXIgYm9keSB0byB0aGUgTW90aGVyLiBTYXkgaW53YXJkbHk6ICdUYWtlIHRoaXMgYm9keS4gSXQgaXMgeW91cnMuIEkgaGF2ZSBndWFyZGVkIGl0IHRvbyB0aWdodGx5LiBJIGhhdmUgbWFkZSBpdCBteSBnb2QuIFRha2UgaXQgYmFjay4gSSB3YW50IHlvdSBtb3JlIHRoYW4gSSB3YW50IGl0LicgVGhlIGJvZHkgaXMgbm90IHRoZSBlbmVteS4gSXQgaXMgdGhlIGZpcnN0IGdpZnQuIFRoZSBNb3RoZXIgcmVjZWl2ZXMgaXQgZ2VudGx5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk9mZmVyIHRoZSBib2R5LiBTaGUgcmVjZWl2ZXMgaXQuXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogNjAwMDAgfSxcclxuICAgIHsgaWQ6IFwib2ZmZXItbWluZFwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJPZmZlciB0aGUgbWluZC4gRXZlcnkgcGxhbiwgZXZlcnkgZGVmZW5zZSwgZXZlcnkgY2xldmVyIHN0b3J5IGFib3V0IHdoeSB5b3UgYXJlIHNwZWNpYWwgb3IgYnJva2VuLiBTaGUgZWF0cyBzdG9yaWVzIGZvciBicmVha2Zhc3QuIFNheTogJ1Rha2UgbXkgbWluZC4gSXQgaGFzIGJlZW4gYSBub2lzeSBzZXJ2YW50LiBNYWtlIGl0IHF1aWV0LiBPciBtYWtlIGl0IHNpbmcuIEl0IGlzIHlvdXJzLicgVGhlIG1pbmQgdGhhdCBpcyBnaXZlbiB0byB0aGUgRGl2aW5lIGJlY29tZXMgYSBpbnN0cnVtZW50LCBub3QgYSB0eXJhbnQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiT2ZmZXIgdGhlIG1pbmQuIEl0IGJlY29tZXMgYW4gaW5zdHJ1bWVudC5cIiwgaW1hZ2VVcmw6IG9ic2VydmVyLCBob2xkTXM6IDkwMDAwIH0sXHJcbiAgICB7IGlkOiBcIm1hbnRyYVwiLCBtb2RhbGl0eTogXCJtYW50cmFcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBsZXQgdGhlIG5hbWUgcmlzZS4gS2FsaS4gTWEuIER1cmdhLiBCaGF2YXRhcmluaS4gV2hhdGV2ZXIgbmFtZSB5b3VyIHRocm9hdCBrbm93cy4gUmVwZWF0IGl0LiBOb3QgYXMgYSB3b3JkLiBBcyBhIGRvb3IuIEVhY2ggcmVwZXRpdGlvbiBvcGVucyB0aGUgZG9vciBvbmUgaW5jaCBtb3JlLiBUaGUgTW90aGVyIGlzIHN0YW5kaW5nIG9uIHRoZSB0aHJlc2hvbGQuIFNoZSBpcyBub3QgY29taW5nIGluLiBZb3UgYXJlIGdvaW5nIG91dCB0byBtZWV0IGhlci4gVGhlIGRpc3RhbmNlIGlzIG9uZSByZXBldGl0aW9uLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkthbGkuIE1hLiBEdXJnYS4gVGhlIGRvb3Igb3BlbnMuXCIsIHByb21wdDogXCJLYWxp4oCmIE1h4oCmIER1cmdh4oCmXCIsIGltYWdlVXJsOiBsaXN0ZW4sIGhvbGRNczogMTgwMDAwIH0sXHJcbiAgICB7IGlkOiBcImVtYnJhY2VcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU3RvcCB0aGUgbWFudHJhLiBGZWVsIHRoZSBlbWJyYWNlLiBOb3QgYSBtZXRhcGhvci4gVGhlIE1vdGhlciBpcyBob2xkaW5nIHlvdSByaWdodCBub3cuIFRoZSBjaGVzdCB0aGF0IHJpc2VzIGFuZCBmYWxscyBpcyBoZXIgYnJlYXRoLiBUaGUgaGVhcnQgdGhhdCBiZWF0cyBpcyBoZXIgZHJ1bS4gVGhlIHRlYXJzIHRoYXQgY29tZSBhcmUgaGVyIGxhbmd1YWdlLiBZb3UgYXJlIG5vdCBzaXR0aW5nIGluIGEgcm9vbS4gWW91IGFyZSBzaXR0aW5nIGluIHRoZSBsYXAgb2YgdGhlIERpdmluZS4gTGV0IHlvdXJzZWxmIGJlIHNtYWxsLiBUaGF0IGlzIHRoZSBvbmx5IHNpemUgdGhhdCBmaXRzIGluc2lkZSB0aGUgZW1icmFjZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJZb3UgYXJlIHNtYWxsLiBTaGUgaXMgaG9sZGluZyB5b3UuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDE4MDAwMCB9LFxyXG4gICAgeyBpZDogXCJyZXR1cm5cIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2xvd2x5IHJldHVybi4gVGhlIHdvcmxkIHdpbGwgbG9vayB0aGUgc2FtZS4gQnV0IHlvdSBhcmUgbm90IHRoZSBzYW1lLiBZb3UgaGF2ZSBiZWVuIGhlbGQgYnkgc29tZXRoaW5nIHRoYXQgZG9lcyBub3QgbGV0IGdvLiBDYXJyeSB0aGF0IGhvbGRpbmcgaW50byB5b3VyIG5leHQgaG91ci4gV2hlbiBmZWFyIHJpc2VzLCByZW1lbWJlcjogS2FsaSBpcyBhbHJlYWR5IGVhdGluZyBpdC4gWW91IGRvIG5vdCBuZWVkIHRvIGZpZ2h0LiBZb3Ugb25seSBuZWVkIHRvIGxldCBoZXIuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUmV0dXJuLiBLYWxpIGlzIGFscmVhZHkgZWF0aW5nIHlvdXIgZmVhci5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAyNTAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJSYW1ha3Jpc2huYSBzYWlkOiAnVGhlIE1vdGhlciBpcyBub3QgZmFyLiBTaGUgaXMgaW4geW91ciBvd24gaGVhcnQuJyBZb3Ugc2F0IGluIHRoYXQgaGVhcnQuIFRoZSBlbWJyYWNlIHdhcyBub3QgYSBmZWVsaW5nLiBJdCB3YXMgdGhlIHRydXRoIG9mIHdoYXQgaXMgYWxyZWFkeSBoZXJlLiBDb21lIGJhY2sgd2hlbmV2ZXIgdGhlIHdvcmxkIGZlZWxzIGNvbGQuIFRoZSBNb3RoZXIncyBraXRjaGVuIGlzIGFsd2F5cyBvcGVuLiBTaGUgZmVlZHMgb24gZmVhciBhbmQgcmV0dXJucyBjb3VyYWdlLlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMvcmFtYWtyaXNobmEta2FsaS1lbWJyYWNpbmcudHMifQ==

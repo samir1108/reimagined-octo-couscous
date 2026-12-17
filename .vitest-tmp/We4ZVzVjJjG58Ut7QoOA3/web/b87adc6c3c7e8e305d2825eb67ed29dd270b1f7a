@@ -1,0 +1,666 @@
+/**
+ * EXPERIENCE BANK — meditations, journaling, self_inquiry, challenges, rituals.
+ * Compact archetypes with real content; generator composes variants.
+ */ function E(type, concept, tradition, source, explanation, application, questions, references, tags, difficulty = "beginner", minutes = 10) {
+    return {
+        concept,
+        tradition,
+        source,
+        explanation,
+        application,
+        questions,
+        references,
+        excerpt: undefined,
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "growth",
+            "spirituality"
+        ],
+        tags,
+        difficulty,
+        minutes,
+        experienceType: type
+    };
+}
+const MEDITATIONS = [
+    E("meditation", "Guided Body Awareness", "Meditation", "ConsciousOS original", "A guided meditation: body awareness from feet to crown, with gentle voice guidance. The body is scanned with warmth, not judgment.", "Use as a daily 10-minute practice. The body scan is the meditation's foundation.", [
+        "What is the body's weather right now?",
+        "Where is tension, and where is ease?"
+    ], [
+        "Jon Kabat-Zinn, Full Catastrophe Living"
+    ], [
+        "meditation",
+        "guided",
+        "body_scan",
+        "awareness",
+        "warmth"
+    ], "beginner", 10),
+    E("meditation", "Unguided Breath Sitting", "Meditation", "ConsciousOS original", "An unguided meditation: sit, breathe, return. No voice, no script — just the breath and the return.", "Use as a daily 15-minute practice. The unguided sit is the meditation's core.", [
+        "What is the mind's weather right now?",
+        "How many returns did I make?"
+    ], [
+        "Zen tradition, zazen"
+    ], [
+        "meditation",
+        "unguided",
+        "breath",
+        "sitting",
+        "return"
+    ], "beginner", 15),
+    E("meditation", "Body Scan Meditation", "Meditation", "ConsciousOS original", "A body scan meditation: progressive awareness from feet to crown, with pauses at each region. The scan is slow, curious, non-judgmental.", "Use as a daily 20-minute practice. The body scan is the meditation's foundation.", [
+        "What is the body's weather right now?",
+        "Where is tension, and where is ease?"
+    ], [
+        "Jon Kabat-Zinn, Full Catastrophe Living"
+    ], [
+        "meditation",
+        "body_scan",
+        "progressive",
+        "awareness",
+        "curious"
+    ], "beginner", 20),
+    E("meditation", "Loving-Kindness Meditation", "Meditation", "ConsciousOS original", "A loving-kindness meditation: the metta phrases, directed at self, beloved, neutral, difficult, all. The phrases are the practice; the warmth is the result.", "Use as a daily 15-minute practice. The metta is the meditation's heart.", [
+        "Who is the difficult one — and can I hold them?",
+        "What is the difference between the phrase and the warmth?"
+    ], [
+        "Sharon Salzberg, Lovingkindness"
+    ], [
+        "meditation",
+        "loving_kindness",
+        "metta",
+        "phrases",
+        "warmth"
+    ], "beginner", 15),
+    E("meditation", "Sleep Meditation", "Meditation", "ConsciousOS original", "A sleep meditation: body scan, breath settling, safe-place visualization. The meditation is the sleep's on-ramp.", "Use as a nightly 20-minute practice. The sleep meditation is the insomnia's antidote.", [
+        "What is the body's tension — and can it release?",
+        "What is the safe place — and can I rest there?"
+    ], [
+        "Andrew Weil, Breathing",
+        "Sleep research"
+    ], [
+        "meditation",
+        "sleep",
+        "body_scan",
+        "visualization",
+        "safe_place"
+    ], "beginner", 20),
+    E("meditation", "Morning Meditation", "Meditation", "ConsciousOS original", "A morning meditation: breath awareness, intention setting, gratitude. The meditation is the day's first input.", "Use as a daily 10-minute practice. The morning meditation is the day's seed.", [
+        "What is the day's intention?",
+        "What is the day's gratitude?"
+    ], [
+        "Thich Nhat Hanh, The Miracle of Mindfulness"
+    ], [
+        "meditation",
+        "morning",
+        "breath",
+        "intention",
+        "gratitude"
+    ], "beginner", 10),
+    E("meditation", "Evening Meditation", "Meditation", "ConsciousOS original", "An evening meditation: day review, letting go, gratitude. The meditation is the day's completion.", "Use as a daily 10-minute practice. The evening meditation is the day's closure.", [
+        "What did the day contain — and can I release it?",
+        "What is the day's gratitude?"
+    ], [
+        "Thich Nhat Hanh, The Miracle of Mindfulness"
+    ], [
+        "meditation",
+        "evening",
+        "review",
+        "letting_go",
+        "gratitude"
+    ], "beginner", 10),
+    E("meditation", "Walking Meditation", "Meditation", "ConsciousOS original", "A walking meditation: slow steps, breath-step sync, full-body awareness. The meditation is the walking's transformation.", "Use as a daily 15-minute practice. The walking meditation is the movement's practice.", [
+        "What is the step's phases — lift, move, place?",
+        "Can I sync breath and step?"
+    ], [
+        "Thich Nhat Hanh, The Long Road Turns to Joy"
+    ], [
+        "meditation",
+        "walking",
+        "steps",
+        "breath_sync",
+        "full_body"
+    ], "beginner", 15),
+    E("meditation", "Mantra Meditation", "Meditation", "ConsciousOS original", "A mantra meditation: one mantra, repeated with the breath. The meditation is the mantra's absorption.", "Use as a daily 15-minute practice. The mantra meditation is the sound's practice.", [
+        "What is the mantra's rhythm?",
+        "Can I sync mantra and breath?"
+    ], [
+        "Herbert Benson, The Relaxation Response"
+    ], [
+        "meditation",
+        "mantra",
+        "repetition",
+        "breath_sync",
+        "absorption"
+    ], "beginner", 15),
+    E("meditation", "Silence Meditation", "Meditation", "ConsciousOS original", "A silence meditation: no object, no script — just silence. The meditation is the silence's reception.", "Use as a daily 20-minute practice. The silence meditation is the objectless practice.", [
+        "What is the silence — and can I rest in it?",
+        "What is the difference between silence and emptiness?"
+    ], [
+        "John Cage, Silence",
+        "Zen tradition"
+    ], [
+        "meditation",
+        "silence",
+        "objectless",
+        "reception",
+        "rest"
+    ], "advanced", 20)
+];
+Object.defineProperty(__vite_ssr_exports__, "MEDITATIONS", { enumerable: true, configurable: true, get(){ return MEDITATIONS }});
+const JOURNALING = [
+    E("journaling", "Free Write", "Journaling", "ConsciousOS original", "A free-write journaling experience: write without stopping, without editing, without judging. The writing is the practice; the content is the byproduct.", "Use as a daily 10-minute practice. The free write is the mind's release.", [
+        "What is the mind's weather today?",
+        "What is the writing revealing?"
+    ], [
+        "Julia Cameron, The Artist's Way"
+    ], [
+        "journaling",
+        "free_write",
+        "stream",
+        "no_edit",
+        "release"
+    ], "beginner", 10),
+    E("journaling", "Prompted Journaling", "Journaling", "ConsciousOS original", "A prompted journaling experience: three prompts, answered honestly. The prompts are the practice; the answers are the byproduct.", "Use as a daily 10-minute practice. The prompted journal is the mind's structure.", [
+        "What is the prompt revealing?",
+        "What is the honest answer?"
+    ], [
+        "Natalie Goldberg, Writing Down the Bones"
+    ], [
+        "journaling",
+        "prompted",
+        "prompts",
+        "honest",
+        "structure"
+    ], "beginner", 10),
+    E("journaling", "Gratitude Journaling", "Journaling", "ConsciousOS original", "A gratitude journaling experience: three gratitudes, with reasons. The gratitudes are the practice; the reasons are the depth.", "Use as a daily 5-minute practice. The gratitude journal is the heart's practice.", [
+        "What am I grateful for today?",
+        "Why am I grateful?"
+    ], [
+        "Robert Emmons, Thanks!"
+    ], [
+        "journaling",
+        "gratitude",
+        "three",
+        "reasons",
+        "heart"
+    ], "beginner", 5),
+    E("journaling", "Shadow Journaling", "Journaling", "ConsciousOS original", "A shadow journaling experience: write what you are not saying. The unsaid is the practice; the said is the byproduct.", "Use as a weekly 15-minute practice. The shadow journal is the shadow's voice.", [
+        "What am I not saying?",
+        "What is the shadow's message?"
+    ], [
+        "Connie Zweig, Romancing the Shadow"
+    ], [
+        "journaling",
+        "shadow",
+        "unsaid",
+        "voice",
+        "hidden"
+    ], "intermediate", 15),
+    E("journaling", "Dream Journaling", "Journaling", "ConsciousOS original", "A dream journaling experience: record the dream on waking. The recording is the practice; the interpretation is the byproduct.", "Use as a daily 5-minute practice. The dream journal is the unconscious's voice.", [
+        "What is the dream's image?",
+        "What is the dream's feeling?"
+    ], [
+        "Robert Johnson, Inner Work"
+    ], [
+        "journaling",
+        "dream",
+        "recording",
+        "unconscious",
+        "image",
+        "feeling"
+    ], "beginner", 5),
+    E("journaling", "Emotion Journaling", "Journaling", "ConsciousOS original", "An emotion journaling experience: name the emotion, locate it in the body, find the trigger. The naming is the practice; the regulation is the byproduct.", "Use as a daily 5-minute practice. The emotion journal is the emotional regulation's foundation.", [
+        "What is the emotion?",
+        "Where is it in the body?",
+        "What is the trigger?"
+    ], [
+        "Leslie Greenberg, Emotion-Focused Therapy"
+    ], [
+        "journaling",
+        "emotion",
+        "naming",
+        "body",
+        "trigger",
+        "regulation"
+    ], "beginner", 5),
+    E("journaling", "Decision Journaling", "Journaling", "ConsciousOS original", "A decision journaling experience: record the decision, the reasoning, the expected outcome. The recording is the practice; the learning is the byproduct.", "Use as a weekly 10-minute practice. The decision journal is the decision's calibration.", [
+        "What is the decision?",
+        "What is the reasoning?",
+        "What is the expected outcome?"
+    ], [
+        "Annie Duke, Thinking in Bets"
+    ], [
+        "journaling",
+        "decision",
+        "reasoning",
+        "outcome",
+        "calibration",
+        "learning"
+    ], "intermediate", 10),
+    E("journaling", "Relationship Journaling", "Journaling", "ConsciousOS original", "A relationship journaling experience: reflect on a relationship — the gratitude, the friction, the growth. The reflection is the practice; the repair is the byproduct.", "Use as a weekly 10-minute practice. The relationship journal is the relationship's maintenance.", [
+        "What is the gratitude?",
+        "What is the friction?",
+        "What is the growth?"
+    ], [
+        "John Gottman, The Seven Principles"
+    ], [
+        "journaling",
+        "relationship",
+        "gratitude",
+        "friction",
+        "growth",
+        "maintenance"
+    ], "intermediate", 10),
+    E("journaling", "Growth Journaling", "Journaling", "ConsciousOS original", "A growth journaling experience: reflect on the growth — what learned, what changed, what remains. The reflection is the practice; the integration is the byproduct.", "Use as a weekly 10-minute practice. The growth journal is the growth's integration.", [
+        "What did I learn?",
+        "What changed?",
+        "What remains?"
+    ], [
+        "Carol Dweck, Mindset"
+    ], [
+        "journaling",
+        "growth",
+        "learning",
+        "change",
+        "integration"
+    ], "beginner", 10),
+    E("journaling", "Weekly Review", "Journaling", "ConsciousOS original", "A weekly review: review the week — what went well, what didn't, what to change. The review is the practice; the adjustment is the byproduct.", "Use as a weekly 15-minute practice. The weekly review is the week's completion.", [
+        "What went well?",
+        "What didn't?",
+        "What to change?"
+    ], [
+        "David Allen, Getting Things Done"
+    ], [
+        "journaling",
+        "weekly",
+        "review",
+        "adjustment",
+        "completion"
+    ], "beginner", 15)
+];
+Object.defineProperty(__vite_ssr_exports__, "JOURNALING", { enumerable: true, configurable: true, get(){ return JOURNALING }});
+const SELF_INQUIRY = [
+    E("self_inquiry", "Who Am I?", "Self-Inquiry", "Ramana Maharshi", "A self-inquiry experience: 'Who am I?' — held without answer. The inquiry is the practice; the recognition is the byproduct.", "Use as a daily 10-minute practice. The inquiry is the self's investigation.", [
+        "Who is aware of this thought?",
+        "What is the self, apart from the inquiry?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "David Godman, Be As You Are"
+    ], [
+        "self_inquiry",
+        "who_am_i",
+        "ramana",
+        "inquiry",
+        "recognition"
+    ], "intermediate", 10),
+    E("self_inquiry", "Neti Neti", "Self-Inquiry", "Upanishads tradition", "A neti neti experience: 'not this, not this' — subtracting every candidate for the self. The subtraction is the practice; the remainder is the byproduct.", "Use as a daily 10-minute practice. The neti neti is the self's subtraction.", [
+        "What am I not?",
+        "What remains after the subtraction?"
+    ], [
+        "Brihadaranyaka Upanishad 2.3.6",
+        "Shankara, Vivekachudamani"
+    ], [
+        "self_inquiry",
+        "neti_neti",
+        "subtraction",
+        "remainder",
+        "upanishads"
+    ], "advanced", 10),
+    E("self_inquiry", "The Witness", "Self-Inquiry", "Advaita Vedanta tradition", "A witness inquiry: 'Who is aware of this experience?' The inquiry is the practice; the witness is the byproduct.", "Use as a daily 10-minute practice. The witness inquiry is the self's location.", [
+        "Who is aware?",
+        "Where is the witness — and is it locatable?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "Nisargadatta Maharaj, I Am That"
+    ], [
+        "self_inquiry",
+        "witness",
+        "awareness",
+        "location",
+        "advaita"
+    ], "intermediate", 10),
+    E("self_inquiry", "The Ego", "Self-Inquiry", "Advaita Vedanta tradition", "An ego inquiry: 'What is the ego?' The inquiry is the practice; the ego's recognition is the byproduct.", "Use as a daily 10-minute practice. The ego inquiry is the self's examination.", [
+        "What is the ego?",
+        "Is the ego the self — or the self's misidentification?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "Nisargadatta Maharaj, I Am That"
+    ], [
+        "self_inquiry",
+        "ego",
+        "misidentification",
+        "examination",
+        "advaita"
+    ], "advanced", 10),
+    E("self_inquiry", "The Identity", "Self-Inquiry", "Advaita Vedanta tradition", "An identity inquiry: 'Who am I, really?' The inquiry is the practice; the identity's recognition is the byproduct.", "Use as a daily 10-minute practice. The identity inquiry is the self's question.", [
+        "Who am I, really?",
+        "What is the difference between the identity (claimed) and the self (recognized)?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "Nisargadatta Maharaj, I Am That"
+    ], [
+        "self_inquiry",
+        "identity",
+        "claimed",
+        "recognized",
+        "self"
+    ], "advanced", 10),
+    E("self_inquiry", "The Belief", "Self-Inquiry", "Byron Katie tradition", "A belief inquiry: 'Is this belief true?' The inquiry is the practice; the belief's examination is the byproduct.", "Use as a daily 10-minute practice. The belief inquiry is the mind's testing.", [
+        "Is this belief true?",
+        "What is the evidence for and against?"
+    ], [
+        "Byron Katie, Loving What Is"
+    ], [
+        "self_inquiry",
+        "belief",
+        "testing",
+        "evidence",
+        "byron_katie"
+    ], "intermediate", 10),
+    E("self_inquiry", "The Desire", "Self-Inquiry", "Advaita Vedanta tradition", "A desire inquiry: 'What do I really want?' The inquiry is the practice; the desire's recognition is the byproduct.", "Use as a daily 10-minute practice. The desire inquiry is the heart's question.", [
+        "What do I really want?",
+        "Is this desire the wanting or the wanted?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "Nisargadatta Maharaj, I Am That"
+    ], [
+        "self_inquiry",
+        "desire",
+        "wanting",
+        "wanted",
+        "heart"
+    ], "intermediate", 10),
+    E("self_inquiry", "The Fear", "Self-Inquiry", "Advaita Vedanta tradition", "A fear inquiry: 'What am I afraid of?' The inquiry is the practice; the fear's recognition is the byproduct.", "Use as a daily 10-minute practice. The fear inquiry is the courage's question.", [
+        "What am I afraid of?",
+        "Is this fear the afraid or the afraid-of?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "Nisargadatta Maharaj, I Am That"
+    ], [
+        "self_inquiry",
+        "fear",
+        "afraid",
+        "courage"
+    ], "advanced", 10),
+    E("self_inquiry", "The Attachment", "Self-Inquiry", "Advaita Vedanta tradition", "An attachment inquiry: 'What am I holding onto?' The inquiry is the practice; the attachment's recognition is the byproduct.", "Use as a daily 10-minute practice. The attachment inquiry is the letting-go's question.", [
+        "What am I holding onto?",
+        "Is this attachment the holder or the held?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "Nisargadatta Maharaj, I Am That"
+    ], [
+        "self_inquiry",
+        "attachment",
+        "holding",
+        "letting_go"
+    ], "advanced", 10),
+    E("self_inquiry", "The Freedom", "Self-Inquiry", "Advaita Vedanta tradition", "A freedom inquiry: 'What is freedom?' The inquiry is the practice; the freedom's recognition is the byproduct.", "Use as a daily 10-minute practice. The freedom inquiry is the liberation's question.", [
+        "What is freedom?",
+        "Is freedom the achieved or the recognized?"
+    ], [
+        "Ramana Maharshi, Who Am I?",
+        "Nisargadatta Maharaj, I Am That"
+    ], [
+        "self_inquiry",
+        "freedom",
+        "achieved",
+        "recognized",
+        "liberation"
+    ], "advanced", 10)
+];
+Object.defineProperty(__vite_ssr_exports__, "SELF_INQUIRY", { enumerable: true, configurable: true, get(){ return SELF_INQUIRY }});
+const CHALLENGES = [
+    E("challenge", "Daily Awareness Challenge", "Challenges", "ConsciousOS original", "A daily challenge: one awareness task per day, for 7 days. The challenge is the task; the awareness is the byproduct.", "Use as a 7-day program. The challenge is the awareness's cultivation.", [
+        "What did I notice today?",
+        "What is the awareness's growth?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "daily",
+        "awareness",
+        "7_days",
+        "cultivation"
+    ], "beginner", 5),
+    E("challenge", "Weekly Pattern Challenge", "Challenges", "ConsciousOS original", "A weekly challenge: identify one pattern per week, for 4 weeks. The challenge is the pattern; the recognition is the byproduct.", "Use as a 4-week program. The challenge is the pattern's recognition.", [
+        "What pattern did I identify?",
+        "What is the pattern's cost?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "weekly",
+        "pattern",
+        "4_weeks",
+        "recognition"
+    ], "intermediate", 10),
+    E("challenge", "Monthly Mastery Challenge", "Challenges", "ConsciousOS original", "A monthly challenge: master one skill per month, for 3 months. The challenge is the skill; the mastery is the byproduct.", "Use as a 3-month program. The challenge is the skill's mastery.", [
+        "What skill did I master?",
+        "What is the mastery's evidence?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "monthly",
+        "mastery",
+        "3_months",
+        "skill"
+    ], "advanced", 15),
+    E("challenge", "Streak Challenge", "Challenges", "ConsciousOS original", "A streak challenge: maintain a daily practice for 30 days. The challenge is the streak; the consistency is the byproduct.", "Use as a 30-day program. The challenge is the consistency's cultivation.", [
+        "Did I maintain the streak?",
+        "What is the consistency's cost and benefit?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "streak",
+        "30_days",
+        "consistency",
+        "cultivation"
+    ], "beginner", 5),
+    E("challenge", "Exploration Challenge", "Challenges", "ConsciousOS original", "An exploration challenge: try one new practice per week, for 4 weeks. The challenge is the exploration; the discovery is the byproduct.", "Use as a 4-week program. The challenge is the exploration's cultivation.", [
+        "What did I explore?",
+        "What did I discover?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "exploration",
+        "4_weeks",
+        "discovery"
+    ], "beginner", 10),
+    E("challenge", "Mastery Challenge", "Challenges", "ConsciousOS original", "A mastery challenge: master one practice per month, for 3 months. The challenge is the mastery; the depth is the byproduct.", "Use as a 3-month program. The challenge is the depth's cultivation.", [
+        "What did I master?",
+        "What is the depth's evidence?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "mastery",
+        "3_months",
+        "depth"
+    ], "advanced", 15),
+    E("challenge", "Social Challenge", "Challenges", "ConsciousOS original", "A social challenge: connect with one person per day, for 7 days. The challenge is the connection; the relationship is the byproduct.", "Use as a 7-day program. The challenge is the connection's cultivation.", [
+        "Who did I connect with?",
+        "What is the connection's quality?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "social",
+        "7_days",
+        "connection",
+        "relationship"
+    ], "beginner", 5),
+    E("challenge", "Solo Challenge", "Challenges", "ConsciousOS original", "A solo challenge: one solo practice per day, for 7 days. The challenge is the solo practice; the self-knowledge is the byproduct.", "Use as a 7-day program. The challenge is the self-knowledge's cultivation.", [
+        "What did I practice?",
+        "What did I learn about myself?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "solo",
+        "7_days",
+        "self_knowledge"
+    ], "beginner", 10),
+    E("challenge", "Creative Challenge", "Challenges", "ConsciousOS original", "A creative challenge: create one thing per week, for 4 weeks. The challenge is the creation; the expression is the byproduct.", "Use as a 4-week program. The challenge is the expression's cultivation.", [
+        "What did I create?",
+        "What is the expression's quality?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "creative",
+        "4_weeks",
+        "expression"
+    ], "beginner", 15),
+    E("challenge", "Physical Challenge", "Challenges", "ConsciousOS original", "A physical challenge: one physical practice per day, for 7 days. The challenge is the physical practice; the vitality is the byproduct.", "Use as a 7-day program. The challenge is the vitality's cultivation.", [
+        "What did I practice?",
+        "What is the vitality's evidence?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "challenge",
+        "physical",
+        "7_days",
+        "vitality"
+    ], "beginner", 10)
+];
+Object.defineProperty(__vite_ssr_exports__, "CHALLENGES", { enumerable: true, configurable: true, get(){ return CHALLENGES }});
+const RITUALS = [
+    E("ritual", "Morning Ritual", "Rituals", "ConsciousOS original", "A morning ritual: light, breath, intention, gratitude. The ritual is the day's opening; the day is the ritual's expression.", "Use as a daily 5-minute practice. The morning ritual is the day's seed.", [
+        "What is the day's intention?",
+        "What is the day's gratitude?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "morning",
+        "light",
+        "breath",
+        "intention",
+        "gratitude"
+    ], "beginner", 5),
+    E("ritual", "Evening Ritual", "Rituals", "ConsciousOS original", "An evening ritual: review, gratitude, release. The ritual is the day's closing; the day is the ritual's completion.", "Use as a daily 5-minute practice. The evening ritual is the day's closure.", [
+        "What is the day's gratitude?",
+        "What is the day's release?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "evening",
+        "review",
+        "gratitude",
+        "release"
+    ], "beginner", 5),
+    E("ritual", "Seasonal Ritual", "Rituals", "ConsciousOS original", "A seasonal ritual: mark the season's turn — solstice, equinox. The ritual is the season's acknowledgment; the season is the ritual's context.", "Use as a quarterly practice. The seasonal ritual is the year's rhythm.", [
+        "What is the season's teaching?",
+        "What is the season's gift?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "seasonal",
+        "solstice",
+        "equinox",
+        "rhythm"
+    ], "beginner", 15),
+    E("ritual", "Life Transition Ritual", "Rituals", "ConsciousOS original", "A life transition ritual: mark the transition — birth, death, marriage, moving. The ritual is the transition's acknowledgment; the transition is the ritual's context.", "Use as a one-time practice. The transition ritual is the life's marker.", [
+        "What is the transition's meaning?",
+        "What is the transition's gift?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "life_transition",
+        "birth",
+        "death",
+        "marriage",
+        "moving"
+    ], "intermediate", 20),
+    E("ritual", "Gratitude Ritual", "Rituals", "ConsciousOS original", "A gratitude ritual: express gratitude — to people, to life, to the divine. The ritual is the gratitude's expression; the gratitude is the ritual's content.", "Use as a monthly practice. The gratitude ritual is the heart's expression.", [
+        "What am I grateful for?",
+        "To whom am I grateful?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "gratitude",
+        "expression",
+        "heart",
+        "divine"
+    ], "beginner", 10),
+    E("ritual", "Healing Ritual", "Rituals", "ConsciousOS original", "A healing ritual: mark the healing — physical, emotional, spiritual. The ritual is the healing's acknowledgment; the healing is the ritual's context.", "Use as a one-time practice. The healing ritual is the body's marker.", [
+        "What is the healing's meaning?",
+        "What is the healing's gift?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "healing",
+        "physical",
+        "emotional",
+        "spiritual"
+    ], "intermediate", 15),
+    E("ritual", "Connection Ritual", "Rituals", "ConsciousOS original", "A connection ritual: connect with others — family, friends, community. The ritual is the connection's expression; the connection is the ritual's content.", "Use as a monthly practice. The connection ritual is the relationship's maintenance.", [
+        "Who am I connecting with?",
+        "What is the connection's quality?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "connection",
+        "family",
+        "friends",
+        "community",
+        "maintenance"
+    ], "beginner", 15),
+    E("ritual", "Solitude Ritual", "Rituals", "ConsciousOS original", "A solitude ritual: mark the solitude — a day alone, a retreat. The ritual is the solitude's acknowledgment; the solitude is the ritual's context.", "Use as a monthly practice. The solitude ritual is the self's deepening.", [
+        "What is the solitude's teaching?",
+        "What is the solitude's gift?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "solitude",
+        "retreat",
+        "self",
+        "deepening"
+    ], "intermediate", 30),
+    E("ritual", "Celebration Ritual", "Rituals", "ConsciousOS original", "A celebration ritual: celebrate — a milestone, an achievement, a life. The ritual is the celebration's expression; the celebration is the ritual's content.", "Use as a one-time practice. The celebration ritual is the joy's expression.", [
+        "What am I celebrating?",
+        "What is the celebration's meaning?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "celebration",
+        "milestone",
+        "achievement",
+        "joy"
+    ], "beginner", 15),
+    E("ritual", "Release Ritual", "Rituals", "ConsciousOS original", "A release ritual: release — a grief, a pattern, a relationship. The ritual is the release's expression; the release is the ritual's content.", "Use as a one-time practice. The release ritual is the letting-go's expression.", [
+        "What am I releasing?",
+        "What is the release's gift?"
+    ], [
+        "ConsciousOS original"
+    ], [
+        "ritual",
+        "release",
+        "grief",
+        "pattern",
+        "relationship",
+        "letting_go"
+    ], "intermediate", 15)
+];
+Object.defineProperty(__vite_ssr_exports__, "RITUALS", { enumerable: true, configurable: true, get(){ return RITUALS }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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QkFBZ0I7SUFDeGZBLEVBQUUsVUFBVSxvQkFBb0IsV0FBVyx3QkFBd0IsK0pBQStKLDhFQUE4RTtRQUFDO1FBQTJCO0tBQXlCLEVBQUU7UUFBQztLQUF1QixFQUFFO1FBQUM7UUFBVTtRQUFhO1FBQWM7UUFBUztLQUFTLEVBQUUsWUFBWTtJQUN2Y0EsRUFBRSxVQUFVLGtCQUFrQixXQUFXLHdCQUF3Qix5SkFBeUosd0VBQXdFO1FBQUM7UUFBa0M7S0FBOEIsRUFBRTtRQUFDO0tBQXVCLEVBQUU7UUFBQztRQUFVO1FBQVc7UUFBWTtRQUFhO0tBQVksRUFBRSxnQkFBZ0I7SUFDNWNBLEVBQUUsVUFBVSxxQkFBcUIsV0FBVyx3QkFBd0IsNkpBQTZKLHVGQUF1RjtRQUFDO1FBQTZCO0tBQW9DLEVBQUU7UUFBQztLQUF1QixFQUFFO1FBQUM7UUFBVTtRQUFjO1FBQVU7UUFBVztRQUFhO0tBQWMsRUFBRSxZQUFZO0lBQzdlQSxFQUFFLFVBQVUsbUJBQW1CLFdBQVcsd0JBQXdCLHFKQUFxSiwyRUFBMkU7UUFBQztRQUFvQztLQUErQixFQUFFO1FBQUM7S0FBdUIsRUFBRTtRQUFDO1FBQVU7UUFBWTtRQUFXO1FBQVE7S0FBWSxFQUFFLGdCQUFnQjtJQUMxY0EsRUFBRSxVQUFVLHNCQUFzQixXQUFXLHdCQUF3QiwrSkFBK0osK0VBQStFO1FBQUM7UUFBMEI7S0FBcUMsRUFBRTtRQUFDO0tBQXVCLEVBQUU7UUFBQztRQUFVO1FBQWU7UUFBYTtRQUFlO0tBQU0sRUFBRSxZQUFZO0lBQ3pkQSxFQUFFLFVBQVUsa0JBQWtCLFdBQVcsd0JBQXdCLGdKQUFnSixrRkFBa0Y7UUFBQztRQUF3QjtLQUE4QixFQUFFO1FBQUM7S0FBdUIsRUFBRTtRQUFDO1FBQVU7UUFBVztRQUFTO1FBQVc7UUFBZ0I7S0FBYSxFQUFFLGdCQUFnQjtDQUNoZDt5SEFBQyIsIm5hbWVzIjpbIkUiLCJ0eXBlIiwiY29uY2VwdCIsInRyYWRpdGlvbiIsInNvdXJjZSIsImV4cGxhbmF0aW9uIiwiYXBwbGljYXRpb24iLCJxdWVzdGlvbnMiLCJyZWZlcmVuY2VzIiwidGFncyIsImRpZmZpY3VsdHkiLCJtaW51dGVzIiwiZXhjZXJwdCIsInVuZGVmaW5lZCIsImV2aWRlbmNlIiwiZGltZW5zaW9ucyIsInBhdGhzIiwiZG9tYWlucyIsImV4cGVyaWVuY2VUeXBlIiwiTUVESVRBVElPTlMiLCJKT1VSTkFMSU5HIiwiU0VMRl9JTlFVSVJZIiwiQ0hBTExFTkdFUyIsIlJJVFVBTFMiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiZXhwZXJpZW5jZXMudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXHJcbiAqIEVYUEVSSUVOQ0UgQkFOSyDigJQgbWVkaXRhdGlvbnMsIGpvdXJuYWxpbmcsIHNlbGZfaW5xdWlyeSwgY2hhbGxlbmdlcywgcml0dWFscy5cclxuICogQ29tcGFjdCBhcmNoZXR5cGVzIHdpdGggcmVhbCBjb250ZW50OyBnZW5lcmF0b3IgY29tcG9zZXMgdmFyaWFudHMuXHJcbiAqL1xyXG5cclxuaW1wb3J0IHR5cGUgeyBXaXNkb21BcmNoZXR5cGUgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5cclxuLy8gUmV1c2UgV2lzZG9tQXJjaGV0eXBlIHNoYXBlIGZvciBleHBlcmllbmNlIGJhbmtzIChjb250ZW50IGlzIHR5cGUtc3BlY2lmaWMgaW4gZ2VuZXJhdGUudHMpXHJcbmV4cG9ydCB0eXBlIEV4cGVyaWVuY2VBcmNoZXR5cGUgPSBXaXNkb21BcmNoZXR5cGUgJiB7IGV4cGVyaWVuY2VUeXBlOiBzdHJpbmcgfTtcclxuXHJcbmZ1bmN0aW9uIEUodHlwZTogc3RyaW5nLCBjb25jZXB0OiBzdHJpbmcsIHRyYWRpdGlvbjogc3RyaW5nLCBzb3VyY2U6IHN0cmluZywgZXhwbGFuYXRpb246IHN0cmluZywgYXBwbGljYXRpb246IHN0cmluZywgcXVlc3Rpb25zOiBzdHJpbmdbXSwgcmVmZXJlbmNlczogc3RyaW5nW10sIHRhZ3M6IHN0cmluZ1tdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIgfCBcImludGVybWVkaWF0ZVwiIHwgXCJhZHZhbmNlZFwiID0gXCJiZWdpbm5lclwiLCBtaW51dGVzID0gMTApOiBFeHBlcmllbmNlQXJjaGV0eXBlIHtcclxuICByZXR1cm4geyBjb25jZXB0LCB0cmFkaXRpb24sIHNvdXJjZSwgZXhwbGFuYXRpb24sIGFwcGxpY2F0aW9uLCBxdWVzdGlvbnMsIHJlZmVyZW5jZXMsIGV4Y2VycHQ6IHVuZGVmaW5lZCwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInJhamFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcInNwaXJpdHVhbGl0eVwiXSwgdGFncywgZGlmZmljdWx0eSwgbWludXRlcywgZXhwZXJpZW5jZVR5cGU6IHR5cGUgfSBhcyBFeHBlcmllbmNlQXJjaGV0eXBlO1xyXG59XHJcblxyXG5leHBvcnQgY29uc3QgTUVESVRBVElPTlM6IEV4cGVyaWVuY2VBcmNoZXR5cGVbXSA9IFtcclxuICBFKFwibWVkaXRhdGlvblwiLCBcIkd1aWRlZCBCb2R5IEF3YXJlbmVzc1wiLCBcIk1lZGl0YXRpb25cIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgZ3VpZGVkIG1lZGl0YXRpb246IGJvZHkgYXdhcmVuZXNzIGZyb20gZmVldCB0byBjcm93biwgd2l0aCBnZW50bGUgdm9pY2UgZ3VpZGFuY2UuIFRoZSBib2R5IGlzIHNjYW5uZWQgd2l0aCB3YXJtdGgsIG5vdCBqdWRnbWVudC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBib2R5IHNjYW4gaXMgdGhlIG1lZGl0YXRpb24ncyBmb3VuZGF0aW9uLlwiLCBbXCJXaGF0IGlzIHRoZSBib2R5J3Mgd2VhdGhlciByaWdodCBub3c/XCIsIFwiV2hlcmUgaXMgdGVuc2lvbiwgYW5kIHdoZXJlIGlzIGVhc2U/XCJdLCBbXCJKb24gS2FiYXQtWmlubiwgRnVsbCBDYXRhc3Ryb3BoZSBMaXZpbmdcIl0sIFtcIm1lZGl0YXRpb25cIiwgXCJndWlkZWRcIiwgXCJib2R5X3NjYW5cIiwgXCJhd2FyZW5lc3NcIiwgXCJ3YXJtdGhcIl0sIFwiYmVnaW5uZXJcIiwgMTApLFxyXG4gIEUoXCJtZWRpdGF0aW9uXCIsIFwiVW5ndWlkZWQgQnJlYXRoIFNpdHRpbmdcIiwgXCJNZWRpdGF0aW9uXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBbiB1bmd1aWRlZCBtZWRpdGF0aW9uOiBzaXQsIGJyZWF0aGUsIHJldHVybi4gTm8gdm9pY2UsIG5vIHNjcmlwdCDigJQganVzdCB0aGUgYnJlYXRoIGFuZCB0aGUgcmV0dXJuLlwiLCBcIlVzZSBhcyBhIGRhaWx5IDE1LW1pbnV0ZSBwcmFjdGljZS4gVGhlIHVuZ3VpZGVkIHNpdCBpcyB0aGUgbWVkaXRhdGlvbidzIGNvcmUuXCIsIFtcIldoYXQgaXMgdGhlIG1pbmQncyB3ZWF0aGVyIHJpZ2h0IG5vdz9cIiwgXCJIb3cgbWFueSByZXR1cm5zIGRpZCBJIG1ha2U/XCJdLCBbXCJaZW4gdHJhZGl0aW9uLCB6YXplblwiXSwgW1wibWVkaXRhdGlvblwiLCBcInVuZ3VpZGVkXCIsIFwiYnJlYXRoXCIsIFwic2l0dGluZ1wiLCBcInJldHVyblwiXSwgXCJiZWdpbm5lclwiLCAxNSksXHJcbiAgRShcIm1lZGl0YXRpb25cIiwgXCJCb2R5IFNjYW4gTWVkaXRhdGlvblwiLCBcIk1lZGl0YXRpb25cIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgYm9keSBzY2FuIG1lZGl0YXRpb246IHByb2dyZXNzaXZlIGF3YXJlbmVzcyBmcm9tIGZlZXQgdG8gY3Jvd24sIHdpdGggcGF1c2VzIGF0IGVhY2ggcmVnaW9uLiBUaGUgc2NhbiBpcyBzbG93LCBjdXJpb3VzLCBub24tanVkZ21lbnRhbC5cIiwgXCJVc2UgYXMgYSBkYWlseSAyMC1taW51dGUgcHJhY3RpY2UuIFRoZSBib2R5IHNjYW4gaXMgdGhlIG1lZGl0YXRpb24ncyBmb3VuZGF0aW9uLlwiLCBbXCJXaGF0IGlzIHRoZSBib2R5J3Mgd2VhdGhlciByaWdodCBub3c/XCIsIFwiV2hlcmUgaXMgdGVuc2lvbiwgYW5kIHdoZXJlIGlzIGVhc2U/XCJdLCBbXCJKb24gS2FiYXQtWmlubiwgRnVsbCBDYXRhc3Ryb3BoZSBMaXZpbmdcIl0sIFtcIm1lZGl0YXRpb25cIiwgXCJib2R5X3NjYW5cIiwgXCJwcm9ncmVzc2l2ZVwiLCBcImF3YXJlbmVzc1wiLCBcImN1cmlvdXNcIl0sIFwiYmVnaW5uZXJcIiwgMjApLFxyXG4gIEUoXCJtZWRpdGF0aW9uXCIsIFwiTG92aW5nLUtpbmRuZXNzIE1lZGl0YXRpb25cIiwgXCJNZWRpdGF0aW9uXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIGxvdmluZy1raW5kbmVzcyBtZWRpdGF0aW9uOiB0aGUgbWV0dGEgcGhyYXNlcywgZGlyZWN0ZWQgYXQgc2VsZiwgYmVsb3ZlZCwgbmV1dHJhbCwgZGlmZmljdWx0LCBhbGwuIFRoZSBwaHJhc2VzIGFyZSB0aGUgcHJhY3RpY2U7IHRoZSB3YXJtdGggaXMgdGhlIHJlc3VsdC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxNS1taW51dGUgcHJhY3RpY2UuIFRoZSBtZXR0YSBpcyB0aGUgbWVkaXRhdGlvbidzIGhlYXJ0LlwiLCBbXCJXaG8gaXMgdGhlIGRpZmZpY3VsdCBvbmUg4oCUIGFuZCBjYW4gSSBob2xkIHRoZW0/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBwaHJhc2UgYW5kIHRoZSB3YXJtdGg/XCJdLCBbXCJTaGFyb24gU2FsemJlcmcsIExvdmluZ2tpbmRuZXNzXCJdLCBbXCJtZWRpdGF0aW9uXCIsIFwibG92aW5nX2tpbmRuZXNzXCIsIFwibWV0dGFcIiwgXCJwaHJhc2VzXCIsIFwid2FybXRoXCJdLCBcImJlZ2lubmVyXCIsIDE1KSxcclxuICBFKFwibWVkaXRhdGlvblwiLCBcIlNsZWVwIE1lZGl0YXRpb25cIiwgXCJNZWRpdGF0aW9uXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIHNsZWVwIG1lZGl0YXRpb246IGJvZHkgc2NhbiwgYnJlYXRoIHNldHRsaW5nLCBzYWZlLXBsYWNlIHZpc3VhbGl6YXRpb24uIFRoZSBtZWRpdGF0aW9uIGlzIHRoZSBzbGVlcCdzIG9uLXJhbXAuXCIsIFwiVXNlIGFzIGEgbmlnaHRseSAyMC1taW51dGUgcHJhY3RpY2UuIFRoZSBzbGVlcCBtZWRpdGF0aW9uIGlzIHRoZSBpbnNvbW5pYSdzIGFudGlkb3RlLlwiLCBbXCJXaGF0IGlzIHRoZSBib2R5J3MgdGVuc2lvbiDigJQgYW5kIGNhbiBpdCByZWxlYXNlP1wiLCBcIldoYXQgaXMgdGhlIHNhZmUgcGxhY2Ug4oCUIGFuZCBjYW4gSSByZXN0IHRoZXJlP1wiXSwgW1wiQW5kcmV3IFdlaWwsIEJyZWF0aGluZ1wiLCBcIlNsZWVwIHJlc2VhcmNoXCJdLCBbXCJtZWRpdGF0aW9uXCIsIFwic2xlZXBcIiwgXCJib2R5X3NjYW5cIiwgXCJ2aXN1YWxpemF0aW9uXCIsIFwic2FmZV9wbGFjZVwiXSwgXCJiZWdpbm5lclwiLCAyMCksXHJcbiAgRShcIm1lZGl0YXRpb25cIiwgXCJNb3JuaW5nIE1lZGl0YXRpb25cIiwgXCJNZWRpdGF0aW9uXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIG1vcm5pbmcgbWVkaXRhdGlvbjogYnJlYXRoIGF3YXJlbmVzcywgaW50ZW50aW9uIHNldHRpbmcsIGdyYXRpdHVkZS4gVGhlIG1lZGl0YXRpb24gaXMgdGhlIGRheSdzIGZpcnN0IGlucHV0LlwiLCBcIlVzZSBhcyBhIGRhaWx5IDEwLW1pbnV0ZSBwcmFjdGljZS4gVGhlIG1vcm5pbmcgbWVkaXRhdGlvbiBpcyB0aGUgZGF5J3Mgc2VlZC5cIiwgW1wiV2hhdCBpcyB0aGUgZGF5J3MgaW50ZW50aW9uP1wiLCBcIldoYXQgaXMgdGhlIGRheSdzIGdyYXRpdHVkZT9cIl0sIFtcIlRoaWNoIE5oYXQgSGFuaCwgVGhlIE1pcmFjbGUgb2YgTWluZGZ1bG5lc3NcIl0sIFtcIm1lZGl0YXRpb25cIiwgXCJtb3JuaW5nXCIsIFwiYnJlYXRoXCIsIFwiaW50ZW50aW9uXCIsIFwiZ3JhdGl0dWRlXCJdLCBcImJlZ2lubmVyXCIsIDEwKSxcclxuICBFKFwibWVkaXRhdGlvblwiLCBcIkV2ZW5pbmcgTWVkaXRhdGlvblwiLCBcIk1lZGl0YXRpb25cIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkFuIGV2ZW5pbmcgbWVkaXRhdGlvbjogZGF5IHJldmlldywgbGV0dGluZyBnbywgZ3JhdGl0dWRlLiBUaGUgbWVkaXRhdGlvbiBpcyB0aGUgZGF5J3MgY29tcGxldGlvbi5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBldmVuaW5nIG1lZGl0YXRpb24gaXMgdGhlIGRheSdzIGNsb3N1cmUuXCIsIFtcIldoYXQgZGlkIHRoZSBkYXkgY29udGFpbiDigJQgYW5kIGNhbiBJIHJlbGVhc2UgaXQ/XCIsIFwiV2hhdCBpcyB0aGUgZGF5J3MgZ3JhdGl0dWRlP1wiXSwgW1wiVGhpY2ggTmhhdCBIYW5oLCBUaGUgTWlyYWNsZSBvZiBNaW5kZnVsbmVzc1wiXSwgW1wibWVkaXRhdGlvblwiLCBcImV2ZW5pbmdcIiwgXCJyZXZpZXdcIiwgXCJsZXR0aW5nX2dvXCIsIFwiZ3JhdGl0dWRlXCJdLCBcImJlZ2lubmVyXCIsIDEwKSxcclxuICBFKFwibWVkaXRhdGlvblwiLCBcIldhbGtpbmcgTWVkaXRhdGlvblwiLCBcIk1lZGl0YXRpb25cIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgd2Fsa2luZyBtZWRpdGF0aW9uOiBzbG93IHN0ZXBzLCBicmVhdGgtc3RlcCBzeW5jLCBmdWxsLWJvZHkgYXdhcmVuZXNzLiBUaGUgbWVkaXRhdGlvbiBpcyB0aGUgd2Fsa2luZydzIHRyYW5zZm9ybWF0aW9uLlwiLCBcIlVzZSBhcyBhIGRhaWx5IDE1LW1pbnV0ZSBwcmFjdGljZS4gVGhlIHdhbGtpbmcgbWVkaXRhdGlvbiBpcyB0aGUgbW92ZW1lbnQncyBwcmFjdGljZS5cIiwgW1wiV2hhdCBpcyB0aGUgc3RlcCdzIHBoYXNlcyDigJQgbGlmdCwgbW92ZSwgcGxhY2U/XCIsIFwiQ2FuIEkgc3luYyBicmVhdGggYW5kIHN0ZXA/XCJdLCBbXCJUaGljaCBOaGF0IEhhbmgsIFRoZSBMb25nIFJvYWQgVHVybnMgdG8gSm95XCJdLCBbXCJtZWRpdGF0aW9uXCIsIFwid2Fsa2luZ1wiLCBcInN0ZXBzXCIsIFwiYnJlYXRoX3N5bmNcIiwgXCJmdWxsX2JvZHlcIl0sIFwiYmVnaW5uZXJcIiwgMTUpLFxyXG4gIEUoXCJtZWRpdGF0aW9uXCIsIFwiTWFudHJhIE1lZGl0YXRpb25cIiwgXCJNZWRpdGF0aW9uXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIG1hbnRyYSBtZWRpdGF0aW9uOiBvbmUgbWFudHJhLCByZXBlYXRlZCB3aXRoIHRoZSBicmVhdGguIFRoZSBtZWRpdGF0aW9uIGlzIHRoZSBtYW50cmEncyBhYnNvcnB0aW9uLlwiLCBcIlVzZSBhcyBhIGRhaWx5IDE1LW1pbnV0ZSBwcmFjdGljZS4gVGhlIG1hbnRyYSBtZWRpdGF0aW9uIGlzIHRoZSBzb3VuZCdzIHByYWN0aWNlLlwiLCBbXCJXaGF0IGlzIHRoZSBtYW50cmEncyByaHl0aG0/XCIsIFwiQ2FuIEkgc3luYyBtYW50cmEgYW5kIGJyZWF0aD9cIl0sIFtcIkhlcmJlcnQgQmVuc29uLCBUaGUgUmVsYXhhdGlvbiBSZXNwb25zZVwiXSwgW1wibWVkaXRhdGlvblwiLCBcIm1hbnRyYVwiLCBcInJlcGV0aXRpb25cIiwgXCJicmVhdGhfc3luY1wiLCBcImFic29ycHRpb25cIl0sIFwiYmVnaW5uZXJcIiwgMTUpLFxyXG4gIEUoXCJtZWRpdGF0aW9uXCIsIFwiU2lsZW5jZSBNZWRpdGF0aW9uXCIsIFwiTWVkaXRhdGlvblwiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQSBzaWxlbmNlIG1lZGl0YXRpb246IG5vIG9iamVjdCwgbm8gc2NyaXB0IOKAlCBqdXN0IHNpbGVuY2UuIFRoZSBtZWRpdGF0aW9uIGlzIHRoZSBzaWxlbmNlJ3MgcmVjZXB0aW9uLlwiLCBcIlVzZSBhcyBhIGRhaWx5IDIwLW1pbnV0ZSBwcmFjdGljZS4gVGhlIHNpbGVuY2UgbWVkaXRhdGlvbiBpcyB0aGUgb2JqZWN0bGVzcyBwcmFjdGljZS5cIiwgW1wiV2hhdCBpcyB0aGUgc2lsZW5jZSDigJQgYW5kIGNhbiBJIHJlc3QgaW4gaXQ/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHNpbGVuY2UgYW5kIGVtcHRpbmVzcz9cIl0sIFtcIkpvaG4gQ2FnZSwgU2lsZW5jZVwiLCBcIlplbiB0cmFkaXRpb25cIl0sIFtcIm1lZGl0YXRpb25cIiwgXCJzaWxlbmNlXCIsIFwib2JqZWN0bGVzc1wiLCBcInJlY2VwdGlvblwiLCBcInJlc3RcIl0sIFwiYWR2YW5jZWRcIiwgMjApLFxyXG5dO1xyXG5cclxuZXhwb3J0IGNvbnN0IEpPVVJOQUxJTkc6IEV4cGVyaWVuY2VBcmNoZXR5cGVbXSA9IFtcclxuICBFKFwiam91cm5hbGluZ1wiLCBcIkZyZWUgV3JpdGVcIiwgXCJKb3VybmFsaW5nXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIGZyZWUtd3JpdGUgam91cm5hbGluZyBleHBlcmllbmNlOiB3cml0ZSB3aXRob3V0IHN0b3BwaW5nLCB3aXRob3V0IGVkaXRpbmcsIHdpdGhvdXQganVkZ2luZy4gVGhlIHdyaXRpbmcgaXMgdGhlIHByYWN0aWNlOyB0aGUgY29udGVudCBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIGRhaWx5IDEwLW1pbnV0ZSBwcmFjdGljZS4gVGhlIGZyZWUgd3JpdGUgaXMgdGhlIG1pbmQncyByZWxlYXNlLlwiLCBbXCJXaGF0IGlzIHRoZSBtaW5kJ3Mgd2VhdGhlciB0b2RheT9cIiwgXCJXaGF0IGlzIHRoZSB3cml0aW5nIHJldmVhbGluZz9cIl0sIFtcIkp1bGlhIENhbWVyb24sIFRoZSBBcnRpc3QncyBXYXlcIl0sIFtcImpvdXJuYWxpbmdcIiwgXCJmcmVlX3dyaXRlXCIsIFwic3RyZWFtXCIsIFwibm9fZWRpdFwiLCBcInJlbGVhc2VcIl0sIFwiYmVnaW5uZXJcIiwgMTApLFxyXG4gIEUoXCJqb3VybmFsaW5nXCIsIFwiUHJvbXB0ZWQgSm91cm5hbGluZ1wiLCBcIkpvdXJuYWxpbmdcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgcHJvbXB0ZWQgam91cm5hbGluZyBleHBlcmllbmNlOiB0aHJlZSBwcm9tcHRzLCBhbnN3ZXJlZCBob25lc3RseS4gVGhlIHByb21wdHMgYXJlIHRoZSBwcmFjdGljZTsgdGhlIGFuc3dlcnMgYXJlIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgZGFpbHkgMTAtbWludXRlIHByYWN0aWNlLiBUaGUgcHJvbXB0ZWQgam91cm5hbCBpcyB0aGUgbWluZCdzIHN0cnVjdHVyZS5cIiwgW1wiV2hhdCBpcyB0aGUgcHJvbXB0IHJldmVhbGluZz9cIiwgXCJXaGF0IGlzIHRoZSBob25lc3QgYW5zd2VyP1wiXSwgW1wiTmF0YWxpZSBHb2xkYmVyZywgV3JpdGluZyBEb3duIHRoZSBCb25lc1wiXSwgW1wiam91cm5hbGluZ1wiLCBcInByb21wdGVkXCIsIFwicHJvbXB0c1wiLCBcImhvbmVzdFwiLCBcInN0cnVjdHVyZVwiXSwgXCJiZWdpbm5lclwiLCAxMCksXHJcbiAgRShcImpvdXJuYWxpbmdcIiwgXCJHcmF0aXR1ZGUgSm91cm5hbGluZ1wiLCBcIkpvdXJuYWxpbmdcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgZ3JhdGl0dWRlIGpvdXJuYWxpbmcgZXhwZXJpZW5jZTogdGhyZWUgZ3JhdGl0dWRlcywgd2l0aCByZWFzb25zLiBUaGUgZ3JhdGl0dWRlcyBhcmUgdGhlIHByYWN0aWNlOyB0aGUgcmVhc29ucyBhcmUgdGhlIGRlcHRoLlwiLCBcIlVzZSBhcyBhIGRhaWx5IDUtbWludXRlIHByYWN0aWNlLiBUaGUgZ3JhdGl0dWRlIGpvdXJuYWwgaXMgdGhlIGhlYXJ0J3MgcHJhY3RpY2UuXCIsIFtcIldoYXQgYW0gSSBncmF0ZWZ1bCBmb3IgdG9kYXk/XCIsIFwiV2h5IGFtIEkgZ3JhdGVmdWw/XCJdLCBbXCJSb2JlcnQgRW1tb25zLCBUaGFua3MhXCJdLCBbXCJqb3VybmFsaW5nXCIsIFwiZ3JhdGl0dWRlXCIsIFwidGhyZWVcIiwgXCJyZWFzb25zXCIsIFwiaGVhcnRcIl0sIFwiYmVnaW5uZXJcIiwgNSksXHJcbiAgRShcImpvdXJuYWxpbmdcIiwgXCJTaGFkb3cgSm91cm5hbGluZ1wiLCBcIkpvdXJuYWxpbmdcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgc2hhZG93IGpvdXJuYWxpbmcgZXhwZXJpZW5jZTogd3JpdGUgd2hhdCB5b3UgYXJlIG5vdCBzYXlpbmcuIFRoZSB1bnNhaWQgaXMgdGhlIHByYWN0aWNlOyB0aGUgc2FpZCBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIHdlZWtseSAxNS1taW51dGUgcHJhY3RpY2UuIFRoZSBzaGFkb3cgam91cm5hbCBpcyB0aGUgc2hhZG93J3Mgdm9pY2UuXCIsIFtcIldoYXQgYW0gSSBub3Qgc2F5aW5nP1wiLCBcIldoYXQgaXMgdGhlIHNoYWRvdydzIG1lc3NhZ2U/XCJdLCBbXCJDb25uaWUgWndlaWcsIFJvbWFuY2luZyB0aGUgU2hhZG93XCJdLCBbXCJqb3VybmFsaW5nXCIsIFwic2hhZG93XCIsIFwidW5zYWlkXCIsIFwidm9pY2VcIiwgXCJoaWRkZW5cIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDE1KSxcclxuICBFKFwiam91cm5hbGluZ1wiLCBcIkRyZWFtIEpvdXJuYWxpbmdcIiwgXCJKb3VybmFsaW5nXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIGRyZWFtIGpvdXJuYWxpbmcgZXhwZXJpZW5jZTogcmVjb3JkIHRoZSBkcmVhbSBvbiB3YWtpbmcuIFRoZSByZWNvcmRpbmcgaXMgdGhlIHByYWN0aWNlOyB0aGUgaW50ZXJwcmV0YXRpb24gaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSBkYWlseSA1LW1pbnV0ZSBwcmFjdGljZS4gVGhlIGRyZWFtIGpvdXJuYWwgaXMgdGhlIHVuY29uc2Npb3VzJ3Mgdm9pY2UuXCIsIFtcIldoYXQgaXMgdGhlIGRyZWFtJ3MgaW1hZ2U/XCIsIFwiV2hhdCBpcyB0aGUgZHJlYW0ncyBmZWVsaW5nP1wiXSwgW1wiUm9iZXJ0IEpvaG5zb24sIElubmVyIFdvcmtcIl0sIFtcImpvdXJuYWxpbmdcIiwgXCJkcmVhbVwiLCBcInJlY29yZGluZ1wiLCBcInVuY29uc2Npb3VzXCIsIFwiaW1hZ2VcIiwgXCJmZWVsaW5nXCJdLCBcImJlZ2lubmVyXCIsIDUpLFxyXG4gIEUoXCJqb3VybmFsaW5nXCIsIFwiRW1vdGlvbiBKb3VybmFsaW5nXCIsIFwiSm91cm5hbGluZ1wiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQW4gZW1vdGlvbiBqb3VybmFsaW5nIGV4cGVyaWVuY2U6IG5hbWUgdGhlIGVtb3Rpb24sIGxvY2F0ZSBpdCBpbiB0aGUgYm9keSwgZmluZCB0aGUgdHJpZ2dlci4gVGhlIG5hbWluZyBpcyB0aGUgcHJhY3RpY2U7IHRoZSByZWd1bGF0aW9uIGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgZGFpbHkgNS1taW51dGUgcHJhY3RpY2UuIFRoZSBlbW90aW9uIGpvdXJuYWwgaXMgdGhlIGVtb3Rpb25hbCByZWd1bGF0aW9uJ3MgZm91bmRhdGlvbi5cIiwgW1wiV2hhdCBpcyB0aGUgZW1vdGlvbj9cIiwgXCJXaGVyZSBpcyBpdCBpbiB0aGUgYm9keT9cIiwgXCJXaGF0IGlzIHRoZSB0cmlnZ2VyP1wiXSwgW1wiTGVzbGllIEdyZWVuYmVyZywgRW1vdGlvbi1Gb2N1c2VkIFRoZXJhcHlcIl0sIFtcImpvdXJuYWxpbmdcIiwgXCJlbW90aW9uXCIsIFwibmFtaW5nXCIsIFwiYm9keVwiLCBcInRyaWdnZXJcIiwgXCJyZWd1bGF0aW9uXCJdLCBcImJlZ2lubmVyXCIsIDUpLFxyXG4gIEUoXCJqb3VybmFsaW5nXCIsIFwiRGVjaXNpb24gSm91cm5hbGluZ1wiLCBcIkpvdXJuYWxpbmdcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgZGVjaXNpb24gam91cm5hbGluZyBleHBlcmllbmNlOiByZWNvcmQgdGhlIGRlY2lzaW9uLCB0aGUgcmVhc29uaW5nLCB0aGUgZXhwZWN0ZWQgb3V0Y29tZS4gVGhlIHJlY29yZGluZyBpcyB0aGUgcHJhY3RpY2U7IHRoZSBsZWFybmluZyBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIHdlZWtseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBkZWNpc2lvbiBqb3VybmFsIGlzIHRoZSBkZWNpc2lvbidzIGNhbGlicmF0aW9uLlwiLCBbXCJXaGF0IGlzIHRoZSBkZWNpc2lvbj9cIiwgXCJXaGF0IGlzIHRoZSByZWFzb25pbmc/XCIsIFwiV2hhdCBpcyB0aGUgZXhwZWN0ZWQgb3V0Y29tZT9cIl0sIFtcIkFubmllIER1a2UsIFRoaW5raW5nIGluIEJldHNcIl0sIFtcImpvdXJuYWxpbmdcIiwgXCJkZWNpc2lvblwiLCBcInJlYXNvbmluZ1wiLCBcIm91dGNvbWVcIiwgXCJjYWxpYnJhdGlvblwiLCBcImxlYXJuaW5nXCJdLCBcImludGVybWVkaWF0ZVwiLCAxMCksXHJcbiAgRShcImpvdXJuYWxpbmdcIiwgXCJSZWxhdGlvbnNoaXAgSm91cm5hbGluZ1wiLCBcIkpvdXJuYWxpbmdcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgcmVsYXRpb25zaGlwIGpvdXJuYWxpbmcgZXhwZXJpZW5jZTogcmVmbGVjdCBvbiBhIHJlbGF0aW9uc2hpcCDigJQgdGhlIGdyYXRpdHVkZSwgdGhlIGZyaWN0aW9uLCB0aGUgZ3Jvd3RoLiBUaGUgcmVmbGVjdGlvbiBpcyB0aGUgcHJhY3RpY2U7IHRoZSByZXBhaXIgaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSB3ZWVrbHkgMTAtbWludXRlIHByYWN0aWNlLiBUaGUgcmVsYXRpb25zaGlwIGpvdXJuYWwgaXMgdGhlIHJlbGF0aW9uc2hpcCdzIG1haW50ZW5hbmNlLlwiLCBbXCJXaGF0IGlzIHRoZSBncmF0aXR1ZGU/XCIsIFwiV2hhdCBpcyB0aGUgZnJpY3Rpb24/XCIsIFwiV2hhdCBpcyB0aGUgZ3Jvd3RoP1wiXSwgW1wiSm9obiBHb3R0bWFuLCBUaGUgU2V2ZW4gUHJpbmNpcGxlc1wiXSwgW1wiam91cm5hbGluZ1wiLCBcInJlbGF0aW9uc2hpcFwiLCBcImdyYXRpdHVkZVwiLCBcImZyaWN0aW9uXCIsIFwiZ3Jvd3RoXCIsIFwibWFpbnRlbmFuY2VcIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDEwKSxcclxuICBFKFwiam91cm5hbGluZ1wiLCBcIkdyb3d0aCBKb3VybmFsaW5nXCIsIFwiSm91cm5hbGluZ1wiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQSBncm93dGggam91cm5hbGluZyBleHBlcmllbmNlOiByZWZsZWN0IG9uIHRoZSBncm93dGgg4oCUIHdoYXQgbGVhcm5lZCwgd2hhdCBjaGFuZ2VkLCB3aGF0IHJlbWFpbnMuIFRoZSByZWZsZWN0aW9uIGlzIHRoZSBwcmFjdGljZTsgdGhlIGludGVncmF0aW9uIGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgd2Vla2x5IDEwLW1pbnV0ZSBwcmFjdGljZS4gVGhlIGdyb3d0aCBqb3VybmFsIGlzIHRoZSBncm93dGgncyBpbnRlZ3JhdGlvbi5cIiwgW1wiV2hhdCBkaWQgSSBsZWFybj9cIiwgXCJXaGF0IGNoYW5nZWQ/XCIsIFwiV2hhdCByZW1haW5zP1wiXSwgW1wiQ2Fyb2wgRHdlY2ssIE1pbmRzZXRcIl0sIFtcImpvdXJuYWxpbmdcIiwgXCJncm93dGhcIiwgXCJsZWFybmluZ1wiLCBcImNoYW5nZVwiLCBcImludGVncmF0aW9uXCJdLCBcImJlZ2lubmVyXCIsIDEwKSxcclxuICBFKFwiam91cm5hbGluZ1wiLCBcIldlZWtseSBSZXZpZXdcIiwgXCJKb3VybmFsaW5nXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIHdlZWtseSByZXZpZXc6IHJldmlldyB0aGUgd2VlayDigJQgd2hhdCB3ZW50IHdlbGwsIHdoYXQgZGlkbid0LCB3aGF0IHRvIGNoYW5nZS4gVGhlIHJldmlldyBpcyB0aGUgcHJhY3RpY2U7IHRoZSBhZGp1c3RtZW50IGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgd2Vla2x5IDE1LW1pbnV0ZSBwcmFjdGljZS4gVGhlIHdlZWtseSByZXZpZXcgaXMgdGhlIHdlZWsncyBjb21wbGV0aW9uLlwiLCBbXCJXaGF0IHdlbnQgd2VsbD9cIiwgXCJXaGF0IGRpZG4ndD9cIiwgXCJXaGF0IHRvIGNoYW5nZT9cIl0sIFtcIkRhdmlkIEFsbGVuLCBHZXR0aW5nIFRoaW5ncyBEb25lXCJdLCBbXCJqb3VybmFsaW5nXCIsIFwid2Vla2x5XCIsIFwicmV2aWV3XCIsIFwiYWRqdXN0bWVudFwiLCBcImNvbXBsZXRpb25cIl0sIFwiYmVnaW5uZXJcIiwgMTUpLFxyXG5dO1xyXG5cclxuZXhwb3J0IGNvbnN0IFNFTEZfSU5RVUlSWTogRXhwZXJpZW5jZUFyY2hldHlwZVtdID0gW1xyXG4gIEUoXCJzZWxmX2lucXVpcnlcIiwgXCJXaG8gQW0gST9cIiwgXCJTZWxmLUlucXVpcnlcIiwgXCJSYW1hbmEgTWFoYXJzaGlcIiwgXCJBIHNlbGYtaW5xdWlyeSBleHBlcmllbmNlOiAnV2hvIGFtIEk/JyDigJQgaGVsZCB3aXRob3V0IGFuc3dlci4gVGhlIGlucXVpcnkgaXMgdGhlIHByYWN0aWNlOyB0aGUgcmVjb2duaXRpb24gaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBpbnF1aXJ5IGlzIHRoZSBzZWxmJ3MgaW52ZXN0aWdhdGlvbi5cIiwgW1wiV2hvIGlzIGF3YXJlIG9mIHRoaXMgdGhvdWdodD9cIiwgXCJXaGF0IGlzIHRoZSBzZWxmLCBhcGFydCBmcm9tIHRoZSBpbnF1aXJ5P1wiXSwgW1wiUmFtYW5hIE1haGFyc2hpLCBXaG8gQW0gST9cIiwgXCJEYXZpZCBHb2RtYW4sIEJlIEFzIFlvdSBBcmVcIl0sIFtcInNlbGZfaW5xdWlyeVwiLCBcIndob19hbV9pXCIsIFwicmFtYW5hXCIsIFwiaW5xdWlyeVwiLCBcInJlY29nbml0aW9uXCJdLCBcImludGVybWVkaWF0ZVwiLCAxMCksXHJcbiAgRShcInNlbGZfaW5xdWlyeVwiLCBcIk5ldGkgTmV0aVwiLCBcIlNlbGYtSW5xdWlyeVwiLCBcIlVwYW5pc2hhZHMgdHJhZGl0aW9uXCIsIFwiQSBuZXRpIG5ldGkgZXhwZXJpZW5jZTogJ25vdCB0aGlzLCBub3QgdGhpcycg4oCUIHN1YnRyYWN0aW5nIGV2ZXJ5IGNhbmRpZGF0ZSBmb3IgdGhlIHNlbGYuIFRoZSBzdWJ0cmFjdGlvbiBpcyB0aGUgcHJhY3RpY2U7IHRoZSByZW1haW5kZXIgaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBuZXRpIG5ldGkgaXMgdGhlIHNlbGYncyBzdWJ0cmFjdGlvbi5cIiwgW1wiV2hhdCBhbSBJIG5vdD9cIiwgXCJXaGF0IHJlbWFpbnMgYWZ0ZXIgdGhlIHN1YnRyYWN0aW9uP1wiXSwgW1wiQnJpaGFkYXJhbnlha2EgVXBhbmlzaGFkIDIuMy42XCIsIFwiU2hhbmthcmEsIFZpdmVrYWNodWRhbWFuaVwiXSwgW1wic2VsZl9pbnF1aXJ5XCIsIFwibmV0aV9uZXRpXCIsIFwic3VidHJhY3Rpb25cIiwgXCJyZW1haW5kZXJcIiwgXCJ1cGFuaXNoYWRzXCJdLCBcImFkdmFuY2VkXCIsIDEwKSxcclxuICBFKFwic2VsZl9pbnF1aXJ5XCIsIFwiVGhlIFdpdG5lc3NcIiwgXCJTZWxmLUlucXVpcnlcIiwgXCJBZHZhaXRhIFZlZGFudGEgdHJhZGl0aW9uXCIsIFwiQSB3aXRuZXNzIGlucXVpcnk6ICdXaG8gaXMgYXdhcmUgb2YgdGhpcyBleHBlcmllbmNlPycgVGhlIGlucXVpcnkgaXMgdGhlIHByYWN0aWNlOyB0aGUgd2l0bmVzcyBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIGRhaWx5IDEwLW1pbnV0ZSBwcmFjdGljZS4gVGhlIHdpdG5lc3MgaW5xdWlyeSBpcyB0aGUgc2VsZidzIGxvY2F0aW9uLlwiLCBbXCJXaG8gaXMgYXdhcmU/XCIsIFwiV2hlcmUgaXMgdGhlIHdpdG5lc3Mg4oCUIGFuZCBpcyBpdCBsb2NhdGFibGU/XCJdLCBbXCJSYW1hbmEgTWFoYXJzaGksIFdobyBBbSBJP1wiLCBcIk5pc2FyZ2FkYXR0YSBNYWhhcmFqLCBJIEFtIFRoYXRcIl0sIFtcInNlbGZfaW5xdWlyeVwiLCBcIndpdG5lc3NcIiwgXCJhd2FyZW5lc3NcIiwgXCJsb2NhdGlvblwiLCBcImFkdmFpdGFcIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDEwKSxcclxuICBFKFwic2VsZl9pbnF1aXJ5XCIsIFwiVGhlIEVnb1wiLCBcIlNlbGYtSW5xdWlyeVwiLCBcIkFkdmFpdGEgVmVkYW50YSB0cmFkaXRpb25cIiwgXCJBbiBlZ28gaW5xdWlyeTogJ1doYXQgaXMgdGhlIGVnbz8nIFRoZSBpbnF1aXJ5IGlzIHRoZSBwcmFjdGljZTsgdGhlIGVnbydzIHJlY29nbml0aW9uIGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgZGFpbHkgMTAtbWludXRlIHByYWN0aWNlLiBUaGUgZWdvIGlucXVpcnkgaXMgdGhlIHNlbGYncyBleGFtaW5hdGlvbi5cIiwgW1wiV2hhdCBpcyB0aGUgZWdvP1wiLCBcIklzIHRoZSBlZ28gdGhlIHNlbGYg4oCUIG9yIHRoZSBzZWxmJ3MgbWlzaWRlbnRpZmljYXRpb24/XCJdLCBbXCJSYW1hbmEgTWFoYXJzaGksIFdobyBBbSBJP1wiLCBcIk5pc2FyZ2FkYXR0YSBNYWhhcmFqLCBJIEFtIFRoYXRcIl0sIFtcInNlbGZfaW5xdWlyeVwiLCBcImVnb1wiLCBcIm1pc2lkZW50aWZpY2F0aW9uXCIsIFwiZXhhbWluYXRpb25cIiwgXCJhZHZhaXRhXCJdLCBcImFkdmFuY2VkXCIsIDEwKSxcclxuICBFKFwic2VsZl9pbnF1aXJ5XCIsIFwiVGhlIElkZW50aXR5XCIsIFwiU2VsZi1JbnF1aXJ5XCIsIFwiQWR2YWl0YSBWZWRhbnRhIHRyYWRpdGlvblwiLCBcIkFuIGlkZW50aXR5IGlucXVpcnk6ICdXaG8gYW0gSSwgcmVhbGx5PycgVGhlIGlucXVpcnkgaXMgdGhlIHByYWN0aWNlOyB0aGUgaWRlbnRpdHkncyByZWNvZ25pdGlvbiBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIGRhaWx5IDEwLW1pbnV0ZSBwcmFjdGljZS4gVGhlIGlkZW50aXR5IGlucXVpcnkgaXMgdGhlIHNlbGYncyBxdWVzdGlvbi5cIiwgW1wiV2hvIGFtIEksIHJlYWxseT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGlkZW50aXR5IChjbGFpbWVkKSBhbmQgdGhlIHNlbGYgKHJlY29nbml6ZWQpP1wiXSwgW1wiUmFtYW5hIE1haGFyc2hpLCBXaG8gQW0gST9cIiwgXCJOaXNhcmdhZGF0dGEgTWFoYXJhaiwgSSBBbSBUaGF0XCJdLCBbXCJzZWxmX2lucXVpcnlcIiwgXCJpZGVudGl0eVwiLCBcImNsYWltZWRcIiwgXCJyZWNvZ25pemVkXCIsIFwic2VsZlwiXSwgXCJhZHZhbmNlZFwiLCAxMCksXHJcbiAgRShcInNlbGZfaW5xdWlyeVwiLCBcIlRoZSBCZWxpZWZcIiwgXCJTZWxmLUlucXVpcnlcIiwgXCJCeXJvbiBLYXRpZSB0cmFkaXRpb25cIiwgXCJBIGJlbGllZiBpbnF1aXJ5OiAnSXMgdGhpcyBiZWxpZWYgdHJ1ZT8nIFRoZSBpbnF1aXJ5IGlzIHRoZSBwcmFjdGljZTsgdGhlIGJlbGllZidzIGV4YW1pbmF0aW9uIGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgZGFpbHkgMTAtbWludXRlIHByYWN0aWNlLiBUaGUgYmVsaWVmIGlucXVpcnkgaXMgdGhlIG1pbmQncyB0ZXN0aW5nLlwiLCBbXCJJcyB0aGlzIGJlbGllZiB0cnVlP1wiLCBcIldoYXQgaXMgdGhlIGV2aWRlbmNlIGZvciBhbmQgYWdhaW5zdD9cIl0sIFtcIkJ5cm9uIEthdGllLCBMb3ZpbmcgV2hhdCBJc1wiXSwgW1wic2VsZl9pbnF1aXJ5XCIsIFwiYmVsaWVmXCIsIFwidGVzdGluZ1wiLCBcImV2aWRlbmNlXCIsIFwiYnlyb25fa2F0aWVcIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDEwKSxcclxuICBFKFwic2VsZl9pbnF1aXJ5XCIsIFwiVGhlIERlc2lyZVwiLCBcIlNlbGYtSW5xdWlyeVwiLCBcIkFkdmFpdGEgVmVkYW50YSB0cmFkaXRpb25cIiwgXCJBIGRlc2lyZSBpbnF1aXJ5OiAnV2hhdCBkbyBJIHJlYWxseSB3YW50PycgVGhlIGlucXVpcnkgaXMgdGhlIHByYWN0aWNlOyB0aGUgZGVzaXJlJ3MgcmVjb2duaXRpb24gaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBkZXNpcmUgaW5xdWlyeSBpcyB0aGUgaGVhcnQncyBxdWVzdGlvbi5cIiwgW1wiV2hhdCBkbyBJIHJlYWxseSB3YW50P1wiLCBcIklzIHRoaXMgZGVzaXJlIHRoZSB3YW50aW5nIG9yIHRoZSB3YW50ZWQ/XCJdLCBbXCJSYW1hbmEgTWFoYXJzaGksIFdobyBBbSBJP1wiLCBcIk5pc2FyZ2FkYXR0YSBNYWhhcmFqLCBJIEFtIFRoYXRcIl0sIFtcInNlbGZfaW5xdWlyeVwiLCBcImRlc2lyZVwiLCBcIndhbnRpbmdcIiwgXCJ3YW50ZWRcIiwgXCJoZWFydFwiXSwgXCJpbnRlcm1lZGlhdGVcIiwgMTApLFxyXG4gIEUoXCJzZWxmX2lucXVpcnlcIiwgXCJUaGUgRmVhclwiLCBcIlNlbGYtSW5xdWlyeVwiLCBcIkFkdmFpdGEgVmVkYW50YSB0cmFkaXRpb25cIiwgXCJBIGZlYXIgaW5xdWlyeTogJ1doYXQgYW0gSSBhZnJhaWQgb2Y/JyBUaGUgaW5xdWlyeSBpcyB0aGUgcHJhY3RpY2U7IHRoZSBmZWFyJ3MgcmVjb2duaXRpb24gaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBmZWFyIGlucXVpcnkgaXMgdGhlIGNvdXJhZ2UncyBxdWVzdGlvbi5cIiwgW1wiV2hhdCBhbSBJIGFmcmFpZCBvZj9cIiwgXCJJcyB0aGlzIGZlYXIgdGhlIGFmcmFpZCBvciB0aGUgYWZyYWlkLW9mP1wiXSwgW1wiUmFtYW5hIE1haGFyc2hpLCBXaG8gQW0gST9cIiwgXCJOaXNhcmdhZGF0dGEgTWFoYXJhaiwgSSBBbSBUaGF0XCJdLCBbXCJzZWxmX2lucXVpcnlcIiwgXCJmZWFyXCIsIFwiYWZyYWlkXCIsIFwiY291cmFnZVwiXSwgXCJhZHZhbmNlZFwiLCAxMCksXHJcbiAgRShcInNlbGZfaW5xdWlyeVwiLCBcIlRoZSBBdHRhY2htZW50XCIsIFwiU2VsZi1JbnF1aXJ5XCIsIFwiQWR2YWl0YSBWZWRhbnRhIHRyYWRpdGlvblwiLCBcIkFuIGF0dGFjaG1lbnQgaW5xdWlyeTogJ1doYXQgYW0gSSBob2xkaW5nIG9udG8/JyBUaGUgaW5xdWlyeSBpcyB0aGUgcHJhY3RpY2U7IHRoZSBhdHRhY2htZW50J3MgcmVjb2duaXRpb24gaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBhdHRhY2htZW50IGlucXVpcnkgaXMgdGhlIGxldHRpbmctZ28ncyBxdWVzdGlvbi5cIiwgW1wiV2hhdCBhbSBJIGhvbGRpbmcgb250bz9cIiwgXCJJcyB0aGlzIGF0dGFjaG1lbnQgdGhlIGhvbGRlciBvciB0aGUgaGVsZD9cIl0sIFtcIlJhbWFuYSBNYWhhcnNoaSwgV2hvIEFtIEk/XCIsIFwiTmlzYXJnYWRhdHRhIE1haGFyYWosIEkgQW0gVGhhdFwiXSwgW1wic2VsZl9pbnF1aXJ5XCIsIFwiYXR0YWNobWVudFwiLCBcImhvbGRpbmdcIiwgXCJsZXR0aW5nX2dvXCJdLCBcImFkdmFuY2VkXCIsIDEwKSxcclxuICBFKFwic2VsZl9pbnF1aXJ5XCIsIFwiVGhlIEZyZWVkb21cIiwgXCJTZWxmLUlucXVpcnlcIiwgXCJBZHZhaXRhIFZlZGFudGEgdHJhZGl0aW9uXCIsIFwiQSBmcmVlZG9tIGlucXVpcnk6ICdXaGF0IGlzIGZyZWVkb20/JyBUaGUgaW5xdWlyeSBpcyB0aGUgcHJhY3RpY2U7IHRoZSBmcmVlZG9tJ3MgcmVjb2duaXRpb24gaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSBkYWlseSAxMC1taW51dGUgcHJhY3RpY2UuIFRoZSBmcmVlZG9tIGlucXVpcnkgaXMgdGhlIGxpYmVyYXRpb24ncyBxdWVzdGlvbi5cIiwgW1wiV2hhdCBpcyBmcmVlZG9tP1wiLCBcIklzIGZyZWVkb20gdGhlIGFjaGlldmVkIG9yIHRoZSByZWNvZ25pemVkP1wiXSwgW1wiUmFtYW5hIE1haGFyc2hpLCBXaG8gQW0gST9cIiwgXCJOaXNhcmdhZGF0dGEgTWFoYXJhaiwgSSBBbSBUaGF0XCJdLCBbXCJzZWxmX2lucXVpcnlcIiwgXCJmcmVlZG9tXCIsIFwiYWNoaWV2ZWRcIiwgXCJyZWNvZ25pemVkXCIsIFwibGliZXJhdGlvblwiXSwgXCJhZHZhbmNlZFwiLCAxMCksXHJcbl07XHJcblxyXG5leHBvcnQgY29uc3QgQ0hBTExFTkdFUzogRXhwZXJpZW5jZUFyY2hldHlwZVtdID0gW1xyXG4gIEUoXCJjaGFsbGVuZ2VcIiwgXCJEYWlseSBBd2FyZW5lc3MgQ2hhbGxlbmdlXCIsIFwiQ2hhbGxlbmdlc1wiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQSBkYWlseSBjaGFsbGVuZ2U6IG9uZSBhd2FyZW5lc3MgdGFzayBwZXIgZGF5LCBmb3IgNyBkYXlzLiBUaGUgY2hhbGxlbmdlIGlzIHRoZSB0YXNrOyB0aGUgYXdhcmVuZXNzIGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgNy1kYXkgcHJvZ3JhbS4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgYXdhcmVuZXNzJ3MgY3VsdGl2YXRpb24uXCIsIFtcIldoYXQgZGlkIEkgbm90aWNlIHRvZGF5P1wiLCBcIldoYXQgaXMgdGhlIGF3YXJlbmVzcydzIGdyb3d0aD9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJjaGFsbGVuZ2VcIiwgXCJkYWlseVwiLCBcImF3YXJlbmVzc1wiLCBcIjdfZGF5c1wiLCBcImN1bHRpdmF0aW9uXCJdLCBcImJlZ2lubmVyXCIsIDUpLFxyXG4gIEUoXCJjaGFsbGVuZ2VcIiwgXCJXZWVrbHkgUGF0dGVybiBDaGFsbGVuZ2VcIiwgXCJDaGFsbGVuZ2VzXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIHdlZWtseSBjaGFsbGVuZ2U6IGlkZW50aWZ5IG9uZSBwYXR0ZXJuIHBlciB3ZWVrLCBmb3IgNCB3ZWVrcy4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgcGF0dGVybjsgdGhlIHJlY29nbml0aW9uIGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgNC13ZWVrIHByb2dyYW0uIFRoZSBjaGFsbGVuZ2UgaXMgdGhlIHBhdHRlcm4ncyByZWNvZ25pdGlvbi5cIiwgW1wiV2hhdCBwYXR0ZXJuIGRpZCBJIGlkZW50aWZ5P1wiLCBcIldoYXQgaXMgdGhlIHBhdHRlcm4ncyBjb3N0P1wiXSwgW1wiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIl0sIFtcImNoYWxsZW5nZVwiLCBcIndlZWtseVwiLCBcInBhdHRlcm5cIiwgXCI0X3dlZWtzXCIsIFwicmVjb2duaXRpb25cIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDEwKSxcclxuICBFKFwiY2hhbGxlbmdlXCIsIFwiTW9udGhseSBNYXN0ZXJ5IENoYWxsZW5nZVwiLCBcIkNoYWxsZW5nZXNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgbW9udGhseSBjaGFsbGVuZ2U6IG1hc3RlciBvbmUgc2tpbGwgcGVyIG1vbnRoLCBmb3IgMyBtb250aHMuIFRoZSBjaGFsbGVuZ2UgaXMgdGhlIHNraWxsOyB0aGUgbWFzdGVyeSBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIDMtbW9udGggcHJvZ3JhbS4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgc2tpbGwncyBtYXN0ZXJ5LlwiLCBbXCJXaGF0IHNraWxsIGRpZCBJIG1hc3Rlcj9cIiwgXCJXaGF0IGlzIHRoZSBtYXN0ZXJ5J3MgZXZpZGVuY2U/XCJdLCBbXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiXSwgW1wiY2hhbGxlbmdlXCIsIFwibW9udGhseVwiLCBcIm1hc3RlcnlcIiwgXCIzX21vbnRoc1wiLCBcInNraWxsXCJdLCBcImFkdmFuY2VkXCIsIDE1KSxcclxuICBFKFwiY2hhbGxlbmdlXCIsIFwiU3RyZWFrIENoYWxsZW5nZVwiLCBcIkNoYWxsZW5nZXNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgc3RyZWFrIGNoYWxsZW5nZTogbWFpbnRhaW4gYSBkYWlseSBwcmFjdGljZSBmb3IgMzAgZGF5cy4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgc3RyZWFrOyB0aGUgY29uc2lzdGVuY3kgaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSAzMC1kYXkgcHJvZ3JhbS4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgY29uc2lzdGVuY3kncyBjdWx0aXZhdGlvbi5cIiwgW1wiRGlkIEkgbWFpbnRhaW4gdGhlIHN0cmVhaz9cIiwgXCJXaGF0IGlzIHRoZSBjb25zaXN0ZW5jeSdzIGNvc3QgYW5kIGJlbmVmaXQ/XCJdLCBbXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiXSwgW1wiY2hhbGxlbmdlXCIsIFwic3RyZWFrXCIsIFwiMzBfZGF5c1wiLCBcImNvbnNpc3RlbmN5XCIsIFwiY3VsdGl2YXRpb25cIl0sIFwiYmVnaW5uZXJcIiwgNSksXHJcbiAgRShcImNoYWxsZW5nZVwiLCBcIkV4cGxvcmF0aW9uIENoYWxsZW5nZVwiLCBcIkNoYWxsZW5nZXNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkFuIGV4cGxvcmF0aW9uIGNoYWxsZW5nZTogdHJ5IG9uZSBuZXcgcHJhY3RpY2UgcGVyIHdlZWssIGZvciA0IHdlZWtzLiBUaGUgY2hhbGxlbmdlIGlzIHRoZSBleHBsb3JhdGlvbjsgdGhlIGRpc2NvdmVyeSBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIDQtd2VlayBwcm9ncmFtLiBUaGUgY2hhbGxlbmdlIGlzIHRoZSBleHBsb3JhdGlvbidzIGN1bHRpdmF0aW9uLlwiLCBbXCJXaGF0IGRpZCBJIGV4cGxvcmU/XCIsIFwiV2hhdCBkaWQgSSBkaXNjb3Zlcj9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJjaGFsbGVuZ2VcIiwgXCJleHBsb3JhdGlvblwiLCBcIjRfd2Vla3NcIiwgXCJkaXNjb3ZlcnlcIl0sIFwiYmVnaW5uZXJcIiwgMTApLFxyXG4gIEUoXCJjaGFsbGVuZ2VcIiwgXCJNYXN0ZXJ5IENoYWxsZW5nZVwiLCBcIkNoYWxsZW5nZXNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgbWFzdGVyeSBjaGFsbGVuZ2U6IG1hc3RlciBvbmUgcHJhY3RpY2UgcGVyIG1vbnRoLCBmb3IgMyBtb250aHMuIFRoZSBjaGFsbGVuZ2UgaXMgdGhlIG1hc3Rlcnk7IHRoZSBkZXB0aCBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIDMtbW9udGggcHJvZ3JhbS4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgZGVwdGgncyBjdWx0aXZhdGlvbi5cIiwgW1wiV2hhdCBkaWQgSSBtYXN0ZXI/XCIsIFwiV2hhdCBpcyB0aGUgZGVwdGgncyBldmlkZW5jZT9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJjaGFsbGVuZ2VcIiwgXCJtYXN0ZXJ5XCIsIFwiM19tb250aHNcIiwgXCJkZXB0aFwiXSwgXCJhZHZhbmNlZFwiLCAxNSksXHJcbiAgRShcImNoYWxsZW5nZVwiLCBcIlNvY2lhbCBDaGFsbGVuZ2VcIiwgXCJDaGFsbGVuZ2VzXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIHNvY2lhbCBjaGFsbGVuZ2U6IGNvbm5lY3Qgd2l0aCBvbmUgcGVyc29uIHBlciBkYXksIGZvciA3IGRheXMuIFRoZSBjaGFsbGVuZ2UgaXMgdGhlIGNvbm5lY3Rpb247IHRoZSByZWxhdGlvbnNoaXAgaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSA3LWRheSBwcm9ncmFtLiBUaGUgY2hhbGxlbmdlIGlzIHRoZSBjb25uZWN0aW9uJ3MgY3VsdGl2YXRpb24uXCIsIFtcIldobyBkaWQgSSBjb25uZWN0IHdpdGg/XCIsIFwiV2hhdCBpcyB0aGUgY29ubmVjdGlvbidzIHF1YWxpdHk/XCJdLCBbXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiXSwgW1wiY2hhbGxlbmdlXCIsIFwic29jaWFsXCIsIFwiN19kYXlzXCIsIFwiY29ubmVjdGlvblwiLCBcInJlbGF0aW9uc2hpcFwiXSwgXCJiZWdpbm5lclwiLCA1KSxcclxuICBFKFwiY2hhbGxlbmdlXCIsIFwiU29sbyBDaGFsbGVuZ2VcIiwgXCJDaGFsbGVuZ2VzXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIHNvbG8gY2hhbGxlbmdlOiBvbmUgc29sbyBwcmFjdGljZSBwZXIgZGF5LCBmb3IgNyBkYXlzLiBUaGUgY2hhbGxlbmdlIGlzIHRoZSBzb2xvIHByYWN0aWNlOyB0aGUgc2VsZi1rbm93bGVkZ2UgaXMgdGhlIGJ5cHJvZHVjdC5cIiwgXCJVc2UgYXMgYSA3LWRheSBwcm9ncmFtLiBUaGUgY2hhbGxlbmdlIGlzIHRoZSBzZWxmLWtub3dsZWRnZSdzIGN1bHRpdmF0aW9uLlwiLCBbXCJXaGF0IGRpZCBJIHByYWN0aWNlP1wiLCBcIldoYXQgZGlkIEkgbGVhcm4gYWJvdXQgbXlzZWxmP1wiXSwgW1wiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIl0sIFtcImNoYWxsZW5nZVwiLCBcInNvbG9cIiwgXCI3X2RheXNcIiwgXCJzZWxmX2tub3dsZWRnZVwiXSwgXCJiZWdpbm5lclwiLCAxMCksXHJcbiAgRShcImNoYWxsZW5nZVwiLCBcIkNyZWF0aXZlIENoYWxsZW5nZVwiLCBcIkNoYWxsZW5nZXNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgY3JlYXRpdmUgY2hhbGxlbmdlOiBjcmVhdGUgb25lIHRoaW5nIHBlciB3ZWVrLCBmb3IgNCB3ZWVrcy4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgY3JlYXRpb247IHRoZSBleHByZXNzaW9uIGlzIHRoZSBieXByb2R1Y3QuXCIsIFwiVXNlIGFzIGEgNC13ZWVrIHByb2dyYW0uIFRoZSBjaGFsbGVuZ2UgaXMgdGhlIGV4cHJlc3Npb24ncyBjdWx0aXZhdGlvbi5cIiwgW1wiV2hhdCBkaWQgSSBjcmVhdGU/XCIsIFwiV2hhdCBpcyB0aGUgZXhwcmVzc2lvbidzIHF1YWxpdHk/XCJdLCBbXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiXSwgW1wiY2hhbGxlbmdlXCIsIFwiY3JlYXRpdmVcIiwgXCI0X3dlZWtzXCIsIFwiZXhwcmVzc2lvblwiXSwgXCJiZWdpbm5lclwiLCAxNSksXHJcbiAgRShcImNoYWxsZW5nZVwiLCBcIlBoeXNpY2FsIENoYWxsZW5nZVwiLCBcIkNoYWxsZW5nZXNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgcGh5c2ljYWwgY2hhbGxlbmdlOiBvbmUgcGh5c2ljYWwgcHJhY3RpY2UgcGVyIGRheSwgZm9yIDcgZGF5cy4gVGhlIGNoYWxsZW5nZSBpcyB0aGUgcGh5c2ljYWwgcHJhY3RpY2U7IHRoZSB2aXRhbGl0eSBpcyB0aGUgYnlwcm9kdWN0LlwiLCBcIlVzZSBhcyBhIDctZGF5IHByb2dyYW0uIFRoZSBjaGFsbGVuZ2UgaXMgdGhlIHZpdGFsaXR5J3MgY3VsdGl2YXRpb24uXCIsIFtcIldoYXQgZGlkIEkgcHJhY3RpY2U/XCIsIFwiV2hhdCBpcyB0aGUgdml0YWxpdHkncyBldmlkZW5jZT9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJjaGFsbGVuZ2VcIiwgXCJwaHlzaWNhbFwiLCBcIjdfZGF5c1wiLCBcInZpdGFsaXR5XCJdLCBcImJlZ2lubmVyXCIsIDEwKSxcclxuXTtcclxuXHJcbmV4cG9ydCBjb25zdCBSSVRVQUxTOiBFeHBlcmllbmNlQXJjaGV0eXBlW10gPSBbXHJcbiAgRShcInJpdHVhbFwiLCBcIk1vcm5pbmcgUml0dWFsXCIsIFwiUml0dWFsc1wiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQSBtb3JuaW5nIHJpdHVhbDogbGlnaHQsIGJyZWF0aCwgaW50ZW50aW9uLCBncmF0aXR1ZGUuIFRoZSByaXR1YWwgaXMgdGhlIGRheSdzIG9wZW5pbmc7IHRoZSBkYXkgaXMgdGhlIHJpdHVhbCdzIGV4cHJlc3Npb24uXCIsIFwiVXNlIGFzIGEgZGFpbHkgNS1taW51dGUgcHJhY3RpY2UuIFRoZSBtb3JuaW5nIHJpdHVhbCBpcyB0aGUgZGF5J3Mgc2VlZC5cIiwgW1wiV2hhdCBpcyB0aGUgZGF5J3MgaW50ZW50aW9uP1wiLCBcIldoYXQgaXMgdGhlIGRheSdzIGdyYXRpdHVkZT9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJyaXR1YWxcIiwgXCJtb3JuaW5nXCIsIFwibGlnaHRcIiwgXCJicmVhdGhcIiwgXCJpbnRlbnRpb25cIiwgXCJncmF0aXR1ZGVcIl0sIFwiYmVnaW5uZXJcIiwgNSksXHJcbiAgRShcInJpdHVhbFwiLCBcIkV2ZW5pbmcgUml0dWFsXCIsIFwiUml0dWFsc1wiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQW4gZXZlbmluZyByaXR1YWw6IHJldmlldywgZ3JhdGl0dWRlLCByZWxlYXNlLiBUaGUgcml0dWFsIGlzIHRoZSBkYXkncyBjbG9zaW5nOyB0aGUgZGF5IGlzIHRoZSByaXR1YWwncyBjb21wbGV0aW9uLlwiLCBcIlVzZSBhcyBhIGRhaWx5IDUtbWludXRlIHByYWN0aWNlLiBUaGUgZXZlbmluZyByaXR1YWwgaXMgdGhlIGRheSdzIGNsb3N1cmUuXCIsIFtcIldoYXQgaXMgdGhlIGRheSdzIGdyYXRpdHVkZT9cIiwgXCJXaGF0IGlzIHRoZSBkYXkncyByZWxlYXNlP1wiXSwgW1wiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIl0sIFtcInJpdHVhbFwiLCBcImV2ZW5pbmdcIiwgXCJyZXZpZXdcIiwgXCJncmF0aXR1ZGVcIiwgXCJyZWxlYXNlXCJdLCBcImJlZ2lubmVyXCIsIDUpLFxyXG4gIEUoXCJyaXR1YWxcIiwgXCJTZWFzb25hbCBSaXR1YWxcIiwgXCJSaXR1YWxzXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIHNlYXNvbmFsIHJpdHVhbDogbWFyayB0aGUgc2Vhc29uJ3MgdHVybiDigJQgc29sc3RpY2UsIGVxdWlub3guIFRoZSByaXR1YWwgaXMgdGhlIHNlYXNvbidzIGFja25vd2xlZGdtZW50OyB0aGUgc2Vhc29uIGlzIHRoZSByaXR1YWwncyBjb250ZXh0LlwiLCBcIlVzZSBhcyBhIHF1YXJ0ZXJseSBwcmFjdGljZS4gVGhlIHNlYXNvbmFsIHJpdHVhbCBpcyB0aGUgeWVhcidzIHJoeXRobS5cIiwgW1wiV2hhdCBpcyB0aGUgc2Vhc29uJ3MgdGVhY2hpbmc/XCIsIFwiV2hhdCBpcyB0aGUgc2Vhc29uJ3MgZ2lmdD9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJyaXR1YWxcIiwgXCJzZWFzb25hbFwiLCBcInNvbHN0aWNlXCIsIFwiZXF1aW5veFwiLCBcInJoeXRobVwiXSwgXCJiZWdpbm5lclwiLCAxNSksXHJcbiAgRShcInJpdHVhbFwiLCBcIkxpZmUgVHJhbnNpdGlvbiBSaXR1YWxcIiwgXCJSaXR1YWxzXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIGxpZmUgdHJhbnNpdGlvbiByaXR1YWw6IG1hcmsgdGhlIHRyYW5zaXRpb24g4oCUIGJpcnRoLCBkZWF0aCwgbWFycmlhZ2UsIG1vdmluZy4gVGhlIHJpdHVhbCBpcyB0aGUgdHJhbnNpdGlvbidzIGFja25vd2xlZGdtZW50OyB0aGUgdHJhbnNpdGlvbiBpcyB0aGUgcml0dWFsJ3MgY29udGV4dC5cIiwgXCJVc2UgYXMgYSBvbmUtdGltZSBwcmFjdGljZS4gVGhlIHRyYW5zaXRpb24gcml0dWFsIGlzIHRoZSBsaWZlJ3MgbWFya2VyLlwiLCBbXCJXaGF0IGlzIHRoZSB0cmFuc2l0aW9uJ3MgbWVhbmluZz9cIiwgXCJXaGF0IGlzIHRoZSB0cmFuc2l0aW9uJ3MgZ2lmdD9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJyaXR1YWxcIiwgXCJsaWZlX3RyYW5zaXRpb25cIiwgXCJiaXJ0aFwiLCBcImRlYXRoXCIsIFwibWFycmlhZ2VcIiwgXCJtb3ZpbmdcIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDIwKSxcclxuICBFKFwicml0dWFsXCIsIFwiR3JhdGl0dWRlIFJpdHVhbFwiLCBcIlJpdHVhbHNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgZ3JhdGl0dWRlIHJpdHVhbDogZXhwcmVzcyBncmF0aXR1ZGUg4oCUIHRvIHBlb3BsZSwgdG8gbGlmZSwgdG8gdGhlIGRpdmluZS4gVGhlIHJpdHVhbCBpcyB0aGUgZ3JhdGl0dWRlJ3MgZXhwcmVzc2lvbjsgdGhlIGdyYXRpdHVkZSBpcyB0aGUgcml0dWFsJ3MgY29udGVudC5cIiwgXCJVc2UgYXMgYSBtb250aGx5IHByYWN0aWNlLiBUaGUgZ3JhdGl0dWRlIHJpdHVhbCBpcyB0aGUgaGVhcnQncyBleHByZXNzaW9uLlwiLCBbXCJXaGF0IGFtIEkgZ3JhdGVmdWwgZm9yP1wiLCBcIlRvIHdob20gYW0gSSBncmF0ZWZ1bD9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJyaXR1YWxcIiwgXCJncmF0aXR1ZGVcIiwgXCJleHByZXNzaW9uXCIsIFwiaGVhcnRcIiwgXCJkaXZpbmVcIl0sIFwiYmVnaW5uZXJcIiwgMTApLFxyXG4gIEUoXCJyaXR1YWxcIiwgXCJIZWFsaW5nIFJpdHVhbFwiLCBcIlJpdHVhbHNcIiwgXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiLCBcIkEgaGVhbGluZyByaXR1YWw6IG1hcmsgdGhlIGhlYWxpbmcg4oCUIHBoeXNpY2FsLCBlbW90aW9uYWwsIHNwaXJpdHVhbC4gVGhlIHJpdHVhbCBpcyB0aGUgaGVhbGluZydzIGFja25vd2xlZGdtZW50OyB0aGUgaGVhbGluZyBpcyB0aGUgcml0dWFsJ3MgY29udGV4dC5cIiwgXCJVc2UgYXMgYSBvbmUtdGltZSBwcmFjdGljZS4gVGhlIGhlYWxpbmcgcml0dWFsIGlzIHRoZSBib2R5J3MgbWFya2VyLlwiLCBbXCJXaGF0IGlzIHRoZSBoZWFsaW5nJ3MgbWVhbmluZz9cIiwgXCJXaGF0IGlzIHRoZSBoZWFsaW5nJ3MgZ2lmdD9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJyaXR1YWxcIiwgXCJoZWFsaW5nXCIsIFwicGh5c2ljYWxcIiwgXCJlbW90aW9uYWxcIiwgXCJzcGlyaXR1YWxcIl0sIFwiaW50ZXJtZWRpYXRlXCIsIDE1KSxcclxuICBFKFwicml0dWFsXCIsIFwiQ29ubmVjdGlvbiBSaXR1YWxcIiwgXCJSaXR1YWxzXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIGNvbm5lY3Rpb24gcml0dWFsOiBjb25uZWN0IHdpdGggb3RoZXJzIOKAlCBmYW1pbHksIGZyaWVuZHMsIGNvbW11bml0eS4gVGhlIHJpdHVhbCBpcyB0aGUgY29ubmVjdGlvbidzIGV4cHJlc3Npb247IHRoZSBjb25uZWN0aW9uIGlzIHRoZSByaXR1YWwncyBjb250ZW50LlwiLCBcIlVzZSBhcyBhIG1vbnRobHkgcHJhY3RpY2UuIFRoZSBjb25uZWN0aW9uIHJpdHVhbCBpcyB0aGUgcmVsYXRpb25zaGlwJ3MgbWFpbnRlbmFuY2UuXCIsIFtcIldobyBhbSBJIGNvbm5lY3Rpbmcgd2l0aD9cIiwgXCJXaGF0IGlzIHRoZSBjb25uZWN0aW9uJ3MgcXVhbGl0eT9cIl0sIFtcIkNvbnNjaW91c09TIG9yaWdpbmFsXCJdLCBbXCJyaXR1YWxcIiwgXCJjb25uZWN0aW9uXCIsIFwiZmFtaWx5XCIsIFwiZnJpZW5kc1wiLCBcImNvbW11bml0eVwiLCBcIm1haW50ZW5hbmNlXCJdLCBcImJlZ2lubmVyXCIsIDE1KSxcclxuICBFKFwicml0dWFsXCIsIFwiU29saXR1ZGUgUml0dWFsXCIsIFwiUml0dWFsc1wiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQSBzb2xpdHVkZSByaXR1YWw6IG1hcmsgdGhlIHNvbGl0dWRlIOKAlCBhIGRheSBhbG9uZSwgYSByZXRyZWF0LiBUaGUgcml0dWFsIGlzIHRoZSBzb2xpdHVkZSdzIGFja25vd2xlZGdtZW50OyB0aGUgc29saXR1ZGUgaXMgdGhlIHJpdHVhbCdzIGNvbnRleHQuXCIsIFwiVXNlIGFzIGEgbW9udGhseSBwcmFjdGljZS4gVGhlIHNvbGl0dWRlIHJpdHVhbCBpcyB0aGUgc2VsZidzIGRlZXBlbmluZy5cIiwgW1wiV2hhdCBpcyB0aGUgc29saXR1ZGUncyB0ZWFjaGluZz9cIiwgXCJXaGF0IGlzIHRoZSBzb2xpdHVkZSdzIGdpZnQ/XCJdLCBbXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiXSwgW1wicml0dWFsXCIsIFwic29saXR1ZGVcIiwgXCJyZXRyZWF0XCIsIFwic2VsZlwiLCBcImRlZXBlbmluZ1wiXSwgXCJpbnRlcm1lZGlhdGVcIiwgMzApLFxyXG4gIEUoXCJyaXR1YWxcIiwgXCJDZWxlYnJhdGlvbiBSaXR1YWxcIiwgXCJSaXR1YWxzXCIsIFwiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIiwgXCJBIGNlbGVicmF0aW9uIHJpdHVhbDogY2VsZWJyYXRlIOKAlCBhIG1pbGVzdG9uZSwgYW4gYWNoaWV2ZW1lbnQsIGEgbGlmZS4gVGhlIHJpdHVhbCBpcyB0aGUgY2VsZWJyYXRpb24ncyBleHByZXNzaW9uOyB0aGUgY2VsZWJyYXRpb24gaXMgdGhlIHJpdHVhbCdzIGNvbnRlbnQuXCIsIFwiVXNlIGFzIGEgb25lLXRpbWUgcHJhY3RpY2UuIFRoZSBjZWxlYnJhdGlvbiByaXR1YWwgaXMgdGhlIGpveSdzIGV4cHJlc3Npb24uXCIsIFtcIldoYXQgYW0gSSBjZWxlYnJhdGluZz9cIiwgXCJXaGF0IGlzIHRoZSBjZWxlYnJhdGlvbidzIG1lYW5pbmc/XCJdLCBbXCJDb25zY2lvdXNPUyBvcmlnaW5hbFwiXSwgW1wicml0dWFsXCIsIFwiY2VsZWJyYXRpb25cIiwgXCJtaWxlc3RvbmVcIiwgXCJhY2hpZXZlbWVudFwiLCBcImpveVwiXSwgXCJiZWdpbm5lclwiLCAxNSksXHJcbiAgRShcInJpdHVhbFwiLCBcIlJlbGVhc2UgUml0dWFsXCIsIFwiUml0dWFsc1wiLCBcIkNvbnNjaW91c09TIG9yaWdpbmFsXCIsIFwiQSByZWxlYXNlIHJpdHVhbDogcmVsZWFzZSDigJQgYSBncmllZiwgYSBwYXR0ZXJuLCBhIHJlbGF0aW9uc2hpcC4gVGhlIHJpdHVhbCBpcyB0aGUgcmVsZWFzZSdzIGV4cHJlc3Npb247IHRoZSByZWxlYXNlIGlzIHRoZSByaXR1YWwncyBjb250ZW50LlwiLCBcIlVzZSBhcyBhIG9uZS10aW1lIHByYWN0aWNlLiBUaGUgcmVsZWFzZSByaXR1YWwgaXMgdGhlIGxldHRpbmctZ28ncyBleHByZXNzaW9uLlwiLCBbXCJXaGF0IGFtIEkgcmVsZWFzaW5nP1wiLCBcIldoYXQgaXMgdGhlIHJlbGVhc2UncyBnaWZ0P1wiXSwgW1wiQ29uc2Npb3VzT1Mgb3JpZ2luYWxcIl0sIFtcInJpdHVhbFwiLCBcInJlbGVhc2VcIiwgXCJncmllZlwiLCBcInBhdHRlcm5cIiwgXCJyZWxhdGlvbnNoaXBcIiwgXCJsZXR0aW5nX2dvXCJdLCBcImludGVybWVkaWF0ZVwiLCAxNSksXHJcbl07XHJcbiJdLCJmaWxlIjoiL3NyYy9saWIvY29udGVudC1saWJyYXJ5L2dlbmVyYXRvci9iYW5rcy9leHBlcmllbmNlcy50cyJ9

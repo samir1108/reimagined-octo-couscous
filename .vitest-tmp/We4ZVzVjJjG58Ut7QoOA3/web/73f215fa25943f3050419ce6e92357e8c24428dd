@@ -1,0 +1,91 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/nagarjuna.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/04-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/05-arunachala-dawn.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/03-trace-i.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/02-aham.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/ambient-flame.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+
+const nagarjunaEmptinessGazing = {
+    key: "nagarjuna:emptiness-gazing",
+    guruId: "nagarjuna",
+    practiceMatch: "emptiness",
+    title: "Emptiness Gazing — Middle Way",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_6__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 14,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Spine upright. Tonight we sit with Nagarjuna's most radical gift: the insight that nothing has intrinsic existence. Not the thought, not the body, not the 'I' that is sitting here. All is dependently arisen. All is empty of self-nature. We will not think this. We will sit it.",
+            caption: "Sit. Everything is dependently arisen.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "deconstruct-thought",
+            modality: "narrate",
+            narration: "Watch the next thought that arises. Notice: it has no substance. It is a cluster of prior causes and conditions — a sound heard, a sensation felt, a memory touched. The thought is not a thing. It is an event. Like a wave, it has no separate existence from the water.",
+            caption: "Thought is an event, not a thing.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 30000
+        },
+        {
+            id: "deconstruct-body",
+            modality: "silence",
+            narration: "Now turn to the body. Scan it once. Notice: every sensation is a process, not an object. Heat is arising. Pressure is arising. Tingling is arising. No sensation has a permanent owner. The body is a river of sensations. You are not the river. You are the awareness in which the river flows.",
+            caption: "Body is a river of sensations.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "deconstruct-self",
+            modality: "narrate",
+            narration: "Now the most dangerous turn. Look for the 'I' that is aware. Is it in the head? In the chest? Behind the eyes? Look carefully. What you find is another sensation, another thought, another silence. The seer is not separate from the seen. The awareness and its contents are not two.",
+            caption: "Seek the seer. Find no separation.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 90000
+        },
+        {
+            id: "middle-way",
+            modality: "silence",
+            narration: "Nagarjuna taught two extremes to avoid: eternalism — that things permanently exist — and nihilism — that nothing matters. The Middle Way is this: things neither exist nor non-exist. They are like a dream. In the dream, the horse is real enough. But you do not pick up the horse when you wake. Sit in that knowing.",
+            caption: "Neither exist nor non-exist. Like a dream.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "compassion",
+            modality: "narrate",
+            narration: "Emptiness is not cold. Because nothing has a fixed self, everything is free to change. Because nothing is separate, everything is connected. Emptiness is the womb of compassion. When you stop defending a solid self, the heart opens naturally. Not as effort. As relief.",
+            caption: "Emptiness is the womb of compassion.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 60000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Now slowly return. The world of solid things awaits you — tables, people, tasks. But you know now: they are all dependently arisen. You can touch them, love them, work with them, without being fooled by their apparent solidity. The Middle Way is not halfway. It is the only way that does not collapse.",
+            caption: "Return. The world is a dream you can love.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 20000
+        }
+    ],
+    closing: "You sat with emptiness and it did not eat you. It fed you. This is the paradox Nagarjuna offered: the more you see the void, the fuller the world becomes. Practice this for forty days, and the one who practices will quietly disappear — and what remains is the world, finally seen as it is."
+};
+Object.defineProperty(__vite_ssr_exports__, "nagarjunaEmptinessGazing", { enumerable: true, configurable: true, get(){ return nagarjunaEmptinessGazing }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7OztBQUMwRDtBQUNHO0FBQ0o7QUFDVztBQUNOO0FBQ0w7QUFDeUI7QUFFM0UsTUFBTUEsMkJBQThDO0lBQ3pEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsVUFBVSw2QkFBQ0MsQ0FBaUNDLEdBQUc7SUFDL0NDLGVBQWVDO0lBQ2ZDLFNBQVM7UUFBRUMsS0FBSztRQUFPQyxRQUFRO0lBQU07SUFDckNDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQUVDLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQTBDQyxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDckY7WUFBRU4sSUFBSTtZQUF1QkMsVUFBVTtZQUNyQ0MsV0FBVztZQUNYQyxTQUFTO1lBQXFDQyxVQUFVRztZQUFRRCxRQUFRO1FBQU07UUFDaEY7WUFBRU4sSUFBSTtZQUFvQkMsVUFBVTtZQUNsQ0MsV0FBVztZQUNYQyxTQUFTO1lBQWtDQyxVQUFVSTtZQUFNRixRQUFRO1FBQU87UUFDNUU7WUFBRU4sSUFBSTtZQUFvQkMsVUFBVTtZQUNsQ0MsV0FBVztZQUNYQyxTQUFTO1lBQXNDQyxVQUFVSztZQUFNSCxRQUFRO1FBQU07UUFDL0U7WUFBRU4sSUFBSTtZQUFjQyxVQUFVO1lBQzVCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBOENDLFVBQVVNO1lBQU1KLFFBQVE7UUFBTztRQUN4RjtZQUFFTixJQUFJO1lBQWNDLFVBQVU7WUFDNUJDLFdBQVc7WUFDWEMsU0FBUztZQUF3Q0MsVUFBVUk7WUFBTUYsUUFBUTtRQUFNO1FBQ2pGO1lBQUVOLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQThDQyxVQUFVTTtZQUFNSixRQUFRO1FBQU07S0FDeEY7SUFDREssU0FBUztBQUNYOzJKQUFFIiwibmFtZXMiOlsibmFnYXJqdW5hRW1wdGluZXNzR2F6aW5nIiwia2V5IiwiZ3VydUlkIiwicHJhY3RpY2VNYXRjaCIsInRpdGxlIiwidm9pY2VJZCIsInZpZGVvVXJsIiwiYW1iaWVudEZsYW1lIiwidXJsIiwiYmFja2Ryb3BJbWFnZSIsIm5hZ2FyanVuYUltZyIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJ0cmFjZUkiLCJyZXN0IiwiYWhhbSIsImRhd24iLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIm5hZ2FyanVuYS1lbXB0aW5lc3MtZ2F6aW5nLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgU2Vuc29yaWFsTWFuaWZlc3QgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5pbXBvcnQgbmFnYXJqdW5hSW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL25hZ2FyanVuYS5qcGdcIjtcclxuaW1wb3J0IGFycml2ZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA0LXJlc3QuanBnXCI7XHJcbmltcG9ydCBkYXduIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA1LWFydW5hY2hhbGEtZGF3bi5qcGdcIjtcclxuaW1wb3J0IHRyYWNlSSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS8wMy10cmFjZS1pLmpwZ1wiO1xyXG5pbXBvcnQgYWhhbSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS8wMi1haGFtLmpwZ1wiO1xyXG5pbXBvcnQgYW1iaWVudEZsYW1lIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hL2FtYmllbnQtZmxhbWUubXA0LmFzc2V0Lmpzb25cIjtcclxuXHJcbmV4cG9ydCBjb25zdCBuYWdhcmp1bmFFbXB0aW5lc3NHYXppbmc6IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJuYWdhcmp1bmE6ZW1wdGluZXNzLWdhemluZ1wiLFxyXG4gIGd1cnVJZDogXCJuYWdhcmp1bmFcIixcclxuICBwcmFjdGljZU1hdGNoOiBcImVtcHRpbmVzc1wiLFxyXG4gIHRpdGxlOiBcIkVtcHRpbmVzcyBHYXppbmcg4oCUIE1pZGRsZSBXYXlcIixcclxuICB2b2ljZUlkOiBcIm9ud0s0ZTlaTHVUQUtxV1cwM0Y5XCIsXHJcbiAgdmlkZW9Vcmw6IChhbWJpZW50RmxhbWUgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgYmFja2Ryb3BJbWFnZTogbmFnYXJqdW5hSW1nLFxyXG4gIHNlbnNvcnM6IHsgbWljOiBmYWxzZSwgY2FtZXJhOiBmYWxzZSB9LFxyXG4gIHRvdGFsTWludXRlczogMTQsXHJcbiAgc3RlcHM6IFtcclxuICAgIHsgaWQ6IFwiYXJyaXZlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNpdC4gU3BpbmUgdXByaWdodC4gVG9uaWdodCB3ZSBzaXQgd2l0aCBOYWdhcmp1bmEncyBtb3N0IHJhZGljYWwgZ2lmdDogdGhlIGluc2lnaHQgdGhhdCBub3RoaW5nIGhhcyBpbnRyaW5zaWMgZXhpc3RlbmNlLiBOb3QgdGhlIHRob3VnaHQsIG5vdCB0aGUgYm9keSwgbm90IHRoZSAnSScgdGhhdCBpcyBzaXR0aW5nIGhlcmUuIEFsbCBpcyBkZXBlbmRlbnRseSBhcmlzZW4uIEFsbCBpcyBlbXB0eSBvZiBzZWxmLW5hdHVyZS4gV2Ugd2lsbCBub3QgdGhpbmsgdGhpcy4gV2Ugd2lsbCBzaXQgaXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU2l0LiBFdmVyeXRoaW5nIGlzIGRlcGVuZGVudGx5IGFyaXNlbi5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJkZWNvbnN0cnVjdC10aG91Z2h0XCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIldhdGNoIHRoZSBuZXh0IHRob3VnaHQgdGhhdCBhcmlzZXMuIE5vdGljZTogaXQgaGFzIG5vIHN1YnN0YW5jZS4gSXQgaXMgYSBjbHVzdGVyIG9mIHByaW9yIGNhdXNlcyBhbmQgY29uZGl0aW9ucyDigJQgYSBzb3VuZCBoZWFyZCwgYSBzZW5zYXRpb24gZmVsdCwgYSBtZW1vcnkgdG91Y2hlZC4gVGhlIHRob3VnaHQgaXMgbm90IGEgdGhpbmcuIEl0IGlzIGFuIGV2ZW50LiBMaWtlIGEgd2F2ZSwgaXQgaGFzIG5vIHNlcGFyYXRlIGV4aXN0ZW5jZSBmcm9tIHRoZSB3YXRlci5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaG91Z2h0IGlzIGFuIGV2ZW50LCBub3QgYSB0aGluZy5cIiwgaW1hZ2VVcmw6IHRyYWNlSSwgaG9sZE1zOiAzMDAwMCB9LFxyXG4gICAgeyBpZDogXCJkZWNvbnN0cnVjdC1ib2R5XCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyB0dXJuIHRvIHRoZSBib2R5LiBTY2FuIGl0IG9uY2UuIE5vdGljZTogZXZlcnkgc2Vuc2F0aW9uIGlzIGEgcHJvY2Vzcywgbm90IGFuIG9iamVjdC4gSGVhdCBpcyBhcmlzaW5nLiBQcmVzc3VyZSBpcyBhcmlzaW5nLiBUaW5nbGluZyBpcyBhcmlzaW5nLiBObyBzZW5zYXRpb24gaGFzIGEgcGVybWFuZW50IG93bmVyLiBUaGUgYm9keSBpcyBhIHJpdmVyIG9mIHNlbnNhdGlvbnMuIFlvdSBhcmUgbm90IHRoZSByaXZlci4gWW91IGFyZSB0aGUgYXdhcmVuZXNzIGluIHdoaWNoIHRoZSByaXZlciBmbG93cy5cIixcclxuICAgICAgY2FwdGlvbjogXCJCb2R5IGlzIGEgcml2ZXIgb2Ygc2Vuc2F0aW9ucy5cIiwgaW1hZ2VVcmw6IHJlc3QsIGhvbGRNczogMTIwMDAwIH0sXHJcbiAgICB7IGlkOiBcImRlY29uc3RydWN0LXNlbGZcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm93IHRoZSBtb3N0IGRhbmdlcm91cyB0dXJuLiBMb29rIGZvciB0aGUgJ0knIHRoYXQgaXMgYXdhcmUuIElzIGl0IGluIHRoZSBoZWFkPyBJbiB0aGUgY2hlc3Q/IEJlaGluZCB0aGUgZXllcz8gTG9vayBjYXJlZnVsbHkuIFdoYXQgeW91IGZpbmQgaXMgYW5vdGhlciBzZW5zYXRpb24sIGFub3RoZXIgdGhvdWdodCwgYW5vdGhlciBzaWxlbmNlLiBUaGUgc2VlciBpcyBub3Qgc2VwYXJhdGUgZnJvbSB0aGUgc2Vlbi4gVGhlIGF3YXJlbmVzcyBhbmQgaXRzIGNvbnRlbnRzIGFyZSBub3QgdHdvLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlNlZWsgdGhlIHNlZXIuIEZpbmQgbm8gc2VwYXJhdGlvbi5cIiwgaW1hZ2VVcmw6IGFoYW0sIGhvbGRNczogOTAwMDAgfSxcclxuICAgIHsgaWQ6IFwibWlkZGxlLXdheVwiLCBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOYWdhcmp1bmEgdGF1Z2h0IHR3byBleHRyZW1lcyB0byBhdm9pZDogZXRlcm5hbGlzbSDigJQgdGhhdCB0aGluZ3MgcGVybWFuZW50bHkgZXhpc3Qg4oCUIGFuZCBuaWhpbGlzbSDigJQgdGhhdCBub3RoaW5nIG1hdHRlcnMuIFRoZSBNaWRkbGUgV2F5IGlzIHRoaXM6IHRoaW5ncyBuZWl0aGVyIGV4aXN0IG5vciBub24tZXhpc3QuIFRoZXkgYXJlIGxpa2UgYSBkcmVhbS4gSW4gdGhlIGRyZWFtLCB0aGUgaG9yc2UgaXMgcmVhbCBlbm91Z2guIEJ1dCB5b3UgZG8gbm90IHBpY2sgdXAgdGhlIGhvcnNlIHdoZW4geW91IHdha2UuIFNpdCBpbiB0aGF0IGtub3dpbmcuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmVpdGhlciBleGlzdCBub3Igbm9uLWV4aXN0LiBMaWtlIGEgZHJlYW0uXCIsIGltYWdlVXJsOiBkYXduLCBob2xkTXM6IDE4MDAwMCB9LFxyXG4gICAgeyBpZDogXCJjb21wYXNzaW9uXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkVtcHRpbmVzcyBpcyBub3QgY29sZC4gQmVjYXVzZSBub3RoaW5nIGhhcyBhIGZpeGVkIHNlbGYsIGV2ZXJ5dGhpbmcgaXMgZnJlZSB0byBjaGFuZ2UuIEJlY2F1c2Ugbm90aGluZyBpcyBzZXBhcmF0ZSwgZXZlcnl0aGluZyBpcyBjb25uZWN0ZWQuIEVtcHRpbmVzcyBpcyB0aGUgd29tYiBvZiBjb21wYXNzaW9uLiBXaGVuIHlvdSBzdG9wIGRlZmVuZGluZyBhIHNvbGlkIHNlbGYsIHRoZSBoZWFydCBvcGVucyBuYXR1cmFsbHkuIE5vdCBhcyBlZmZvcnQuIEFzIHJlbGllZi5cIixcclxuICAgICAgY2FwdGlvbjogXCJFbXB0aW5lc3MgaXMgdGhlIHdvbWIgb2YgY29tcGFzc2lvbi5cIiwgaW1hZ2VVcmw6IHJlc3QsIGhvbGRNczogNjAwMDAgfSxcclxuICAgIHsgaWQ6IFwicmV0dXJuXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBzbG93bHkgcmV0dXJuLiBUaGUgd29ybGQgb2Ygc29saWQgdGhpbmdzIGF3YWl0cyB5b3Ug4oCUIHRhYmxlcywgcGVvcGxlLCB0YXNrcy4gQnV0IHlvdSBrbm93IG5vdzogdGhleSBhcmUgYWxsIGRlcGVuZGVudGx5IGFyaXNlbi4gWW91IGNhbiB0b3VjaCB0aGVtLCBsb3ZlIHRoZW0sIHdvcmsgd2l0aCB0aGVtLCB3aXRob3V0IGJlaW5nIGZvb2xlZCBieSB0aGVpciBhcHBhcmVudCBzb2xpZGl0eS4gVGhlIE1pZGRsZSBXYXkgaXMgbm90IGhhbGZ3YXkuIEl0IGlzIHRoZSBvbmx5IHdheSB0aGF0IGRvZXMgbm90IGNvbGxhcHNlLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJldHVybi4gVGhlIHdvcmxkIGlzIGEgZHJlYW0geW91IGNhbiBsb3ZlLlwiLCBpbWFnZVVybDogZGF3biwgaG9sZE1zOiAyMDAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJZb3Ugc2F0IHdpdGggZW1wdGluZXNzIGFuZCBpdCBkaWQgbm90IGVhdCB5b3UuIEl0IGZlZCB5b3UuIFRoaXMgaXMgdGhlIHBhcmFkb3ggTmFnYXJqdW5hIG9mZmVyZWQ6IHRoZSBtb3JlIHlvdSBzZWUgdGhlIHZvaWQsIHRoZSBmdWxsZXIgdGhlIHdvcmxkIGJlY29tZXMuIFByYWN0aWNlIHRoaXMgZm9yIGZvcnR5IGRheXMsIGFuZCB0aGUgb25lIHdobyBwcmFjdGljZXMgd2lsbCBxdWlldGx5IGRpc2FwcGVhciDigJQgYW5kIHdoYXQgcmVtYWlucyBpcyB0aGUgd29ybGQsIGZpbmFsbHkgc2VlbiBhcyBpdCBpcy5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL25hZ2FyanVuYS1lbXB0aW5lc3MtZ2F6aW5nLnRzIn0=

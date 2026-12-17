@@ -1,0 +1,108 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/02-listen.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/03-see.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/04-thought.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/05-observer.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/06-choiceless.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/ambient-sky.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+
+
+/**
+ * J. Krishnamurti — Choiceless Awareness
+ * Pure passive observation. No technique, no chooser, no goal.
+ * Just listening and seeing without naming, without preference.
+ * Mic on (ambient room sounds become the practice). Camera optional.
+ * ~13 minutes.
+ */ const krishnamurtiChoicelessAwareness = {
+    key: "krishnamurti:choiceless-awareness",
+    guruId: "krishnamurti",
+    practiceMatch: "choiceless-awareness",
+    title: "Choiceless Awareness",
+    // ElevenLabs "George" — clear, mature, English, with quiet authority.
+    voiceId: "JBFqnCBsd6RMkjVDRZzb",
+    backdropImage: __vite_ssr_import_5__.default,
+    videoUrl: __vite_ssr_import_7__.default.url,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 13,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit comfortably. Not stiffly, not slumped. Simply at ease. There is no method here, no system, no goal. We are not trying to become anything. We are only going to look — to listen — to be aware. That is all.",
+            caption: "Sit at ease. No method. No goal.",
+            imageUrl: __vite_ssr_import_0__.default,
+            holdMs: 15000
+        },
+        {
+            id: "listen-to-sound",
+            modality: "silence",
+            narration: "First, listen. Listen to every sound around you — near sounds, far sounds. The sound of a vehicle, a bird, your own breath, the silence underneath. Do not name them. Do not say 'this is good, this is irritating'. Just listen. Let every sound enter you completely.",
+            caption: "Listen to every sound. Do not name.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 90000
+        },
+        {
+            id: "see-without-naming",
+            modality: "silence",
+            narration: "Now, with eyes softly open or closed, look at whatever is in front of you — or in your mind's eye. A leaf, a wall, a spot of light. Look at it without the word. Without saying 'leaf', 'wall', 'light'. Pure seeing, before the word comes in.",
+            caption: "See without the word.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "watch-thought",
+            modality: "silence",
+            narration: "A thought will arise. It always does. Watch it as you would watch a cloud crossing a wide sky. Do not push it away. Do not follow it. Do not call it good or bad. Just watch — with the same quiet attention you gave the sounds.",
+            caption: "Watch thought like a passing cloud.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 120000
+        },
+        {
+            id: "no-chooser",
+            modality: "narrate",
+            narration: "Notice — when you are simply aware, there is no one choosing 'I will look at this, I will not look at that'. There is only awareness, in which everything is allowed. This is choiceless awareness. Not the awareness of a watcher. Just awareness itself.",
+            caption: "No chooser. Only awareness.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 30000
+        },
+        {
+            id: "observer-is-observed",
+            modality: "silence",
+            narration: "Now look closely. Is there a 'you' watching the thought? Or is the watcher itself another thought? Stay with this question — gently, without forcing an answer. The observer and the observed — see if they are two, or one movement.",
+            caption: "Is the watcher separate from the watched?",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 150000
+        },
+        {
+            id: "rest-in-awareness",
+            modality: "silence",
+            narration: "Now let even the question dissolve. Sit in the open field of pure awareness. Sound, sight, thought, sensation — all moving freely through it. Nothing rejected. Nothing held. This is not a technique. This is your natural state.",
+            caption: "Rest as awareness itself.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 180000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "When you are ready, take a breath. Let the eyes open softly. Carry this quality of looking into the next moment of your day — at a face, at a tree, at your own reaction. Look without the word. That is meditation. It does not end when you stand up.",
+            caption: "Carry the looking into the day.",
+            imageUrl: __vite_ssr_import_6__.default,
+            holdMs: 15000
+        }
+    ],
+    closing: "You did not 'do' anything today. You only allowed awareness to be what it already is. The truth is a pathless land — and you walked it for thirteen minutes. Walk it again whenever you remember."
+};
+Object.defineProperty(__vite_ssr_exports__, "krishnamurtiChoicelessAwareness", { enumerable: true, configurable: true, get(){ return krishnamurtiChoicelessAwareness }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7Ozs7QUFDbUU7QUFDQTtBQUNOO0FBQ1E7QUFDRTtBQUNJO0FBQ0w7QUFDYztBQUVwRjs7Ozs7O0NBTUMsR0FDTSxNQUFNQSxrQ0FBcUQ7SUFDaEVDLEtBQUs7SUFDTEMsUUFBUTtJQUNSQyxlQUFlO0lBQ2ZDLE9BQU87SUFDUCxzRUFBc0U7SUFDdEVDLFNBQVM7SUFDVEMsZUFBZUM7SUFDZkMsVUFBVSw2QkFBQ0MsQ0FBK0JDLEdBQUc7SUFDN0NDLFNBQVM7UUFBRUMsS0FBSztRQUFNQyxRQUFRO0lBQU07SUFDcENDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQ0VDLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUM7WUFDVkMsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVRztZQUNWRCxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVJO1lBQ1ZGLFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUs7WUFDVkgsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVYjtZQUNWZSxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVNO1lBQ1ZKLFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVWI7WUFDVmUsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVTztZQUNWTCxRQUFRO1FBQ1Y7S0FDRDtJQUNETSxTQUNFO0FBQ0o7eUtBQUUiLCJuYW1lcyI6WyJrcmlzaG5hbXVydGlDaG9pY2VsZXNzQXdhcmVuZXNzIiwia2V5IiwiZ3VydUlkIiwicHJhY3RpY2VNYXRjaCIsInRpdGxlIiwidm9pY2VJZCIsImJhY2tkcm9wSW1hZ2UiLCJjaG9pY2VsZXNzIiwidmlkZW9VcmwiLCJhbWJpZW50U2t5IiwidXJsIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsImxpc3RlbiIsInNlZSIsInRob3VnaHQiLCJvYnNlcnZlciIsInJldHVybkltZyIsImNsb3NpbmciXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsia3Jpc2huYW11cnRpLWNob2ljZWxlc3MtYXdhcmVuZXNzLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgU2Vuc29yaWFsTWFuaWZlc3QgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5pbXBvcnQgYXJyaXZlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzAxLWFycml2ZS5qcGdcIjtcclxuaW1wb3J0IGxpc3RlbiBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2tyaXNobmFtdXJ0aS8wMi1saXN0ZW4uanBnXCI7XHJcbmltcG9ydCBzZWUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDMtc2VlLmpwZ1wiO1xyXG5pbXBvcnQgdGhvdWdodCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2tyaXNobmFtdXJ0aS8wNC10aG91Z2h0LmpwZ1wiO1xyXG5pbXBvcnQgb2JzZXJ2ZXIgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDUtb2JzZXJ2ZXIuanBnXCI7XHJcbmltcG9ydCBjaG9pY2VsZXNzIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzA2LWNob2ljZWxlc3MuanBnXCI7XHJcbmltcG9ydCByZXR1cm5JbWcgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDctcmV0dXJuLmpwZ1wiO1xyXG5pbXBvcnQgYW1iaWVudFNreSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2tyaXNobmFtdXJ0aS9hbWJpZW50LXNreS5tcDQuYXNzZXQuanNvblwiO1xyXG5cclxuLyoqXHJcbiAqIEouIEtyaXNobmFtdXJ0aSDigJQgQ2hvaWNlbGVzcyBBd2FyZW5lc3NcclxuICogUHVyZSBwYXNzaXZlIG9ic2VydmF0aW9uLiBObyB0ZWNobmlxdWUsIG5vIGNob29zZXIsIG5vIGdvYWwuXHJcbiAqIEp1c3QgbGlzdGVuaW5nIGFuZCBzZWVpbmcgd2l0aG91dCBuYW1pbmcsIHdpdGhvdXQgcHJlZmVyZW5jZS5cclxuICogTWljIG9uIChhbWJpZW50IHJvb20gc291bmRzIGJlY29tZSB0aGUgcHJhY3RpY2UpLiBDYW1lcmEgb3B0aW9uYWwuXHJcbiAqIH4xMyBtaW51dGVzLlxyXG4gKi9cclxuZXhwb3J0IGNvbnN0IGtyaXNobmFtdXJ0aUNob2ljZWxlc3NBd2FyZW5lc3M6IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJrcmlzaG5hbXVydGk6Y2hvaWNlbGVzcy1hd2FyZW5lc3NcIixcclxuICBndXJ1SWQ6IFwia3Jpc2huYW11cnRpXCIsXHJcbiAgcHJhY3RpY2VNYXRjaDogXCJjaG9pY2VsZXNzLWF3YXJlbmVzc1wiLFxyXG4gIHRpdGxlOiBcIkNob2ljZWxlc3MgQXdhcmVuZXNzXCIsXHJcbiAgLy8gRWxldmVuTGFicyBcIkdlb3JnZVwiIOKAlCBjbGVhciwgbWF0dXJlLCBFbmdsaXNoLCB3aXRoIHF1aWV0IGF1dGhvcml0eS5cclxuICB2b2ljZUlkOiBcIkpCRnFuQ0JzZDZSTWtqVkRSWnpiXCIsXHJcbiAgYmFja2Ryb3BJbWFnZTogY2hvaWNlbGVzcyxcclxuICB2aWRlb1VybDogKGFtYmllbnRTa3kgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgc2Vuc29yczogeyBtaWM6IHRydWUsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDEzLFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImFycml2ZVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIlNpdCBjb21mb3J0YWJseS4gTm90IHN0aWZmbHksIG5vdCBzbHVtcGVkLiBTaW1wbHkgYXQgZWFzZS4gVGhlcmUgaXMgbm8gbWV0aG9kIGhlcmUsIG5vIHN5c3RlbSwgbm8gZ29hbC4gV2UgYXJlIG5vdCB0cnlpbmcgdG8gYmVjb21lIGFueXRoaW5nLiBXZSBhcmUgb25seSBnb2luZyB0byBsb29rIOKAlCB0byBsaXN0ZW4g4oCUIHRvIGJlIGF3YXJlLiBUaGF0IGlzIGFsbC5cIixcclxuICAgICAgY2FwdGlvbjogXCJTaXQgYXQgZWFzZS4gTm8gbWV0aG9kLiBObyBnb2FsLlwiLFxyXG4gICAgICBpbWFnZVVybDogYXJyaXZlLFxyXG4gICAgICBob2xkTXM6IDE1MDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwibGlzdGVuLXRvLXNvdW5kXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiRmlyc3QsIGxpc3Rlbi4gTGlzdGVuIHRvIGV2ZXJ5IHNvdW5kIGFyb3VuZCB5b3Ug4oCUIG5lYXIgc291bmRzLCBmYXIgc291bmRzLiBUaGUgc291bmQgb2YgYSB2ZWhpY2xlLCBhIGJpcmQsIHlvdXIgb3duIGJyZWF0aCwgdGhlIHNpbGVuY2UgdW5kZXJuZWF0aC4gRG8gbm90IG5hbWUgdGhlbS4gRG8gbm90IHNheSAndGhpcyBpcyBnb29kLCB0aGlzIGlzIGlycml0YXRpbmcnLiBKdXN0IGxpc3Rlbi4gTGV0IGV2ZXJ5IHNvdW5kIGVudGVyIHlvdSBjb21wbGV0ZWx5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkxpc3RlbiB0byBldmVyeSBzb3VuZC4gRG8gbm90IG5hbWUuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBsaXN0ZW4sXHJcbiAgICAgIGhvbGRNczogOTAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJzZWUtd2l0aG91dC1uYW1pbmdcIixcclxuICAgICAgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJOb3csIHdpdGggZXllcyBzb2Z0bHkgb3BlbiBvciBjbG9zZWQsIGxvb2sgYXQgd2hhdGV2ZXIgaXMgaW4gZnJvbnQgb2YgeW91IOKAlCBvciBpbiB5b3VyIG1pbmQncyBleWUuIEEgbGVhZiwgYSB3YWxsLCBhIHNwb3Qgb2YgbGlnaHQuIExvb2sgYXQgaXQgd2l0aG91dCB0aGUgd29yZC4gV2l0aG91dCBzYXlpbmcgJ2xlYWYnLCAnd2FsbCcsICdsaWdodCcuIFB1cmUgc2VlaW5nLCBiZWZvcmUgdGhlIHdvcmQgY29tZXMgaW4uXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU2VlIHdpdGhvdXQgdGhlIHdvcmQuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBzZWUsXHJcbiAgICAgIGhvbGRNczogOTAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJ3YXRjaC10aG91Z2h0XCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiQSB0aG91Z2h0IHdpbGwgYXJpc2UuIEl0IGFsd2F5cyBkb2VzLiBXYXRjaCBpdCBhcyB5b3Ugd291bGQgd2F0Y2ggYSBjbG91ZCBjcm9zc2luZyBhIHdpZGUgc2t5LiBEbyBub3QgcHVzaCBpdCBhd2F5LiBEbyBub3QgZm9sbG93IGl0LiBEbyBub3QgY2FsbCBpdCBnb29kIG9yIGJhZC4gSnVzdCB3YXRjaCDigJQgd2l0aCB0aGUgc2FtZSBxdWlldCBhdHRlbnRpb24geW91IGdhdmUgdGhlIHNvdW5kcy5cIixcclxuICAgICAgY2FwdGlvbjogXCJXYXRjaCB0aG91Z2h0IGxpa2UgYSBwYXNzaW5nIGNsb3VkLlwiLFxyXG4gICAgICBpbWFnZVVybDogdGhvdWdodCxcclxuICAgICAgaG9sZE1zOiAxMjAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJuby1jaG9vc2VyXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiTm90aWNlIOKAlCB3aGVuIHlvdSBhcmUgc2ltcGx5IGF3YXJlLCB0aGVyZSBpcyBubyBvbmUgY2hvb3NpbmcgJ0kgd2lsbCBsb29rIGF0IHRoaXMsIEkgd2lsbCBub3QgbG9vayBhdCB0aGF0Jy4gVGhlcmUgaXMgb25seSBhd2FyZW5lc3MsIGluIHdoaWNoIGV2ZXJ5dGhpbmcgaXMgYWxsb3dlZC4gVGhpcyBpcyBjaG9pY2VsZXNzIGF3YXJlbmVzcy4gTm90IHRoZSBhd2FyZW5lc3Mgb2YgYSB3YXRjaGVyLiBKdXN0IGF3YXJlbmVzcyBpdHNlbGYuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTm8gY2hvb3Nlci4gT25seSBhd2FyZW5lc3MuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBjaG9pY2VsZXNzLFxyXG4gICAgICBob2xkTXM6IDMwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwib2JzZXJ2ZXItaXMtb2JzZXJ2ZWRcIixcclxuICAgICAgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJOb3cgbG9vayBjbG9zZWx5LiBJcyB0aGVyZSBhICd5b3UnIHdhdGNoaW5nIHRoZSB0aG91Z2h0PyBPciBpcyB0aGUgd2F0Y2hlciBpdHNlbGYgYW5vdGhlciB0aG91Z2h0PyBTdGF5IHdpdGggdGhpcyBxdWVzdGlvbiDigJQgZ2VudGx5LCB3aXRob3V0IGZvcmNpbmcgYW4gYW5zd2VyLiBUaGUgb2JzZXJ2ZXIgYW5kIHRoZSBvYnNlcnZlZCDigJQgc2VlIGlmIHRoZXkgYXJlIHR3bywgb3Igb25lIG1vdmVtZW50LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIklzIHRoZSB3YXRjaGVyIHNlcGFyYXRlIGZyb20gdGhlIHdhdGNoZWQ/XCIsXHJcbiAgICAgIGltYWdlVXJsOiBvYnNlcnZlcixcclxuICAgICAgaG9sZE1zOiAxNTAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJyZXN0LWluLWF3YXJlbmVzc1wiLFxyXG4gICAgICBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIk5vdyBsZXQgZXZlbiB0aGUgcXVlc3Rpb24gZGlzc29sdmUuIFNpdCBpbiB0aGUgb3BlbiBmaWVsZCBvZiBwdXJlIGF3YXJlbmVzcy4gU291bmQsIHNpZ2h0LCB0aG91Z2h0LCBzZW5zYXRpb24g4oCUIGFsbCBtb3ZpbmcgZnJlZWx5IHRocm91Z2ggaXQuIE5vdGhpbmcgcmVqZWN0ZWQuIE5vdGhpbmcgaGVsZC4gVGhpcyBpcyBub3QgYSB0ZWNobmlxdWUuIFRoaXMgaXMgeW91ciBuYXR1cmFsIHN0YXRlLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJlc3QgYXMgYXdhcmVuZXNzIGl0c2VsZi5cIixcclxuICAgICAgaW1hZ2VVcmw6IGNob2ljZWxlc3MsXHJcbiAgICAgIGhvbGRNczogMTgwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwicmV0dXJuXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiV2hlbiB5b3UgYXJlIHJlYWR5LCB0YWtlIGEgYnJlYXRoLiBMZXQgdGhlIGV5ZXMgb3BlbiBzb2Z0bHkuIENhcnJ5IHRoaXMgcXVhbGl0eSBvZiBsb29raW5nIGludG8gdGhlIG5leHQgbW9tZW50IG9mIHlvdXIgZGF5IOKAlCBhdCBhIGZhY2UsIGF0IGEgdHJlZSwgYXQgeW91ciBvd24gcmVhY3Rpb24uIExvb2sgd2l0aG91dCB0aGUgd29yZC4gVGhhdCBpcyBtZWRpdGF0aW9uLiBJdCBkb2VzIG5vdCBlbmQgd2hlbiB5b3Ugc3RhbmQgdXAuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiQ2FycnkgdGhlIGxvb2tpbmcgaW50byB0aGUgZGF5LlwiLFxyXG4gICAgICBpbWFnZVVybDogcmV0dXJuSW1nLFxyXG4gICAgICBob2xkTXM6IDE1MDAwLFxyXG4gICAgfSxcclxuICBdLFxyXG4gIGNsb3Npbmc6XHJcbiAgICBcIllvdSBkaWQgbm90ICdkbycgYW55dGhpbmcgdG9kYXkuIFlvdSBvbmx5IGFsbG93ZWQgYXdhcmVuZXNzIHRvIGJlIHdoYXQgaXQgYWxyZWFkeSBpcy4gVGhlIHRydXRoIGlzIGEgcGF0aGxlc3MgbGFuZCDigJQgYW5kIHlvdSB3YWxrZWQgaXQgZm9yIHRoaXJ0ZWVuIG1pbnV0ZXMuIFdhbGsgaXQgYWdhaW4gd2hlbmV2ZXIgeW91IHJlbWVtYmVyLlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMva3Jpc2huYW11cnRpLWNob2ljZWxlc3MtYXdhcmVuZXNzLnRzIn0=

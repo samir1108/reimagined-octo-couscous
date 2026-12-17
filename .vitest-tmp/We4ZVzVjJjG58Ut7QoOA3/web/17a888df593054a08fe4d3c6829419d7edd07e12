@@ -1,0 +1,108 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/nidra.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/01-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/02-crown.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/03-torso.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/04-feet.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/05-whole.jpg?import", {"importedNames":["default"]});
+
+
+
+
+
+
+/**
+ * Yoga Nidra — 61-Point Body Sweep (Satyananda lineage, compressed).
+ * Lying down. The single most relaxing practice in the entire library —
+ * given last for evening wind-down. Voice only, no sensors. ~22 min.
+ */ const yogaNidraBodySweep = {
+    key: "yoga-nidra:body-sweep",
+    guruId: "yoga-nidra",
+    practiceMatch: "nidra",
+    title: "Yoga Nidra — Body Sweep",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 22,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Lie flat on your back, arms slightly away from the body, palms up. A pillow under the head if comfortable, a blanket if it's cool. Close the eyes. Do not try to sleep, do not try to stay awake. Yoga nidra is the doorway between the two.",
+            caption: "Lie flat. Eyes closed. Doorway between.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 30000
+        },
+        {
+            id: "sankalpa",
+            modality: "narrate",
+            narration: "First, plant a sankalpa — a short, positive resolution in the present tense. Something like, I am whole. I am at peace. I am exactly where I am meant to be. Repeat your chosen sentence three times, silently, as if writing it on the screen of the mind.",
+            caption: "Plant your sankalpa. Three times.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 40000
+        },
+        {
+            id: "right-side",
+            modality: "silence",
+            narration: "Bring awareness to the right side of the body. Right thumb. Right index finger. Middle. Ring. Little. Palm of the right hand. Back of the hand. Wrist. Forearm. Elbow. Upper arm. Right shoulder. Right armpit. Right side of the chest. Right side of the waist. Right hip. Right thigh. Right knee. Right calf. Right ankle. Right heel. Right sole. Right big toe. Each toe in turn. Whole right leg. Whole right side of the body.",
+            caption: "Right side. Point by point.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 180000
+        },
+        {
+            id: "left-side",
+            modality: "silence",
+            narration: "Now the left side. Left thumb. Index. Middle. Ring. Little. Palm. Back of the hand. Wrist. Forearm. Elbow. Upper arm. Left shoulder. Armpit. Left side of the chest. Left waist. Hip. Thigh. Knee. Calf. Ankle. Heel. Sole. Toes — each in turn. Whole left leg. Whole left side of the body.",
+            caption: "Left side. Point by point.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 180000
+        },
+        {
+            id: "back",
+            modality: "silence",
+            narration: "Awareness moves to the back of the body. Heels touching the floor. Backs of the calves. Backs of the knees. Backs of the thighs. Buttocks. Lower back. Middle back. Shoulder blades. Back of the neck. Back of the head. The whole back, lying heavy on the floor.",
+            caption: "Whole back, heavy on the floor.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 120000
+        },
+        {
+            id: "front",
+            modality: "silence",
+            narration: "Now the front. Toes. Tops of the feet. Shins. Front of the thighs. Lower belly. Upper belly. Chest. Throat. Chin. Lips. Nose. Right cheek. Left cheek. Right eye. Left eye. Right eyebrow. Left eyebrow. Forehead. Crown of the head. Whole front of the body.",
+            caption: "Whole front of the body.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 120000
+        },
+        {
+            id: "whole-body",
+            modality: "silence",
+            narration: "Now feel the whole body at once. From the crown to the soles. From fingertip to fingertip. The body is one single field of awareness. Heavy, warm, completely still. Floating on the breath like a leaf on calm water.",
+            caption: "Whole body, one field of awareness.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 180000
+        },
+        {
+            id: "sankalpa-again",
+            modality: "narrate",
+            narration: "Now, in this very receptive state, plant the sankalpa again. The same sentence as the beginning, repeated three times, silently. The mind is open. The seed will be received.",
+            caption: "Sankalpa again. Three times.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 40000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly bring back small movements. Wiggle the fingers. The toes. Take a deeper breath. Roll gently to the right side and rest there a moment before sitting up. Use the hands to push yourself up. Open the eyes only at the very end.",
+            caption: "Return slowly. Roll right. Sit.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 35000
+        }
+    ],
+    closing: "Twenty minutes of yoga nidra rests the body the way two hours of sleep would. But more importantly, the sankalpa you planted has now been written below the surface of the conscious mind. Repeat the same sankalpa for forty days, and you will watch your life rearrange itself around it."
+};
+Object.defineProperty(__vite_ssr_exports__, "yogaNidraBodySweep", { enumerable: true, configurable: true, get(){ return yogaNidraBodySweep }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQ2tEO0FBQ2tCO0FBQ0E7QUFDQTtBQUNGO0FBQ0U7QUFFcEU7Ozs7Q0FJQyxHQUNNLE1BQU1BLHFCQUF3QztJQUNuREMsS0FBSztJQUNMQyxRQUFRO0lBQ1JDLGVBQWU7SUFDZkMsT0FBTztJQUNQQyxTQUFTO0lBQ1RDLGVBQWVDO0lBQ2ZDLFNBQVM7UUFBRUMsS0FBSztRQUFPQyxRQUFRO0lBQU07SUFDckNDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQUVDLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQTJDQyxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDdEY7WUFBRU4sSUFBSTtZQUFZQyxVQUFVO1lBQzFCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBcUNDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUNoRjtZQUFFTixJQUFJO1lBQWNDLFVBQVU7WUFDNUJDLFdBQVc7WUFDWEMsU0FBUztZQUErQkMsVUFBVUc7WUFBT0QsUUFBUTtRQUFPO1FBQzFFO1lBQUVOLElBQUk7WUFBYUMsVUFBVTtZQUMzQkMsV0FBVztZQUNYQyxTQUFTO1lBQThCQyxVQUFVRztZQUFPRCxRQUFRO1FBQU87UUFDekU7WUFBRU4sSUFBSTtZQUFRQyxVQUFVO1lBQ3RCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBbUNDLFVBQVVJO1lBQU9GLFFBQVE7UUFBTztRQUM5RTtZQUFFTixJQUFJO1lBQVNDLFVBQVU7WUFDdkJDLFdBQVc7WUFDWEMsU0FBUztZQUE0QkMsVUFBVUs7WUFBTUgsUUFBUTtRQUFPO1FBQ3RFO1lBQUVOLElBQUk7WUFBY0MsVUFBVTtZQUM1QkMsV0FBVztZQUNYQyxTQUFTO1lBQXVDQyxVQUFVTTtZQUFPSixRQUFRO1FBQU87UUFDbEY7WUFBRU4sSUFBSTtZQUFrQkMsVUFBVTtZQUNoQ0MsV0FBVztZQUNYQyxTQUFTO1lBQWdDQyxVQUFVTTtZQUFPSixRQUFRO1FBQU07UUFDMUU7WUFBRU4sSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBbUNDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtLQUMvRTtJQUNESyxTQUFTO0FBQ1g7K0lBQUUiLCJuYW1lcyI6WyJ5b2dhTmlkcmFCb2R5U3dlZXAiLCJrZXkiLCJndXJ1SWQiLCJwcmFjdGljZU1hdGNoIiwidGl0bGUiLCJ2b2ljZUlkIiwiYmFja2Ryb3BJbWFnZSIsIm5pZHJhSW1nIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsInN3ZWVwIiwidG9yc28iLCJmZWV0Iiwid2hvbGUiLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInlvZ2EtbmlkcmEtYm9keS1zd2VlcC50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFNlbnNvcmlhbE1hbmlmZXN0IH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuaW1wb3J0IG5pZHJhSW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL25pZHJhLmpwZ1wiO1xyXG5pbXBvcnQgYXJyaXZlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhLWJvZHlzY2FuLzAxLXJlc3QuanBnXCI7XHJcbmltcG9ydCBzd2VlcCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS1ib2R5c2Nhbi8wMi1jcm93bi5qcGdcIjtcclxuaW1wb3J0IHRvcnNvIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhLWJvZHlzY2FuLzAzLXRvcnNvLmpwZ1wiO1xyXG5pbXBvcnQgZmVldCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS1ib2R5c2Nhbi8wNC1mZWV0LmpwZ1wiO1xyXG5pbXBvcnQgd2hvbGUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9idWRkaGEtYm9keXNjYW4vMDUtd2hvbGUuanBnXCI7XHJcblxyXG4vKipcclxuICogWW9nYSBOaWRyYSDigJQgNjEtUG9pbnQgQm9keSBTd2VlcCAoU2F0eWFuYW5kYSBsaW5lYWdlLCBjb21wcmVzc2VkKS5cclxuICogTHlpbmcgZG93bi4gVGhlIHNpbmdsZSBtb3N0IHJlbGF4aW5nIHByYWN0aWNlIGluIHRoZSBlbnRpcmUgbGlicmFyeSDigJRcclxuICogZ2l2ZW4gbGFzdCBmb3IgZXZlbmluZyB3aW5kLWRvd24uIFZvaWNlIG9ubHksIG5vIHNlbnNvcnMuIH4yMiBtaW4uXHJcbiAqL1xyXG5leHBvcnQgY29uc3QgeW9nYU5pZHJhQm9keVN3ZWVwOiBTZW5zb3JpYWxNYW5pZmVzdCA9IHtcclxuICBrZXk6IFwieW9nYS1uaWRyYTpib2R5LXN3ZWVwXCIsXHJcbiAgZ3VydUlkOiBcInlvZ2EtbmlkcmFcIixcclxuICBwcmFjdGljZU1hdGNoOiBcIm5pZHJhXCIsXHJcbiAgdGl0bGU6IFwiWW9nYSBOaWRyYSDigJQgQm9keSBTd2VlcFwiLFxyXG4gIHZvaWNlSWQ6IFwib253SzRlOVpMdVRBS3FXVzAzRjlcIixcclxuICBiYWNrZHJvcEltYWdlOiBuaWRyYUltZyxcclxuICBzZW5zb3JzOiB7IG1pYzogZmFsc2UsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDIyLFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7IGlkOiBcImFycml2ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJMaWUgZmxhdCBvbiB5b3VyIGJhY2ssIGFybXMgc2xpZ2h0bHkgYXdheSBmcm9tIHRoZSBib2R5LCBwYWxtcyB1cC4gQSBwaWxsb3cgdW5kZXIgdGhlIGhlYWQgaWYgY29tZm9ydGFibGUsIGEgYmxhbmtldCBpZiBpdCdzIGNvb2wuIENsb3NlIHRoZSBleWVzLiBEbyBub3QgdHJ5IHRvIHNsZWVwLCBkbyBub3QgdHJ5IHRvIHN0YXkgYXdha2UuIFlvZ2EgbmlkcmEgaXMgdGhlIGRvb3J3YXkgYmV0d2VlbiB0aGUgdHdvLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkxpZSBmbGF0LiBFeWVzIGNsb3NlZC4gRG9vcndheSBiZXR3ZWVuLlwiLCBpbWFnZVVybDogYXJyaXZlLCBob2xkTXM6IDMwMDAwIH0sXHJcbiAgICB7IGlkOiBcInNhbmthbHBhXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkZpcnN0LCBwbGFudCBhIHNhbmthbHBhIOKAlCBhIHNob3J0LCBwb3NpdGl2ZSByZXNvbHV0aW9uIGluIHRoZSBwcmVzZW50IHRlbnNlLiBTb21ldGhpbmcgbGlrZSwgSSBhbSB3aG9sZS4gSSBhbSBhdCBwZWFjZS4gSSBhbSBleGFjdGx5IHdoZXJlIEkgYW0gbWVhbnQgdG8gYmUuIFJlcGVhdCB5b3VyIGNob3NlbiBzZW50ZW5jZSB0aHJlZSB0aW1lcywgc2lsZW50bHksIGFzIGlmIHdyaXRpbmcgaXQgb24gdGhlIHNjcmVlbiBvZiB0aGUgbWluZC5cIixcclxuICAgICAgY2FwdGlvbjogXCJQbGFudCB5b3VyIHNhbmthbHBhLiBUaHJlZSB0aW1lcy5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiA0MDAwMCB9LFxyXG4gICAgeyBpZDogXCJyaWdodC1zaWRlXCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkJyaW5nIGF3YXJlbmVzcyB0byB0aGUgcmlnaHQgc2lkZSBvZiB0aGUgYm9keS4gUmlnaHQgdGh1bWIuIFJpZ2h0IGluZGV4IGZpbmdlci4gTWlkZGxlLiBSaW5nLiBMaXR0bGUuIFBhbG0gb2YgdGhlIHJpZ2h0IGhhbmQuIEJhY2sgb2YgdGhlIGhhbmQuIFdyaXN0LiBGb3JlYXJtLiBFbGJvdy4gVXBwZXIgYXJtLiBSaWdodCBzaG91bGRlci4gUmlnaHQgYXJtcGl0LiBSaWdodCBzaWRlIG9mIHRoZSBjaGVzdC4gUmlnaHQgc2lkZSBvZiB0aGUgd2Fpc3QuIFJpZ2h0IGhpcC4gUmlnaHQgdGhpZ2guIFJpZ2h0IGtuZWUuIFJpZ2h0IGNhbGYuIFJpZ2h0IGFua2xlLiBSaWdodCBoZWVsLiBSaWdodCBzb2xlLiBSaWdodCBiaWcgdG9lLiBFYWNoIHRvZSBpbiB0dXJuLiBXaG9sZSByaWdodCBsZWcuIFdob2xlIHJpZ2h0IHNpZGUgb2YgdGhlIGJvZHkuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUmlnaHQgc2lkZS4gUG9pbnQgYnkgcG9pbnQuXCIsIGltYWdlVXJsOiBzd2VlcCwgaG9sZE1zOiAxODAwMDAgfSxcclxuICAgIHsgaWQ6IFwibGVmdC1zaWRlXCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyB0aGUgbGVmdCBzaWRlLiBMZWZ0IHRodW1iLiBJbmRleC4gTWlkZGxlLiBSaW5nLiBMaXR0bGUuIFBhbG0uIEJhY2sgb2YgdGhlIGhhbmQuIFdyaXN0LiBGb3JlYXJtLiBFbGJvdy4gVXBwZXIgYXJtLiBMZWZ0IHNob3VsZGVyLiBBcm1waXQuIExlZnQgc2lkZSBvZiB0aGUgY2hlc3QuIExlZnQgd2Fpc3QuIEhpcC4gVGhpZ2guIEtuZWUuIENhbGYuIEFua2xlLiBIZWVsLiBTb2xlLiBUb2VzIOKAlCBlYWNoIGluIHR1cm4uIFdob2xlIGxlZnQgbGVnLiBXaG9sZSBsZWZ0IHNpZGUgb2YgdGhlIGJvZHkuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTGVmdCBzaWRlLiBQb2ludCBieSBwb2ludC5cIiwgaW1hZ2VVcmw6IHN3ZWVwLCBob2xkTXM6IDE4MDAwMCB9LFxyXG4gICAgeyBpZDogXCJiYWNrXCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkF3YXJlbmVzcyBtb3ZlcyB0byB0aGUgYmFjayBvZiB0aGUgYm9keS4gSGVlbHMgdG91Y2hpbmcgdGhlIGZsb29yLiBCYWNrcyBvZiB0aGUgY2FsdmVzLiBCYWNrcyBvZiB0aGUga25lZXMuIEJhY2tzIG9mIHRoZSB0aGlnaHMuIEJ1dHRvY2tzLiBMb3dlciBiYWNrLiBNaWRkbGUgYmFjay4gU2hvdWxkZXIgYmxhZGVzLiBCYWNrIG9mIHRoZSBuZWNrLiBCYWNrIG9mIHRoZSBoZWFkLiBUaGUgd2hvbGUgYmFjaywgbHlpbmcgaGVhdnkgb24gdGhlIGZsb29yLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIldob2xlIGJhY2ssIGhlYXZ5IG9uIHRoZSBmbG9vci5cIiwgaW1hZ2VVcmw6IHRvcnNvLCBob2xkTXM6IDEyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJmcm9udFwiLCBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cgdGhlIGZyb250LiBUb2VzLiBUb3BzIG9mIHRoZSBmZWV0LiBTaGlucy4gRnJvbnQgb2YgdGhlIHRoaWdocy4gTG93ZXIgYmVsbHkuIFVwcGVyIGJlbGx5LiBDaGVzdC4gVGhyb2F0LiBDaGluLiBMaXBzLiBOb3NlLiBSaWdodCBjaGVlay4gTGVmdCBjaGVlay4gUmlnaHQgZXllLiBMZWZ0IGV5ZS4gUmlnaHQgZXllYnJvdy4gTGVmdCBleWVicm93LiBGb3JlaGVhZC4gQ3Jvd24gb2YgdGhlIGhlYWQuIFdob2xlIGZyb250IG9mIHRoZSBib2R5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIldob2xlIGZyb250IG9mIHRoZSBib2R5LlwiLCBpbWFnZVVybDogZmVldCwgaG9sZE1zOiAxMjAwMDAgfSxcclxuICAgIHsgaWQ6IFwid2hvbGUtYm9keVwiLCBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cgZmVlbCB0aGUgd2hvbGUgYm9keSBhdCBvbmNlLiBGcm9tIHRoZSBjcm93biB0byB0aGUgc29sZXMuIEZyb20gZmluZ2VydGlwIHRvIGZpbmdlcnRpcC4gVGhlIGJvZHkgaXMgb25lIHNpbmdsZSBmaWVsZCBvZiBhd2FyZW5lc3MuIEhlYXZ5LCB3YXJtLCBjb21wbGV0ZWx5IHN0aWxsLiBGbG9hdGluZyBvbiB0aGUgYnJlYXRoIGxpa2UgYSBsZWFmIG9uIGNhbG0gd2F0ZXIuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiV2hvbGUgYm9keSwgb25lIGZpZWxkIG9mIGF3YXJlbmVzcy5cIiwgaW1hZ2VVcmw6IHdob2xlLCBob2xkTXM6IDE4MDAwMCB9LFxyXG4gICAgeyBpZDogXCJzYW5rYWxwYS1hZ2FpblwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3csIGluIHRoaXMgdmVyeSByZWNlcHRpdmUgc3RhdGUsIHBsYW50IHRoZSBzYW5rYWxwYSBhZ2Fpbi4gVGhlIHNhbWUgc2VudGVuY2UgYXMgdGhlIGJlZ2lubmluZywgcmVwZWF0ZWQgdGhyZWUgdGltZXMsIHNpbGVudGx5LiBUaGUgbWluZCBpcyBvcGVuLiBUaGUgc2VlZCB3aWxsIGJlIHJlY2VpdmVkLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlNhbmthbHBhIGFnYWluLiBUaHJlZSB0aW1lcy5cIiwgaW1hZ2VVcmw6IHdob2xlLCBob2xkTXM6IDQwMDAwIH0sXHJcbiAgICB7IGlkOiBcInJldHVyblwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTbG93bHkgYnJpbmcgYmFjayBzbWFsbCBtb3ZlbWVudHMuIFdpZ2dsZSB0aGUgZmluZ2Vycy4gVGhlIHRvZXMuIFRha2UgYSBkZWVwZXIgYnJlYXRoLiBSb2xsIGdlbnRseSB0byB0aGUgcmlnaHQgc2lkZSBhbmQgcmVzdCB0aGVyZSBhIG1vbWVudCBiZWZvcmUgc2l0dGluZyB1cC4gVXNlIHRoZSBoYW5kcyB0byBwdXNoIHlvdXJzZWxmIHVwLiBPcGVuIHRoZSBleWVzIG9ubHkgYXQgdGhlIHZlcnkgZW5kLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJldHVybiBzbG93bHkuIFJvbGwgcmlnaHQuIFNpdC5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAzNTAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJUd2VudHkgbWludXRlcyBvZiB5b2dhIG5pZHJhIHJlc3RzIHRoZSBib2R5IHRoZSB3YXkgdHdvIGhvdXJzIG9mIHNsZWVwIHdvdWxkLiBCdXQgbW9yZSBpbXBvcnRhbnRseSwgdGhlIHNhbmthbHBhIHlvdSBwbGFudGVkIGhhcyBub3cgYmVlbiB3cml0dGVuIGJlbG93IHRoZSBzdXJmYWNlIG9mIHRoZSBjb25zY2lvdXMgbWluZC4gUmVwZWF0IHRoZSBzYW1lIHNhbmthbHBhIGZvciBmb3J0eSBkYXlzLCBhbmQgeW91IHdpbGwgd2F0Y2ggeW91ciBsaWZlIHJlYXJyYW5nZSBpdHNlbGYgYXJvdW5kIGl0LlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMveW9nYS1uaWRyYS1ib2R5LXN3ZWVwLnRzIn0=

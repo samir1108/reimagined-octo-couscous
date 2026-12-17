@@ -1,0 +1,411 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js", {"importedNames":["useRef","useState"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/framer-motion/dist/es/index.mjs", {"importedNames":["motion"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/components/session-shell/widgets/rich/HoldRing.tsx", {"importedNames":["HoldRing"]});
+/**
+ * ReactionReplayWidget — reconstruct one reaction, then run the pause
+ * (upgrades write_three_beats from writing-only to a full replay arc).
+ *
+ * Trigger → body signal → urge → 10-second hold (the pause that wasn't
+ * taken) → alternative door. Each step is skippable; the payload records
+ * the whole arc so the Twin sees trigger/signal/urge patterns over time.
+ */ 
+
+
+
+const SIGNALS = [
+    {
+        value: "jaw",
+        label: "Jaw clenched"
+    },
+    {
+        value: "heat",
+        label: "Face heated"
+    },
+    {
+        value: "chest",
+        label: "Chest tightened"
+    },
+    {
+        value: "restless",
+        label: "Restless hands"
+    },
+    {
+        value: "blank",
+        label: "Went numb / blank"
+    }
+];
+const ALTS = [
+    {
+        value: "respond",
+        label: "Respond, not react"
+    },
+    {
+        value: "wait",
+        label: "Wait 24 hours"
+    },
+    {
+        value: "ask",
+        label: "Ask instead of assume"
+    },
+    {
+        value: "letgo",
+        label: "Let it pass"
+    }
+];
+const ORDER = [
+    "trigger",
+    "signal",
+    "urge",
+    "pause",
+    "alt"
+];
+function ReactionReplayWidget({ prompt, onComplete }) {
+    const [step, setStep] = __vite_ssr_import_1__.useState("trigger");
+    const [trigger, setTrigger] = __vite_ssr_import_1__.useState("");
+    const [signal, setSignal] = __vite_ssr_import_1__.useState("");
+    const [urge, setUrge] = __vite_ssr_import_1__.useState("");
+    const startedRef = __vite_ssr_import_1__.useRef(Date.now());
+    const idx = ORDER.indexOf(step);
+    const go = (next)=>setStep(next);
+    const skip = ()=>{
+        const next = ORDER[idx + 1];
+        if (next) go(next);
+        else finish("");
+    };
+    const finish = (altValue)=>{
+        onComplete({
+            trigger: trigger.trim() || "(skipped)",
+            signal: signal || "(skipped)",
+            urge: urge.trim() || "(skipped)",
+            heldSec: 10,
+            alt: altValue || "(skipped)",
+            durationSec: Math.round((Date.now() - startedRef.current) / 1000)
+        });
+    };
+    const dots = /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: "flex justify-center gap-2",
+        "aria-hidden": "true",
+        children: ORDER.map((s, i)=>/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                className: `h-2 w-2 rounded-full transition-colors ${i < idx ? "bg-emerald-400/70" : i === idx ? "bg-primary" : "bg-border"}`
+            }, s, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 67,
+                columnNumber: 9
+            }, this))
+    }, void 0, false, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+        lineNumber: 65,
+        columnNumber: 5
+    }, this);
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: "w-full space-y-5",
+        children: [
+            prompt && step === "trigger" && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                className: "text-sm text-muted-foreground font-body leading-relaxed text-center px-2",
+                children: prompt
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 80,
+                columnNumber: 9
+            }, this),
+            dots,
+            step === "trigger" && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.div, {
+                initial: {
+                    opacity: 0,
+                    y: 8
+                },
+                animate: {
+                    opacity: 1,
+                    y: 0
+                },
+                className: "space-y-3",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "text-sm font-body text-foreground/90 text-center",
+                        children: "One recent moment that hooked you. What happened?"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 86,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("textarea", {
+                        value: trigger,
+                        onChange: (e)=>setTrigger(e.target.value),
+                        rows: 3,
+                        autoFocus: true,
+                        placeholder: "they ignored my message…",
+                        className: "w-full resize-none rounded-xl border border-border/30 bg-muted/20 px-3.5 py-2.5 text-sm font-body text-foreground placeholder:text-muted-foreground/55 focus:border-primary/40 focus:outline-none"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 87,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(Row, {
+                        onNext: ()=>go("signal"),
+                        onSkip: skip,
+                        nextLabel: "Continue →"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 95,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 85,
+                columnNumber: 9
+            }, this),
+            step === "signal" && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.div, {
+                initial: {
+                    opacity: 0,
+                    y: 8
+                },
+                animate: {
+                    opacity: 1,
+                    y: 0
+                },
+                className: "space-y-3",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "text-sm font-body text-foreground/90 text-center",
+                        children: "Where did it hit first?"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 101,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                        className: "grid grid-cols-2 sm:grid-cols-3 gap-2",
+                        children: SIGNALS.map((s)=>/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                                type: "button",
+                                onClick: ()=>{
+                                    setSignal(s.value);
+                                    go("urge");
+                                },
+                                className: "rounded-xl border border-border/30 bg-card/50 px-2 py-3 text-xs font-display text-foreground/85 transition-all hover:border-primary/40 hover:-translate-y-0.5",
+                                children: s.label
+                            }, s.value, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                                lineNumber: 104,
+                                columnNumber: 15
+                            }, this))
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 102,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(SkipRow, {
+                        onSkip: skip
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 114,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 100,
+                columnNumber: 9
+            }, this),
+            step === "urge" && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.div, {
+                initial: {
+                    opacity: 0,
+                    y: 8
+                },
+                animate: {
+                    opacity: 1,
+                    y: 0
+                },
+                className: "space-y-3",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "text-sm font-body text-foreground/90 text-center",
+                        children: "What did the body want to do?"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 120,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("input", {
+                        type: "text",
+                        value: urge,
+                        onChange: (e)=>setUrge(e.target.value),
+                        autoFocus: true,
+                        placeholder: "send another message…",
+                        maxLength: 140,
+                        onKeyDown: (e)=>{
+                            if (e.key === "Enter") go("pause");
+                        },
+                        className: "w-full rounded-xl border border-border/30 bg-muted/20 px-3.5 py-2.5 text-sm font-body text-foreground placeholder:text-muted-foreground/55 focus:border-primary/40 focus:outline-none"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 121,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(Row, {
+                        onNext: ()=>go("pause"),
+                        onSkip: skip,
+                        nextLabel: "Run the pause →"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 131,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 119,
+                columnNumber: 9
+            }, this),
+            step === "pause" && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.div, {
+                initial: {
+                    opacity: 0,
+                    y: 8
+                },
+                animate: {
+                    opacity: 1,
+                    y: 0
+                },
+                className: "flex flex-col items-center gap-4",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "text-sm font-body text-foreground/90 text-center max-w-xs",
+                        children: "Now run the 10-second pause you didn't take then."
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 137,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.HoldRing, {
+                        seconds: 10,
+                        onHeld: ()=>go("alt"),
+                        label: "Stay with the urge — watch it peak and begin to fall."
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 140,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(SkipRow, {
+                        onSkip: skip
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 141,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 136,
+                columnNumber: 9
+            }, this),
+            step === "alt" && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.div, {
+                initial: {
+                    opacity: 0,
+                    y: 8
+                },
+                animate: {
+                    opacity: 1,
+                    y: 0
+                },
+                className: "space-y-3",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "text-sm font-body text-foreground/90 text-center",
+                        children: "With the gap installed, which door opens?"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 147,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                        className: "grid grid-cols-2 gap-2",
+                        children: ALTS.map((a)=>/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                                type: "button",
+                                onClick: ()=>finish(a.value),
+                                className: "rounded-xl border border-border/30 bg-card/50 px-2 py-3 text-xs font-display text-foreground/85 transition-all hover:border-primary/40 hover:-translate-y-0.5",
+                                children: a.label
+                            }, a.value, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                                lineNumber: 150,
+                                columnNumber: 15
+                            }, this))
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 148,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(SkipRow, {
+                        onSkip: ()=>finish("")
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                        lineNumber: 160,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 146,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+        lineNumber: 78,
+        columnNumber: 5
+    }, this);
+}
+Object.defineProperty(__vite_ssr_exports__, "ReactionReplayWidget", { enumerable: true, configurable: true, get(){ return ReactionReplayWidget }});
+function Row({ onNext, onSkip, nextLabel }) {
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: "flex justify-center gap-2",
+        children: [
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                type: "button",
+                onClick: onNext,
+                className: "rounded-full bg-primary px-4 py-2 text-xs font-display font-semibold text-primary-foreground hover:opacity-90 transition-opacity",
+                children: nextLabel
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 170,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                type: "button",
+                onClick: onSkip,
+                className: "rounded-full px-3 py-2 text-xs font-display text-muted-foreground hover:text-foreground transition-colors",
+                children: "skip"
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+                lineNumber: 177,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+        lineNumber: 169,
+        columnNumber: 5
+    }, this);
+}
+function SkipRow({ onSkip }) {
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: "text-center",
+        children: /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+            type: "button",
+            onClick: onSkip,
+            className: "text-[11px] font-display text-muted-foreground/70 hover:text-foreground transition-colors",
+            children: "skip"
+        }, void 0, false, {
+            fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+            lineNumber: 191,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/ReactionReplayWidget.tsx",
+        lineNumber: 190,
+        columnNumber: 5
+    }, this);
+}
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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LFNBQVMwQixRQUFRLEVBQUVMLE1BQU0sRUFBMEI7SUFDakQscUJBQ0UsNkJBQUN0QjtRQUFJQyxXQUFVO2tCQUNiLDJDQUFDdUI7WUFDQ0MsTUFBSztZQUNMQyxTQUFTSjtZQUNUckIsV0FBVTtzQkFDWDs7Ozs7Ozs7Ozs7QUFLUCIsIm5hbWVzIjpbIlNJR05BTFMiLCJ2YWx1ZSIsImxhYmVsIiwiQUxUUyIsIk9SREVSIiwiUmVhY3Rpb25SZXBsYXlXaWRnZXQiLCJwcm9tcHQiLCJvbkNvbXBsZXRlIiwic3RlcCIsInNldFN0ZXAiLCJ1c2VTdGF0ZSIsInRyaWdnZXIiLCJzZXRUcmlnZ2VyIiwic2lnbmFsIiwic2V0U2lnbmFsIiwidXJnZSIsInNldFVyZ2UiLCJzdGFydGVkUmVmIiwidXNlUmVmIiwiRGF0ZSIsIm5vdyIsImlkeCIsImluZGV4T2YiLCJnbyIsIm5leHQiLCJza2lwIiwiZmluaXNoIiwiYWx0VmFsdWUiLCJ0cmltIiwiaGVsZFNlYyIsImFsdCIsImR1cmF0aW9uU2VjIiwiTWF0aCIsInJvdW5kIiwiY3VycmVudCIsImRvdHMiLCJkaXYiLCJjbGFzc05hbWUiLCJhcmlhLWhpZGRlbiIsIm1hcCIsInMiLCJpIiwic3BhbiIsInAiLCJtb3Rpb24iLCJpbml0aWFsIiwib3BhY2l0eSIsInkiLCJhbmltYXRlIiwidGV4dGFyZWEiLCJvbkNoYW5nZSIsImUiLCJ0YXJnZXQiLCJyb3dzIiwiYXV0b0ZvY3VzIiwicGxhY2Vob2xkZXIiLCJSb3ciLCJvbk5leHQiLCJvblNraXAiLCJuZXh0TGFiZWwiLCJidXR0b24iLCJ0eXBlIiwib25DbGljayIsIlNraXBSb3ciLCJpbnB1dCIsIm1heExlbmd0aCIsIm9uS2V5RG93biIsImtleSIsIkhvbGRSaW5nIiwic2Vjb25kcyIsIm9uSGVsZCIsImEiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiUmVhY3Rpb25SZXBsYXlXaWRnZXQudHN4Il0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxuICogUmVhY3Rpb25SZXBsYXlXaWRnZXQg4oCUIHJlY29uc3RydWN0IG9uZSByZWFjdGlvbiwgdGhlbiBydW4gdGhlIHBhdXNlXG4gKiAodXBncmFkZXMgd3JpdGVfdGhyZWVfYmVhdHMgZnJvbSB3cml0aW5nLW9ubHkgdG8gYSBmdWxsIHJlcGxheSBhcmMpLlxuICpcbiAqIFRyaWdnZXIg4oaSIGJvZHkgc2lnbmFsIOKGkiB1cmdlIOKGkiAxMC1zZWNvbmQgaG9sZCAodGhlIHBhdXNlIHRoYXQgd2Fzbid0XG4gKiB0YWtlbikg4oaSIGFsdGVybmF0aXZlIGRvb3IuIEVhY2ggc3RlcCBpcyBza2lwcGFibGU7IHRoZSBwYXlsb2FkIHJlY29yZHNcbiAqIHRoZSB3aG9sZSBhcmMgc28gdGhlIFR3aW4gc2VlcyB0cmlnZ2VyL3NpZ25hbC91cmdlIHBhdHRlcm5zIG92ZXIgdGltZS5cbiAqL1xuaW1wb3J0IHsgdXNlUmVmLCB1c2VTdGF0ZSB9IGZyb20gXCJyZWFjdFwiO1xuaW1wb3J0IHsgbW90aW9uIH0gZnJvbSBcImZyYW1lci1tb3Rpb25cIjtcbmltcG9ydCB7IEhvbGRSaW5nIH0gZnJvbSBcIi4vSG9sZFJpbmdcIjtcblxuaW50ZXJmYWNlIFByb3BzIHtcbiAgcHJvbXB0Pzogc3RyaW5nO1xuICBvbkNvbXBsZXRlOiAocGF5bG9hZDogUmVjb3JkPHN0cmluZywgdW5rbm93bj4pID0+IHZvaWQ7XG59XG5cbnR5cGUgU3RlcElkID0gXCJ0cmlnZ2VyXCIgfCBcInNpZ25hbFwiIHwgXCJ1cmdlXCIgfCBcInBhdXNlXCIgfCBcImFsdFwiO1xuXG5jb25zdCBTSUdOQUxTID0gW1xuICB7IHZhbHVlOiBcImphd1wiLCBsYWJlbDogXCJKYXcgY2xlbmNoZWRcIiB9LFxuICB7IHZhbHVlOiBcImhlYXRcIiwgbGFiZWw6IFwiRmFjZSBoZWF0ZWRcIiB9LFxuICB7IHZhbHVlOiBcImNoZXN0XCIsIGxhYmVsOiBcIkNoZXN0IHRpZ2h0ZW5lZFwiIH0sXG4gIHsgdmFsdWU6IFwicmVzdGxlc3NcIiwgbGFiZWw6IFwiUmVzdGxlc3MgaGFuZHNcIiB9LFxuICB7IHZhbHVlOiBcImJsYW5rXCIsIGxhYmVsOiBcIldlbnQgbnVtYiAvIGJsYW5rXCIgfSxcbl0gYXMgY29uc3Q7XG5cbmNvbnN0IEFMVFMgPSBbXG4gIHsgdmFsdWU6IFwicmVzcG9uZFwiLCBsYWJlbDogXCJSZXNwb25kLCBub3QgcmVhY3RcIiB9LFxuICB7IHZhbHVlOiBcIndhaXRcIiwgbGFiZWw6IFwiV2FpdCAyNCBob3Vyc1wiIH0sXG4gIHsgdmFsdWU6IFwiYXNrXCIsIGxhYmVsOiBcIkFzayBpbnN0ZWFkIG9mIGFzc3VtZVwiIH0sXG4gIHsgdmFsdWU6IFwibGV0Z29cIiwgbGFiZWw6IFwiTGV0IGl0IHBhc3NcIiB9LFxuXSBhcyBjb25zdDtcblxuY29uc3QgT1JERVI6IFN0ZXBJZFtdID0gW1widHJpZ2dlclwiLCBcInNpZ25hbFwiLCBcInVyZ2VcIiwgXCJwYXVzZVwiLCBcImFsdFwiXTtcblxuZXhwb3J0IGZ1bmN0aW9uIFJlYWN0aW9uUmVwbGF5V2lkZ2V0KHsgcHJvbXB0LCBvbkNvbXBsZXRlIH06IFByb3BzKSB7XG4gIGNvbnN0IFtzdGVwLCBzZXRTdGVwXSA9IHVzZVN0YXRlPFN0ZXBJZD4oXCJ0cmlnZ2VyXCIpO1xuICBjb25zdCBbdHJpZ2dlciwgc2V0VHJpZ2dlcl0gPSB1c2VTdGF0ZShcIlwiKTtcbiAgY29uc3QgW3NpZ25hbCwgc2V0U2lnbmFsXSA9IHVzZVN0YXRlKFwiXCIpO1xuICBjb25zdCBbdXJnZSwgc2V0VXJnZV0gPSB1c2VTdGF0ZShcIlwiKTtcbiAgY29uc3Qgc3RhcnRlZFJlZiA9IHVzZVJlZihEYXRlLm5vdygpKTtcblxuICBjb25zdCBpZHggPSBPUkRFUi5pbmRleE9mKHN0ZXApO1xuXG4gIGNvbnN0IGdvID0gKG5leHQ6IFN0ZXBJZCkgPT4gc2V0U3RlcChuZXh0KTtcbiAgY29uc3Qgc2tpcCA9ICgpID0+IHtcbiAgICBjb25zdCBuZXh0ID0gT1JERVJbaWR4ICsgMV07XG4gICAgaWYgKG5leHQpIGdvKG5leHQpO1xuICAgIGVsc2UgZmluaXNoKFwiXCIpO1xuICB9O1xuXG4gIGNvbnN0IGZpbmlzaCA9IChhbHRWYWx1ZTogc3RyaW5nKSA9PiB7XG4gICAgb25Db21wbGV0ZSh7XG4gICAgICB0cmlnZ2VyOiB0cmlnZ2VyLnRyaW0oKSB8fCBcIihza2lwcGVkKVwiLFxuICAgICAgc2lnbmFsOiBzaWduYWwgfHwgXCIoc2tpcHBlZClcIixcbiAgICAgIHVyZ2U6IHVyZ2UudHJpbSgpIHx8IFwiKHNraXBwZWQpXCIsXG4gICAgICBoZWxkU2VjOiAxMCxcbiAgICAgIGFsdDogYWx0VmFsdWUgfHwgXCIoc2tpcHBlZClcIixcbiAgICAgIGR1cmF0aW9uU2VjOiBNYXRoLnJvdW5kKChEYXRlLm5vdygpIC0gc3RhcnRlZFJlZi5jdXJyZW50KSAvIDEwMDApLFxuICAgIH0pO1xuICB9O1xuXG4gIGNvbnN0IGRvdHMgPSAoXG4gICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGp1c3RpZnktY2VudGVyIGdhcC0yXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI+XG4gICAgICB7T1JERVIubWFwKChzLCBpKSA9PiAoXG4gICAgICAgIDxzcGFuXG4gICAgICAgICAga2V5PXtzfVxuICAgICAgICAgIGNsYXNzTmFtZT17YGgtMiB3LTIgcm91bmRlZC1mdWxsIHRyYW5zaXRpb24tY29sb3JzICR7XG4gICAgICAgICAgICBpIDwgaWR4ID8gXCJiZy1lbWVyYWxkLTQwMC83MFwiIDogaSA9PT0gaWR4ID8gXCJiZy1wcmltYXJ5XCIgOiBcImJnLWJvcmRlclwiXG4gICAgICAgICAgfWB9XG4gICAgICAgIC8+XG4gICAgICApKX1cbiAgICA8L2Rpdj5cbiAgKTtcblxuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwidy1mdWxsIHNwYWNlLXktNVwiPlxuICAgICAge3Byb21wdCAmJiBzdGVwID09PSBcInRyaWdnZXJcIiAmJiAoXG4gICAgICAgIDxwIGNsYXNzTmFtZT1cInRleHQtc20gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGZvbnQtYm9keSBsZWFkaW5nLXJlbGF4ZWQgdGV4dC1jZW50ZXIgcHgtMlwiPntwcm9tcHR9PC9wPlxuICAgICAgKX1cbiAgICAgIHtkb3RzfVxuXG4gICAgICB7c3RlcCA9PT0gXCJ0cmlnZ2VyXCIgJiYgKFxuICAgICAgICA8bW90aW9uLmRpdiBpbml0aWFsPXt7IG9wYWNpdHk6IDAsIHk6IDggfX0gYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCB5OiAwIH19IGNsYXNzTmFtZT1cInNwYWNlLXktM1wiPlxuICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInRleHQtc20gZm9udC1ib2R5IHRleHQtZm9yZWdyb3VuZC85MCB0ZXh0LWNlbnRlclwiPk9uZSByZWNlbnQgbW9tZW50IHRoYXQgaG9va2VkIHlvdS4gV2hhdCBoYXBwZW5lZD88L3A+XG4gICAgICAgICAgPHRleHRhcmVhXG4gICAgICAgICAgICB2YWx1ZT17dHJpZ2dlcn1cbiAgICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4gc2V0VHJpZ2dlcihlLnRhcmdldC52YWx1ZSl9XG4gICAgICAgICAgICByb3dzPXszfVxuICAgICAgICAgICAgYXV0b0ZvY3VzXG4gICAgICAgICAgICBwbGFjZWhvbGRlcj1cInRoZXkgaWdub3JlZCBteSBtZXNzYWdl4oCmXCJcbiAgICAgICAgICAgIGNsYXNzTmFtZT1cInctZnVsbCByZXNpemUtbm9uZSByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItYm9yZGVyLzMwIGJnLW11dGVkLzIwIHB4LTMuNSBweS0yLjUgdGV4dC1zbSBmb250LWJvZHkgdGV4dC1mb3JlZ3JvdW5kIHBsYWNlaG9sZGVyOnRleHQtbXV0ZWQtZm9yZWdyb3VuZC81NSBmb2N1czpib3JkZXItcHJpbWFyeS80MCBmb2N1czpvdXRsaW5lLW5vbmVcIlxuICAgICAgICAgIC8+XG4gICAgICAgICAgPFJvdyBvbk5leHQ9eygpID0+IGdvKFwic2lnbmFsXCIpfSBvblNraXA9e3NraXB9IG5leHRMYWJlbD1cIkNvbnRpbnVlIOKGklwiIC8+XG4gICAgICAgIDwvbW90aW9uLmRpdj5cbiAgICAgICl9XG5cbiAgICAgIHtzdGVwID09PSBcInNpZ25hbFwiICYmIChcbiAgICAgICAgPG1vdGlvbi5kaXYgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiA4IH19IGFuaW1hdGU9e3sgb3BhY2l0eTogMSwgeTogMCB9fSBjbGFzc05hbWU9XCJzcGFjZS15LTNcIj5cbiAgICAgICAgICA8cCBjbGFzc05hbWU9XCJ0ZXh0LXNtIGZvbnQtYm9keSB0ZXh0LWZvcmVncm91bmQvOTAgdGV4dC1jZW50ZXJcIj5XaGVyZSBkaWQgaXQgaGl0IGZpcnN0PzwvcD5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImdyaWQgZ3JpZC1jb2xzLTIgc206Z3JpZC1jb2xzLTMgZ2FwLTJcIj5cbiAgICAgICAgICAgIHtTSUdOQUxTLm1hcCgocykgPT4gKFxuICAgICAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICAgICAga2V5PXtzLnZhbHVlfVxuICAgICAgICAgICAgICAgIHR5cGU9XCJidXR0b25cIlxuICAgICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHsgc2V0U2lnbmFsKHMudmFsdWUpOyBnbyhcInVyZ2VcIik7IH19XG4gICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwicm91bmRlZC14bCBib3JkZXIgYm9yZGVyLWJvcmRlci8zMCBiZy1jYXJkLzUwIHB4LTIgcHktMyB0ZXh0LXhzIGZvbnQtZGlzcGxheSB0ZXh0LWZvcmVncm91bmQvODUgdHJhbnNpdGlvbi1hbGwgaG92ZXI6Ym9yZGVyLXByaW1hcnkvNDAgaG92ZXI6LXRyYW5zbGF0ZS15LTAuNVwiXG4gICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICB7cy5sYWJlbH1cbiAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICApKX1cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8U2tpcFJvdyBvblNraXA9e3NraXB9IC8+XG4gICAgICAgIDwvbW90aW9uLmRpdj5cbiAgICAgICl9XG5cbiAgICAgIHtzdGVwID09PSBcInVyZ2VcIiAmJiAoXG4gICAgICAgIDxtb3Rpb24uZGl2IGluaXRpYWw9e3sgb3BhY2l0eTogMCwgeTogOCB9fSBhbmltYXRlPXt7IG9wYWNpdHk6IDEsIHk6IDAgfX0gY2xhc3NOYW1lPVwic3BhY2UteS0zXCI+XG4gICAgICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC1zbSBmb250LWJvZHkgdGV4dC1mb3JlZ3JvdW5kLzkwIHRleHQtY2VudGVyXCI+V2hhdCBkaWQgdGhlIGJvZHkgd2FudCB0byBkbz88L3A+XG4gICAgICAgICAgPGlucHV0XG4gICAgICAgICAgICB0eXBlPVwidGV4dFwiXG4gICAgICAgICAgICB2YWx1ZT17dXJnZX1cbiAgICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4gc2V0VXJnZShlLnRhcmdldC52YWx1ZSl9XG4gICAgICAgICAgICBhdXRvRm9jdXNcbiAgICAgICAgICAgIHBsYWNlaG9sZGVyPVwic2VuZCBhbm90aGVyIG1lc3NhZ2XigKZcIlxuICAgICAgICAgICAgbWF4TGVuZ3RoPXsxNDB9XG4gICAgICAgICAgICBvbktleURvd249eyhlKSA9PiB7IGlmIChlLmtleSA9PT0gXCJFbnRlclwiKSBnbyhcInBhdXNlXCIpOyB9fVxuICAgICAgICAgICAgY2xhc3NOYW1lPVwidy1mdWxsIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1ib3JkZXIvMzAgYmctbXV0ZWQvMjAgcHgtMy41IHB5LTIuNSB0ZXh0LXNtIGZvbnQtYm9keSB0ZXh0LWZvcmVncm91bmQgcGxhY2Vob2xkZXI6dGV4dC1tdXRlZC1mb3JlZ3JvdW5kLzU1IGZvY3VzOmJvcmRlci1wcmltYXJ5LzQwIGZvY3VzOm91dGxpbmUtbm9uZVwiXG4gICAgICAgICAgLz5cbiAgICAgICAgICA8Um93IG9uTmV4dD17KCkgPT4gZ28oXCJwYXVzZVwiKX0gb25Ta2lwPXtza2lwfSBuZXh0TGFiZWw9XCJSdW4gdGhlIHBhdXNlIOKGklwiIC8+XG4gICAgICAgIDwvbW90aW9uLmRpdj5cbiAgICAgICl9XG5cbiAgICAgIHtzdGVwID09PSBcInBhdXNlXCIgJiYgKFxuICAgICAgICA8bW90aW9uLmRpdiBpbml0aWFsPXt7IG9wYWNpdHk6IDAsIHk6IDggfX0gYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCB5OiAwIH19IGNsYXNzTmFtZT1cImZsZXggZmxleC1jb2wgaXRlbXMtY2VudGVyIGdhcC00XCI+XG4gICAgICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC1zbSBmb250LWJvZHkgdGV4dC1mb3JlZ3JvdW5kLzkwIHRleHQtY2VudGVyIG1heC13LXhzXCI+XG4gICAgICAgICAgICBOb3cgcnVuIHRoZSAxMC1zZWNvbmQgcGF1c2UgeW91IGRpZG4mYXBvczt0IHRha2UgdGhlbi5cbiAgICAgICAgICA8L3A+XG4gICAgICAgICAgPEhvbGRSaW5nIHNlY29uZHM9ezEwfSBvbkhlbGQ9eygpID0+IGdvKFwiYWx0XCIpfSBsYWJlbD1cIlN0YXkgd2l0aCB0aGUgdXJnZSDigJQgd2F0Y2ggaXQgcGVhayBhbmQgYmVnaW4gdG8gZmFsbC5cIiAvPlxuICAgICAgICAgIDxTa2lwUm93IG9uU2tpcD17c2tpcH0gLz5cbiAgICAgICAgPC9tb3Rpb24uZGl2PlxuICAgICAgKX1cblxuICAgICAge3N0ZXAgPT09IFwiYWx0XCIgJiYgKFxuICAgICAgICA8bW90aW9uLmRpdiBpbml0aWFsPXt7IG9wYWNpdHk6IDAsIHk6IDggfX0gYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCB5OiAwIH19IGNsYXNzTmFtZT1cInNwYWNlLXktM1wiPlxuICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInRleHQtc20gZm9udC1ib2R5IHRleHQtZm9yZWdyb3VuZC85MCB0ZXh0LWNlbnRlclwiPldpdGggdGhlIGdhcCBpbnN0YWxsZWQsIHdoaWNoIGRvb3Igb3BlbnM/PC9wPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZ3JpZCBncmlkLWNvbHMtMiBnYXAtMlwiPlxuICAgICAgICAgICAge0FMVFMubWFwKChhKSA9PiAoXG4gICAgICAgICAgICAgIDxidXR0b25cbiAgICAgICAgICAgICAgICBrZXk9e2EudmFsdWV9XG4gICAgICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gZmluaXNoKGEudmFsdWUpfVxuICAgICAgICAgICAgICAgIGNsYXNzTmFtZT1cInJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1ib3JkZXIvMzAgYmctY2FyZC81MCBweC0yIHB5LTMgdGV4dC14cyBmb250LWRpc3BsYXkgdGV4dC1mb3JlZ3JvdW5kLzg1IHRyYW5zaXRpb24tYWxsIGhvdmVyOmJvcmRlci1wcmltYXJ5LzQwIGhvdmVyOi10cmFuc2xhdGUteS0wLjVcIlxuICAgICAgICAgICAgICA+XG4gICAgICAgICAgICAgICAge2EubGFiZWx9XG4gICAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgICAgKSl9XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPFNraXBSb3cgb25Ta2lwPXsoKSA9PiBmaW5pc2goXCJcIil9IC8+XG4gICAgICAgIDwvbW90aW9uLmRpdj5cbiAgICAgICl9XG4gICAgPC9kaXY+XG4gICk7XG59XG5cbmZ1bmN0aW9uIFJvdyh7IG9uTmV4dCwgb25Ta2lwLCBuZXh0TGFiZWwgfTogeyBvbk5leHQ6ICgpID0+IHZvaWQ7IG9uU2tpcDogKCkgPT4gdm9pZDsgbmV4dExhYmVsOiBzdHJpbmcgfSkge1xuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBqdXN0aWZ5LWNlbnRlciBnYXAtMlwiPlxuICAgICAgPGJ1dHRvblxuICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgb25DbGljaz17b25OZXh0fVxuICAgICAgICBjbGFzc05hbWU9XCJyb3VuZGVkLWZ1bGwgYmctcHJpbWFyeSBweC00IHB5LTIgdGV4dC14cyBmb250LWRpc3BsYXkgZm9udC1zZW1pYm9sZCB0ZXh0LXByaW1hcnktZm9yZWdyb3VuZCBob3ZlcjpvcGFjaXR5LTkwIHRyYW5zaXRpb24tb3BhY2l0eVwiXG4gICAgICA+XG4gICAgICAgIHtuZXh0TGFiZWx9XG4gICAgICA8L2J1dHRvbj5cbiAgICAgIDxidXR0b25cbiAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgIG9uQ2xpY2s9e29uU2tpcH1cbiAgICAgICAgY2xhc3NOYW1lPVwicm91bmRlZC1mdWxsIHB4LTMgcHktMiB0ZXh0LXhzIGZvbnQtZGlzcGxheSB0ZXh0LW11dGVkLWZvcmVncm91bmQgaG92ZXI6dGV4dC1mb3JlZ3JvdW5kIHRyYW5zaXRpb24tY29sb3JzXCJcbiAgICAgID5cbiAgICAgICAgc2tpcFxuICAgICAgPC9idXR0b24+XG4gICAgPC9kaXY+XG4gICk7XG59XG5cbmZ1bmN0aW9uIFNraXBSb3coeyBvblNraXAgfTogeyBvblNraXA6ICgpID0+IHZvaWQgfSkge1xuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwidGV4dC1jZW50ZXJcIj5cbiAgICAgIDxidXR0b25cbiAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgIG9uQ2xpY2s9e29uU2tpcH1cbiAgICAgICAgY2xhc3NOYW1lPVwidGV4dC1bMTFweF0gZm9udC1kaXNwbGF5IHRleHQtbXV0ZWQtZm9yZWdyb3VuZC83MCBob3Zlcjp0ZXh0LWZvcmVncm91bmQgdHJhbnNpdGlvbi1jb2xvcnNcIlxuICAgICAgPlxuICAgICAgICBza2lwXG4gICAgICA8L2J1dHRvbj5cbiAgICA8L2Rpdj5cbiAgKTtcbn1cbiJdLCJmaWxlIjoiL3NyYy9jb21wb25lbnRzL3Nlc3Npb24tc2hlbGwvd2lkZ2V0cy9yaWNoL1JlYWN0aW9uUmVwbGF5V2lkZ2V0LnRzeCJ9

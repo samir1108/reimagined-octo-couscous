@@ -1,0 +1,53 @@
+// Sentence/paragraph segmentation for long-form UI text.
+// The runtime translator sends one string per item; a multi-thousand
+// character paragraph would either be rejected or silently truncated by the
+// model. Splitting at natural boundaries keeps every clause translatable and
+// lets the caller reassemble the pieces into one complete translation.
+/** Pieces up to this length are sent as a single item. */ const SEGMENT_TARGET = 1200;
+Object.defineProperty(__vite_ssr_exports__, "SEGMENT_TARGET", { enumerable: true, configurable: true, get(){ return SEGMENT_TARGET }});
+/** A natural piece longer than this is hard-split so no request is oversized. */ const SEGMENT_MAX = 1800;
+Object.defineProperty(__vite_ssr_exports__, "SEGMENT_MAX", { enumerable: true, configurable: true, get(){ return SEGMENT_MAX }});
+/**
+ * Split `text` into pieces of at most SEGMENT_MAX characters, preferring
+ * sentence, clause and blank-line boundaries. Concatenating the result always
+ * reproduces the original string exactly (whitespace and punctuation are kept).
+ */ function segmentText(text) {
+    if (text.length <= SEGMENT_TARGET) return [
+        text
+    ];
+    const out = [];
+    let buf = "";
+    // Delimiters are captured so concatenating the pieces yields the original.
+    const tokens = text.split(/(\n{2,}|[.!?।؟…;:]+[\s"'”’)\]]+)/);
+    for (const tok of tokens){
+        if (!tok) continue;
+        if (buf && buf.length + tok.length > SEGMENT_TARGET) {
+            out.push(buf);
+            buf = tok;
+        } else {
+            buf += tok;
+        }
+    }
+    if (buf) out.push(buf);
+    const safe = [];
+    for (const seg of out){
+        if (seg.length <= SEGMENT_MAX) {
+            safe.push(seg);
+            continue;
+        }
+        for(let i = 0; i < seg.length; i += SEGMENT_TARGET){
+            safe.push(seg.slice(i, i + SEGMENT_TARGET));
+        }
+    }
+    return safe.length ? safe : [
+        text
+    ];
+}
+Object.defineProperty(__vite_ssr_exports__, "segmentText", { enumerable: true, configurable: true, get(){ return segmentText }});
+/** True when `text` had to be split into more than one translatable piece. */ function needsSegmentation(text) {
+    return text.length > SEGMENT_TARGET;
+}
+Object.defineProperty(__vite_ssr_exports__, "needsSegmentation", { enumerable: true, configurable: true, get(){ return needsSegmentation }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEseURBQXlEO0FBQ3pELHFFQUFxRTtBQUNyRSw0RUFBNEU7QUFDNUUsNkVBQTZFO0FBQzdFLHVFQUF1RTtBQUV2RSx3REFBd0QsR0FDakQsTUFBTUEsaUJBQWlCO3VJQUFLO0FBQ25DLCtFQUErRSxHQUN4RSxNQUFNQyxjQUFjO2lJQUFLO0FBRWhDOzs7O0NBSUMsR0FDTSxTQUFTQyxZQUFZQyxJQUFZO0lBQ3RDLElBQUlBLEtBQUtDLE1BQU0sSUFBSUosZ0JBQWdCLE9BQU87UUFBQ0c7S0FBSztJQUVoRCxNQUFNRSxNQUFnQixFQUFFO0lBQ3hCLElBQUlDLE1BQU07SUFDViwyRUFBMkU7SUFDM0UsTUFBTUMsU0FBU0osS0FBS0ssS0FBSyxDQUFDO0lBQzFCLEtBQUssTUFBTUMsT0FBT0YsT0FBUTtRQUN4QixJQUFJLENBQUNFLEtBQUs7UUFDVixJQUFJSCxPQUFPQSxJQUFJRixNQUFNLEdBQUdLLElBQUlMLE1BQU0sR0FBR0osZ0JBQWdCO1lBQ25ESyxJQUFJSyxJQUFJLENBQUNKO1lBQ1RBLE1BQU1HO1FBQ1IsT0FBTztZQUNMSCxPQUFPRztRQUNUO0lBQ0Y7SUFDQSxJQUFJSCxLQUFLRCxJQUFJSyxJQUFJLENBQUNKO0lBRWxCLE1BQU1LLE9BQWlCLEVBQUU7SUFDekIsS0FBSyxNQUFNQyxPQUFPUCxJQUFLO1FBQ3JCLElBQUlPLElBQUlSLE1BQU0sSUFBSUgsYUFBYTtZQUM3QlUsS0FBS0QsSUFBSSxDQUFDRTtZQUNWO1FBQ0Y7UUFDQSxJQUFLLElBQUlDLElBQUksR0FBR0EsSUFBSUQsSUFBSVIsTUFBTSxFQUFFUyxLQUFLYixlQUFnQjtZQUNuRFcsS0FBS0QsSUFBSSxDQUFDRSxJQUFJRSxLQUFLLENBQUNELEdBQUdBLElBQUliO1FBQzdCO0lBQ0Y7SUFDQSxPQUFPVyxLQUFLUCxNQUFNLEdBQUdPLE9BQU87UUFBQ1I7S0FBSztBQUNwQztpSUFBQTtBQUVBLDRFQUE0RSxHQUNyRSxTQUFTWSxrQkFBa0JaLElBQVk7SUFDNUMsT0FBT0EsS0FBS0MsTUFBTSxHQUFHSjtBQUN2Qjs2SUFBQSIsIm5hbWVzIjpbIlNFR01FTlRfVEFSR0VUIiwiU0VHTUVOVF9NQVgiLCJzZWdtZW50VGV4dCIsInRleHQiLCJsZW5ndGgiLCJvdXQiLCJidWYiLCJ0b2tlbnMiLCJzcGxpdCIsInRvayIsInB1c2giLCJzYWZlIiwic2VnIiwiaSIsInNsaWNlIiwibmVlZHNTZWdtZW50YXRpb24iXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsidGV4dFNlZ21lbnRzLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8vIFNlbnRlbmNlL3BhcmFncmFwaCBzZWdtZW50YXRpb24gZm9yIGxvbmctZm9ybSBVSSB0ZXh0LlxyXG4vLyBUaGUgcnVudGltZSB0cmFuc2xhdG9yIHNlbmRzIG9uZSBzdHJpbmcgcGVyIGl0ZW07IGEgbXVsdGktdGhvdXNhbmRcclxuLy8gY2hhcmFjdGVyIHBhcmFncmFwaCB3b3VsZCBlaXRoZXIgYmUgcmVqZWN0ZWQgb3Igc2lsZW50bHkgdHJ1bmNhdGVkIGJ5IHRoZVxyXG4vLyBtb2RlbC4gU3BsaXR0aW5nIGF0IG5hdHVyYWwgYm91bmRhcmllcyBrZWVwcyBldmVyeSBjbGF1c2UgdHJhbnNsYXRhYmxlIGFuZFxyXG4vLyBsZXRzIHRoZSBjYWxsZXIgcmVhc3NlbWJsZSB0aGUgcGllY2VzIGludG8gb25lIGNvbXBsZXRlIHRyYW5zbGF0aW9uLlxyXG5cclxuLyoqIFBpZWNlcyB1cCB0byB0aGlzIGxlbmd0aCBhcmUgc2VudCBhcyBhIHNpbmdsZSBpdGVtLiAqL1xyXG5leHBvcnQgY29uc3QgU0VHTUVOVF9UQVJHRVQgPSAxMjAwO1xyXG4vKiogQSBuYXR1cmFsIHBpZWNlIGxvbmdlciB0aGFuIHRoaXMgaXMgaGFyZC1zcGxpdCBzbyBubyByZXF1ZXN0IGlzIG92ZXJzaXplZC4gKi9cclxuZXhwb3J0IGNvbnN0IFNFR01FTlRfTUFYID0gMTgwMDtcclxuXHJcbi8qKlxyXG4gKiBTcGxpdCBgdGV4dGAgaW50byBwaWVjZXMgb2YgYXQgbW9zdCBTRUdNRU5UX01BWCBjaGFyYWN0ZXJzLCBwcmVmZXJyaW5nXHJcbiAqIHNlbnRlbmNlLCBjbGF1c2UgYW5kIGJsYW5rLWxpbmUgYm91bmRhcmllcy4gQ29uY2F0ZW5hdGluZyB0aGUgcmVzdWx0IGFsd2F5c1xyXG4gKiByZXByb2R1Y2VzIHRoZSBvcmlnaW5hbCBzdHJpbmcgZXhhY3RseSAod2hpdGVzcGFjZSBhbmQgcHVuY3R1YXRpb24gYXJlIGtlcHQpLlxyXG4gKi9cclxuZXhwb3J0IGZ1bmN0aW9uIHNlZ21lbnRUZXh0KHRleHQ6IHN0cmluZyk6IHN0cmluZ1tdIHtcclxuICBpZiAodGV4dC5sZW5ndGggPD0gU0VHTUVOVF9UQVJHRVQpIHJldHVybiBbdGV4dF07XHJcblxyXG4gIGNvbnN0IG91dDogc3RyaW5nW10gPSBbXTtcclxuICBsZXQgYnVmID0gXCJcIjtcclxuICAvLyBEZWxpbWl0ZXJzIGFyZSBjYXB0dXJlZCBzbyBjb25jYXRlbmF0aW5nIHRoZSBwaWVjZXMgeWllbGRzIHRoZSBvcmlnaW5hbC5cclxuICBjb25zdCB0b2tlbnMgPSB0ZXh0LnNwbGl0KC8oXFxuezIsfXxbLiE/4KWk2J/igKY7Ol0rW1xcc1wiJ+KAneKAmSlcXF1dKykvKTtcclxuICBmb3IgKGNvbnN0IHRvayBvZiB0b2tlbnMpIHtcclxuICAgIGlmICghdG9rKSBjb250aW51ZTtcclxuICAgIGlmIChidWYgJiYgYnVmLmxlbmd0aCArIHRvay5sZW5ndGggPiBTRUdNRU5UX1RBUkdFVCkge1xyXG4gICAgICBvdXQucHVzaChidWYpO1xyXG4gICAgICBidWYgPSB0b2s7XHJcbiAgICB9IGVsc2Uge1xyXG4gICAgICBidWYgKz0gdG9rO1xyXG4gICAgfVxyXG4gIH1cclxuICBpZiAoYnVmKSBvdXQucHVzaChidWYpO1xyXG5cclxuICBjb25zdCBzYWZlOiBzdHJpbmdbXSA9IFtdO1xyXG4gIGZvciAoY29uc3Qgc2VnIG9mIG91dCkge1xyXG4gICAgaWYgKHNlZy5sZW5ndGggPD0gU0VHTUVOVF9NQVgpIHtcclxuICAgICAgc2FmZS5wdXNoKHNlZyk7XHJcbiAgICAgIGNvbnRpbnVlO1xyXG4gICAgfVxyXG4gICAgZm9yIChsZXQgaSA9IDA7IGkgPCBzZWcubGVuZ3RoOyBpICs9IFNFR01FTlRfVEFSR0VUKSB7XHJcbiAgICAgIHNhZmUucHVzaChzZWcuc2xpY2UoaSwgaSArIFNFR01FTlRfVEFSR0VUKSk7XHJcbiAgICB9XHJcbiAgfVxyXG4gIHJldHVybiBzYWZlLmxlbmd0aCA/IHNhZmUgOiBbdGV4dF07XHJcbn1cclxuXHJcbi8qKiBUcnVlIHdoZW4gYHRleHRgIGhhZCB0byBiZSBzcGxpdCBpbnRvIG1vcmUgdGhhbiBvbmUgdHJhbnNsYXRhYmxlIHBpZWNlLiAqL1xyXG5leHBvcnQgZnVuY3Rpb24gbmVlZHNTZWdtZW50YXRpb24odGV4dDogc3RyaW5nKTogYm9vbGVhbiB7XHJcbiAgcmV0dXJuIHRleHQubGVuZ3RoID4gU0VHTUVOVF9UQVJHRVQ7XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2xpYi90ZXh0U2VnbWVudHMudHMifQ==

@@ -1,0 +1,1055 @@
+/** Feeling and inquiry register: heart, mind, shadow. */ const HEART_WIDGETS = [
+    {
+        id: "gratitude_five",
+        label: "Five Good Things",
+        family: "heart",
+        engine: "writing",
+        seconds: 300,
+        intensity: 1,
+        description: "Five small goods, written in detail.",
+        config: {
+            prompts: [
+                "First good thing and why",
+                "Second",
+                "Third",
+                "Fourth",
+                "Fifth"
+            ],
+            minChars: 50
+        }
+    },
+    {
+        id: "gratitude_note",
+        label: "Gratitude Note",
+        family: "heart",
+        engine: "intention",
+        seconds: 180,
+        intensity: 1,
+        description: "Draft one real thank-you you will actually send.",
+        config: {
+            prompt: "Who needs to hear your thanks, and for what?",
+            placeholder: "Thank you for..."
+        }
+    },
+    {
+        id: "gratitude_ambient",
+        label: "Gratitude Ambient",
+        family: "heart",
+        engine: "audio",
+        seconds: 180,
+        intensity: 1,
+        description: "Listen and hold one person in mind.",
+        config: {
+            tone: "bowl",
+            volume: 0.25,
+            title: "Gratitude"
+        }
+    },
+    {
+        id: "self_compassion_break",
+        label: "Self-Compassion Break",
+        family: "heart",
+        engine: "guided",
+        seconds: 240,
+        intensity: 1,
+        description: "The three sentences when things are hard.",
+        config: {
+            phases: [
+                {
+                    label: "Notice",
+                    seconds: 60,
+                    cue: "This is a moment of suffering."
+                },
+                {
+                    label: "Common",
+                    seconds: 90,
+                    cue: "Suffering is part of being alive. You are not alone."
+                },
+                {
+                    label: "Kind",
+                    seconds: 90,
+                    cue: "May I be kind to myself in this moment."
+                }
+            ]
+        }
+    },
+    {
+        id: "self_kindness_japa",
+        label: "Kindness Japa",
+        family: "heart",
+        engine: "jap",
+        seconds: 180,
+        intensity: 1,
+        description: "Nine slow repetitions of one kind phrase.",
+        config: {
+            mantra: "May I be kind to myself",
+            targetCount: 9,
+            showMala: true,
+            showProgress: true
+        }
+    },
+    {
+        id: "metta_stranger",
+        label: "Metta: Stranger",
+        family: "heart",
+        engine: "guided",
+        seconds: 240,
+        intensity: 2,
+        description: "Warm a face you passed and never spoke to.",
+        config: {
+            phases: [
+                {
+                    label: "Picture them",
+                    seconds: 90,
+                    cue: "One face from today."
+                },
+                {
+                    label: "Offer",
+                    seconds: 150,
+                    cue: "May you be safe. May you be well."
+                }
+            ]
+        }
+    },
+    {
+        id: "metta_difficult",
+        label: "Metta: Difficult Person",
+        family: "heart",
+        engine: "guided",
+        seconds: 300,
+        intensity: 3,
+        description: "The hardest direction, taken slowly.",
+        config: {
+            phases: [
+                {
+                    label: "Bring them to mind",
+                    seconds: 90,
+                    cue: "Keep them at arm's length if you need to."
+                },
+                {
+                    label: "One wish",
+                    seconds: 120,
+                    cue: "May you be free from your own suffering."
+                },
+                {
+                    label: "Release",
+                    seconds: 90,
+                    cue: "Let the image go. Come back to yourself."
+                }
+            ]
+        },
+        note: "If this becomes overwhelming, return to yourself and stop."
+    },
+    {
+        id: "metta_all_beings",
+        label: "Metta: All Beings",
+        family: "heart",
+        engine: "guided",
+        seconds: 300,
+        intensity: 1,
+        description: "Widen the circle until it stops having an edge.",
+        config: {
+            phases: [
+                {
+                    label: "This room",
+                    seconds: 90
+                },
+                {
+                    label: "This street",
+                    seconds: 90
+                },
+                {
+                    label: "This world",
+                    seconds: 120
+                }
+            ]
+        }
+    },
+    {
+        id: "forgiveness_parent",
+        label: "Forgiveness: Parent",
+        family: "heart",
+        engine: "writing",
+        seconds: 480,
+        intensity: 4,
+        description: "The first debt most people carry.",
+        config: {
+            prompts: [
+                "What happened",
+                "What I needed and did not get",
+                "What I can give myself now"
+            ],
+            minChars: 80
+        },
+        note: "Stop and ground if this becomes too much. Forgiveness is not reconciliation."
+    },
+    {
+        id: "forgiveness_body",
+        label: "Forgiveness: Body",
+        family: "heart",
+        engine: "inquiry",
+        seconds: 300,
+        intensity: 2,
+        description: "Make peace with the body you have.",
+        config: {
+            question: "What have I held against this body, and can I put it down?",
+            contemplationSeconds: 120
+        }
+    },
+    {
+        id: "kindness_receiving",
+        label: "Receiving Kindness",
+        family: "heart",
+        engine: "visualization",
+        seconds: 300,
+        intensity: 2,
+        description: "Let warmth in instead of deflecting it.",
+        config: {
+            prompt: "Someone is offering you care. Let it land before you answer.",
+            background: "gradient",
+            showTimer: true
+        }
+    },
+    {
+        id: "warmth_chest_breath",
+        label: "Warmth in the Chest",
+        family: "heart",
+        engine: "breath",
+        seconds: 240,
+        intensity: 1,
+        description: "Breathe as if the heart had a door.",
+        config: {
+            pattern: "coherent",
+            showPhaseText: true,
+            showOrb: true
+        }
+    },
+    {
+        id: "love_letter_self",
+        label: "Letter to Yourself",
+        family: "heart",
+        engine: "writing",
+        seconds: 420,
+        intensity: 2,
+        description: "Write as the friend who knows everything.",
+        config: {
+            prompts: [
+                "Dear me",
+                "What I see in you",
+                "What I want for you"
+            ],
+            minChars: 80
+        }
+    },
+    {
+        id: "gratitude_checklist",
+        label: "Gratitude Check",
+        family: "heart",
+        engine: "checklist",
+        seconds: 180,
+        intensity: 1,
+        description: "Find one of each kind of gift.",
+        config: {
+            items: [
+                "A person who showed up",
+                "A small comfort",
+                "A problem that passed",
+                "A part of your body that worked",
+                "A beauty you noticed"
+            ],
+            minSelections: 3
+        }
+    },
+    {
+        id: "apology_draft",
+        label: "Apology Draft",
+        family: "heart",
+        engine: "writing",
+        seconds: 360,
+        intensity: 3,
+        description: "Own the impact before the explanation.",
+        config: {
+            prompts: [
+                "What I did",
+                "The impact on them",
+                "What I will do differently"
+            ],
+            minChars: 60
+        }
+    },
+    {
+        id: "heart_mantra",
+        label: "Heart Mantra",
+        family: "heart",
+        engine: "jap",
+        seconds: 300,
+        intensity: 1,
+        description: "Twenty-seven rounds of one warm line.",
+        config: {
+            mantra: "May all beings be at ease",
+            targetCount: 27,
+            showMala: true,
+            showProgress: true
+        }
+    },
+    {
+        id: "appreciation_rating",
+        label: "Appreciation Check",
+        family: "heart",
+        engine: "rating",
+        seconds: 120,
+        intensity: 1,
+        description: "Measure how much good you can currently see.",
+        config: {
+            prompt: "How much good can you see right now?",
+            min: 1,
+            max: 10
+        }
+    },
+    {
+        id: "gratitude_dialogue_deep",
+        label: "Gratitude Deep Dive",
+        family: "heart",
+        engine: "chat",
+        seconds: 300,
+        intensity: 1,
+        description: "Follow one gift back to its source.",
+        config: {
+            focus: "gratitude",
+            opener: "Name one thing you are grateful for that you have never said out loud.",
+            probes: [
+                "Who made it possible?",
+                "What did it cost them?",
+                "How could you return it?"
+            ],
+            maxTurns: 5,
+            tallyLabel: "gifts traced",
+            closingLine: "Every gift has a chain of hands behind it."
+        }
+    },
+    {
+        id: "compassion_pause",
+        label: "Compassion Pause",
+        family: "heart",
+        engine: "intention",
+        seconds: 120,
+        intensity: 1,
+        description: "One wish for someone who is struggling today.",
+        config: {
+            prompt: "Who is struggling, and what do you wish for them?",
+            placeholder: "May they..."
+        }
+    },
+    {
+        id: "heart_close_ambient",
+        label: "Heart Close",
+        family: "heart",
+        engine: "audio",
+        seconds: 120,
+        intensity: 1,
+        description: "One bowl to end a heart practice.",
+        config: {
+            tone: "bowl",
+            volume: 0.2,
+            title: "Closing Bowl"
+        }
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "HEART_WIDGETS", { enumerable: true, configurable: true, get(){ return HEART_WIDGETS }});
+const MIND_WIDGETS = [
+    {
+        id: "belief_inventory",
+        label: "Belief Inventory",
+        family: "mind",
+        engine: "writing",
+        seconds: 420,
+        intensity: 2,
+        description: "List what you believe about yourself, unfiltered.",
+        config: {
+            prompts: [
+                "I am the kind of person who...",
+                "People always...",
+                "I can never..."
+            ],
+            minChars: 60
+        }
+    },
+    {
+        id: "thought_defusion",
+        label: "Thought Defusion",
+        family: "mind",
+        engine: "observation",
+        seconds: 240,
+        intensity: 2,
+        description: "Watch thoughts as sentences, not truths.",
+        config: {
+            focus: "thoughts",
+            allowLogging: true,
+            categories: [
+                "opinion",
+                "prediction",
+                "memory",
+                "judgement",
+                "instruction"
+            ]
+        }
+    },
+    {
+        id: "cognitive_label",
+        label: "Cognitive Labeling",
+        family: "mind",
+        engine: "guided",
+        seconds: 240,
+        intensity: 2,
+        description: "Name the distortion and watch it lose weight.",
+        config: {
+            phases: [
+                {
+                    label: "Catch one",
+                    seconds: 90,
+                    cue: "Find the thought with the most charge."
+                },
+                {
+                    label: "Name it",
+                    seconds: 90,
+                    cue: "Is it catastrophising, mind-reading, or all-or-nothing?"
+                },
+                {
+                    label: "Set it down",
+                    seconds: 60,
+                    cue: "You do not have to argue with it. Just set it down."
+                }
+            ]
+        }
+    },
+    {
+        id: "evidence_check",
+        label: "Evidence Check",
+        family: "mind",
+        engine: "writing",
+        seconds: 360,
+        intensity: 2,
+        description: "What supports the belief, and what contradicts it.",
+        config: {
+            prompts: [
+                "The belief",
+                "Evidence for",
+                "Evidence against",
+                "A fairer sentence"
+            ],
+            minChars: 60
+        }
+    },
+    {
+        id: "worry_postpone",
+        label: "Worry Postpone",
+        family: "mind",
+        engine: "intention",
+        seconds: 120,
+        intensity: 1,
+        description: "Book the worry for later and mean it.",
+        config: {
+            prompt: "What worry are you postponing, and until when?",
+            placeholder: "I will worry about this at 6pm..."
+        }
+    },
+    {
+        id: "decision_clear",
+        label: "Decision Clarity",
+        family: "mind",
+        engine: "inquiry",
+        seconds: 360,
+        intensity: 2,
+        description: "Ask the question under the question.",
+        config: {
+            question: "If I already trusted myself, what would I choose here?",
+            contemplationSeconds: 120
+        }
+    },
+    {
+        id: "mental_noise_rating",
+        label: "Mental Noise",
+        family: "mind",
+        engine: "rating",
+        seconds: 120,
+        intensity: 1,
+        description: "Score the noise before you try to change it.",
+        config: {
+            prompt: "How loud is the thinking right now?",
+            min: 1,
+            max: 10
+        }
+    },
+    {
+        id: "assumption_list",
+        label: "Assumption List",
+        family: "mind",
+        engine: "checklist",
+        seconds: 240,
+        intensity: 2,
+        description: "Separate the facts from the filling.",
+        config: {
+            items: [
+                "I wrote only what happened",
+                "I listed my assumptions separately",
+                "I checked one assumption",
+                "I asked instead of guessing",
+                "I left room to be wrong"
+            ],
+            minSelections: 3
+        }
+    },
+    {
+        id: "mind_map_visual",
+        label: "Mind Map",
+        family: "mind",
+        engine: "visualization",
+        seconds: 300,
+        intensity: 2,
+        description: "See the loop from above instead of inside.",
+        config: {
+            prompt: "Picture the thought as a loop with one exit.",
+            background: "starfield",
+            showTimer: true
+        }
+    },
+    {
+        id: "story_i_tell",
+        label: "The Story I Tell",
+        family: "mind",
+        engine: "writing",
+        seconds: 300,
+        intensity: 2,
+        description: "Write the story, then the facts, then the gap.",
+        config: {
+            prompts: [
+                "The story I tell about this",
+                "What actually happened",
+                "What I am adding"
+            ],
+            minChars: 50
+        }
+    },
+    {
+        id: "counter_thought",
+        label: "Counter Thought",
+        family: "mind",
+        engine: "writing",
+        seconds: 240,
+        intensity: 2,
+        description: "Write one sentence that is kinder and still true.",
+        config: {
+            prompts: [
+                "The harsh thought",
+                "A truer, kinder sentence"
+            ],
+            minChars: 30
+        }
+    },
+    {
+        id: "focus_question",
+        label: "Focus Question",
+        family: "mind",
+        engine: "intention",
+        seconds: 90,
+        intensity: 1,
+        description: "One question to carry through the day.",
+        config: {
+            prompt: "What is the one question today should answer?",
+            placeholder: "How can I..."
+        }
+    },
+    {
+        id: "thought_count",
+        label: "Thought Count",
+        family: "mind",
+        engine: "observation",
+        seconds: 240,
+        intensity: 2,
+        description: "Count thoughts without engaging any of them.",
+        config: {
+            focus: "thoughts",
+            allowLogging: true,
+            showCounter: true
+        }
+    },
+    {
+        id: "attention_training",
+        label: "Attention Training",
+        family: "mind",
+        engine: "experiment",
+        seconds: 300,
+        intensity: 2,
+        description: "Hold, release, and return, measured.",
+        config: {
+            instruction: "Train the attention in three short stages.",
+            steps: [
+                {
+                    instruction: "Hold one object",
+                    durationSeconds: 120,
+                    prompt: "Keep the breath in view.",
+                    inputType: "none"
+                },
+                {
+                    instruction: "Widen the field",
+                    durationSeconds: 90,
+                    prompt: "Let everything in at once.",
+                    inputType: "none"
+                },
+                {
+                    instruction: "Return",
+                    durationSeconds: 90,
+                    prompt: "Narrow back to one point.",
+                    inputType: "rating",
+                    inputConfig: {
+                        prompt: "How steady was attention?",
+                        min: 1,
+                        max: 10
+                    }
+                }
+            ]
+        }
+    },
+    {
+        id: "mind_reflection_note",
+        label: "Mind Note",
+        family: "mind",
+        engine: "reflection",
+        seconds: 240,
+        intensity: 1,
+        description: "Three questions about what the mind kept doing.",
+        config: {
+            prompt: "Look back at the last few minutes of thinking.",
+            guidedQuestions: [
+                "What thought repeated most?",
+                "What was it protecting?",
+                "What is one thing you can let go of?"
+            ]
+        }
+    },
+    {
+        id: "mind_dialogue",
+        label: "Mind Dialogue",
+        family: "mind",
+        engine: "chat",
+        seconds: 360,
+        intensity: 2,
+        description: "Speak to the thinker instead of from it.",
+        config: {
+            focus: "the mind",
+            opener: "What is the mind most busy with right now?",
+            probes: [
+                "What is it trying to solve?",
+                "What if nothing needed solving?",
+                "Who is noticing the thinking?"
+            ],
+            maxTurns: 5,
+            tallyLabel: "mind notes",
+            closingLine: "The thinker was quieter than the thoughts."
+        }
+    },
+    {
+        id: "thought_let_go",
+        label: "Let the Thought Go",
+        family: "mind",
+        engine: "breath",
+        seconds: 180,
+        intensity: 1,
+        description: "Attach one thought to each exhale.",
+        config: {
+            pattern: "natural",
+            inhaleSeconds: 4,
+            holdSeconds: 0,
+            exhaleSeconds: 8,
+            showPhaseText: true
+        }
+    },
+    {
+        id: "mind_sound_reset",
+        label: "Mind Sound Reset",
+        family: "mind",
+        engine: "audio",
+        seconds: 240,
+        intensity: 1,
+        description: "Drone under the thinking until it thins.",
+        config: {
+            tone: "drone",
+            volume: 0.25
+        }
+    },
+    {
+        id: "one_question_sit",
+        label: "One Question Sit",
+        family: "mind",
+        engine: "inquiry",
+        seconds: 420,
+        intensity: 3,
+        description: "A single question held for seven minutes.",
+        config: {
+            question: "What is the one question I keep avoiding?",
+            contemplationSeconds: 180
+        }
+    },
+    {
+        id: "clarity_journal",
+        label: "Clarity Journal",
+        family: "mind",
+        engine: "writing",
+        seconds: 300,
+        intensity: 2,
+        description: "Write until the fog has a shape.",
+        config: {
+            prompts: [
+                "What is actually unclear?",
+                "What do I already know?",
+                "What is the next honest move?"
+            ],
+            minChars: 50
+        }
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "MIND_WIDGETS", { enumerable: true, configurable: true, get(){ return MIND_WIDGETS }});
+const SHADOW_WIDGETS = [
+    {
+        id: "shadow_name",
+        label: "Name the Shadow",
+        family: "shadow",
+        engine: "writing",
+        seconds: 360,
+        intensity: 3,
+        description: "Give the avoided part a name and a face.",
+        config: {
+            prompts: [
+                "What I do not want to look at",
+                "What it looks like",
+                "What it wants"
+            ],
+            minChars: 60
+        },
+        note: "Go slowly. You can stop at any point."
+    },
+    {
+        id: "projection_mirror",
+        label: "Projection Check",
+        family: "shadow",
+        engine: "checklist",
+        seconds: 300,
+        intensity: 3,
+        description: "What I judge in them may live in me.",
+        config: {
+            items: [
+                "I named the trait that irritates me",
+                "I asked where I do a version of it",
+                "I found one honest example",
+                "I named what I fear about myself"
+            ],
+            minSelections: 3
+        }
+    },
+    {
+        id: "inner_child_letter",
+        label: "Letter to the Younger Self",
+        family: "shadow",
+        engine: "writing",
+        seconds: 480,
+        intensity: 3,
+        description: "Say what they needed to hear then.",
+        config: {
+            prompts: [
+                "Dear younger me",
+                "What I know now",
+                "What I want you to know"
+            ],
+            minChars: 80
+        },
+        note: "Strong feeling can surface. Ground yourself afterwards."
+    },
+    {
+        id: "anger_body_scan",
+        label: "Where Anger Lives",
+        family: "shadow",
+        engine: "body_map",
+        seconds: 180,
+        intensity: 3,
+        description: "Locate the anger before it decides for you.",
+        config: {
+            showLabels: true,
+            interactive: true
+        }
+    },
+    {
+        id: "shame_light",
+        label: "Bringing Shame to Light",
+        family: "shadow",
+        engine: "guided",
+        seconds: 300,
+        intensity: 3,
+        description: "Shame survives in secrecy; name it gently.",
+        config: {
+            phases: [
+                {
+                    label: "Notice",
+                    seconds: 90,
+                    cue: "Find the small contraction that means shame."
+                },
+                {
+                    label: "Name",
+                    seconds: 120,
+                    cue: "Say silently: this is shame. It is not all of me."
+                },
+                {
+                    label: "Warm",
+                    seconds: 90,
+                    cue: "Put a hand where it sits."
+                }
+            ]
+        },
+        note: "Stop if this becomes overwhelming and contact someone you trust."
+    },
+    {
+        id: "jealousy_probe",
+        label: "Jealousy Probe",
+        family: "shadow",
+        engine: "inquiry",
+        seconds: 360,
+        intensity: 3,
+        description: "Jealousy points at a want you have disowned.",
+        config: {
+            question: "What is the envy pointing at that I have told myself I cannot have?",
+            contemplationSeconds: 120
+        }
+    },
+    {
+        id: "resentment_release",
+        label: "Resentment Release",
+        family: "shadow",
+        engine: "writing",
+        seconds: 420,
+        intensity: 3,
+        description: "Say the grudge in full, then set one piece down.",
+        config: {
+            prompts: [
+                "The resentment",
+                "What it cost me to hold it",
+                "What I am willing to put down today"
+            ],
+            minChars: 60
+        }
+    },
+    {
+        id: "fear_in_body",
+        label: "Fear in the Body",
+        family: "shadow",
+        engine: "body_map",
+        seconds: 240,
+        intensity: 2,
+        description: "Find the shape fear makes before you argue with it.",
+        config: {
+            showLabels: true,
+            interactive: true
+        }
+    },
+    {
+        id: "critic_voice",
+        label: "Critic Voice",
+        family: "shadow",
+        engine: "writing",
+        seconds: 360,
+        intensity: 3,
+        description: "Write the critic's exact words without softening them.",
+        config: {
+            prompts: [
+                "What the critic says",
+                "Whose voice it sounds like",
+                "What it was trying to prevent"
+            ],
+            minChars: 60
+        }
+    },
+    {
+        id: "trigger_emotion",
+        label: "Trigger Emotion",
+        family: "shadow",
+        engine: "emotion",
+        seconds: 180,
+        intensity: 2,
+        description: "Name what the trigger actually woke up.",
+        config: {
+            prompt: "What did the trigger wake in you?",
+            emotions: [
+                "shame",
+                "fear",
+                "anger",
+                "abandonment",
+                "injustice",
+                "grief",
+                "helplessness"
+            ],
+            allowIntensity: true
+        }
+    },
+    {
+        id: "shadow_visualization",
+        label: "Meeting the Shadow",
+        family: "shadow",
+        engine: "visualization",
+        seconds: 360,
+        intensity: 3,
+        description: "Sit with the figure and ask one question.",
+        config: {
+            prompt: "A figure waits at the edge of the light. Ask what it wants.",
+            background: "black",
+            showTimer: true
+        },
+        note: "Close with grounding. Do not force imagery."
+    },
+    {
+        id: "mask_and_face",
+        label: "Mask and Face",
+        family: "shadow",
+        engine: "inquiry",
+        seconds: 300,
+        intensity: 3,
+        description: "Which mask is on, and what is under it?",
+        config: {
+            question: "Which mask am I wearing right now, and what is it covering?",
+            contemplationSeconds: 120
+        }
+    },
+    {
+        id: "parts_check",
+        label: "Parts Check",
+        family: "shadow",
+        engine: "checklist",
+        seconds: 240,
+        intensity: 2,
+        description: "Notice the conflicting parts without choosing one.",
+        config: {
+            items: [
+                "I named the part that wants to run",
+                "I named the part that wants to stay",
+                "I named the part that judges both",
+                "I let all three be present"
+            ],
+            minSelections: 3
+        }
+    },
+    {
+        id: "anger_channel_breath",
+        label: "Channel the Anger",
+        family: "shadow",
+        engine: "breath_hold",
+        seconds: 180,
+        intensity: 4,
+        description: "Move the heat with breath, not with blame.",
+        config: {
+            rounds: 4,
+            inhaleSeconds: 2,
+            holdSeconds: 0,
+            exhaleSeconds: 3,
+            restSeconds: 20
+        },
+        note: "Skip if pregnant or if you feel dizzy. Never in water."
+    },
+    {
+        id: "shadow_gratitude",
+        label: "Shadow Gratitude",
+        family: "shadow",
+        engine: "writing",
+        seconds: 300,
+        intensity: 3,
+        description: "Thank the part that kept you safe.",
+        config: {
+            prompts: [
+                "The part I resist",
+                "What it protected me from",
+                "What I want to say to it now"
+            ],
+            minChars: 50
+        }
+    },
+    {
+        id: "boundary_script",
+        label: "Boundary Script",
+        family: "shadow",
+        engine: "intention",
+        seconds: 180,
+        intensity: 2,
+        description: "One clean sentence that holds the line.",
+        config: {
+            prompt: "What boundary do you need to say out loud?",
+            placeholder: "When you do X, I need Y..."
+        }
+    },
+    {
+        id: "shadow_sound",
+        label: "Shadow Ambient",
+        family: "shadow",
+        engine: "ambient",
+        seconds: 300,
+        intensity: 2,
+        description: "Low drone for sitting with what is uncomfortable.",
+        config: {
+            tone: "drone",
+            volume: 0.2
+        }
+    },
+    {
+        id: "shadow_reflection",
+        label: "Shadow Reflection",
+        family: "shadow",
+        engine: "reflection",
+        seconds: 300,
+        intensity: 3,
+        description: "Three questions after meeting the avoided part.",
+        config: {
+            prompt: "Look back at what surfaced.",
+            guidedQuestions: [
+                "What did I not want to feel?",
+                "What did it need from me?",
+                "What is one kind next step?"
+            ]
+        }
+    },
+    {
+        id: "shadow_dialogue_deep",
+        label: "Shadow Deep Dialogue",
+        family: "shadow",
+        engine: "chat",
+        seconds: 480,
+        intensity: 4,
+        description: "Interview the part you have been avoiding.",
+        config: {
+            focus: "the shadow",
+            opener: "What part of you showed up today that you would rather send away?",
+            probes: [
+                "What is it protecting?",
+                "What would it say if it trusted you?",
+                "What would change if you let it stay?"
+            ],
+            maxTurns: 5,
+            tallyLabel: "parts met",
+            closingLine: "Nothing in you was ever only monstrous."
+        },
+        note: "Close with grounding. Stop if you feel flooded."
+    },
+    {
+        id: "self_forgiveness_japa",
+        label: "Self-Forgiveness Japa",
+        family: "shadow",
+        engine: "jap",
+        seconds: 240,
+        intensity: 2,
+        description: "Twenty-one rounds of release.",
+        config: {
+            mantra: "I release what I no longer need to carry",
+            targetCount: 21,
+            showMala: true,
+            showProgress: true
+        }
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "SHADOW_WIDGETS", { enumerable: true, configurable: true, get(){ return SHADOW_WIDGETS }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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QVc7UUFBR0MsYUFBYTtRQUE4Q0MsUUFBUTtZQUFFMEIsT0FBTztZQUFjQyxRQUFRO1lBQXFFQyxRQUFRO2dCQUFDO2dCQUEwQjtnQkFBd0M7YUFBd0M7WUFBRUMsVUFBVTtZQUFHQyxZQUFZO1lBQWFDLGFBQWE7UUFBMEM7UUFBR2pCLE1BQU07SUFBa0Q7SUFDL2lCO1FBQUVyQixJQUFJO1FBQXlCQyxPQUFPO1FBQXlCQyxRQUFRO1FBQVVDLFFBQVE7UUFBT0MsU0FBUztRQUFLQyxXQUFXO1FBQUdDLGFBQWE7UUFBaUNDLFFBQVE7WUFBRVUsUUFBUTtZQUE0Q0MsYUFBYTtZQUFJQyxVQUFVO1lBQU1DLGNBQWM7UUFBSztJQUFFO0NBQy9SO3VJQUFDIiwibmFtZXMiOlsiSEVBUlRfV0lER0VUUyIsImlkIiwibGFiZWwiLCJmYW1pbHkiLCJlbmdpbmUiLCJzZWNvbmRzIiwiaW50ZW5zaXR5IiwiZGVzY3JpcHRpb24iLCJjb25maWciLCJwcm9tcHRzIiwibWluQ2hhcnMiLCJwcm9tcHQiLCJwbGFjZWhvbGRlciIsInRvbmUiLCJ2b2x1bWUiLCJ0aXRsZSIsInBoYXNlcyIsImN1ZSIsIm1hbnRyYSIsInRhcmdldENvdW50Iiwic2hvd01hbGEiLCJzaG93UHJvZ3Jlc3MiLCJub3RlIiwicXVlc3Rpb24iLCJjb250ZW1wbGF0aW9uU2Vjb25kcyIsImJhY2tncm91bmQiLCJzaG93VGltZXIiLCJwYXR0ZXJuIiwic2hvd1BoYXNlVGV4dCIsInNob3dPcmIiLCJpdGVtcyIsIm1pblNlbGVjdGlvbnMiLCJtaW4iLCJtYXgiLCJmb2N1cyIsIm9wZW5lciIsInByb2JlcyIsIm1heFR1cm5zIiwidGFsbHlMYWJlbCIsImNsb3NpbmdMaW5lIiwiTUlORF9XSURHRVRTIiwiYWxsb3dMb2dnaW5nIiwiY2F0ZWdvcmllcyIsInNob3dDb3VudGVyIiwiaW5zdHJ1Y3Rpb24iLCJzdGVwcyIsImR1cmF0aW9uU2Vjb25kcyIsImlucHV0VHlwZSIsImlucHV0Q29uZmlnIiwiZ3VpZGVkUXVlc3Rpb25zIiwiaW5oYWxlU2Vjb25kcyIsImhvbGRTZWNvbmRzIiwiZXhoYWxlU2Vjb25kcyIsIlNIQURPV19XSURHRVRTIiwic2hvd0xhYmVscyIsImludGVyYWN0aXZlIiwiZW1vdGlvbnMiLCJhbGxvd0ludGVuc2l0eSIsInJvdW5kcyIsInJlc3RTZWNvbmRzIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImhlYXJ0TWluZFNoYWRvdy50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFdpZGdldFJvdyB9IGZyb20gXCIuL3Jvd1wiO1xyXG5cclxuLyoqIEZlZWxpbmcgYW5kIGlucXVpcnkgcmVnaXN0ZXI6IGhlYXJ0LCBtaW5kLCBzaGFkb3cuICovXHJcbmV4cG9ydCBjb25zdCBIRUFSVF9XSURHRVRTOiBXaWRnZXRSb3dbXSA9IFtcclxuICB7IGlkOiBcImdyYXRpdHVkZV9maXZlXCIsIGxhYmVsOiBcIkZpdmUgR29vZCBUaGluZ3NcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJ3cml0aW5nXCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAxLCBkZXNjcmlwdGlvbjogXCJGaXZlIHNtYWxsIGdvb2RzLCB3cml0dGVuIGluIGRldGFpbC5cIiwgY29uZmlnOiB7IHByb21wdHM6IFtcIkZpcnN0IGdvb2QgdGhpbmcgYW5kIHdoeVwiLCBcIlNlY29uZFwiLCBcIlRoaXJkXCIsIFwiRm91cnRoXCIsIFwiRmlmdGhcIl0sIG1pbkNoYXJzOiA1MCB9IH0sXHJcbiAgeyBpZDogXCJncmF0aXR1ZGVfbm90ZVwiLCBsYWJlbDogXCJHcmF0aXR1ZGUgTm90ZVwiLCBmYW1pbHk6IFwiaGVhcnRcIiwgZW5naW5lOiBcImludGVudGlvblwiLCBzZWNvbmRzOiAxODAsIGludGVuc2l0eTogMSwgZGVzY3JpcHRpb246IFwiRHJhZnQgb25lIHJlYWwgdGhhbmsteW91IHlvdSB3aWxsIGFjdHVhbGx5IHNlbmQuXCIsIGNvbmZpZzogeyBwcm9tcHQ6IFwiV2hvIG5lZWRzIHRvIGhlYXIgeW91ciB0aGFua3MsIGFuZCBmb3Igd2hhdD9cIiwgcGxhY2Vob2xkZXI6IFwiVGhhbmsgeW91IGZvci4uLlwiIH0gfSxcclxuICB7IGlkOiBcImdyYXRpdHVkZV9hbWJpZW50XCIsIGxhYmVsOiBcIkdyYXRpdHVkZSBBbWJpZW50XCIsIGZhbWlseTogXCJoZWFydFwiLCBlbmdpbmU6IFwiYXVkaW9cIiwgc2Vjb25kczogMTgwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIkxpc3RlbiBhbmQgaG9sZCBvbmUgcGVyc29uIGluIG1pbmQuXCIsIGNvbmZpZzogeyB0b25lOiBcImJvd2xcIiwgdm9sdW1lOiAwLjI1LCB0aXRsZTogXCJHcmF0aXR1ZGVcIiB9IH0sXHJcbiAgeyBpZDogXCJzZWxmX2NvbXBhc3Npb25fYnJlYWtcIiwgbGFiZWw6IFwiU2VsZi1Db21wYXNzaW9uIEJyZWFrXCIsIGZhbWlseTogXCJoZWFydFwiLCBlbmdpbmU6IFwiZ3VpZGVkXCIsIHNlY29uZHM6IDI0MCwgaW50ZW5zaXR5OiAxLCBkZXNjcmlwdGlvbjogXCJUaGUgdGhyZWUgc2VudGVuY2VzIHdoZW4gdGhpbmdzIGFyZSBoYXJkLlwiLCBjb25maWc6IHsgcGhhc2VzOiBbeyBsYWJlbDogXCJOb3RpY2VcIiwgc2Vjb25kczogNjAsIGN1ZTogXCJUaGlzIGlzIGEgbW9tZW50IG9mIHN1ZmZlcmluZy5cIiB9LCB7IGxhYmVsOiBcIkNvbW1vblwiLCBzZWNvbmRzOiA5MCwgY3VlOiBcIlN1ZmZlcmluZyBpcyBwYXJ0IG9mIGJlaW5nIGFsaXZlLiBZb3UgYXJlIG5vdCBhbG9uZS5cIiB9LCB7IGxhYmVsOiBcIktpbmRcIiwgc2Vjb25kczogOTAsIGN1ZTogXCJNYXkgSSBiZSBraW5kIHRvIG15c2VsZiBpbiB0aGlzIG1vbWVudC5cIiB9XSB9IH0sXHJcbiAgeyBpZDogXCJzZWxmX2tpbmRuZXNzX2phcGFcIiwgbGFiZWw6IFwiS2luZG5lc3MgSmFwYVwiLCBmYW1pbHk6IFwiaGVhcnRcIiwgZW5naW5lOiBcImphcFwiLCBzZWNvbmRzOiAxODAsIGludGVuc2l0eTogMSwgZGVzY3JpcHRpb246IFwiTmluZSBzbG93IHJlcGV0aXRpb25zIG9mIG9uZSBraW5kIHBocmFzZS5cIiwgY29uZmlnOiB7IG1hbnRyYTogXCJNYXkgSSBiZSBraW5kIHRvIG15c2VsZlwiLCB0YXJnZXRDb3VudDogOSwgc2hvd01hbGE6IHRydWUsIHNob3dQcm9ncmVzczogdHJ1ZSB9IH0sXHJcbiAgeyBpZDogXCJtZXR0YV9zdHJhbmdlclwiLCBsYWJlbDogXCJNZXR0YTogU3RyYW5nZXJcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJndWlkZWRcIiwgc2Vjb25kczogMjQwLCBpbnRlbnNpdHk6IDIsIGRlc2NyaXB0aW9uOiBcIldhcm0gYSBmYWNlIHlvdSBwYXNzZWQgYW5kIG5ldmVyIHNwb2tlIHRvLlwiLCBjb25maWc6IHsgcGhhc2VzOiBbeyBsYWJlbDogXCJQaWN0dXJlIHRoZW1cIiwgc2Vjb25kczogOTAsIGN1ZTogXCJPbmUgZmFjZSBmcm9tIHRvZGF5LlwiIH0sIHsgbGFiZWw6IFwiT2ZmZXJcIiwgc2Vjb25kczogMTUwLCBjdWU6IFwiTWF5IHlvdSBiZSBzYWZlLiBNYXkgeW91IGJlIHdlbGwuXCIgfV0gfSB9LFxyXG4gIHsgaWQ6IFwibWV0dGFfZGlmZmljdWx0XCIsIGxhYmVsOiBcIk1ldHRhOiBEaWZmaWN1bHQgUGVyc29uXCIsIGZhbWlseTogXCJoZWFydFwiLCBlbmdpbmU6IFwiZ3VpZGVkXCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAzLCBkZXNjcmlwdGlvbjogXCJUaGUgaGFyZGVzdCBkaXJlY3Rpb24sIHRha2VuIHNsb3dseS5cIiwgY29uZmlnOiB7IHBoYXNlczogW3sgbGFiZWw6IFwiQnJpbmcgdGhlbSB0byBtaW5kXCIsIHNlY29uZHM6IDkwLCBjdWU6IFwiS2VlcCB0aGVtIGF0IGFybSdzIGxlbmd0aCBpZiB5b3UgbmVlZCB0by5cIiB9LCB7IGxhYmVsOiBcIk9uZSB3aXNoXCIsIHNlY29uZHM6IDEyMCwgY3VlOiBcIk1heSB5b3UgYmUgZnJlZSBmcm9tIHlvdXIgb3duIHN1ZmZlcmluZy5cIiB9LCB7IGxhYmVsOiBcIlJlbGVhc2VcIiwgc2Vjb25kczogOTAsIGN1ZTogXCJMZXQgdGhlIGltYWdlIGdvLiBDb21lIGJhY2sgdG8geW91cnNlbGYuXCIgfV0gfSwgbm90ZTogXCJJZiB0aGlzIGJlY29tZXMgb3ZlcndoZWxtaW5nLCByZXR1cm4gdG8geW91cnNlbGYgYW5kIHN0b3AuXCIgfSxcclxuICB7IGlkOiBcIm1ldHRhX2FsbF9iZWluZ3NcIiwgbGFiZWw6IFwiTWV0dGE6IEFsbCBCZWluZ3NcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJndWlkZWRcIiwgc2Vjb25kczogMzAwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIldpZGVuIHRoZSBjaXJjbGUgdW50aWwgaXQgc3RvcHMgaGF2aW5nIGFuIGVkZ2UuXCIsIGNvbmZpZzogeyBwaGFzZXM6IFt7IGxhYmVsOiBcIlRoaXMgcm9vbVwiLCBzZWNvbmRzOiA5MCB9LCB7IGxhYmVsOiBcIlRoaXMgc3RyZWV0XCIsIHNlY29uZHM6IDkwIH0sIHsgbGFiZWw6IFwiVGhpcyB3b3JsZFwiLCBzZWNvbmRzOiAxMjAgfV0gfSB9LFxyXG4gIHsgaWQ6IFwiZm9yZ2l2ZW5lc3NfcGFyZW50XCIsIGxhYmVsOiBcIkZvcmdpdmVuZXNzOiBQYXJlbnRcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJ3cml0aW5nXCIsIHNlY29uZHM6IDQ4MCwgaW50ZW5zaXR5OiA0LCBkZXNjcmlwdGlvbjogXCJUaGUgZmlyc3QgZGVidCBtb3N0IHBlb3BsZSBjYXJyeS5cIiwgY29uZmlnOiB7IHByb21wdHM6IFtcIldoYXQgaGFwcGVuZWRcIiwgXCJXaGF0IEkgbmVlZGVkIGFuZCBkaWQgbm90IGdldFwiLCBcIldoYXQgSSBjYW4gZ2l2ZSBteXNlbGYgbm93XCJdLCBtaW5DaGFyczogODAgfSwgbm90ZTogXCJTdG9wIGFuZCBncm91bmQgaWYgdGhpcyBiZWNvbWVzIHRvbyBtdWNoLiBGb3JnaXZlbmVzcyBpcyBub3QgcmVjb25jaWxpYXRpb24uXCIgfSxcclxuICB7IGlkOiBcImZvcmdpdmVuZXNzX2JvZHlcIiwgbGFiZWw6IFwiRm9yZ2l2ZW5lc3M6IEJvZHlcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJpbnF1aXJ5XCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJNYWtlIHBlYWNlIHdpdGggdGhlIGJvZHkgeW91IGhhdmUuXCIsIGNvbmZpZzogeyBxdWVzdGlvbjogXCJXaGF0IGhhdmUgSSBoZWxkIGFnYWluc3QgdGhpcyBib2R5LCBhbmQgY2FuIEkgcHV0IGl0IGRvd24/XCIsIGNvbnRlbXBsYXRpb25TZWNvbmRzOiAxMjAgfSB9LFxyXG4gIHsgaWQ6IFwia2luZG5lc3NfcmVjZWl2aW5nXCIsIGxhYmVsOiBcIlJlY2VpdmluZyBLaW5kbmVzc1wiLCBmYW1pbHk6IFwiaGVhcnRcIiwgZW5naW5lOiBcInZpc3VhbGl6YXRpb25cIiwgc2Vjb25kczogMzAwLCBpbnRlbnNpdHk6IDIsIGRlc2NyaXB0aW9uOiBcIkxldCB3YXJtdGggaW4gaW5zdGVhZCBvZiBkZWZsZWN0aW5nIGl0LlwiLCBjb25maWc6IHsgcHJvbXB0OiBcIlNvbWVvbmUgaXMgb2ZmZXJpbmcgeW91IGNhcmUuIExldCBpdCBsYW5kIGJlZm9yZSB5b3UgYW5zd2VyLlwiLCBiYWNrZ3JvdW5kOiBcImdyYWRpZW50XCIsIHNob3dUaW1lcjogdHJ1ZSB9IH0sXHJcbiAgeyBpZDogXCJ3YXJtdGhfY2hlc3RfYnJlYXRoXCIsIGxhYmVsOiBcIldhcm10aCBpbiB0aGUgQ2hlc3RcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJicmVhdGhcIiwgc2Vjb25kczogMjQwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIkJyZWF0aGUgYXMgaWYgdGhlIGhlYXJ0IGhhZCBhIGRvb3IuXCIsIGNvbmZpZzogeyBwYXR0ZXJuOiBcImNvaGVyZW50XCIsIHNob3dQaGFzZVRleHQ6IHRydWUsIHNob3dPcmI6IHRydWUgfSB9LFxyXG4gIHsgaWQ6IFwibG92ZV9sZXR0ZXJfc2VsZlwiLCBsYWJlbDogXCJMZXR0ZXIgdG8gWW91cnNlbGZcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJ3cml0aW5nXCIsIHNlY29uZHM6IDQyMCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJXcml0ZSBhcyB0aGUgZnJpZW5kIHdobyBrbm93cyBldmVyeXRoaW5nLlwiLCBjb25maWc6IHsgcHJvbXB0czogW1wiRGVhciBtZVwiLCBcIldoYXQgSSBzZWUgaW4geW91XCIsIFwiV2hhdCBJIHdhbnQgZm9yIHlvdVwiXSwgbWluQ2hhcnM6IDgwIH0gfSxcclxuICB7IGlkOiBcImdyYXRpdHVkZV9jaGVja2xpc3RcIiwgbGFiZWw6IFwiR3JhdGl0dWRlIENoZWNrXCIsIGZhbWlseTogXCJoZWFydFwiLCBlbmdpbmU6IFwiY2hlY2tsaXN0XCIsIHNlY29uZHM6IDE4MCwgaW50ZW5zaXR5OiAxLCBkZXNjcmlwdGlvbjogXCJGaW5kIG9uZSBvZiBlYWNoIGtpbmQgb2YgZ2lmdC5cIiwgY29uZmlnOiB7IGl0ZW1zOiBbXCJBIHBlcnNvbiB3aG8gc2hvd2VkIHVwXCIsIFwiQSBzbWFsbCBjb21mb3J0XCIsIFwiQSBwcm9ibGVtIHRoYXQgcGFzc2VkXCIsIFwiQSBwYXJ0IG9mIHlvdXIgYm9keSB0aGF0IHdvcmtlZFwiLCBcIkEgYmVhdXR5IHlvdSBub3RpY2VkXCJdLCBtaW5TZWxlY3Rpb25zOiAzIH0gfSxcclxuICB7IGlkOiBcImFwb2xvZ3lfZHJhZnRcIiwgbGFiZWw6IFwiQXBvbG9neSBEcmFmdFwiLCBmYW1pbHk6IFwiaGVhcnRcIiwgZW5naW5lOiBcIndyaXRpbmdcIiwgc2Vjb25kczogMzYwLCBpbnRlbnNpdHk6IDMsIGRlc2NyaXB0aW9uOiBcIk93biB0aGUgaW1wYWN0IGJlZm9yZSB0aGUgZXhwbGFuYXRpb24uXCIsIGNvbmZpZzogeyBwcm9tcHRzOiBbXCJXaGF0IEkgZGlkXCIsIFwiVGhlIGltcGFjdCBvbiB0aGVtXCIsIFwiV2hhdCBJIHdpbGwgZG8gZGlmZmVyZW50bHlcIl0sIG1pbkNoYXJzOiA2MCB9IH0sXHJcbiAgeyBpZDogXCJoZWFydF9tYW50cmFcIiwgbGFiZWw6IFwiSGVhcnQgTWFudHJhXCIsIGZhbWlseTogXCJoZWFydFwiLCBlbmdpbmU6IFwiamFwXCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAxLCBkZXNjcmlwdGlvbjogXCJUd2VudHktc2V2ZW4gcm91bmRzIG9mIG9uZSB3YXJtIGxpbmUuXCIsIGNvbmZpZzogeyBtYW50cmE6IFwiTWF5IGFsbCBiZWluZ3MgYmUgYXQgZWFzZVwiLCB0YXJnZXRDb3VudDogMjcsIHNob3dNYWxhOiB0cnVlLCBzaG93UHJvZ3Jlc3M6IHRydWUgfSB9LFxyXG4gIHsgaWQ6IFwiYXBwcmVjaWF0aW9uX3JhdGluZ1wiLCBsYWJlbDogXCJBcHByZWNpYXRpb24gQ2hlY2tcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJyYXRpbmdcIiwgc2Vjb25kczogMTIwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIk1lYXN1cmUgaG93IG11Y2ggZ29vZCB5b3UgY2FuIGN1cnJlbnRseSBzZWUuXCIsIGNvbmZpZzogeyBwcm9tcHQ6IFwiSG93IG11Y2ggZ29vZCBjYW4geW91IHNlZSByaWdodCBub3c/XCIsIG1pbjogMSwgbWF4OiAxMCB9IH0sXHJcbiAgeyBpZDogXCJncmF0aXR1ZGVfZGlhbG9ndWVfZGVlcFwiLCBsYWJlbDogXCJHcmF0aXR1ZGUgRGVlcCBEaXZlXCIsIGZhbWlseTogXCJoZWFydFwiLCBlbmdpbmU6IFwiY2hhdFwiLCBzZWNvbmRzOiAzMDAsIGludGVuc2l0eTogMSwgZGVzY3JpcHRpb246IFwiRm9sbG93IG9uZSBnaWZ0IGJhY2sgdG8gaXRzIHNvdXJjZS5cIiwgY29uZmlnOiB7IGZvY3VzOiBcImdyYXRpdHVkZVwiLCBvcGVuZXI6IFwiTmFtZSBvbmUgdGhpbmcgeW91IGFyZSBncmF0ZWZ1bCBmb3IgdGhhdCB5b3UgaGF2ZSBuZXZlciBzYWlkIG91dCBsb3VkLlwiLCBwcm9iZXM6IFtcIldobyBtYWRlIGl0IHBvc3NpYmxlP1wiLCBcIldoYXQgZGlkIGl0IGNvc3QgdGhlbT9cIiwgXCJIb3cgY291bGQgeW91IHJldHVybiBpdD9cIl0sIG1heFR1cm5zOiA1LCB0YWxseUxhYmVsOiBcImdpZnRzIHRyYWNlZFwiLCBjbG9zaW5nTGluZTogXCJFdmVyeSBnaWZ0IGhhcyBhIGNoYWluIG9mIGhhbmRzIGJlaGluZCBpdC5cIiB9IH0sXHJcbiAgeyBpZDogXCJjb21wYXNzaW9uX3BhdXNlXCIsIGxhYmVsOiBcIkNvbXBhc3Npb24gUGF1c2VcIiwgZmFtaWx5OiBcImhlYXJ0XCIsIGVuZ2luZTogXCJpbnRlbnRpb25cIiwgc2Vjb25kczogMTIwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIk9uZSB3aXNoIGZvciBzb21lb25lIHdobyBpcyBzdHJ1Z2dsaW5nIHRvZGF5LlwiLCBjb25maWc6IHsgcHJvbXB0OiBcIldobyBpcyBzdHJ1Z2dsaW5nLCBhbmQgd2hhdCBkbyB5b3Ugd2lzaCBmb3IgdGhlbT9cIiwgcGxhY2Vob2xkZXI6IFwiTWF5IHRoZXkuLi5cIiB9IH0sXHJcbiAgeyBpZDogXCJoZWFydF9jbG9zZV9hbWJpZW50XCIsIGxhYmVsOiBcIkhlYXJ0IENsb3NlXCIsIGZhbWlseTogXCJoZWFydFwiLCBlbmdpbmU6IFwiYXVkaW9cIiwgc2Vjb25kczogMTIwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIk9uZSBib3dsIHRvIGVuZCBhIGhlYXJ0IHByYWN0aWNlLlwiLCBjb25maWc6IHsgdG9uZTogXCJib3dsXCIsIHZvbHVtZTogMC4yLCB0aXRsZTogXCJDbG9zaW5nIEJvd2xcIiB9IH0sXHJcbl07XHJcblxyXG5leHBvcnQgY29uc3QgTUlORF9XSURHRVRTOiBXaWRnZXRSb3dbXSA9IFtcclxuICB7IGlkOiBcImJlbGllZl9pbnZlbnRvcnlcIiwgbGFiZWw6IFwiQmVsaWVmIEludmVudG9yeVwiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwid3JpdGluZ1wiLCBzZWNvbmRzOiA0MjAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiTGlzdCB3aGF0IHlvdSBiZWxpZXZlIGFib3V0IHlvdXJzZWxmLCB1bmZpbHRlcmVkLlwiLCBjb25maWc6IHsgcHJvbXB0czogW1wiSSBhbSB0aGUga2luZCBvZiBwZXJzb24gd2hvLi4uXCIsIFwiUGVvcGxlIGFsd2F5cy4uLlwiLCBcIkkgY2FuIG5ldmVyLi4uXCJdLCBtaW5DaGFyczogNjAgfSB9LFxyXG4gIHsgaWQ6IFwidGhvdWdodF9kZWZ1c2lvblwiLCBsYWJlbDogXCJUaG91Z2h0IERlZnVzaW9uXCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJvYnNlcnZhdGlvblwiLCBzZWNvbmRzOiAyNDAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiV2F0Y2ggdGhvdWdodHMgYXMgc2VudGVuY2VzLCBub3QgdHJ1dGhzLlwiLCBjb25maWc6IHsgZm9jdXM6IFwidGhvdWdodHNcIiwgYWxsb3dMb2dnaW5nOiB0cnVlLCBjYXRlZ29yaWVzOiBbXCJvcGluaW9uXCIsIFwicHJlZGljdGlvblwiLCBcIm1lbW9yeVwiLCBcImp1ZGdlbWVudFwiLCBcImluc3RydWN0aW9uXCJdIH0gfSxcclxuICB7IGlkOiBcImNvZ25pdGl2ZV9sYWJlbFwiLCBsYWJlbDogXCJDb2duaXRpdmUgTGFiZWxpbmdcIiwgZmFtaWx5OiBcIm1pbmRcIiwgZW5naW5lOiBcImd1aWRlZFwiLCBzZWNvbmRzOiAyNDAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiTmFtZSB0aGUgZGlzdG9ydGlvbiBhbmQgd2F0Y2ggaXQgbG9zZSB3ZWlnaHQuXCIsIGNvbmZpZzogeyBwaGFzZXM6IFt7IGxhYmVsOiBcIkNhdGNoIG9uZVwiLCBzZWNvbmRzOiA5MCwgY3VlOiBcIkZpbmQgdGhlIHRob3VnaHQgd2l0aCB0aGUgbW9zdCBjaGFyZ2UuXCIgfSwgeyBsYWJlbDogXCJOYW1lIGl0XCIsIHNlY29uZHM6IDkwLCBjdWU6IFwiSXMgaXQgY2F0YXN0cm9waGlzaW5nLCBtaW5kLXJlYWRpbmcsIG9yIGFsbC1vci1ub3RoaW5nP1wiIH0sIHsgbGFiZWw6IFwiU2V0IGl0IGRvd25cIiwgc2Vjb25kczogNjAsIGN1ZTogXCJZb3UgZG8gbm90IGhhdmUgdG8gYXJndWUgd2l0aCBpdC4gSnVzdCBzZXQgaXQgZG93bi5cIiB9XSB9IH0sXHJcbiAgeyBpZDogXCJldmlkZW5jZV9jaGVja1wiLCBsYWJlbDogXCJFdmlkZW5jZSBDaGVja1wiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwid3JpdGluZ1wiLCBzZWNvbmRzOiAzNjAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiV2hhdCBzdXBwb3J0cyB0aGUgYmVsaWVmLCBhbmQgd2hhdCBjb250cmFkaWN0cyBpdC5cIiwgY29uZmlnOiB7IHByb21wdHM6IFtcIlRoZSBiZWxpZWZcIiwgXCJFdmlkZW5jZSBmb3JcIiwgXCJFdmlkZW5jZSBhZ2FpbnN0XCIsIFwiQSBmYWlyZXIgc2VudGVuY2VcIl0sIG1pbkNoYXJzOiA2MCB9IH0sXHJcbiAgeyBpZDogXCJ3b3JyeV9wb3N0cG9uZVwiLCBsYWJlbDogXCJXb3JyeSBQb3N0cG9uZVwiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwiaW50ZW50aW9uXCIsIHNlY29uZHM6IDEyMCwgaW50ZW5zaXR5OiAxLCBkZXNjcmlwdGlvbjogXCJCb29rIHRoZSB3b3JyeSBmb3IgbGF0ZXIgYW5kIG1lYW4gaXQuXCIsIGNvbmZpZzogeyBwcm9tcHQ6IFwiV2hhdCB3b3JyeSBhcmUgeW91IHBvc3Rwb25pbmcsIGFuZCB1bnRpbCB3aGVuP1wiLCBwbGFjZWhvbGRlcjogXCJJIHdpbGwgd29ycnkgYWJvdXQgdGhpcyBhdCA2cG0uLi5cIiB9IH0sXHJcbiAgeyBpZDogXCJkZWNpc2lvbl9jbGVhclwiLCBsYWJlbDogXCJEZWNpc2lvbiBDbGFyaXR5XCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJpbnF1aXJ5XCIsIHNlY29uZHM6IDM2MCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJBc2sgdGhlIHF1ZXN0aW9uIHVuZGVyIHRoZSBxdWVzdGlvbi5cIiwgY29uZmlnOiB7IHF1ZXN0aW9uOiBcIklmIEkgYWxyZWFkeSB0cnVzdGVkIG15c2VsZiwgd2hhdCB3b3VsZCBJIGNob29zZSBoZXJlP1wiLCBjb250ZW1wbGF0aW9uU2Vjb25kczogMTIwIH0gfSxcclxuICB7IGlkOiBcIm1lbnRhbF9ub2lzZV9yYXRpbmdcIiwgbGFiZWw6IFwiTWVudGFsIE5vaXNlXCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJyYXRpbmdcIiwgc2Vjb25kczogMTIwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIlNjb3JlIHRoZSBub2lzZSBiZWZvcmUgeW91IHRyeSB0byBjaGFuZ2UgaXQuXCIsIGNvbmZpZzogeyBwcm9tcHQ6IFwiSG93IGxvdWQgaXMgdGhlIHRoaW5raW5nIHJpZ2h0IG5vdz9cIiwgbWluOiAxLCBtYXg6IDEwIH0gfSxcclxuICB7IGlkOiBcImFzc3VtcHRpb25fbGlzdFwiLCBsYWJlbDogXCJBc3N1bXB0aW9uIExpc3RcIiwgZmFtaWx5OiBcIm1pbmRcIiwgZW5naW5lOiBcImNoZWNrbGlzdFwiLCBzZWNvbmRzOiAyNDAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiU2VwYXJhdGUgdGhlIGZhY3RzIGZyb20gdGhlIGZpbGxpbmcuXCIsIGNvbmZpZzogeyBpdGVtczogW1wiSSB3cm90ZSBvbmx5IHdoYXQgaGFwcGVuZWRcIiwgXCJJIGxpc3RlZCBteSBhc3N1bXB0aW9ucyBzZXBhcmF0ZWx5XCIsIFwiSSBjaGVja2VkIG9uZSBhc3N1bXB0aW9uXCIsIFwiSSBhc2tlZCBpbnN0ZWFkIG9mIGd1ZXNzaW5nXCIsIFwiSSBsZWZ0IHJvb20gdG8gYmUgd3JvbmdcIl0sIG1pblNlbGVjdGlvbnM6IDMgfSB9LFxyXG4gIHsgaWQ6IFwibWluZF9tYXBfdmlzdWFsXCIsIGxhYmVsOiBcIk1pbmQgTWFwXCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJ2aXN1YWxpemF0aW9uXCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJTZWUgdGhlIGxvb3AgZnJvbSBhYm92ZSBpbnN0ZWFkIG9mIGluc2lkZS5cIiwgY29uZmlnOiB7IHByb21wdDogXCJQaWN0dXJlIHRoZSB0aG91Z2h0IGFzIGEgbG9vcCB3aXRoIG9uZSBleGl0LlwiLCBiYWNrZ3JvdW5kOiBcInN0YXJmaWVsZFwiLCBzaG93VGltZXI6IHRydWUgfSB9LFxyXG4gIHsgaWQ6IFwic3RvcnlfaV90ZWxsXCIsIGxhYmVsOiBcIlRoZSBTdG9yeSBJIFRlbGxcIiwgZmFtaWx5OiBcIm1pbmRcIiwgZW5naW5lOiBcIndyaXRpbmdcIiwgc2Vjb25kczogMzAwLCBpbnRlbnNpdHk6IDIsIGRlc2NyaXB0aW9uOiBcIldyaXRlIHRoZSBzdG9yeSwgdGhlbiB0aGUgZmFjdHMsIHRoZW4gdGhlIGdhcC5cIiwgY29uZmlnOiB7IHByb21wdHM6IFtcIlRoZSBzdG9yeSBJIHRlbGwgYWJvdXQgdGhpc1wiLCBcIldoYXQgYWN0dWFsbHkgaGFwcGVuZWRcIiwgXCJXaGF0IEkgYW0gYWRkaW5nXCJdLCBtaW5DaGFyczogNTAgfSB9LFxyXG4gIHsgaWQ6IFwiY291bnRlcl90aG91Z2h0XCIsIGxhYmVsOiBcIkNvdW50ZXIgVGhvdWdodFwiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwid3JpdGluZ1wiLCBzZWNvbmRzOiAyNDAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiV3JpdGUgb25lIHNlbnRlbmNlIHRoYXQgaXMga2luZGVyIGFuZCBzdGlsbCB0cnVlLlwiLCBjb25maWc6IHsgcHJvbXB0czogW1wiVGhlIGhhcnNoIHRob3VnaHRcIiwgXCJBIHRydWVyLCBraW5kZXIgc2VudGVuY2VcIl0sIG1pbkNoYXJzOiAzMCB9IH0sXHJcbiAgeyBpZDogXCJmb2N1c19xdWVzdGlvblwiLCBsYWJlbDogXCJGb2N1cyBRdWVzdGlvblwiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwiaW50ZW50aW9uXCIsIHNlY29uZHM6IDkwLCBpbnRlbnNpdHk6IDEsIGRlc2NyaXB0aW9uOiBcIk9uZSBxdWVzdGlvbiB0byBjYXJyeSB0aHJvdWdoIHRoZSBkYXkuXCIsIGNvbmZpZzogeyBwcm9tcHQ6IFwiV2hhdCBpcyB0aGUgb25lIHF1ZXN0aW9uIHRvZGF5IHNob3VsZCBhbnN3ZXI/XCIsIHBsYWNlaG9sZGVyOiBcIkhvdyBjYW4gSS4uLlwiIH0gfSxcclxuICB7IGlkOiBcInRob3VnaHRfY291bnRcIiwgbGFiZWw6IFwiVGhvdWdodCBDb3VudFwiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwib2JzZXJ2YXRpb25cIiwgc2Vjb25kczogMjQwLCBpbnRlbnNpdHk6IDIsIGRlc2NyaXB0aW9uOiBcIkNvdW50IHRob3VnaHRzIHdpdGhvdXQgZW5nYWdpbmcgYW55IG9mIHRoZW0uXCIsIGNvbmZpZzogeyBmb2N1czogXCJ0aG91Z2h0c1wiLCBhbGxvd0xvZ2dpbmc6IHRydWUsIHNob3dDb3VudGVyOiB0cnVlIH0gfSxcclxuICB7IGlkOiBcImF0dGVudGlvbl90cmFpbmluZ1wiLCBsYWJlbDogXCJBdHRlbnRpb24gVHJhaW5pbmdcIiwgZmFtaWx5OiBcIm1pbmRcIiwgZW5naW5lOiBcImV4cGVyaW1lbnRcIiwgc2Vjb25kczogMzAwLCBpbnRlbnNpdHk6IDIsIGRlc2NyaXB0aW9uOiBcIkhvbGQsIHJlbGVhc2UsIGFuZCByZXR1cm4sIG1lYXN1cmVkLlwiLCBjb25maWc6IHsgaW5zdHJ1Y3Rpb246IFwiVHJhaW4gdGhlIGF0dGVudGlvbiBpbiB0aHJlZSBzaG9ydCBzdGFnZXMuXCIsIHN0ZXBzOiBbeyBpbnN0cnVjdGlvbjogXCJIb2xkIG9uZSBvYmplY3RcIiwgZHVyYXRpb25TZWNvbmRzOiAxMjAsIHByb21wdDogXCJLZWVwIHRoZSBicmVhdGggaW4gdmlldy5cIiwgaW5wdXRUeXBlOiBcIm5vbmVcIiB9LCB7IGluc3RydWN0aW9uOiBcIldpZGVuIHRoZSBmaWVsZFwiLCBkdXJhdGlvblNlY29uZHM6IDkwLCBwcm9tcHQ6IFwiTGV0IGV2ZXJ5dGhpbmcgaW4gYXQgb25jZS5cIiwgaW5wdXRUeXBlOiBcIm5vbmVcIiB9LCB7IGluc3RydWN0aW9uOiBcIlJldHVyblwiLCBkdXJhdGlvblNlY29uZHM6IDkwLCBwcm9tcHQ6IFwiTmFycm93IGJhY2sgdG8gb25lIHBvaW50LlwiLCBpbnB1dFR5cGU6IFwicmF0aW5nXCIsIGlucHV0Q29uZmlnOiB7IHByb21wdDogXCJIb3cgc3RlYWR5IHdhcyBhdHRlbnRpb24/XCIsIG1pbjogMSwgbWF4OiAxMCB9IH1dIH0gfSxcclxuICB7IGlkOiBcIm1pbmRfcmVmbGVjdGlvbl9ub3RlXCIsIGxhYmVsOiBcIk1pbmQgTm90ZVwiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwicmVmbGVjdGlvblwiLCBzZWNvbmRzOiAyNDAsIGludGVuc2l0eTogMSwgZGVzY3JpcHRpb246IFwiVGhyZWUgcXVlc3Rpb25zIGFib3V0IHdoYXQgdGhlIG1pbmQga2VwdCBkb2luZy5cIiwgY29uZmlnOiB7IHByb21wdDogXCJMb29rIGJhY2sgYXQgdGhlIGxhc3QgZmV3IG1pbnV0ZXMgb2YgdGhpbmtpbmcuXCIsIGd1aWRlZFF1ZXN0aW9uczogW1wiV2hhdCB0aG91Z2h0IHJlcGVhdGVkIG1vc3Q/XCIsIFwiV2hhdCB3YXMgaXQgcHJvdGVjdGluZz9cIiwgXCJXaGF0IGlzIG9uZSB0aGluZyB5b3UgY2FuIGxldCBnbyBvZj9cIl0gfSB9LFxyXG4gIHsgaWQ6IFwibWluZF9kaWFsb2d1ZVwiLCBsYWJlbDogXCJNaW5kIERpYWxvZ3VlXCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJjaGF0XCIsIHNlY29uZHM6IDM2MCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJTcGVhayB0byB0aGUgdGhpbmtlciBpbnN0ZWFkIG9mIGZyb20gaXQuXCIsIGNvbmZpZzogeyBmb2N1czogXCJ0aGUgbWluZFwiLCBvcGVuZXI6IFwiV2hhdCBpcyB0aGUgbWluZCBtb3N0IGJ1c3kgd2l0aCByaWdodCBub3c/XCIsIHByb2JlczogW1wiV2hhdCBpcyBpdCB0cnlpbmcgdG8gc29sdmU/XCIsIFwiV2hhdCBpZiBub3RoaW5nIG5lZWRlZCBzb2x2aW5nP1wiLCBcIldobyBpcyBub3RpY2luZyB0aGUgdGhpbmtpbmc/XCJdLCBtYXhUdXJuczogNSwgdGFsbHlMYWJlbDogXCJtaW5kIG5vdGVzXCIsIGNsb3NpbmdMaW5lOiBcIlRoZSB0aGlua2VyIHdhcyBxdWlldGVyIHRoYW4gdGhlIHRob3VnaHRzLlwiIH0gfSxcclxuICB7IGlkOiBcInRob3VnaHRfbGV0X2dvXCIsIGxhYmVsOiBcIkxldCB0aGUgVGhvdWdodCBHb1wiLCBmYW1pbHk6IFwibWluZFwiLCBlbmdpbmU6IFwiYnJlYXRoXCIsIHNlY29uZHM6IDE4MCwgaW50ZW5zaXR5OiAxLCBkZXNjcmlwdGlvbjogXCJBdHRhY2ggb25lIHRob3VnaHQgdG8gZWFjaCBleGhhbGUuXCIsIGNvbmZpZzogeyBwYXR0ZXJuOiBcIm5hdHVyYWxcIiwgaW5oYWxlU2Vjb25kczogNCwgaG9sZFNlY29uZHM6IDAsIGV4aGFsZVNlY29uZHM6IDgsIHNob3dQaGFzZVRleHQ6IHRydWUgfSB9LFxyXG4gIHsgaWQ6IFwibWluZF9zb3VuZF9yZXNldFwiLCBsYWJlbDogXCJNaW5kIFNvdW5kIFJlc2V0XCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJhdWRpb1wiLCBzZWNvbmRzOiAyNDAsIGludGVuc2l0eTogMSwgZGVzY3JpcHRpb246IFwiRHJvbmUgdW5kZXIgdGhlIHRoaW5raW5nIHVudGlsIGl0IHRoaW5zLlwiLCBjb25maWc6IHsgdG9uZTogXCJkcm9uZVwiLCB2b2x1bWU6IDAuMjUgfSB9LFxyXG4gIHsgaWQ6IFwib25lX3F1ZXN0aW9uX3NpdFwiLCBsYWJlbDogXCJPbmUgUXVlc3Rpb24gU2l0XCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJpbnF1aXJ5XCIsIHNlY29uZHM6IDQyMCwgaW50ZW5zaXR5OiAzLCBkZXNjcmlwdGlvbjogXCJBIHNpbmdsZSBxdWVzdGlvbiBoZWxkIGZvciBzZXZlbiBtaW51dGVzLlwiLCBjb25maWc6IHsgcXVlc3Rpb246IFwiV2hhdCBpcyB0aGUgb25lIHF1ZXN0aW9uIEkga2VlcCBhdm9pZGluZz9cIiwgY29udGVtcGxhdGlvblNlY29uZHM6IDE4MCB9IH0sXHJcbiAgeyBpZDogXCJjbGFyaXR5X2pvdXJuYWxcIiwgbGFiZWw6IFwiQ2xhcml0eSBKb3VybmFsXCIsIGZhbWlseTogXCJtaW5kXCIsIGVuZ2luZTogXCJ3cml0aW5nXCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJXcml0ZSB1bnRpbCB0aGUgZm9nIGhhcyBhIHNoYXBlLlwiLCBjb25maWc6IHsgcHJvbXB0czogW1wiV2hhdCBpcyBhY3R1YWxseSB1bmNsZWFyP1wiLCBcIldoYXQgZG8gSSBhbHJlYWR5IGtub3c/XCIsIFwiV2hhdCBpcyB0aGUgbmV4dCBob25lc3QgbW92ZT9cIl0sIG1pbkNoYXJzOiA1MCB9IH0sXHJcbl07XHJcblxyXG5leHBvcnQgY29uc3QgU0hBRE9XX1dJREdFVFM6IFdpZGdldFJvd1tdID0gW1xyXG4gIHsgaWQ6IFwic2hhZG93X25hbWVcIiwgbGFiZWw6IFwiTmFtZSB0aGUgU2hhZG93XCIsIGZhbWlseTogXCJzaGFkb3dcIiwgZW5naW5lOiBcIndyaXRpbmdcIiwgc2Vjb25kczogMzYwLCBpbnRlbnNpdHk6IDMsIGRlc2NyaXB0aW9uOiBcIkdpdmUgdGhlIGF2b2lkZWQgcGFydCBhIG5hbWUgYW5kIGEgZmFjZS5cIiwgY29uZmlnOiB7IHByb21wdHM6IFtcIldoYXQgSSBkbyBub3Qgd2FudCB0byBsb29rIGF0XCIsIFwiV2hhdCBpdCBsb29rcyBsaWtlXCIsIFwiV2hhdCBpdCB3YW50c1wiXSwgbWluQ2hhcnM6IDYwIH0sIG5vdGU6IFwiR28gc2xvd2x5LiBZb3UgY2FuIHN0b3AgYXQgYW55IHBvaW50LlwiIH0sXHJcbiAgeyBpZDogXCJwcm9qZWN0aW9uX21pcnJvclwiLCBsYWJlbDogXCJQcm9qZWN0aW9uIENoZWNrXCIsIGZhbWlseTogXCJzaGFkb3dcIiwgZW5naW5lOiBcImNoZWNrbGlzdFwiLCBzZWNvbmRzOiAzMDAsIGludGVuc2l0eTogMywgZGVzY3JpcHRpb246IFwiV2hhdCBJIGp1ZGdlIGluIHRoZW0gbWF5IGxpdmUgaW4gbWUuXCIsIGNvbmZpZzogeyBpdGVtczogW1wiSSBuYW1lZCB0aGUgdHJhaXQgdGhhdCBpcnJpdGF0ZXMgbWVcIiwgXCJJIGFza2VkIHdoZXJlIEkgZG8gYSB2ZXJzaW9uIG9mIGl0XCIsIFwiSSBmb3VuZCBvbmUgaG9uZXN0IGV4YW1wbGVcIiwgXCJJIG5hbWVkIHdoYXQgSSBmZWFyIGFib3V0IG15c2VsZlwiXSwgbWluU2VsZWN0aW9uczogMyB9IH0sXHJcbiAgeyBpZDogXCJpbm5lcl9jaGlsZF9sZXR0ZXJcIiwgbGFiZWw6IFwiTGV0dGVyIHRvIHRoZSBZb3VuZ2VyIFNlbGZcIiwgZmFtaWx5OiBcInNoYWRvd1wiLCBlbmdpbmU6IFwid3JpdGluZ1wiLCBzZWNvbmRzOiA0ODAsIGludGVuc2l0eTogMywgZGVzY3JpcHRpb246IFwiU2F5IHdoYXQgdGhleSBuZWVkZWQgdG8gaGVhciB0aGVuLlwiLCBjb25maWc6IHsgcHJvbXB0czogW1wiRGVhciB5b3VuZ2VyIG1lXCIsIFwiV2hhdCBJIGtub3cgbm93XCIsIFwiV2hhdCBJIHdhbnQgeW91IHRvIGtub3dcIl0sIG1pbkNoYXJzOiA4MCB9LCBub3RlOiBcIlN0cm9uZyBmZWVsaW5nIGNhbiBzdXJmYWNlLiBHcm91bmQgeW91cnNlbGYgYWZ0ZXJ3YXJkcy5cIiB9LFxyXG4gIHsgaWQ6IFwiYW5nZXJfYm9keV9zY2FuXCIsIGxhYmVsOiBcIldoZXJlIEFuZ2VyIExpdmVzXCIsIGZhbWlseTogXCJzaGFkb3dcIiwgZW5naW5lOiBcImJvZHlfbWFwXCIsIHNlY29uZHM6IDE4MCwgaW50ZW5zaXR5OiAzLCBkZXNjcmlwdGlvbjogXCJMb2NhdGUgdGhlIGFuZ2VyIGJlZm9yZSBpdCBkZWNpZGVzIGZvciB5b3UuXCIsIGNvbmZpZzogeyBzaG93TGFiZWxzOiB0cnVlLCBpbnRlcmFjdGl2ZTogdHJ1ZSB9IH0sXHJcbiAgeyBpZDogXCJzaGFtZV9saWdodFwiLCBsYWJlbDogXCJCcmluZ2luZyBTaGFtZSB0byBMaWdodFwiLCBmYW1pbHk6IFwic2hhZG93XCIsIGVuZ2luZTogXCJndWlkZWRcIiwgc2Vjb25kczogMzAwLCBpbnRlbnNpdHk6IDMsIGRlc2NyaXB0aW9uOiBcIlNoYW1lIHN1cnZpdmVzIGluIHNlY3JlY3k7IG5hbWUgaXQgZ2VudGx5LlwiLCBjb25maWc6IHsgcGhhc2VzOiBbeyBsYWJlbDogXCJOb3RpY2VcIiwgc2Vjb25kczogOTAsIGN1ZTogXCJGaW5kIHRoZSBzbWFsbCBjb250cmFjdGlvbiB0aGF0IG1lYW5zIHNoYW1lLlwiIH0sIHsgbGFiZWw6IFwiTmFtZVwiLCBzZWNvbmRzOiAxMjAsIGN1ZTogXCJTYXkgc2lsZW50bHk6IHRoaXMgaXMgc2hhbWUuIEl0IGlzIG5vdCBhbGwgb2YgbWUuXCIgfSwgeyBsYWJlbDogXCJXYXJtXCIsIHNlY29uZHM6IDkwLCBjdWU6IFwiUHV0IGEgaGFuZCB3aGVyZSBpdCBzaXRzLlwiIH1dIH0sIG5vdGU6IFwiU3RvcCBpZiB0aGlzIGJlY29tZXMgb3ZlcndoZWxtaW5nIGFuZCBjb250YWN0IHNvbWVvbmUgeW91IHRydXN0LlwiIH0sXHJcbiAgeyBpZDogXCJqZWFsb3VzeV9wcm9iZVwiLCBsYWJlbDogXCJKZWFsb3VzeSBQcm9iZVwiLCBmYW1pbHk6IFwic2hhZG93XCIsIGVuZ2luZTogXCJpbnF1aXJ5XCIsIHNlY29uZHM6IDM2MCwgaW50ZW5zaXR5OiAzLCBkZXNjcmlwdGlvbjogXCJKZWFsb3VzeSBwb2ludHMgYXQgYSB3YW50IHlvdSBoYXZlIGRpc293bmVkLlwiLCBjb25maWc6IHsgcXVlc3Rpb246IFwiV2hhdCBpcyB0aGUgZW52eSBwb2ludGluZyBhdCB0aGF0IEkgaGF2ZSB0b2xkIG15c2VsZiBJIGNhbm5vdCBoYXZlP1wiLCBjb250ZW1wbGF0aW9uU2Vjb25kczogMTIwIH0gfSxcclxuICB7IGlkOiBcInJlc2VudG1lbnRfcmVsZWFzZVwiLCBsYWJlbDogXCJSZXNlbnRtZW50IFJlbGVhc2VcIiwgZmFtaWx5OiBcInNoYWRvd1wiLCBlbmdpbmU6IFwid3JpdGluZ1wiLCBzZWNvbmRzOiA0MjAsIGludGVuc2l0eTogMywgZGVzY3JpcHRpb246IFwiU2F5IHRoZSBncnVkZ2UgaW4gZnVsbCwgdGhlbiBzZXQgb25lIHBpZWNlIGRvd24uXCIsIGNvbmZpZzogeyBwcm9tcHRzOiBbXCJUaGUgcmVzZW50bWVudFwiLCBcIldoYXQgaXQgY29zdCBtZSB0byBob2xkIGl0XCIsIFwiV2hhdCBJIGFtIHdpbGxpbmcgdG8gcHV0IGRvd24gdG9kYXlcIl0sIG1pbkNoYXJzOiA2MCB9IH0sXHJcbiAgeyBpZDogXCJmZWFyX2luX2JvZHlcIiwgbGFiZWw6IFwiRmVhciBpbiB0aGUgQm9keVwiLCBmYW1pbHk6IFwic2hhZG93XCIsIGVuZ2luZTogXCJib2R5X21hcFwiLCBzZWNvbmRzOiAyNDAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiRmluZCB0aGUgc2hhcGUgZmVhciBtYWtlcyBiZWZvcmUgeW91IGFyZ3VlIHdpdGggaXQuXCIsIGNvbmZpZzogeyBzaG93TGFiZWxzOiB0cnVlLCBpbnRlcmFjdGl2ZTogdHJ1ZSB9IH0sXHJcbiAgeyBpZDogXCJjcml0aWNfdm9pY2VcIiwgbGFiZWw6IFwiQ3JpdGljIFZvaWNlXCIsIGZhbWlseTogXCJzaGFkb3dcIiwgZW5naW5lOiBcIndyaXRpbmdcIiwgc2Vjb25kczogMzYwLCBpbnRlbnNpdHk6IDMsIGRlc2NyaXB0aW9uOiBcIldyaXRlIHRoZSBjcml0aWMncyBleGFjdCB3b3JkcyB3aXRob3V0IHNvZnRlbmluZyB0aGVtLlwiLCBjb25maWc6IHsgcHJvbXB0czogW1wiV2hhdCB0aGUgY3JpdGljIHNheXNcIiwgXCJXaG9zZSB2b2ljZSBpdCBzb3VuZHMgbGlrZVwiLCBcIldoYXQgaXQgd2FzIHRyeWluZyB0byBwcmV2ZW50XCJdLCBtaW5DaGFyczogNjAgfSB9LFxyXG4gIHsgaWQ6IFwidHJpZ2dlcl9lbW90aW9uXCIsIGxhYmVsOiBcIlRyaWdnZXIgRW1vdGlvblwiLCBmYW1pbHk6IFwic2hhZG93XCIsIGVuZ2luZTogXCJlbW90aW9uXCIsIHNlY29uZHM6IDE4MCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJOYW1lIHdoYXQgdGhlIHRyaWdnZXIgYWN0dWFsbHkgd29rZSB1cC5cIiwgY29uZmlnOiB7IHByb21wdDogXCJXaGF0IGRpZCB0aGUgdHJpZ2dlciB3YWtlIGluIHlvdT9cIiwgZW1vdGlvbnM6IFtcInNoYW1lXCIsIFwiZmVhclwiLCBcImFuZ2VyXCIsIFwiYWJhbmRvbm1lbnRcIiwgXCJpbmp1c3RpY2VcIiwgXCJncmllZlwiLCBcImhlbHBsZXNzbmVzc1wiXSwgYWxsb3dJbnRlbnNpdHk6IHRydWUgfSB9LFxyXG4gIHsgaWQ6IFwic2hhZG93X3Zpc3VhbGl6YXRpb25cIiwgbGFiZWw6IFwiTWVldGluZyB0aGUgU2hhZG93XCIsIGZhbWlseTogXCJzaGFkb3dcIiwgZW5naW5lOiBcInZpc3VhbGl6YXRpb25cIiwgc2Vjb25kczogMzYwLCBpbnRlbnNpdHk6IDMsIGRlc2NyaXB0aW9uOiBcIlNpdCB3aXRoIHRoZSBmaWd1cmUgYW5kIGFzayBvbmUgcXVlc3Rpb24uXCIsIGNvbmZpZzogeyBwcm9tcHQ6IFwiQSBmaWd1cmUgd2FpdHMgYXQgdGhlIGVkZ2Ugb2YgdGhlIGxpZ2h0LiBBc2sgd2hhdCBpdCB3YW50cy5cIiwgYmFja2dyb3VuZDogXCJibGFja1wiLCBzaG93VGltZXI6IHRydWUgfSwgbm90ZTogXCJDbG9zZSB3aXRoIGdyb3VuZGluZy4gRG8gbm90IGZvcmNlIGltYWdlcnkuXCIgfSxcclxuICB7IGlkOiBcIm1hc2tfYW5kX2ZhY2VcIiwgbGFiZWw6IFwiTWFzayBhbmQgRmFjZVwiLCBmYW1pbHk6IFwic2hhZG93XCIsIGVuZ2luZTogXCJpbnF1aXJ5XCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAzLCBkZXNjcmlwdGlvbjogXCJXaGljaCBtYXNrIGlzIG9uLCBhbmQgd2hhdCBpcyB1bmRlciBpdD9cIiwgY29uZmlnOiB7IHF1ZXN0aW9uOiBcIldoaWNoIG1hc2sgYW0gSSB3ZWFyaW5nIHJpZ2h0IG5vdywgYW5kIHdoYXQgaXMgaXQgY292ZXJpbmc/XCIsIGNvbnRlbXBsYXRpb25TZWNvbmRzOiAxMjAgfSB9LFxyXG4gIHsgaWQ6IFwicGFydHNfY2hlY2tcIiwgbGFiZWw6IFwiUGFydHMgQ2hlY2tcIiwgZmFtaWx5OiBcInNoYWRvd1wiLCBlbmdpbmU6IFwiY2hlY2tsaXN0XCIsIHNlY29uZHM6IDI0MCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJOb3RpY2UgdGhlIGNvbmZsaWN0aW5nIHBhcnRzIHdpdGhvdXQgY2hvb3Npbmcgb25lLlwiLCBjb25maWc6IHsgaXRlbXM6IFtcIkkgbmFtZWQgdGhlIHBhcnQgdGhhdCB3YW50cyB0byBydW5cIiwgXCJJIG5hbWVkIHRoZSBwYXJ0IHRoYXQgd2FudHMgdG8gc3RheVwiLCBcIkkgbmFtZWQgdGhlIHBhcnQgdGhhdCBqdWRnZXMgYm90aFwiLCBcIkkgbGV0IGFsbCB0aHJlZSBiZSBwcmVzZW50XCJdLCBtaW5TZWxlY3Rpb25zOiAzIH0gfSxcclxuICB7IGlkOiBcImFuZ2VyX2NoYW5uZWxfYnJlYXRoXCIsIGxhYmVsOiBcIkNoYW5uZWwgdGhlIEFuZ2VyXCIsIGZhbWlseTogXCJzaGFkb3dcIiwgZW5naW5lOiBcImJyZWF0aF9ob2xkXCIsIHNlY29uZHM6IDE4MCwgaW50ZW5zaXR5OiA0LCBkZXNjcmlwdGlvbjogXCJNb3ZlIHRoZSBoZWF0IHdpdGggYnJlYXRoLCBub3Qgd2l0aCBibGFtZS5cIiwgY29uZmlnOiB7IHJvdW5kczogNCwgaW5oYWxlU2Vjb25kczogMiwgaG9sZFNlY29uZHM6IDAsIGV4aGFsZVNlY29uZHM6IDMsIHJlc3RTZWNvbmRzOiAyMCB9LCBub3RlOiBcIlNraXAgaWYgcHJlZ25hbnQgb3IgaWYgeW91IGZlZWwgZGl6enkuIE5ldmVyIGluIHdhdGVyLlwiIH0sXHJcbiAgeyBpZDogXCJzaGFkb3dfZ3JhdGl0dWRlXCIsIGxhYmVsOiBcIlNoYWRvdyBHcmF0aXR1ZGVcIiwgZmFtaWx5OiBcInNoYWRvd1wiLCBlbmdpbmU6IFwid3JpdGluZ1wiLCBzZWNvbmRzOiAzMDAsIGludGVuc2l0eTogMywgZGVzY3JpcHRpb246IFwiVGhhbmsgdGhlIHBhcnQgdGhhdCBrZXB0IHlvdSBzYWZlLlwiLCBjb25maWc6IHsgcHJvbXB0czogW1wiVGhlIHBhcnQgSSByZXNpc3RcIiwgXCJXaGF0IGl0IHByb3RlY3RlZCBtZSBmcm9tXCIsIFwiV2hhdCBJIHdhbnQgdG8gc2F5IHRvIGl0IG5vd1wiXSwgbWluQ2hhcnM6IDUwIH0gfSxcclxuICB7IGlkOiBcImJvdW5kYXJ5X3NjcmlwdFwiLCBsYWJlbDogXCJCb3VuZGFyeSBTY3JpcHRcIiwgZmFtaWx5OiBcInNoYWRvd1wiLCBlbmdpbmU6IFwiaW50ZW50aW9uXCIsIHNlY29uZHM6IDE4MCwgaW50ZW5zaXR5OiAyLCBkZXNjcmlwdGlvbjogXCJPbmUgY2xlYW4gc2VudGVuY2UgdGhhdCBob2xkcyB0aGUgbGluZS5cIiwgY29uZmlnOiB7IHByb21wdDogXCJXaGF0IGJvdW5kYXJ5IGRvIHlvdSBuZWVkIHRvIHNheSBvdXQgbG91ZD9cIiwgcGxhY2Vob2xkZXI6IFwiV2hlbiB5b3UgZG8gWCwgSSBuZWVkIFkuLi5cIiB9IH0sXHJcbiAgeyBpZDogXCJzaGFkb3dfc291bmRcIiwgbGFiZWw6IFwiU2hhZG93IEFtYmllbnRcIiwgZmFtaWx5OiBcInNoYWRvd1wiLCBlbmdpbmU6IFwiYW1iaWVudFwiLCBzZWNvbmRzOiAzMDAsIGludGVuc2l0eTogMiwgZGVzY3JpcHRpb246IFwiTG93IGRyb25lIGZvciBzaXR0aW5nIHdpdGggd2hhdCBpcyB1bmNvbWZvcnRhYmxlLlwiLCBjb25maWc6IHsgdG9uZTogXCJkcm9uZVwiLCB2b2x1bWU6IDAuMiB9IH0sXHJcbiAgeyBpZDogXCJzaGFkb3dfcmVmbGVjdGlvblwiLCBsYWJlbDogXCJTaGFkb3cgUmVmbGVjdGlvblwiLCBmYW1pbHk6IFwic2hhZG93XCIsIGVuZ2luZTogXCJyZWZsZWN0aW9uXCIsIHNlY29uZHM6IDMwMCwgaW50ZW5zaXR5OiAzLCBkZXNjcmlwdGlvbjogXCJUaHJlZSBxdWVzdGlvbnMgYWZ0ZXIgbWVldGluZyB0aGUgYXZvaWRlZCBwYXJ0LlwiLCBjb25maWc6IHsgcHJvbXB0OiBcIkxvb2sgYmFjayBhdCB3aGF0IHN1cmZhY2VkLlwiLCBndWlkZWRRdWVzdGlvbnM6IFtcIldoYXQgZGlkIEkgbm90IHdhbnQgdG8gZmVlbD9cIiwgXCJXaGF0IGRpZCBpdCBuZWVkIGZyb20gbWU/XCIsIFwiV2hhdCBpcyBvbmUga2luZCBuZXh0IHN0ZXA/XCJdIH0gfSxcclxuICB7IGlkOiBcInNoYWRvd19kaWFsb2d1ZV9kZWVwXCIsIGxhYmVsOiBcIlNoYWRvdyBEZWVwIERpYWxvZ3VlXCIsIGZhbWlseTogXCJzaGFkb3dcIiwgZW5naW5lOiBcImNoYXRcIiwgc2Vjb25kczogNDgwLCBpbnRlbnNpdHk6IDQsIGRlc2NyaXB0aW9uOiBcIkludGVydmlldyB0aGUgcGFydCB5b3UgaGF2ZSBiZWVuIGF2b2lkaW5nLlwiLCBjb25maWc6IHsgZm9jdXM6IFwidGhlIHNoYWRvd1wiLCBvcGVuZXI6IFwiV2hhdCBwYXJ0IG9mIHlvdSBzaG93ZWQgdXAgdG9kYXkgdGhhdCB5b3Ugd291bGQgcmF0aGVyIHNlbmQgYXdheT9cIiwgcHJvYmVzOiBbXCJXaGF0IGlzIGl0IHByb3RlY3Rpbmc/XCIsIFwiV2hhdCB3b3VsZCBpdCBzYXkgaWYgaXQgdHJ1c3RlZCB5b3U/XCIsIFwiV2hhdCB3b3VsZCBjaGFuZ2UgaWYgeW91IGxldCBpdCBzdGF5P1wiXSwgbWF4VHVybnM6IDUsIHRhbGx5TGFiZWw6IFwicGFydHMgbWV0XCIsIGNsb3NpbmdMaW5lOiBcIk5vdGhpbmcgaW4geW91IHdhcyBldmVyIG9ubHkgbW9uc3Ryb3VzLlwiIH0sIG5vdGU6IFwiQ2xvc2Ugd2l0aCBncm91bmRpbmcuIFN0b3AgaWYgeW91IGZlZWwgZmxvb2RlZC5cIiB9LFxyXG4gIHsgaWQ6IFwic2VsZl9mb3JnaXZlbmVzc19qYXBhXCIsIGxhYmVsOiBcIlNlbGYtRm9yZ2l2ZW5lc3MgSmFwYVwiLCBmYW1pbHk6IFwic2hhZG93XCIsIGVuZ2luZTogXCJqYXBcIiwgc2Vjb25kczogMjQwLCBpbnRlbnNpdHk6IDIsIGRlc2NyaXB0aW9uOiBcIlR3ZW50eS1vbmUgcm91bmRzIG9mIHJlbGVhc2UuXCIsIGNvbmZpZzogeyBtYW50cmE6IFwiSSByZWxlYXNlIHdoYXQgSSBubyBsb25nZXIgbmVlZCB0byBjYXJyeVwiLCB0YXJnZXRDb3VudDogMjEsIHNob3dNYWxhOiB0cnVlLCBzaG93UHJvZ3Jlc3M6IHRydWUgfSB9LFxyXG5dO1xyXG4iXSwiZmlsZSI6Ii9zcmMvbGliL3Nlc3Npb24tc2hlbGwvd2lkZ2V0cy9leHRyYS9oZWFydE1pbmRTaGFkb3cudHMifQ==

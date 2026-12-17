@@ -1,0 +1,79 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/bodhidharma.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/01-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/05-whole.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/01-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/ambient-sky.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+const bodhidharmaWallGazing = {
+    key: "bodhidharma:wall-gazing",
+    guruId: "bodhidharma",
+    practiceMatch: "wall-gazing",
+    title: "Wall-Gazing — Bodhidharma's Origin",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_4__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 15,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Face a blank wall. No decoration, no phone, no window if possible. Bodhidharma sat facing a wall for nine years. Not as punishment. As the most direct possible question: who is sitting here? The wall does not answer. The mind does not answer. The body does not answer. Only the sitting remains.",
+            caption: "Face the wall. Nine years. One question.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 25000
+        },
+        {
+            id: "no-thought",
+            modality: "silence",
+            narration: "Do not try to stop thought. Do not try to produce thought. Sit as if the wall is the only thing that exists, and you are the only thing that notices the wall. Thought will come. Thought will go. You are not the thought. You are not even the thinker. You are the noticing.",
+            caption: "Not thought. Not thinker. Noticing.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 300000
+        },
+        {
+            id: "cold-limbs",
+            modality: "narrate",
+            narration: "The legs will go numb. The back will ache. The mind will invent a hundred reasons to stand up. This is the monastery of the body. You are a guest. Do not rearrange the furniture. The discomfort is not an obstacle. It is the curriculum. Stay until the discomfort changes into something else — or until it disappears.",
+            caption: "Numbness. Ache. Stay.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 240000
+        },
+        {
+            id: "no-window",
+            modality: "silence",
+            narration: "Bodhidharma is said to have cut off his own eyelids to stay awake. We will not do that. But we will close the window of sensory input. Behind the closed eyes, behind the wall, behind the breath, there is a space that does not move. Sit there. Do not improve it. Do not decorate it. It is already the sanctuary.",
+            caption: "Close every window. Sit in the sanctuary.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 300000
+        },
+        {
+            id: "transmission",
+            modality: "narrate",
+            narration: "Bodhidharma said: 'I do not know. I do not know.' This was his entire transmission. Not a doctrine. Not a technique. The honest confession that the wall does not yield answers — only the sitting does. And the sitting yields nothing either. It simply is. That is enough.",
+            caption: "I do not know. That is the transmission.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 120000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Now slowly return. Move the fingers. Move the toes. Do not rush. The wall will still be there tomorrow. You do not need to dissolve it. You only need to sit with it long enough to realize: the separation between you and the wall was a thought. It never existed.",
+            caption: "Return slowly. The separation was a thought.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 30000
+        }
+    ],
+    closing: "Bodhidharma came from India to China, sat facing a wall, and transmitted Zen with a single soundless gesture: he did not move. You have done the same, for a fraction of the time, in a fraction of the cold. The wall does not care how long you sit. It is the sitting that cares. Keep sitting."
+};
+Object.defineProperty(__vite_ssr_exports__, "bodhidharmaWallGazing", { enumerable: true, configurable: true, get(){ return bodhidharmaWallGazing }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFDOEQ7QUFDTTtBQUNGO0FBQ0E7QUFDa0I7QUFFN0UsTUFBTUEsd0JBQTJDO0lBQ3REQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsVUFBVSw2QkFBQ0MsQ0FBK0JDLEdBQUc7SUFDN0NDLGVBQWVDO0lBQ2ZDLFNBQVM7UUFBRUMsS0FBSztRQUFPQyxRQUFRO0lBQU07SUFDckNDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQUVDLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQTRDQyxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDdkY7WUFBRU4sSUFBSTtZQUFjQyxVQUFVO1lBQzVCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBdUNDLFVBQVVHO1lBQUtELFFBQVE7UUFBTztRQUNoRjtZQUFFTixJQUFJO1lBQWNDLFVBQVU7WUFDNUJDLFdBQVc7WUFDWEMsU0FBUztZQUF5QkMsVUFBVUc7WUFBS0QsUUFBUTtRQUFPO1FBQ2xFO1lBQUVOLElBQUk7WUFBYUMsVUFBVTtZQUMzQkMsV0FBVztZQUNYQyxTQUFTO1lBQTZDQyxVQUFVSTtZQUFNRixRQUFRO1FBQU87UUFDdkY7WUFBRU4sSUFBSTtZQUFnQkMsVUFBVTtZQUM5QkMsV0FBVztZQUNYQyxTQUFTO1lBQTRDQyxVQUFVSTtZQUFNRixRQUFRO1FBQU87UUFDdEY7WUFBRU4sSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBZ0RDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtLQUM1RjtJQUNERyxTQUFTO0FBQ1g7cUpBQUUiLCJuYW1lcyI6WyJib2RoaWRoYXJtYVdhbGxHYXppbmciLCJrZXkiLCJndXJ1SWQiLCJwcmFjdGljZU1hdGNoIiwidGl0bGUiLCJ2b2ljZUlkIiwidmlkZW9VcmwiLCJhbWJpZW50U2t5IiwidXJsIiwiYmFja2Ryb3BJbWFnZSIsImJvZGhpZGhhcm1hSW1nIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsInNpdCIsInJlc3QiLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImJvZGhpZGhhcm1hLXdhbGwtZ2F6aW5nLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgU2Vuc29yaWFsTWFuaWZlc3QgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5pbXBvcnQgYm9kaGlkaGFybWFJbWcgZnJvbSBcIkAvYXNzZXRzL21hc3RlcnMvYm9kaGlkaGFybWEuanBnXCI7XHJcbmltcG9ydCBhcnJpdmUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9idWRkaGEtYm9keXNjYW4vMDEtcmVzdC5qcGdcIjtcclxuaW1wb3J0IHNpdCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS1ib2R5c2Nhbi8wNS13aG9sZS5qcGdcIjtcclxuaW1wb3J0IHJlc3QgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9idWRkaGEtYm9keXNjYW4vMDEtcmVzdC5qcGdcIjtcclxuaW1wb3J0IGFtYmllbnRTa3kgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvYW1iaWVudC1za3kubXA0LmFzc2V0Lmpzb25cIjtcclxuXHJcbmV4cG9ydCBjb25zdCBib2RoaWRoYXJtYVdhbGxHYXppbmc6IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJib2RoaWRoYXJtYTp3YWxsLWdhemluZ1wiLFxyXG4gIGd1cnVJZDogXCJib2RoaWRoYXJtYVwiLFxyXG4gIHByYWN0aWNlTWF0Y2g6IFwid2FsbC1nYXppbmdcIixcclxuICB0aXRsZTogXCJXYWxsLUdhemluZyDigJQgQm9kaGlkaGFybWEncyBPcmlnaW5cIixcclxuICB2b2ljZUlkOiBcIm9ud0s0ZTlaTHVUQUtxV1cwM0Y5XCIsXHJcbiAgdmlkZW9Vcmw6IChhbWJpZW50U2t5IGFzIHsgdXJsOiBzdHJpbmcgfSkudXJsLFxyXG4gIGJhY2tkcm9wSW1hZ2U6IGJvZGhpZGhhcm1hSW1nLFxyXG4gIHNlbnNvcnM6IHsgbWljOiBmYWxzZSwgY2FtZXJhOiBmYWxzZSB9LFxyXG4gIHRvdGFsTWludXRlczogMTUsXHJcbiAgc3RlcHM6IFtcclxuICAgIHsgaWQ6IFwiYXJyaXZlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNpdC4gRmFjZSBhIGJsYW5rIHdhbGwuIE5vIGRlY29yYXRpb24sIG5vIHBob25lLCBubyB3aW5kb3cgaWYgcG9zc2libGUuIEJvZGhpZGhhcm1hIHNhdCBmYWNpbmcgYSB3YWxsIGZvciBuaW5lIHllYXJzLiBOb3QgYXMgcHVuaXNobWVudC4gQXMgdGhlIG1vc3QgZGlyZWN0IHBvc3NpYmxlIHF1ZXN0aW9uOiB3aG8gaXMgc2l0dGluZyBoZXJlPyBUaGUgd2FsbCBkb2VzIG5vdCBhbnN3ZXIuIFRoZSBtaW5kIGRvZXMgbm90IGFuc3dlci4gVGhlIGJvZHkgZG9lcyBub3QgYW5zd2VyLiBPbmx5IHRoZSBzaXR0aW5nIHJlbWFpbnMuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiRmFjZSB0aGUgd2FsbC4gTmluZSB5ZWFycy4gT25lIHF1ZXN0aW9uLlwiLCBpbWFnZVVybDogYXJyaXZlLCBob2xkTXM6IDI1MDAwIH0sXHJcbiAgICB7IGlkOiBcIm5vLXRob3VnaHRcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiRG8gbm90IHRyeSB0byBzdG9wIHRob3VnaHQuIERvIG5vdCB0cnkgdG8gcHJvZHVjZSB0aG91Z2h0LiBTaXQgYXMgaWYgdGhlIHdhbGwgaXMgdGhlIG9ubHkgdGhpbmcgdGhhdCBleGlzdHMsIGFuZCB5b3UgYXJlIHRoZSBvbmx5IHRoaW5nIHRoYXQgbm90aWNlcyB0aGUgd2FsbC4gVGhvdWdodCB3aWxsIGNvbWUuIFRob3VnaHQgd2lsbCBnby4gWW91IGFyZSBub3QgdGhlIHRob3VnaHQuIFlvdSBhcmUgbm90IGV2ZW4gdGhlIHRoaW5rZXIuIFlvdSBhcmUgdGhlIG5vdGljaW5nLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk5vdCB0aG91Z2h0LiBOb3QgdGhpbmtlci4gTm90aWNpbmcuXCIsIGltYWdlVXJsOiBzaXQsIGhvbGRNczogMzAwMDAwIH0sXHJcbiAgICB7IGlkOiBcImNvbGQtbGltYnNcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiVGhlIGxlZ3Mgd2lsbCBnbyBudW1iLiBUaGUgYmFjayB3aWxsIGFjaGUuIFRoZSBtaW5kIHdpbGwgaW52ZW50IGEgaHVuZHJlZCByZWFzb25zIHRvIHN0YW5kIHVwLiBUaGlzIGlzIHRoZSBtb25hc3Rlcnkgb2YgdGhlIGJvZHkuIFlvdSBhcmUgYSBndWVzdC4gRG8gbm90IHJlYXJyYW5nZSB0aGUgZnVybml0dXJlLiBUaGUgZGlzY29tZm9ydCBpcyBub3QgYW4gb2JzdGFjbGUuIEl0IGlzIHRoZSBjdXJyaWN1bHVtLiBTdGF5IHVudGlsIHRoZSBkaXNjb21mb3J0IGNoYW5nZXMgaW50byBzb21ldGhpbmcgZWxzZSDigJQgb3IgdW50aWwgaXQgZGlzYXBwZWFycy5cIixcclxuICAgICAgY2FwdGlvbjogXCJOdW1ibmVzcy4gQWNoZS4gU3RheS5cIiwgaW1hZ2VVcmw6IHNpdCwgaG9sZE1zOiAyNDAwMDAgfSxcclxuICAgIHsgaWQ6IFwibm8td2luZG93XCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkJvZGhpZGhhcm1hIGlzIHNhaWQgdG8gaGF2ZSBjdXQgb2ZmIGhpcyBvd24gZXllbGlkcyB0byBzdGF5IGF3YWtlLiBXZSB3aWxsIG5vdCBkbyB0aGF0LiBCdXQgd2Ugd2lsbCBjbG9zZSB0aGUgd2luZG93IG9mIHNlbnNvcnkgaW5wdXQuIEJlaGluZCB0aGUgY2xvc2VkIGV5ZXMsIGJlaGluZCB0aGUgd2FsbCwgYmVoaW5kIHRoZSBicmVhdGgsIHRoZXJlIGlzIGEgc3BhY2UgdGhhdCBkb2VzIG5vdCBtb3ZlLiBTaXQgdGhlcmUuIERvIG5vdCBpbXByb3ZlIGl0LiBEbyBub3QgZGVjb3JhdGUgaXQuIEl0IGlzIGFscmVhZHkgdGhlIHNhbmN0dWFyeS5cIixcclxuICAgICAgY2FwdGlvbjogXCJDbG9zZSBldmVyeSB3aW5kb3cuIFNpdCBpbiB0aGUgc2FuY3R1YXJ5LlwiLCBpbWFnZVVybDogcmVzdCwgaG9sZE1zOiAzMDAwMDAgfSxcclxuICAgIHsgaWQ6IFwidHJhbnNtaXNzaW9uXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkJvZGhpZGhhcm1hIHNhaWQ6ICdJIGRvIG5vdCBrbm93LiBJIGRvIG5vdCBrbm93LicgVGhpcyB3YXMgaGlzIGVudGlyZSB0cmFuc21pc3Npb24uIE5vdCBhIGRvY3RyaW5lLiBOb3QgYSB0ZWNobmlxdWUuIFRoZSBob25lc3QgY29uZmVzc2lvbiB0aGF0IHRoZSB3YWxsIGRvZXMgbm90IHlpZWxkIGFuc3dlcnMg4oCUIG9ubHkgdGhlIHNpdHRpbmcgZG9lcy4gQW5kIHRoZSBzaXR0aW5nIHlpZWxkcyBub3RoaW5nIGVpdGhlci4gSXQgc2ltcGx5IGlzLiBUaGF0IGlzIGVub3VnaC5cIixcclxuICAgICAgY2FwdGlvbjogXCJJIGRvIG5vdCBrbm93LiBUaGF0IGlzIHRoZSB0cmFuc21pc3Npb24uXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDEyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJyZXR1cm5cIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm93IHNsb3dseSByZXR1cm4uIE1vdmUgdGhlIGZpbmdlcnMuIE1vdmUgdGhlIHRvZXMuIERvIG5vdCBydXNoLiBUaGUgd2FsbCB3aWxsIHN0aWxsIGJlIHRoZXJlIHRvbW9ycm93LiBZb3UgZG8gbm90IG5lZWQgdG8gZGlzc29sdmUgaXQuIFlvdSBvbmx5IG5lZWQgdG8gc2l0IHdpdGggaXQgbG9uZyBlbm91Z2ggdG8gcmVhbGl6ZTogdGhlIHNlcGFyYXRpb24gYmV0d2VlbiB5b3UgYW5kIHRoZSB3YWxsIHdhcyBhIHRob3VnaHQuIEl0IG5ldmVyIGV4aXN0ZWQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUmV0dXJuIHNsb3dseS4gVGhlIHNlcGFyYXRpb24gd2FzIGEgdGhvdWdodC5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAzMDAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJCb2RoaWRoYXJtYSBjYW1lIGZyb20gSW5kaWEgdG8gQ2hpbmEsIHNhdCBmYWNpbmcgYSB3YWxsLCBhbmQgdHJhbnNtaXR0ZWQgWmVuIHdpdGggYSBzaW5nbGUgc291bmRsZXNzIGdlc3R1cmU6IGhlIGRpZCBub3QgbW92ZS4gWW91IGhhdmUgZG9uZSB0aGUgc2FtZSwgZm9yIGEgZnJhY3Rpb24gb2YgdGhlIHRpbWUsIGluIGEgZnJhY3Rpb24gb2YgdGhlIGNvbGQuIFRoZSB3YWxsIGRvZXMgbm90IGNhcmUgaG93IGxvbmcgeW91IHNpdC4gSXQgaXMgdGhlIHNpdHRpbmcgdGhhdCBjYXJlcy4gS2VlcCBzaXR0aW5nLlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMvYm9kaGlkaGFybWEtd2FsbC1nYXppbmcudHMifQ==

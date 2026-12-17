@@ -1,0 +1,95 @@
+/**
+ * The Three Granthis — the psychic knots of the subtle body.
+ * ─────────────────────────────────────────────────────────
+ * Where a behavioral loop is a groove in the mind, a granthi is a knot in the
+ * energy body: the place where prana meets resistance and the flow narrows.
+ * The tradition names three (Hatha Yoga Pradipika, Ch. 4, vv. 70–76):
+ *
+ *   • Brahma Granthi — Muladhara — the knot of physical existence
+ *   • Vishnu Granthi — Anahata — the knot of emotional attachment
+ *   • Rudra Granthi  — Ajna — the knot of the knower
+ *
+ * Source-of-truth lives here. The graph (src/data/graph) wires these into
+ * bands, chakras, loop families, and dissolution practices; the UI renders them.
+ *
+ * Corpus source: the granthi essay in the content corpus ("What the Rishis Saw"
+ * section) and the Hatha Yoga Pradipika citations it carries.
+ */ const GRANTHIS = [
+    {
+        id: 'brahma',
+        name: 'Brahma Granthi',
+        knotOf: 'Physical existence and the fear of death — security, food, procreation.',
+        chakra: 'muladhara',
+        dimension: 'body',
+        feltSense: 'The world is a threat inventory. Safety is a number in an account, a locked door, a full fridge. Rest feels like falling behind; desire feels like danger.',
+        tightensFamilies: [
+            'scarcity',
+            'victim'
+        ],
+        dominantAtBands: [
+            0,
+            1,
+            2
+        ],
+        dissolvedBy: [
+            'breath',
+            'body'
+        ],
+        dissolution: 'Heat, not insight: pranayama and mula bandha. The knot is somatic, so the solvent is somatic — breath that reaches the base of the spine and signals the dorsal vagal complex that the emergency is over.',
+        source: 'Hatha Yoga Pradipika 4.70–76 — dissolved by the heat of pranayama, letting prana enter Sushumna.'
+    },
+    {
+        id: 'vishnu',
+        name: 'Vishnu Granthi',
+        knotOf: 'Emotional attachment and the desire to be loved, significant, psychically special.',
+        chakra: 'anahata',
+        dimension: 'emotion',
+        feltSense: 'The heart keeps a ledger. Love is something to be earned and defended; praise is food; rejection is physical. Even after the body is safe, the self remains a petition.',
+        tightensFamilies: [
+            'validation',
+            'savior'
+        ],
+        dominantAtBands: [
+            2,
+            3,
+            4
+        ],
+        dissolvedBy: [
+            'emotional-healing',
+            'bhakti'
+        ],
+        dissolution: 'Vagal re-opening: bhramari (humming), heartbeat counting without checking the pulse, and devotion that asks for nothing. The knot loosens when the heart is felt instead of managed.',
+        source: 'Hatha Yoga Pradipika 4.70–76 — preserves the individual ego-personality at the Anahata centre.'
+    },
+    {
+        id: 'rudra',
+        name: 'Rudra Granthi',
+        knotOf: 'The intellect and the siddhis — the final attachment to being the one who knows.',
+        chakra: 'ajna',
+        dimension: 'thought',
+        feltSense: 'The observer becomes an identity. Insight is collected instead of lived; maps are mistaken for territory; the witness quietly enjoys being the witness.',
+        tightensFamilies: [
+            'perfectionism',
+            'spiritual-bypass'
+        ],
+        dominantAtBands: [
+            4,
+            5,
+            6
+        ],
+        dissolvedBy: [
+            'self-inquiry',
+            'witnessing'
+        ],
+        dissolution: 'Stillness over accumulation: shambhavi with third-person self-talk ("Samir is experiencing tiredness"), and inquiry that ends the knower rather than feeding it.',
+        source: 'Shiva Samhita — while this knot persists, the practitioner remains divided from the absolute.'
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "GRANTHIS", { enumerable: true, configurable: true, get(){ return GRANTHIS }});
+function getGranthiById(id) {
+    return GRANTHIS.find((g)=>g.id === id);
+}
+Object.defineProperty(__vite_ssr_exports__, "getGranthiById", { enumerable: true, configurable: true, get(){ return getGranthiById }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUE7Ozs7Ozs7Ozs7Ozs7Ozs7Q0FnQkMsR0FvQk0sTUFBTUEsV0FBc0I7SUFDakM7UUFDRUMsSUFBSTtRQUNKQyxNQUFNO1FBQ05DLFFBQVE7UUFDUkMsUUFBUTtRQUNSQyxXQUFXO1FBQ1hDLFdBQ0U7UUFDRkMsa0JBQWtCO1lBQUM7WUFBWTtTQUFTO1FBQ3hDQyxpQkFBaUI7WUFBQztZQUFHO1lBQUc7U0FBRTtRQUMxQkMsYUFBYTtZQUFDO1lBQVU7U0FBTztRQUMvQkMsYUFDRTtRQUNGQyxRQUFRO0lBQ1Y7SUFDQTtRQUNFVixJQUFJO1FBQ0pDLE1BQU07UUFDTkMsUUFBUTtRQUNSQyxRQUFRO1FBQ1JDLFdBQVc7UUFDWEMsV0FDRTtRQUNGQyxrQkFBa0I7WUFBQztZQUFjO1NBQVM7UUFDMUNDLGlCQUFpQjtZQUFDO1lBQUc7WUFBRztTQUFFO1FBQzFCQyxhQUFhO1lBQUM7WUFBcUI7U0FBUztRQUM1Q0MsYUFDRTtRQUNGQyxRQUFRO0lBQ1Y7SUFDQTtRQUNFVixJQUFJO1FBQ0pDLE1BQU07UUFDTkMsUUFBUTtRQUNSQyxRQUFRO1FBQ1JDLFdBQVc7UUFDWEMsV0FDRTtRQUNGQyxrQkFBa0I7WUFBQztZQUFpQjtTQUFtQjtRQUN2REMsaUJBQWlCO1lBQUM7WUFBRztZQUFHO1NBQUU7UUFDMUJDLGFBQWE7WUFBQztZQUFnQjtTQUFhO1FBQzNDQyxhQUNFO1FBQ0ZDLFFBQVE7SUFDVjtDQUNEOzJIQUFDO0FBRUssU0FBU0MsZUFBZVgsRUFBVTtJQUN2QyxPQUFPRCxTQUFTYSxJQUFJLENBQUNDLEtBQUtBLEVBQUViLEVBQUUsS0FBS0E7QUFDckM7dUlBQUEiLCJuYW1lcyI6WyJHUkFOVEhJUyIsImlkIiwibmFtZSIsImtub3RPZiIsImNoYWtyYSIsImRpbWVuc2lvbiIsImZlbHRTZW5zZSIsInRpZ2h0ZW5zRmFtaWxpZXMiLCJkb21pbmFudEF0QmFuZHMiLCJkaXNzb2x2ZWRCeSIsImRpc3NvbHV0aW9uIiwic291cmNlIiwiZ2V0R3JhbnRoaUJ5SWQiLCJmaW5kIiwiZyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJncmFudGhpcy50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcclxuICogVGhlIFRocmVlIEdyYW50aGlzIOKAlCB0aGUgcHN5Y2hpYyBrbm90cyBvZiB0aGUgc3VidGxlIGJvZHkuXHJcbiAqIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgFxyXG4gKiBXaGVyZSBhIGJlaGF2aW9yYWwgbG9vcCBpcyBhIGdyb292ZSBpbiB0aGUgbWluZCwgYSBncmFudGhpIGlzIGEga25vdCBpbiB0aGVcclxuICogZW5lcmd5IGJvZHk6IHRoZSBwbGFjZSB3aGVyZSBwcmFuYSBtZWV0cyByZXNpc3RhbmNlIGFuZCB0aGUgZmxvdyBuYXJyb3dzLlxyXG4gKiBUaGUgdHJhZGl0aW9uIG5hbWVzIHRocmVlIChIYXRoYSBZb2dhIFByYWRpcGlrYSwgQ2guIDQsIHZ2LiA3MOKAkzc2KTpcclxuICpcclxuICogICDigKIgQnJhaG1hIEdyYW50aGkg4oCUIE11bGFkaGFyYSDigJQgdGhlIGtub3Qgb2YgcGh5c2ljYWwgZXhpc3RlbmNlXHJcbiAqICAg4oCiIFZpc2hudSBHcmFudGhpIOKAlCBBbmFoYXRhIOKAlCB0aGUga25vdCBvZiBlbW90aW9uYWwgYXR0YWNobWVudFxyXG4gKiAgIOKAoiBSdWRyYSBHcmFudGhpICDigJQgQWpuYSDigJQgdGhlIGtub3Qgb2YgdGhlIGtub3dlclxyXG4gKlxyXG4gKiBTb3VyY2Utb2YtdHJ1dGggbGl2ZXMgaGVyZS4gVGhlIGdyYXBoIChzcmMvZGF0YS9ncmFwaCkgd2lyZXMgdGhlc2UgaW50b1xyXG4gKiBiYW5kcywgY2hha3JhcywgbG9vcCBmYW1pbGllcywgYW5kIGRpc3NvbHV0aW9uIHByYWN0aWNlczsgdGhlIFVJIHJlbmRlcnMgdGhlbS5cclxuICpcclxuICogQ29ycHVzIHNvdXJjZTogdGhlIGdyYW50aGkgZXNzYXkgaW4gdGhlIGNvbnRlbnQgY29ycHVzIChcIldoYXQgdGhlIFJpc2hpcyBTYXdcIlxyXG4gKiBzZWN0aW9uKSBhbmQgdGhlIEhhdGhhIFlvZ2EgUHJhZGlwaWthIGNpdGF0aW9ucyBpdCBjYXJyaWVzLlxyXG4gKi9cclxuXHJcbmltcG9ydCB0eXBlIHsgRGltZW5zaW9uSWQgfSBmcm9tICdAL3R5cGVzL2NvbnNjaW91c25lc3MnO1xyXG5cclxuZXhwb3J0IHR5cGUgR3JhbnRoaUlkID0gJ2JyYWhtYScgfCAndmlzaG51JyB8ICdydWRyYSc7XHJcblxyXG5leHBvcnQgaW50ZXJmYWNlIEdyYW50aGkge1xyXG4gIGlkOiBHcmFudGhpSWQ7XHJcbiAgbmFtZTogc3RyaW5nOyAgICAgICAgICAgICAgICAgICAgLy8gXCJCcmFobWEgR3JhbnRoaVwiXHJcbiAga25vdE9mOiBzdHJpbmc7ICAgICAgICAgICAgICAgICAgLy8gd2hhdCBpdCBiaW5kcywgaW4gb25lIGxpbmVcclxuICBjaGFrcmE6IHN0cmluZzsgICAgICAgICAgICAgICAgICAvLyBjaGFrcmEgbm9kZSBpZCAoc3JjL2RhdGEvZ3JhcGgvbm9kZXMudHMpXHJcbiAgZGltZW5zaW9uOiBEaW1lbnNpb25JZDsgICAgICAgICAgLy8gcHJpbWFyeSBjb25zY2lvdXNuZXNzIGRpbWVuc2lvbiBpdCBsaXZlcyBpblxyXG4gIGZlbHRTZW5zZTogc3RyaW5nOyAgICAgICAgICAgICAgIC8vIHdoYXQgaXQgZmVlbHMgbGlrZSBmcm9tIGluc2lkZVxyXG4gIHRpZ2h0ZW5zRmFtaWxpZXM6IHN0cmluZ1tdOyAgICAgIC8vIGxvb3AtZmFtaWx5IHNsdWdzIChzcmMvZGF0YS9oYW5kYm9vay9sb29wRmFtaWxpZXMudHMpXHJcbiAgZG9taW5hbnRBdEJhbmRzOiBudW1iZXJbXTsgICAgICAgLy8gYmFuZHMgd2hlcmUgdGhpcyBrbm90IGlzIHRoZSBwcmltYXJ5IG9ic3RhY2xlXHJcbiAgZGlzc29sdmVkQnk6IHN0cmluZ1tdOyAgICAgICAgICAgLy8gcHJhY3RpY2UgaWRzIChzcmMvdHlwZXMvcHJhY3RpY2VzLnRzKVxyXG4gIGRpc3NvbHV0aW9uOiBzdHJpbmc7ICAgICAgICAgICAgIC8vIHRoZSBvbmUtbGluZSB3YXkgb3V0XHJcbiAgc291cmNlOiBzdHJpbmc7XHJcbn1cclxuXHJcbmV4cG9ydCBjb25zdCBHUkFOVEhJUzogR3JhbnRoaVtdID0gW1xyXG4gIHtcclxuICAgIGlkOiAnYnJhaG1hJyxcclxuICAgIG5hbWU6ICdCcmFobWEgR3JhbnRoaScsXHJcbiAgICBrbm90T2Y6ICdQaHlzaWNhbCBleGlzdGVuY2UgYW5kIHRoZSBmZWFyIG9mIGRlYXRoIOKAlCBzZWN1cml0eSwgZm9vZCwgcHJvY3JlYXRpb24uJyxcclxuICAgIGNoYWtyYTogJ211bGFkaGFyYScsXHJcbiAgICBkaW1lbnNpb246ICdib2R5JyxcclxuICAgIGZlbHRTZW5zZTpcclxuICAgICAgJ1RoZSB3b3JsZCBpcyBhIHRocmVhdCBpbnZlbnRvcnkuIFNhZmV0eSBpcyBhIG51bWJlciBpbiBhbiBhY2NvdW50LCBhIGxvY2tlZCBkb29yLCBhIGZ1bGwgZnJpZGdlLiBSZXN0IGZlZWxzIGxpa2UgZmFsbGluZyBiZWhpbmQ7IGRlc2lyZSBmZWVscyBsaWtlIGRhbmdlci4nLFxyXG4gICAgdGlnaHRlbnNGYW1pbGllczogWydzY2FyY2l0eScsICd2aWN0aW0nXSxcclxuICAgIGRvbWluYW50QXRCYW5kczogWzAsIDEsIDJdLFxyXG4gICAgZGlzc29sdmVkQnk6IFsnYnJlYXRoJywgJ2JvZHknXSxcclxuICAgIGRpc3NvbHV0aW9uOlxyXG4gICAgICAnSGVhdCwgbm90IGluc2lnaHQ6IHByYW5heWFtYSBhbmQgbXVsYSBiYW5kaGEuIFRoZSBrbm90IGlzIHNvbWF0aWMsIHNvIHRoZSBzb2x2ZW50IGlzIHNvbWF0aWMg4oCUIGJyZWF0aCB0aGF0IHJlYWNoZXMgdGhlIGJhc2Ugb2YgdGhlIHNwaW5lIGFuZCBzaWduYWxzIHRoZSBkb3JzYWwgdmFnYWwgY29tcGxleCB0aGF0IHRoZSBlbWVyZ2VuY3kgaXMgb3Zlci4nLFxyXG4gICAgc291cmNlOiAnSGF0aGEgWW9nYSBQcmFkaXBpa2EgNC43MOKAkzc2IOKAlCBkaXNzb2x2ZWQgYnkgdGhlIGhlYXQgb2YgcHJhbmF5YW1hLCBsZXR0aW5nIHByYW5hIGVudGVyIFN1c2h1bW5hLicsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ3Zpc2hudScsXHJcbiAgICBuYW1lOiAnVmlzaG51IEdyYW50aGknLFxyXG4gICAga25vdE9mOiAnRW1vdGlvbmFsIGF0dGFjaG1lbnQgYW5kIHRoZSBkZXNpcmUgdG8gYmUgbG92ZWQsIHNpZ25pZmljYW50LCBwc3ljaGljYWxseSBzcGVjaWFsLicsXHJcbiAgICBjaGFrcmE6ICdhbmFoYXRhJyxcclxuICAgIGRpbWVuc2lvbjogJ2Vtb3Rpb24nLFxyXG4gICAgZmVsdFNlbnNlOlxyXG4gICAgICAnVGhlIGhlYXJ0IGtlZXBzIGEgbGVkZ2VyLiBMb3ZlIGlzIHNvbWV0aGluZyB0byBiZSBlYXJuZWQgYW5kIGRlZmVuZGVkOyBwcmFpc2UgaXMgZm9vZDsgcmVqZWN0aW9uIGlzIHBoeXNpY2FsLiBFdmVuIGFmdGVyIHRoZSBib2R5IGlzIHNhZmUsIHRoZSBzZWxmIHJlbWFpbnMgYSBwZXRpdGlvbi4nLFxyXG4gICAgdGlnaHRlbnNGYW1pbGllczogWyd2YWxpZGF0aW9uJywgJ3NhdmlvciddLFxyXG4gICAgZG9taW5hbnRBdEJhbmRzOiBbMiwgMywgNF0sXHJcbiAgICBkaXNzb2x2ZWRCeTogWydlbW90aW9uYWwtaGVhbGluZycsICdiaGFrdGknXSxcclxuICAgIGRpc3NvbHV0aW9uOlxyXG4gICAgICAnVmFnYWwgcmUtb3BlbmluZzogYmhyYW1hcmkgKGh1bW1pbmcpLCBoZWFydGJlYXQgY291bnRpbmcgd2l0aG91dCBjaGVja2luZyB0aGUgcHVsc2UsIGFuZCBkZXZvdGlvbiB0aGF0IGFza3MgZm9yIG5vdGhpbmcuIFRoZSBrbm90IGxvb3NlbnMgd2hlbiB0aGUgaGVhcnQgaXMgZmVsdCBpbnN0ZWFkIG9mIG1hbmFnZWQuJyxcclxuICAgIHNvdXJjZTogJ0hhdGhhIFlvZ2EgUHJhZGlwaWthIDQuNzDigJM3NiDigJQgcHJlc2VydmVzIHRoZSBpbmRpdmlkdWFsIGVnby1wZXJzb25hbGl0eSBhdCB0aGUgQW5haGF0YSBjZW50cmUuJyxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAncnVkcmEnLFxyXG4gICAgbmFtZTogJ1J1ZHJhIEdyYW50aGknLFxyXG4gICAga25vdE9mOiAnVGhlIGludGVsbGVjdCBhbmQgdGhlIHNpZGRoaXMg4oCUIHRoZSBmaW5hbCBhdHRhY2htZW50IHRvIGJlaW5nIHRoZSBvbmUgd2hvIGtub3dzLicsXHJcbiAgICBjaGFrcmE6ICdham5hJyxcclxuICAgIGRpbWVuc2lvbjogJ3Rob3VnaHQnLFxyXG4gICAgZmVsdFNlbnNlOlxyXG4gICAgICAnVGhlIG9ic2VydmVyIGJlY29tZXMgYW4gaWRlbnRpdHkuIEluc2lnaHQgaXMgY29sbGVjdGVkIGluc3RlYWQgb2YgbGl2ZWQ7IG1hcHMgYXJlIG1pc3Rha2VuIGZvciB0ZXJyaXRvcnk7IHRoZSB3aXRuZXNzIHF1aWV0bHkgZW5qb3lzIGJlaW5nIHRoZSB3aXRuZXNzLicsXHJcbiAgICB0aWdodGVuc0ZhbWlsaWVzOiBbJ3BlcmZlY3Rpb25pc20nLCAnc3Bpcml0dWFsLWJ5cGFzcyddLFxyXG4gICAgZG9taW5hbnRBdEJhbmRzOiBbNCwgNSwgNl0sXHJcbiAgICBkaXNzb2x2ZWRCeTogWydzZWxmLWlucXVpcnknLCAnd2l0bmVzc2luZyddLFxyXG4gICAgZGlzc29sdXRpb246XHJcbiAgICAgICdTdGlsbG5lc3Mgb3ZlciBhY2N1bXVsYXRpb246IHNoYW1iaGF2aSB3aXRoIHRoaXJkLXBlcnNvbiBzZWxmLXRhbGsgKFwiU2FtaXIgaXMgZXhwZXJpZW5jaW5nIHRpcmVkbmVzc1wiKSwgYW5kIGlucXVpcnkgdGhhdCBlbmRzIHRoZSBrbm93ZXIgcmF0aGVyIHRoYW4gZmVlZGluZyBpdC4nLFxyXG4gICAgc291cmNlOiAnU2hpdmEgU2FtaGl0YSDigJQgd2hpbGUgdGhpcyBrbm90IHBlcnNpc3RzLCB0aGUgcHJhY3RpdGlvbmVyIHJlbWFpbnMgZGl2aWRlZCBmcm9tIHRoZSBhYnNvbHV0ZS4nLFxyXG4gIH0sXHJcbl07XHJcblxyXG5leHBvcnQgZnVuY3Rpb24gZ2V0R3JhbnRoaUJ5SWQoaWQ6IHN0cmluZyk6IEdyYW50aGkgfCB1bmRlZmluZWQge1xyXG4gIHJldHVybiBHUkFOVEhJUy5maW5kKGcgPT4gZy5pZCA9PT0gaWQpO1xyXG59XHJcbiJdLCJmaWxlIjoiL3NyYy9kYXRhL2dyYW50aGlzLnRzIn0=

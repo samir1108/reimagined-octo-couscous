@@ -1,0 +1,85 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/jnaneshwar.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/02-settle.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/03-watch.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/06-pure-awareness.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/ambient-spiritual-eye.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+
+const jnaneshwarPasayadan = {
+    key: "jnaneshwar:pasayadan",
+    guruId: "jnaneshwar",
+    practiceMatch: "pasayadan",
+    title: "Pasayadan — Jnaneshwar's Gift",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_6__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 11,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Jnaneshwar, the twelve-year-old saint of Maharashtra, wrote the Pasayadan — the world's only wish-granting prayer that asks for nothing. He said: may the whole world be blessed, not just me. May everyone see the Divine, not just the sage. Tonight we sit with that impossible generosity. It is not impossible. It is the natural state of the realized heart.",
+            caption: "Pasayadan — wish for nothing. Bless everything.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "feel-the-wish",
+            modality: "narrate",
+            narration: "Read these words inwardly, slowly: 'May the whole world be happy. May the whole world be free from disease. May the whole world see the auspicious. May no one be afflicted.' This was Jnaneshwar's wish. He asked for nothing for himself. Feel that. Not as sentiment. As a taste. The taste of a heart that has stopped wanting.",
+            caption: "May the whole world be happy.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 60000
+        },
+        {
+            id: "surrender-wanting",
+            modality: "breath",
+            narration: "Three breaths. On each exhale, surrender one thing you want. Not the noble things. The real ones — the praise, the success, the relief, the recognition. Let them go. You do not need them. The heart that is full of wishing cannot receive the blessing that is already here. Empty the cup. It is the only way to fill it.",
+            caption: "Surrender one want with each exhale.",
+            prompt: "Exhale… let it go…",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "bless-one-person",
+            modality: "voice_reply",
+            narration: "Choose one person. Not the easiest one. The one you find hardest to bless. Now bless them. Out loud, briefly. Not 'I hope they change.' Just: 'May you be happy. May you be free.' Say it. The blessing is not for them. It is for you. The heart that blesses the enemy cannot hold a grudge.",
+            caption: "Bless the hardest person. Out loud.",
+            prompt: "I bless you with…",
+            imageUrl: __vite_ssr_import_3__.default,
+            maxListenMs: 30000
+        },
+        {
+            id: "bless-the-world",
+            modality: "narrate",
+            narration: "Now widen. Bless the room. Bless the street. Bless the city. Bless the country. Bless the ones who agree with you. Bless the ones who do not. Bless the ones who will never know your name. Jnaneshwar blessed the whole world without leaving his village. You can do the same without leaving this chair. The blessing does not travel. It is already everywhere.",
+            caption: "Bless the whole world. It is already everywhere.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 120000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly return. You have just practiced the highest yoga. Not the yoga of posture. Not the yoga of breath. The yoga of wishing well. Jnaneshwar said: 'The one who sees all beings in the Self, and the Self in all beings, never hates.' You have seen. You cannot unsee. Walk today as one who wishes well.",
+            caption: "Return. Walk as one who wishes well.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 25000
+        }
+    ],
+    closing: "Jnaneshwar wrote the Pasayadan when he was sixteen. It is the shortest, most powerful prayer in the Marathi language. It asks for nothing. It gives everything. You have just joined that giving. The world is already blessed. You only needed to say amen."
+};
+Object.defineProperty(__vite_ssr_exports__, "jnaneshwarPasayadan", { enumerable: true, configurable: true, get(){ return jnaneshwarPasayadan }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7OztBQUM0RDtBQUNJO0FBQ0E7QUFDRjtBQUNpQjtBQUNaO0FBQ3dCO0FBRXBGLE1BQU1BLHNCQUF5QztJQUNwREMsS0FBSztJQUNMQyxRQUFRO0lBQ1JDLGVBQWU7SUFDZkMsT0FBTztJQUNQQyxTQUFTO0lBQ1RDLFVBQVUsNkJBQUNDLENBQStCQyxHQUFHO0lBQzdDQyxlQUFlQztJQUNmQyxTQUFTO1FBQUVDLEtBQUs7UUFBTUMsUUFBUTtJQUFNO0lBQ3BDQyxjQUFjO0lBQ2RDLE9BQU87UUFDTDtZQUFFQyxJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUFtREMsVUFBVUM7WUFBUUMsUUFBUTtRQUFNO1FBQzlGO1lBQUVOLElBQUk7WUFBaUJDLFVBQVU7WUFDL0JDLFdBQVc7WUFDWEMsU0FBUztZQUFpQ0MsVUFBVUc7WUFBUUQsUUFBUTtRQUFNO1FBQzVFO1lBQUVOLElBQUk7WUFBcUJDLFVBQVU7WUFDbkNDLFdBQVc7WUFDWEMsU0FBUztZQUF3Q0ssUUFBUTtZQUFzQkosVUFBVUc7WUFBUUQsUUFBUTtRQUFNO1FBQ2pIO1lBQUVOLElBQUk7WUFBb0JDLFVBQVU7WUFDbENDLFdBQVc7WUFDWEMsU0FBUztZQUF1Q0ssUUFBUTtZQUFxQkosVUFBVUs7WUFBT0MsYUFBYTtRQUFNO1FBQ25IO1lBQUVWLElBQUk7WUFBbUJDLFVBQVU7WUFDakNDLFdBQVc7WUFDWEMsU0FBUztZQUFvREMsVUFBVU87WUFBZUwsUUFBUTtRQUFPO1FBQ3ZHO1lBQUVOLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQXdDQyxVQUFVUTtZQUFXTixRQUFRO1FBQU07S0FDdkY7SUFDRE8sU0FBUztBQUNYO2lKQUFFIiwibmFtZXMiOlsiam5hbmVzaHdhclBhc2F5YWRhbiIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJ2aWRlb1VybCIsImFtYmllbnRFeWUiLCJ1cmwiLCJiYWNrZHJvcEltYWdlIiwiam5hbmVzaHdhckltZyIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJzZXR0bGUiLCJwcm9tcHQiLCJ3YXRjaCIsIm1heExpc3Rlbk1zIiwicHVyZUF3YXJlbmVzcyIsInJldHVybkltZyIsImNsb3NpbmciXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiam5hbmVzaHdhci1wYXNheWFkYW4udHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCBqbmFuZXNod2FySW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL2puYW5lc2h3YXIuanBnXCI7XHJcbmltcG9ydCBhcnJpdmUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvMDEtYXJyaXZlLmpwZ1wiO1xyXG5pbXBvcnQgc2V0dGxlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwveW9nYW5hbmRhLzAyLXNldHRsZS5qcGdcIjtcclxuaW1wb3J0IHdhdGNoIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwveW9nYW5hbmRhLzAzLXdhdGNoLmpwZ1wiO1xyXG5pbXBvcnQgcHVyZUF3YXJlbmVzcyBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3lvZ2FuYW5kYS8wNi1wdXJlLWF3YXJlbmVzcy5qcGdcIjtcclxuaW1wb3J0IHJldHVybkltZyBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3lvZ2FuYW5kYS8wNy1yZXR1cm4uanBnXCI7XHJcbmltcG9ydCBhbWJpZW50RXllIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwveW9nYW5hbmRhL2FtYmllbnQtc3Bpcml0dWFsLWV5ZS5tcDQuYXNzZXQuanNvblwiO1xyXG5cclxuZXhwb3J0IGNvbnN0IGpuYW5lc2h3YXJQYXNheWFkYW46IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJqbmFuZXNod2FyOnBhc2F5YWRhblwiLFxyXG4gIGd1cnVJZDogXCJqbmFuZXNod2FyXCIsXHJcbiAgcHJhY3RpY2VNYXRjaDogXCJwYXNheWFkYW5cIixcclxuICB0aXRsZTogXCJQYXNheWFkYW4g4oCUIEpuYW5lc2h3YXIncyBHaWZ0XCIsXHJcbiAgdm9pY2VJZDogXCJvbndLNGU5Wkx1VEFLcVdXMDNGOVwiLFxyXG4gIHZpZGVvVXJsOiAoYW1iaWVudEV5ZSBhcyB7IHVybDogc3RyaW5nIH0pLnVybCxcclxuICBiYWNrZHJvcEltYWdlOiBqbmFuZXNod2FySW1nLFxyXG4gIHNlbnNvcnM6IHsgbWljOiB0cnVlLCBjYW1lcmE6IGZhbHNlIH0sXHJcbiAgdG90YWxNaW51dGVzOiAxMSxcclxuICBzdGVwczogW1xyXG4gICAgeyBpZDogXCJhcnJpdmVcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2l0LiBKbmFuZXNod2FyLCB0aGUgdHdlbHZlLXllYXItb2xkIHNhaW50IG9mIE1haGFyYXNodHJhLCB3cm90ZSB0aGUgUGFzYXlhZGFuIOKAlCB0aGUgd29ybGQncyBvbmx5IHdpc2gtZ3JhbnRpbmcgcHJheWVyIHRoYXQgYXNrcyBmb3Igbm90aGluZy4gSGUgc2FpZDogbWF5IHRoZSB3aG9sZSB3b3JsZCBiZSBibGVzc2VkLCBub3QganVzdCBtZS4gTWF5IGV2ZXJ5b25lIHNlZSB0aGUgRGl2aW5lLCBub3QganVzdCB0aGUgc2FnZS4gVG9uaWdodCB3ZSBzaXQgd2l0aCB0aGF0IGltcG9zc2libGUgZ2VuZXJvc2l0eS4gSXQgaXMgbm90IGltcG9zc2libGUuIEl0IGlzIHRoZSBuYXR1cmFsIHN0YXRlIG9mIHRoZSByZWFsaXplZCBoZWFydC5cIixcclxuICAgICAgY2FwdGlvbjogXCJQYXNheWFkYW4g4oCUIHdpc2ggZm9yIG5vdGhpbmcuIEJsZXNzIGV2ZXJ5dGhpbmcuXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogMjAwMDAgfSxcclxuICAgIHsgaWQ6IFwiZmVlbC10aGUtd2lzaFwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJSZWFkIHRoZXNlIHdvcmRzIGlud2FyZGx5LCBzbG93bHk6ICdNYXkgdGhlIHdob2xlIHdvcmxkIGJlIGhhcHB5LiBNYXkgdGhlIHdob2xlIHdvcmxkIGJlIGZyZWUgZnJvbSBkaXNlYXNlLiBNYXkgdGhlIHdob2xlIHdvcmxkIHNlZSB0aGUgYXVzcGljaW91cy4gTWF5IG5vIG9uZSBiZSBhZmZsaWN0ZWQuJyBUaGlzIHdhcyBKbmFuZXNod2FyJ3Mgd2lzaC4gSGUgYXNrZWQgZm9yIG5vdGhpbmcgZm9yIGhpbXNlbGYuIEZlZWwgdGhhdC4gTm90IGFzIHNlbnRpbWVudC4gQXMgYSB0YXN0ZS4gVGhlIHRhc3RlIG9mIGEgaGVhcnQgdGhhdCBoYXMgc3RvcHBlZCB3YW50aW5nLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk1heSB0aGUgd2hvbGUgd29ybGQgYmUgaGFwcHkuXCIsIGltYWdlVXJsOiBzZXR0bGUsIGhvbGRNczogNjAwMDAgfSxcclxuICAgIHsgaWQ6IFwic3VycmVuZGVyLXdhbnRpbmdcIiwgbW9kYWxpdHk6IFwiYnJlYXRoXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJUaHJlZSBicmVhdGhzLiBPbiBlYWNoIGV4aGFsZSwgc3VycmVuZGVyIG9uZSB0aGluZyB5b3Ugd2FudC4gTm90IHRoZSBub2JsZSB0aGluZ3MuIFRoZSByZWFsIG9uZXMg4oCUIHRoZSBwcmFpc2UsIHRoZSBzdWNjZXNzLCB0aGUgcmVsaWVmLCB0aGUgcmVjb2duaXRpb24uIExldCB0aGVtIGdvLiBZb3UgZG8gbm90IG5lZWQgdGhlbS4gVGhlIGhlYXJ0IHRoYXQgaXMgZnVsbCBvZiB3aXNoaW5nIGNhbm5vdCByZWNlaXZlIHRoZSBibGVzc2luZyB0aGF0IGlzIGFscmVhZHkgaGVyZS4gRW1wdHkgdGhlIGN1cC4gSXQgaXMgdGhlIG9ubHkgd2F5IHRvIGZpbGwgaXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU3VycmVuZGVyIG9uZSB3YW50IHdpdGggZWFjaCBleGhhbGUuXCIsIHByb21wdDogXCJFeGhhbGXigKYgbGV0IGl0IGdv4oCmXCIsIGltYWdlVXJsOiBzZXR0bGUsIGhvbGRNczogOTAwMDAgfSxcclxuICAgIHsgaWQ6IFwiYmxlc3Mtb25lLXBlcnNvblwiLCBtb2RhbGl0eTogXCJ2b2ljZV9yZXBseVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiQ2hvb3NlIG9uZSBwZXJzb24uIE5vdCB0aGUgZWFzaWVzdCBvbmUuIFRoZSBvbmUgeW91IGZpbmQgaGFyZGVzdCB0byBibGVzcy4gTm93IGJsZXNzIHRoZW0uIE91dCBsb3VkLCBicmllZmx5LiBOb3QgJ0kgaG9wZSB0aGV5IGNoYW5nZS4nIEp1c3Q6ICdNYXkgeW91IGJlIGhhcHB5LiBNYXkgeW91IGJlIGZyZWUuJyBTYXkgaXQuIFRoZSBibGVzc2luZyBpcyBub3QgZm9yIHRoZW0uIEl0IGlzIGZvciB5b3UuIFRoZSBoZWFydCB0aGF0IGJsZXNzZXMgdGhlIGVuZW15IGNhbm5vdCBob2xkIGEgZ3J1ZGdlLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkJsZXNzIHRoZSBoYXJkZXN0IHBlcnNvbi4gT3V0IGxvdWQuXCIsIHByb21wdDogXCJJIGJsZXNzIHlvdSB3aXRo4oCmXCIsIGltYWdlVXJsOiB3YXRjaCwgbWF4TGlzdGVuTXM6IDMwMDAwIH0sXHJcbiAgICB7IGlkOiBcImJsZXNzLXRoZS13b3JsZFwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cgd2lkZW4uIEJsZXNzIHRoZSByb29tLiBCbGVzcyB0aGUgc3RyZWV0LiBCbGVzcyB0aGUgY2l0eS4gQmxlc3MgdGhlIGNvdW50cnkuIEJsZXNzIHRoZSBvbmVzIHdobyBhZ3JlZSB3aXRoIHlvdS4gQmxlc3MgdGhlIG9uZXMgd2hvIGRvIG5vdC4gQmxlc3MgdGhlIG9uZXMgd2hvIHdpbGwgbmV2ZXIga25vdyB5b3VyIG5hbWUuIEpuYW5lc2h3YXIgYmxlc3NlZCB0aGUgd2hvbGUgd29ybGQgd2l0aG91dCBsZWF2aW5nIGhpcyB2aWxsYWdlLiBZb3UgY2FuIGRvIHRoZSBzYW1lIHdpdGhvdXQgbGVhdmluZyB0aGlzIGNoYWlyLiBUaGUgYmxlc3NpbmcgZG9lcyBub3QgdHJhdmVsLiBJdCBpcyBhbHJlYWR5IGV2ZXJ5d2hlcmUuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiQmxlc3MgdGhlIHdob2xlIHdvcmxkLiBJdCBpcyBhbHJlYWR5IGV2ZXJ5d2hlcmUuXCIsIGltYWdlVXJsOiBwdXJlQXdhcmVuZXNzLCBob2xkTXM6IDEyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJyZXR1cm5cIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2xvd2x5IHJldHVybi4gWW91IGhhdmUganVzdCBwcmFjdGljZWQgdGhlIGhpZ2hlc3QgeW9nYS4gTm90IHRoZSB5b2dhIG9mIHBvc3R1cmUuIE5vdCB0aGUgeW9nYSBvZiBicmVhdGguIFRoZSB5b2dhIG9mIHdpc2hpbmcgd2VsbC4gSm5hbmVzaHdhciBzYWlkOiAnVGhlIG9uZSB3aG8gc2VlcyBhbGwgYmVpbmdzIGluIHRoZSBTZWxmLCBhbmQgdGhlIFNlbGYgaW4gYWxsIGJlaW5ncywgbmV2ZXIgaGF0ZXMuJyBZb3UgaGF2ZSBzZWVuLiBZb3UgY2Fubm90IHVuc2VlLiBXYWxrIHRvZGF5IGFzIG9uZSB3aG8gd2lzaGVzIHdlbGwuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUmV0dXJuLiBXYWxrIGFzIG9uZSB3aG8gd2lzaGVzIHdlbGwuXCIsIGltYWdlVXJsOiByZXR1cm5JbWcsIGhvbGRNczogMjUwMDAgfSxcclxuICBdLFxyXG4gIGNsb3Npbmc6IFwiSm5hbmVzaHdhciB3cm90ZSB0aGUgUGFzYXlhZGFuIHdoZW4gaGUgd2FzIHNpeHRlZW4uIEl0IGlzIHRoZSBzaG9ydGVzdCwgbW9zdCBwb3dlcmZ1bCBwcmF5ZXIgaW4gdGhlIE1hcmF0aGkgbGFuZ3VhZ2UuIEl0IGFza3MgZm9yIG5vdGhpbmcuIEl0IGdpdmVzIGV2ZXJ5dGhpbmcuIFlvdSBoYXZlIGp1c3Qgam9pbmVkIHRoYXQgZ2l2aW5nLiBUaGUgd29ybGQgaXMgYWxyZWFkeSBibGVzc2VkLiBZb3Ugb25seSBuZWVkZWQgdG8gc2F5IGFtZW4uXCIsXHJcbn07XHJcbiJdLCJmaWxlIjoiL3NyYy9kYXRhL3NlbnNvcmlhbFByYWN0aWNlcy9qbmFuZXNod2FyLXBhc2F5YWRhbi50cyJ9

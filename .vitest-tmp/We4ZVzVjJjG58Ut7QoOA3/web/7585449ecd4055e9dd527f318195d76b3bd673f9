@@ -1,0 +1,31 @@
+const PROGRAM_CATEGORIES = [
+    {
+        id: 'awareness',
+        label: 'Awareness & Observation',
+        description: 'Develop the witness consciousness — learn to observe yourself without judgment',
+        icon: 'Eye',
+        gradient: 'from-violet-500 to-purple-600'
+    },
+    {
+        id: 'mind',
+        label: 'Mind & Thought Patterns',
+        description: 'Master your mental landscape — break free from repetitive thinking',
+        icon: 'Brain',
+        gradient: 'from-blue-500 to-cyan-600'
+    },
+    {
+        id: 'emotional',
+        label: 'Emotional Intelligence',
+        description: 'Feel fully, respond wisely — develop deep emotional mastery',
+        icon: 'Heart',
+        gradient: 'from-rose-500 to-pink-600'
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "PROGRAM_CATEGORIES", { enumerable: true, configurable: true, get(){ return PROGRAM_CATEGORIES }});
+function getCategoryMeta(id) {
+    return PROGRAM_CATEGORIES.find((c)=>c.id === id);
+}
+Object.defineProperty(__vite_ssr_exports__, "getCategoryMeta", { enumerable: true, configurable: true, get(){ return getCategoryMeta }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBRU8sTUFBTUEscUJBQXFDO0lBQ2hEO1FBQ0VDLElBQUk7UUFDSkMsT0FBTztRQUNQQyxhQUFhO1FBQ2JDLE1BQU07UUFDTkMsVUFBVTtJQUNaO0lBQ0E7UUFDRUosSUFBSTtRQUNKQyxPQUFPO1FBQ1BDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO0lBQ1o7SUFDQTtRQUNFSixJQUFJO1FBQ0pDLE9BQU87UUFDUEMsYUFBYTtRQUNiQyxNQUFNO1FBQ05DLFVBQVU7SUFDWjtDQUNEOytJQUFDO0FBRUssU0FBU0MsZ0JBQWdCTCxFQUFVO0lBQ3hDLE9BQU9ELG1CQUFtQk8sSUFBSSxDQUFDQyxLQUFLQSxFQUFFUCxFQUFFLEtBQUtBO0FBQy9DO3lJQUFBIiwibmFtZXMiOlsiUFJPR1JBTV9DQVRFR09SSUVTIiwiaWQiLCJsYWJlbCIsImRlc2NyaXB0aW9uIiwiaWNvbiIsImdyYWRpZW50IiwiZ2V0Q2F0ZWdvcnlNZXRhIiwiZmluZCIsImMiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiY2F0ZWdvcmllcy50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IENhdGVnb3J5TWV0YSB9IGZyb20gJy4vdHlwZXMnO1xyXG5cclxuZXhwb3J0IGNvbnN0IFBST0dSQU1fQ0FURUdPUklFUzogQ2F0ZWdvcnlNZXRhW10gPSBbXHJcbiAge1xyXG4gICAgaWQ6ICdhd2FyZW5lc3MnLFxyXG4gICAgbGFiZWw6ICdBd2FyZW5lc3MgJiBPYnNlcnZhdGlvbicsXHJcbiAgICBkZXNjcmlwdGlvbjogJ0RldmVsb3AgdGhlIHdpdG5lc3MgY29uc2Npb3VzbmVzcyDigJQgbGVhcm4gdG8gb2JzZXJ2ZSB5b3Vyc2VsZiB3aXRob3V0IGp1ZGdtZW50JyxcclxuICAgIGljb246ICdFeWUnLFxyXG4gICAgZ3JhZGllbnQ6ICdmcm9tLXZpb2xldC01MDAgdG8tcHVycGxlLTYwMCcsXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ21pbmQnLFxyXG4gICAgbGFiZWw6ICdNaW5kICYgVGhvdWdodCBQYXR0ZXJucycsXHJcbiAgICBkZXNjcmlwdGlvbjogJ01hc3RlciB5b3VyIG1lbnRhbCBsYW5kc2NhcGUg4oCUIGJyZWFrIGZyZWUgZnJvbSByZXBldGl0aXZlIHRoaW5raW5nJyxcclxuICAgIGljb246ICdCcmFpbicsXHJcbiAgICBncmFkaWVudDogJ2Zyb20tYmx1ZS01MDAgdG8tY3lhbi02MDAnLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdlbW90aW9uYWwnLFxyXG4gICAgbGFiZWw6ICdFbW90aW9uYWwgSW50ZWxsaWdlbmNlJyxcclxuICAgIGRlc2NyaXB0aW9uOiAnRmVlbCBmdWxseSwgcmVzcG9uZCB3aXNlbHkg4oCUIGRldmVsb3AgZGVlcCBlbW90aW9uYWwgbWFzdGVyeScsXHJcbiAgICBpY29uOiAnSGVhcnQnLFxyXG4gICAgZ3JhZGllbnQ6ICdmcm9tLXJvc2UtNTAwIHRvLXBpbmstNjAwJyxcclxuICB9LFxyXG5dO1xyXG5cclxuZXhwb3J0IGZ1bmN0aW9uIGdldENhdGVnb3J5TWV0YShpZDogc3RyaW5nKTogQ2F0ZWdvcnlNZXRhIHwgdW5kZWZpbmVkIHtcclxuICByZXR1cm4gUFJPR1JBTV9DQVRFR09SSUVTLmZpbmQoYyA9PiBjLmlkID09PSBpZCk7XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvcHJvZ3JhbXMvY2F0ZWdvcmllcy50cyJ9

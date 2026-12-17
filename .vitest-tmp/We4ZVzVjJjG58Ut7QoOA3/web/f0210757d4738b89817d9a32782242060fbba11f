@@ -1,0 +1,83 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/chaitanya.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/02-listen.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/05-observer.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/ambient-sky.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+const chaitanyaKirtanPath = {
+    key: "chaitanya:kirtan-path",
+    guruId: "chaitanya",
+    practiceMatch: "kirtan path",
+    title: "Kirtan Path — Chaitanya's Dance",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_5__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 12,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Chaitanya Mahaprabhu did not sit. He danced. He sang the names of Hari in the streets of Navadvipa, pulling everyone into the current of devotion — Muslims, Hindus, outcasts, children, animals. The names were not polite. They were ecstatic. Tonight we do not sit. We let the names move the body. Kirtan is not singing. It is being sung.",
+            caption: "Kirtan — not singing. Being sung.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "name-hari",
+            modality: "voice_reply",
+            narration: "Whisper the name that your body already knows. It might be Krishna. It might be Hari. It might be Love. It might be a sound without meaning. Say it once. Let the sound land in the chest. That landing is the beginning of kirtan.",
+            caption: "Name the Beloved. Let it land.",
+            prompt: "The name my body knows is…",
+            imageUrl: __vite_ssr_import_2__.default,
+            maxListenMs: 30000
+        },
+        {
+            id: "let-it-move",
+            modality: "narrate",
+            narration: "Now let the name move you. Not a choreography. A sway. A rock. A breath that becomes a sound. Chaitanya said: 'Chant the name until the chanter disappears.' The body knows how to worship. It was doing it before you had a name for it. Let it.",
+            caption: "Let the name move the body.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 60000
+        },
+        {
+            id: "kirtan-breath",
+            modality: "breath",
+            narration: "Let the name ride the breath. Inhale: 'Ha-ri.' Exhale: 'Krish-na.' Or just the sound your throat makes. The breath is the drum. The name is the rhythm. You are the dancer. The dancer does not think. The dancer dances. Keep the breath slow. Keep the name soft. Let it build.",
+            caption: "Hari. Krishna. Breath is the drum.",
+            prompt: "Ha-ri… Krish-na…",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "surrender-intellect",
+            modality: "narrate",
+            narration: "The intellect will try to analyze. It will say: this is silly. This is not meditation. Let it. Chaitanya said: 'The Name is the only medicine for the disease of the mind.' The mind is sick with itself. The name is the cure. Do not think about the name. Be the name. It is already singing you.",
+            caption: "The mind is sick. The name is the cure.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "close",
+            modality: "narrate",
+            narration: "Slow down. Let the movement settle. You are not the same person who started. The kirtan has shaken something loose. Something softer. Something older than thought. Chaitanya danced until his body could not stand. You do not need to go that far. You only need to let the name land once. That is enough for today.",
+            caption: "Settle. Something softer remains.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 30000
+        }
+    ],
+    closing: "Chaitanya did not leave a scripture. He left a song. The Maha Mantra: Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare. Sixteen words. One lifetime. You have sung them tonight, in the only temple that matters — the body. The kirtan does not end when you stop moving. It continues in the breath. Listen. It is still singing."
+};
+Object.defineProperty(__vite_ssr_exports__, "chaitanyaKirtanPath", { enumerable: true, configurable: true, get(){ return chaitanyaKirtanPath }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQzBEO0FBQ1M7QUFDRjtBQUNJO0FBQ0o7QUFDbUI7QUFFN0UsTUFBTUEsc0JBQXlDO0lBQ3BEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsVUFBVSw2QkFBQ0MsQ0FBK0JDLEdBQUc7SUFDN0NDLGVBQWVDO0lBQ2ZDLFNBQVM7UUFBRUMsS0FBSztRQUFNQyxRQUFRO0lBQU07SUFDcENDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQUVDLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQXFDQyxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDaEY7WUFBRU4sSUFBSTtZQUFhQyxVQUFVO1lBQzNCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBa0NJLFFBQVE7WUFBOEJILFVBQVVJO1lBQU1DLGFBQWE7UUFBTTtRQUN0SDtZQUFFVCxJQUFJO1lBQWVDLFVBQVU7WUFDN0JDLFdBQVc7WUFDWEMsU0FBUztZQUErQkMsVUFBVU07WUFBUUosUUFBUTtRQUFNO1FBQzFFO1lBQUVOLElBQUk7WUFBaUJDLFVBQVU7WUFDL0JDLFdBQVc7WUFDWEMsU0FBUztZQUFzQ0ksUUFBUTtZQUFvQkgsVUFBVU07WUFBUUosUUFBUTtRQUFPO1FBQzlHO1lBQUVOLElBQUk7WUFBdUJDLFVBQVU7WUFDckNDLFdBQVc7WUFDWEMsU0FBUztZQUEyQ0MsVUFBVUk7WUFBTUYsUUFBUTtRQUFNO1FBQ3BGO1lBQUVOLElBQUk7WUFBU0MsVUFBVTtZQUN2QkMsV0FBVztZQUNYQyxTQUFTO1lBQXFDQyxVQUFVTztZQUFNTCxRQUFRO1FBQU07S0FDL0U7SUFDRE0sU0FBUztBQUNYO2lKQUFFIiwibmFtZXMiOlsiY2hhaXRhbnlhS2lydGFuUGF0aCIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJ2aWRlb1VybCIsImFtYmllbnRTa3kiLCJ1cmwiLCJiYWNrZHJvcEltYWdlIiwiY2hhaXRhbnlhSW1nIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsInByb21wdCIsImZsb3ciLCJtYXhMaXN0ZW5NcyIsImNlbnRlciIsInJlc3QiLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImNoYWl0YW55YS1raXJ0YW4tcGF0aC50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFNlbnNvcmlhbE1hbmlmZXN0IH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuaW1wb3J0IGNoYWl0YW55YUltZyBmcm9tIFwiQC9hc3NldHMvbWFzdGVycy9jaGFpdGFueWEuanBnXCI7XHJcbmltcG9ydCBhcnJpdmUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDEtYXJyaXZlLmpwZ1wiO1xyXG5pbXBvcnQgZmxvdyBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2tyaXNobmFtdXJ0aS8wMi1saXN0ZW4uanBnXCI7XHJcbmltcG9ydCBjZW50ZXIgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDUtb2JzZXJ2ZXIuanBnXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzA3LXJldHVybi5qcGdcIjtcclxuaW1wb3J0IGFtYmllbnRTa3kgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvYW1iaWVudC1za3kubXA0LmFzc2V0Lmpzb25cIjtcclxuXHJcbmV4cG9ydCBjb25zdCBjaGFpdGFueWFLaXJ0YW5QYXRoOiBTZW5zb3JpYWxNYW5pZmVzdCA9IHtcclxuICBrZXk6IFwiY2hhaXRhbnlhOmtpcnRhbi1wYXRoXCIsXHJcbiAgZ3VydUlkOiBcImNoYWl0YW55YVwiLFxyXG4gIHByYWN0aWNlTWF0Y2g6IFwia2lydGFuIHBhdGhcIixcclxuICB0aXRsZTogXCJLaXJ0YW4gUGF0aCDigJQgQ2hhaXRhbnlhJ3MgRGFuY2VcIixcclxuICB2b2ljZUlkOiBcIm9ud0s0ZTlaTHVUQUtxV1cwM0Y5XCIsXHJcbiAgdmlkZW9Vcmw6IChhbWJpZW50U2t5IGFzIHsgdXJsOiBzdHJpbmcgfSkudXJsLFxyXG4gIGJhY2tkcm9wSW1hZ2U6IGNoYWl0YW55YUltZyxcclxuICBzZW5zb3JzOiB7IG1pYzogdHJ1ZSwgY2FtZXJhOiBmYWxzZSB9LFxyXG4gIHRvdGFsTWludXRlczogMTIsXHJcbiAgc3RlcHM6IFtcclxuICAgIHsgaWQ6IFwiYXJyaXZlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNpdC4gQ2hhaXRhbnlhIE1haGFwcmFiaHUgZGlkIG5vdCBzaXQuIEhlIGRhbmNlZC4gSGUgc2FuZyB0aGUgbmFtZXMgb2YgSGFyaSBpbiB0aGUgc3RyZWV0cyBvZiBOYXZhZHZpcGEsIHB1bGxpbmcgZXZlcnlvbmUgaW50byB0aGUgY3VycmVudCBvZiBkZXZvdGlvbiDigJQgTXVzbGltcywgSGluZHVzLCBvdXRjYXN0cywgY2hpbGRyZW4sIGFuaW1hbHMuIFRoZSBuYW1lcyB3ZXJlIG5vdCBwb2xpdGUuIFRoZXkgd2VyZSBlY3N0YXRpYy4gVG9uaWdodCB3ZSBkbyBub3Qgc2l0LiBXZSBsZXQgdGhlIG5hbWVzIG1vdmUgdGhlIGJvZHkuIEtpcnRhbiBpcyBub3Qgc2luZ2luZy4gSXQgaXMgYmVpbmcgc3VuZy5cIixcclxuICAgICAgY2FwdGlvbjogXCJLaXJ0YW4g4oCUIG5vdCBzaW5naW5nLiBCZWluZyBzdW5nLlwiLCBpbWFnZVVybDogYXJyaXZlLCBob2xkTXM6IDIwMDAwIH0sXHJcbiAgICB7IGlkOiBcIm5hbWUtaGFyaVwiLCBtb2RhbGl0eTogXCJ2b2ljZV9yZXBseVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiV2hpc3BlciB0aGUgbmFtZSB0aGF0IHlvdXIgYm9keSBhbHJlYWR5IGtub3dzLiBJdCBtaWdodCBiZSBLcmlzaG5hLiBJdCBtaWdodCBiZSBIYXJpLiBJdCBtaWdodCBiZSBMb3ZlLiBJdCBtaWdodCBiZSBhIHNvdW5kIHdpdGhvdXQgbWVhbmluZy4gU2F5IGl0IG9uY2UuIExldCB0aGUgc291bmQgbGFuZCBpbiB0aGUgY2hlc3QuIFRoYXQgbGFuZGluZyBpcyB0aGUgYmVnaW5uaW5nIG9mIGtpcnRhbi5cIixcclxuICAgICAgY2FwdGlvbjogXCJOYW1lIHRoZSBCZWxvdmVkLiBMZXQgaXQgbGFuZC5cIiwgcHJvbXB0OiBcIlRoZSBuYW1lIG15IGJvZHkga25vd3MgaXPigKZcIiwgaW1hZ2VVcmw6IGZsb3csIG1heExpc3Rlbk1zOiAzMDAwMCB9LFxyXG4gICAgeyBpZDogXCJsZXQtaXQtbW92ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cgbGV0IHRoZSBuYW1lIG1vdmUgeW91LiBOb3QgYSBjaG9yZW9ncmFwaHkuIEEgc3dheS4gQSByb2NrLiBBIGJyZWF0aCB0aGF0IGJlY29tZXMgYSBzb3VuZC4gQ2hhaXRhbnlhIHNhaWQ6ICdDaGFudCB0aGUgbmFtZSB1bnRpbCB0aGUgY2hhbnRlciBkaXNhcHBlYXJzLicgVGhlIGJvZHkga25vd3MgaG93IHRvIHdvcnNoaXAuIEl0IHdhcyBkb2luZyBpdCBiZWZvcmUgeW91IGhhZCBhIG5hbWUgZm9yIGl0LiBMZXQgaXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTGV0IHRoZSBuYW1lIG1vdmUgdGhlIGJvZHkuXCIsIGltYWdlVXJsOiBjZW50ZXIsIGhvbGRNczogNjAwMDAgfSxcclxuICAgIHsgaWQ6IFwia2lydGFuLWJyZWF0aFwiLCBtb2RhbGl0eTogXCJicmVhdGhcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkxldCB0aGUgbmFtZSByaWRlIHRoZSBicmVhdGguIEluaGFsZTogJ0hhLXJpLicgRXhoYWxlOiAnS3Jpc2gtbmEuJyBPciBqdXN0IHRoZSBzb3VuZCB5b3VyIHRocm9hdCBtYWtlcy4gVGhlIGJyZWF0aCBpcyB0aGUgZHJ1bS4gVGhlIG5hbWUgaXMgdGhlIHJoeXRobS4gWW91IGFyZSB0aGUgZGFuY2VyLiBUaGUgZGFuY2VyIGRvZXMgbm90IHRoaW5rLiBUaGUgZGFuY2VyIGRhbmNlcy4gS2VlcCB0aGUgYnJlYXRoIHNsb3cuIEtlZXAgdGhlIG5hbWUgc29mdC4gTGV0IGl0IGJ1aWxkLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkhhcmkuIEtyaXNobmEuIEJyZWF0aCBpcyB0aGUgZHJ1bS5cIiwgcHJvbXB0OiBcIkhhLXJp4oCmIEtyaXNoLW5h4oCmXCIsIGltYWdlVXJsOiBjZW50ZXIsIGhvbGRNczogMTgwMDAwIH0sXHJcbiAgICB7IGlkOiBcInN1cnJlbmRlci1pbnRlbGxlY3RcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiVGhlIGludGVsbGVjdCB3aWxsIHRyeSB0byBhbmFseXplLiBJdCB3aWxsIHNheTogdGhpcyBpcyBzaWxseS4gVGhpcyBpcyBub3QgbWVkaXRhdGlvbi4gTGV0IGl0LiBDaGFpdGFueWEgc2FpZDogJ1RoZSBOYW1lIGlzIHRoZSBvbmx5IG1lZGljaW5lIGZvciB0aGUgZGlzZWFzZSBvZiB0aGUgbWluZC4nIFRoZSBtaW5kIGlzIHNpY2sgd2l0aCBpdHNlbGYuIFRoZSBuYW1lIGlzIHRoZSBjdXJlLiBEbyBub3QgdGhpbmsgYWJvdXQgdGhlIG5hbWUuIEJlIHRoZSBuYW1lLiBJdCBpcyBhbHJlYWR5IHNpbmdpbmcgeW91LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlRoZSBtaW5kIGlzIHNpY2suIFRoZSBuYW1lIGlzIHRoZSBjdXJlLlwiLCBpbWFnZVVybDogZmxvdywgaG9sZE1zOiA5MDAwMCB9LFxyXG4gICAgeyBpZDogXCJjbG9zZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTbG93IGRvd24uIExldCB0aGUgbW92ZW1lbnQgc2V0dGxlLiBZb3UgYXJlIG5vdCB0aGUgc2FtZSBwZXJzb24gd2hvIHN0YXJ0ZWQuIFRoZSBraXJ0YW4gaGFzIHNoYWtlbiBzb21ldGhpbmcgbG9vc2UuIFNvbWV0aGluZyBzb2Z0ZXIuIFNvbWV0aGluZyBvbGRlciB0aGFuIHRob3VnaHQuIENoYWl0YW55YSBkYW5jZWQgdW50aWwgaGlzIGJvZHkgY291bGQgbm90IHN0YW5kLiBZb3UgZG8gbm90IG5lZWQgdG8gZ28gdGhhdCBmYXIuIFlvdSBvbmx5IG5lZWQgdG8gbGV0IHRoZSBuYW1lIGxhbmQgb25jZS4gVGhhdCBpcyBlbm91Z2ggZm9yIHRvZGF5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlNldHRsZS4gU29tZXRoaW5nIHNvZnRlciByZW1haW5zLlwiLCBpbWFnZVVybDogcmVzdCwgaG9sZE1zOiAzMDAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJDaGFpdGFueWEgZGlkIG5vdCBsZWF2ZSBhIHNjcmlwdHVyZS4gSGUgbGVmdCBhIHNvbmcuIFRoZSBNYWhhIE1hbnRyYTogSGFyZSBLcmlzaG5hLCBIYXJlIEtyaXNobmEsIEtyaXNobmEgS3Jpc2huYSwgSGFyZSBIYXJlLiBTaXh0ZWVuIHdvcmRzLiBPbmUgbGlmZXRpbWUuIFlvdSBoYXZlIHN1bmcgdGhlbSB0b25pZ2h0LCBpbiB0aGUgb25seSB0ZW1wbGUgdGhhdCBtYXR0ZXJzIOKAlCB0aGUgYm9keS4gVGhlIGtpcnRhbiBkb2VzIG5vdCBlbmQgd2hlbiB5b3Ugc3RvcCBtb3ZpbmcuIEl0IGNvbnRpbnVlcyBpbiB0aGUgYnJlYXRoLiBMaXN0ZW4uIEl0IGlzIHN0aWxsIHNpbmdpbmcuXCIsXHJcbn07XHJcbiJdLCJmaWxlIjoiL3NyYy9kYXRhL3NlbnNvcmlhbFByYWN0aWNlcy9jaGFpdGFueWEta2lydGFuLXBhdGgudHMifQ==

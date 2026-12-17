@@ -1,0 +1,14 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/data/loops.ts", {"importedNames":["LOOPS"]});
+
+const LOOP_CONCEPTS = __vite_ssr_import_0__.LOOPS.map((l)=>({
+        id: `concept::loop::${l.id}`,
+        name: l.name,
+        domain: 'behaviour',
+        nodeType: 'concept',
+        description: l.description,
+        aliases: l.keywords || []
+    }));
+Object.defineProperty(__vite_ssr_exports__, "LOOP_CONCEPTS", { enumerable: true, configurable: true, get(){ return LOOP_CONCEPTS }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTtBQUFxQztBQUc5QixNQUFNQSxnQkFBd0NDLDRCQUFNQyxHQUFHLENBQUMsQ0FBQ0MsSUFBTztRQUNyRUMsSUFBSSxDQUFDLGVBQWUsRUFBRUQsRUFBRUMsRUFBRSxFQUFFO1FBQzVCQyxNQUFNRixFQUFFRSxJQUFJO1FBQ1pDLFFBQVE7UUFDUkMsVUFBVTtRQUNWQyxhQUFhTCxFQUFFSyxXQUFXO1FBQzFCQyxTQUFTTixFQUFFTyxRQUFRLElBQUksRUFBRTtJQUMzQjtxSUFBSSIsIm5hbWVzIjpbIkxPT1BfQ09OQ0VQVFMiLCJMT09QUyIsIm1hcCIsImwiLCJpZCIsIm5hbWUiLCJkb21haW4iLCJub2RlVHlwZSIsImRlc2NyaXB0aW9uIiwiYWxpYXNlcyIsImtleXdvcmRzIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImxvb3BzVG9Lbm93bGVkZ2UudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgTE9PUFMgfSBmcm9tICdAL2RhdGEvbG9vcHMnO1xyXG5pbXBvcnQgdHlwZSB7IEtub3dsZWRnZUNvbmNlcHRTcGVjIH0gZnJvbSAnLi9jb25jZXB0cyc7XHJcblxyXG5leHBvcnQgY29uc3QgTE9PUF9DT05DRVBUUzogS25vd2xlZGdlQ29uY2VwdFNwZWNbXSA9IExPT1BTLm1hcCgobCkgPT4gKHtcclxuICBpZDogYGNvbmNlcHQ6Omxvb3A6OiR7bC5pZH1gLFxyXG4gIG5hbWU6IGwubmFtZSxcclxuICBkb21haW46ICdiZWhhdmlvdXInLFxyXG4gIG5vZGVUeXBlOiAnY29uY2VwdCcsXHJcbiAgZGVzY3JpcHRpb246IGwuZGVzY3JpcHRpb24sXHJcbiAgYWxpYXNlczogbC5rZXl3b3JkcyB8fCBbXSxcclxufSkpO1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9rbm93bGVkZ2UvbG9vcHNUb0tub3dsZWRnZS50cyJ9

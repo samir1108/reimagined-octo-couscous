@@ -1,0 +1,354 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js", {"importedNames":["useEffect","useRef","useState"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/framer-motion/dist/es/index.mjs", {"importedNames":["motion"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/lucide-react/dist/cjs/lucide-react.js", {"importedNames":["Video","VideoOff","Loader2"]});
+/**
+ * DialogueVideoWidget — a video-call sitting with the guide (new engine).
+ *
+ * Camera presence (front camera, soft ring) plus a short guided exchange:
+ * the guide asks, the reader answers aloud or in text, one turn at a time.
+ * Camera is optional and politely declined-able — presence without video is
+ * a complete sitting. Completion is the engine's own: the exchange reaches
+ * its closing line.
+ */ 
+
+
+
+const DEFAULT_TURNS = [
+    "How is the body arriving right now — one sentence.",
+    "What has today been asking of you?",
+    "What would make the next hour lighter?"
+];
+function DialogueVideoWidget({ prompt, turns, onComplete }) {
+    const questions = turns && turns.length > 0 ? turns : DEFAULT_TURNS;
+    const [cameraOn, setCameraOn] = __vite_ssr_import_1__.useState(false);
+    const [cameraError, setCameraError] = __vite_ssr_import_1__.useState(null);
+    const [turnIdx, setTurnIdx] = __vite_ssr_import_1__.useState(0);
+    const [answers, setAnswers] = __vite_ssr_import_1__.useState([]);
+    const [draft, setDraft] = __vite_ssr_import_1__.useState("");
+    const videoRef = __vite_ssr_import_1__.useRef(null);
+    const streamRef = __vite_ssr_import_1__.useRef(null);
+    const startedRef = __vite_ssr_import_1__.useRef(Date.now());
+    __vite_ssr_import_1__.useEffect(()=>()=>{
+            streamRef.current?.getTracks().forEach((t)=>t.stop());
+        }, []);
+    async function enableCamera() {
+        setCameraError(null);
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: "user",
+                    width: 480
+                },
+                audio: false
+            });
+            streamRef.current = stream;
+            if (videoRef.current) {
+                videoRef.current.srcObject = stream;
+                await videoRef.current.play().catch(()=>{});
+            }
+            setCameraOn(true);
+        } catch  {
+            setCameraError("Camera is off. Presence without video is a complete sitting.");
+        }
+    }
+    function stopCamera() {
+        streamRef.current?.getTracks().forEach((t)=>t.stop());
+        streamRef.current = null;
+        setCameraOn(false);
+    }
+    function answer(text) {
+        const next = [
+            ...answers,
+            text.trim() || "(silent)"
+        ];
+        setAnswers(next);
+        setDraft("");
+        if (next.length >= questions.length) {
+            onComplete({
+                turns: questions.length,
+                answers: next,
+                cameraOn,
+                durationSec: Math.round((Date.now() - startedRef.current) / 1000)
+            });
+        } else {
+            setTurnIdx(next.length);
+        }
+    }
+    const finished = answers.length >= questions.length;
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: "w-full space-y-4",
+        children: [
+            prompt && turnIdx === 0 && !finished && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                className: "text-sm text-muted-foreground font-body leading-relaxed text-center px-2",
+                children: prompt
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                lineNumber: 91,
+                columnNumber: 9
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                className: "relative mx-auto aspect-video w-full max-w-md overflow-hidden rounded-3xl border border-border/30 bg-[radial-gradient(ellipse_at_center,#0d1017_0%,#07090e_75%)]",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("video", {
+                        ref: videoRef,
+                        muted: true,
+                        playsInline: true,
+                        className: `h-full w-full object-cover transition-opacity duration-500 ${cameraOn ? "opacity-80" : "opacity-0"}`
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 96,
+                        columnNumber: 9
+                    }, this),
+                    !cameraOn && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                        className: "absolute inset-0 flex flex-col items-center justify-center gap-3",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.motion.div, {
+                                className: "h-20 w-20 rounded-full border border-primary/40",
+                                animate: {
+                                    scale: [
+                                        1,
+                                        1.08,
+                                        1
+                                    ],
+                                    opacity: [
+                                        0.6,
+                                        1,
+                                        0.6
+                                    ]
+                                },
+                                transition: {
+                                    duration: 3.2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut"
+                                }
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 104,
+                                columnNumber: 13
+                            }, this),
+                            cameraError ? /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                                className: "px-6 text-center text-[0.7rem] text-muted-foreground font-body",
+                                children: cameraError
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 110,
+                                columnNumber: 15
+                            }, this) : /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                                className: "text-[0.7rem] text-muted-foreground font-body",
+                                children: "Camera is optional. Presence is not."
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 112,
+                                columnNumber: 15
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 103,
+                        columnNumber: 11
+                    }, this),
+                    cameraOn && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                        className: "absolute bottom-3 left-1/2 -translate-x-1/2",
+                        children: /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                            className: "inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-display text-emerald-200",
+                            children: [
+                                /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                                    className: "h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"
+                                }, void 0, false, {
+                                    fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                    lineNumber: 119,
+                                    columnNumber: 15
+                                }, this),
+                                " presence on"
+                            ]
+                        }, void 0, true, {
+                            fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                            lineNumber: 118,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 117,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                lineNumber: 95,
+                columnNumber: 7
+            }, this),
+            !cameraOn && !finished && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                className: "flex justify-center",
+                children: /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                    type: "button",
+                    onClick: ()=>void enableCamera(),
+                    className: "inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-card/50 px-3.5 py-2 text-xs font-display text-foreground/85 transition-colors hover:border-primary/40",
+                    children: [
+                        /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Video, {
+                            className: "h-3.5 w-3.5"
+                        }, void 0, false, {
+                            fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                            lineNumber: 132,
+                            columnNumber: 13
+                        }, this),
+                        " Turn camera on"
+                    ]
+                }, void 0, true, {
+                    fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                    lineNumber: 127,
+                    columnNumber: 11
+                }, this)
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                lineNumber: 126,
+                columnNumber: 9
+            }, this),
+            !finished && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                className: "space-y-3",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                        className: "rounded-2xl border border-primary/25 bg-primary/[0.07] px-4 py-3",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                                className: "text-[0.58rem] uppercase tracking-[0.2em] text-primary/80 font-display",
+                                children: "Guide"
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 141,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                                className: "mt-1 text-sm font-body leading-relaxed text-foreground/90",
+                                children: questions[turnIdx]
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 142,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 140,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                        className: "flex items-end gap-2",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("textarea", {
+                                value: draft,
+                                onChange: (e)=>setDraft(e.target.value),
+                                rows: 2,
+                                autoFocus: true,
+                                "aria-label": "Answer the guide",
+                                placeholder: "Answer aloud, or write one line…",
+                                className: "min-h-11 flex-1 resize-none rounded-2xl border border-border/30 bg-muted/20 px-3.5 py-2.5 text-sm font-body text-foreground placeholder:text-muted-foreground/55 focus:border-primary/40 focus:outline-none"
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 147,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                                className: "w-11 shrink-0",
+                                "aria-hidden": true
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 156,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 146,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                        className: "flex items-center justify-between",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                                type: "button",
+                                onClick: cameraOn ? stopCamera : ()=>void enableCamera(),
+                                className: "inline-flex items-center gap-1.5 text-[11px] font-display text-muted-foreground/70 transition-colors hover:text-foreground",
+                                children: [
+                                    cameraOn ? /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.VideoOff, {
+                                        className: "h-3.5 w-3.5"
+                                    }, void 0, false, {
+                                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                        lineNumber: 164,
+                                        columnNumber: 27
+                                    }, this) : /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Video, {
+                                        className: "h-3.5 w-3.5"
+                                    }, void 0, false, {
+                                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                        lineNumber: 164,
+                                        columnNumber: 66
+                                    }, this),
+                                    cameraOn ? "Camera off" : "Camera on"
+                                ]
+                            }, void 0, true, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 159,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                                type: "button",
+                                onClick: ()=>answer(draft),
+                                disabled: !draft.trim(),
+                                className: "inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-display font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40",
+                                children: [
+                                    turnIdx === questions.length - 1 ? "Close the call" : "Answer",
+                                    " →"
+                                ]
+                            }, void 0, true, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                                lineNumber: 167,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 158,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                lineNumber: 139,
+                columnNumber: 9
+            }, this),
+            finished && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                className: "flex flex-col items-center gap-2 py-6",
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Loader2, {
+                        className: "h-5 w-5 animate-spin text-muted-foreground",
+                        "aria-hidden": true
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 181,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                        className: "text-xs text-muted-foreground font-body",
+                        children: "Closing the call…"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                        lineNumber: 182,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+                lineNumber: 180,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/DialogueVideoWidget.tsx",
+        lineNumber: 89,
+        columnNumber: 5
+    }, this);
+}
+Object.defineProperty(__vite_ssr_exports__, "DialogueVideoWidget", { enumerable: true, configurable: true, get(){ return DialogueVideoWidget }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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QUFDZTtnQ0FDQ0MsTUFBSztnQ0FDTEMsU0FBUzlELFdBQVdtQyxhQUFhLElBQU0sS0FBS1o7Z0NBQzVDc0IsV0FBVTs7b0NBRVQ3Qyx5QkFBVyw2QkFBQzBFO3dDQUFTN0IsV0FBVTs7Ozs7NkRBQW1CLDZCQUFDa0I7d0NBQU1sQixXQUFVOzs7Ozs7b0NBQ25FN0MsV0FBVyxlQUFlOzs7Ozs7OzBDQUU3Qiw2QkFBQzREO2dDQUNDQyxNQUFLO2dDQUNMQyxTQUFTLElBQU0xQixPQUFPM0I7Z0NBQ3RCa0UsVUFBVSxDQUFDbEUsTUFBTThCLElBQUk7Z0NBQ3JCTSxXQUFVOztvQ0FFVHhDLFlBQVlQLFVBQVVDLE1BQU0sR0FBRyxJQUFJLG1CQUFtQjtvQ0FBUzs7Ozs7Ozs7Ozs7Ozs7Ozs7OztZQU12RTRDLDBCQUNDLDZCQUFDQztnQkFBSUMsV0FBVTs7a0NBQ2IsNkJBQUMrQjt3QkFBUS9CLFdBQVU7d0JBQTZDNEIsYUFBVzs7Ozs7O2tDQUMzRSw2QkFBQzNCO3dCQUFFRCxXQUFVO2tDQUEwQzs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBS2pFO2lKQUFBIiwibmFtZXMiOlsiREVGQVVMVF9UVVJOUyIsIkRpYWxvZ3VlVmlkZW9XaWRnZXQiLCJwcm9tcHQiLCJ0dXJucyIsIm9uQ29tcGxldGUiLCJxdWVzdGlvbnMiLCJsZW5ndGgiLCJjYW1lcmFPbiIsInNldENhbWVyYU9uIiwidXNlU3RhdGUiLCJjYW1lcmFFcnJvciIsInNldENhbWVyYUVycm9yIiwidHVybklkeCIsInNldFR1cm5JZHgiLCJhbnN3ZXJzIiwic2V0QW5zd2VycyIsImRyYWZ0Iiwic2V0RHJhZnQiLCJ2aWRlb1JlZiIsInVzZVJlZiIsInN0cmVhbVJlZiIsInN0YXJ0ZWRSZWYiLCJEYXRlIiwibm93IiwidXNlRWZmZWN0IiwiY3VycmVudCIsImdldFRyYWNrcyIsImZvckVhY2giLCJ0Iiwic3RvcCIsImVuYWJsZUNhbWVyYSIsInN0cmVhbSIsIm5hdmlnYXRvciIsIm1lZGlhRGV2aWNlcyIsImdldFVzZXJNZWRpYSIsInZpZGVvIiwiZmFjaW5nTW9kZSIsIndpZHRoIiwiYXVkaW8iLCJzcmNPYmplY3QiLCJwbGF5IiwiY2F0Y2giLCJzdG9wQ2FtZXJhIiwiYW5zd2VyIiwidGV4dCIsIm5leHQiLCJ0cmltIiwiZHVyYXRpb25TZWMiLCJNYXRoIiwicm91bmQiLCJmaW5pc2hlZCIsImRpdiIsImNsYXNzTmFtZSIsInAiLCJyZWYiLCJtdXRlZCIsInBsYXlzSW5saW5lIiwibW90aW9uIiwiYW5pbWF0ZSIsInNjYWxlIiwib3BhY2l0eSIsInRyYW5zaXRpb24iLCJkdXJhdGlvbiIsInJlcGVhdCIsIkluZmluaXR5IiwiZWFzZSIsInNwYW4iLCJidXR0b24iLCJ0eXBlIiwib25DbGljayIsIlZpZGVvIiwidGV4dGFyZWEiLCJ2YWx1ZSIsIm9uQ2hhbmdlIiwiZSIsInRhcmdldCIsInJvd3MiLCJhdXRvRm9jdXMiLCJhcmlhLWxhYmVsIiwicGxhY2Vob2xkZXIiLCJhcmlhLWhpZGRlbiIsIlZpZGVvT2ZmIiwiZGlzYWJsZWQiLCJMb2FkZXIyIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIkRpYWxvZ3VlVmlkZW9XaWRnZXQudHN4Il0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxuICogRGlhbG9ndWVWaWRlb1dpZGdldCDigJQgYSB2aWRlby1jYWxsIHNpdHRpbmcgd2l0aCB0aGUgZ3VpZGUgKG5ldyBlbmdpbmUpLlxuICpcbiAqIENhbWVyYSBwcmVzZW5jZSAoZnJvbnQgY2FtZXJhLCBzb2Z0IHJpbmcpIHBsdXMgYSBzaG9ydCBndWlkZWQgZXhjaGFuZ2U6XG4gKiB0aGUgZ3VpZGUgYXNrcywgdGhlIHJlYWRlciBhbnN3ZXJzIGFsb3VkIG9yIGluIHRleHQsIG9uZSB0dXJuIGF0IGEgdGltZS5cbiAqIENhbWVyYSBpcyBvcHRpb25hbCBhbmQgcG9saXRlbHkgZGVjbGluZWQtYWJsZSDigJQgcHJlc2VuY2Ugd2l0aG91dCB2aWRlbyBpc1xuICogYSBjb21wbGV0ZSBzaXR0aW5nLiBDb21wbGV0aW9uIGlzIHRoZSBlbmdpbmUncyBvd246IHRoZSBleGNoYW5nZSByZWFjaGVzXG4gKiBpdHMgY2xvc2luZyBsaW5lLlxuICovXG5pbXBvcnQgeyB1c2VFZmZlY3QsIHVzZVJlZiwgdXNlU3RhdGUgfSBmcm9tIFwicmVhY3RcIjtcbmltcG9ydCB7IG1vdGlvbiB9IGZyb20gXCJmcmFtZXItbW90aW9uXCI7XG5pbXBvcnQgeyBWaWRlbywgVmlkZW9PZmYsIExvYWRlcjIgfSBmcm9tIFwibHVjaWRlLXJlYWN0XCI7XG5pbXBvcnQgeyBCdXR0b24gfSBmcm9tIFwiQC9kZXNpZ24tc3lzdGVtXCI7XG5cbmludGVyZmFjZSBQcm9wcyB7XG4gIHByb21wdD86IHN0cmluZztcbiAgLyoqIEd1aWRlIHR1cm5zOiBlYWNoIGlzIGFza2VkLCB0aGVuIHRoZSByZWFkZXIgYW5zd2VycyBiZWZvcmUgdGhlIG5leHQuICovXG4gIHR1cm5zPzogc3RyaW5nW107XG4gIG9uQ29tcGxldGU6IChwYXlsb2FkOiBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPikgPT4gdm9pZDtcbn1cblxuY29uc3QgREVGQVVMVF9UVVJOUyA9IFtcbiAgXCJIb3cgaXMgdGhlIGJvZHkgYXJyaXZpbmcgcmlnaHQgbm93IOKAlCBvbmUgc2VudGVuY2UuXCIsXG4gIFwiV2hhdCBoYXMgdG9kYXkgYmVlbiBhc2tpbmcgb2YgeW91P1wiLFxuICBcIldoYXQgd291bGQgbWFrZSB0aGUgbmV4dCBob3VyIGxpZ2h0ZXI/XCIsXG5dO1xuXG5leHBvcnQgZnVuY3Rpb24gRGlhbG9ndWVWaWRlb1dpZGdldCh7IHByb21wdCwgdHVybnMsIG9uQ29tcGxldGUgfTogUHJvcHMpIHtcbiAgY29uc3QgcXVlc3Rpb25zID0gdHVybnMgJiYgdHVybnMubGVuZ3RoID4gMCA/IHR1cm5zIDogREVGQVVMVF9UVVJOUztcbiAgY29uc3QgW2NhbWVyYU9uLCBzZXRDYW1lcmFPbl0gPSB1c2VTdGF0ZShmYWxzZSk7XG4gIGNvbnN0IFtjYW1lcmFFcnJvciwgc2V0Q2FtZXJhRXJyb3JdID0gdXNlU3RhdGU8c3RyaW5nIHwgbnVsbD4obnVsbCk7XG4gIGNvbnN0IFt0dXJuSWR4LCBzZXRUdXJuSWR4XSA9IHVzZVN0YXRlKDApO1xuICBjb25zdCBbYW5zd2Vycywgc2V0QW5zd2Vyc10gPSB1c2VTdGF0ZTxzdHJpbmdbXT4oW10pO1xuICBjb25zdCBbZHJhZnQsIHNldERyYWZ0XSA9IHVzZVN0YXRlKFwiXCIpO1xuICBjb25zdCB2aWRlb1JlZiA9IHVzZVJlZjxIVE1MVmlkZW9FbGVtZW50PihudWxsKTtcbiAgY29uc3Qgc3RyZWFtUmVmID0gdXNlUmVmPE1lZGlhU3RyZWFtIHwgbnVsbD4obnVsbCk7XG4gIGNvbnN0IHN0YXJ0ZWRSZWYgPSB1c2VSZWYoRGF0ZS5ub3coKSk7XG5cbiAgdXNlRWZmZWN0KFxuICAgICgpID0+ICgpID0+IHtcbiAgICAgIHN0cmVhbVJlZi5jdXJyZW50Py5nZXRUcmFja3MoKS5mb3JFYWNoKCh0KSA9PiB0LnN0b3AoKSk7XG4gICAgfSxcbiAgICBbXSxcbiAgKTtcblxuICBhc3luYyBmdW5jdGlvbiBlbmFibGVDYW1lcmEoKSB7XG4gICAgc2V0Q2FtZXJhRXJyb3IobnVsbCk7XG4gICAgdHJ5IHtcbiAgICAgIGNvbnN0IHN0cmVhbSA9IGF3YWl0IG5hdmlnYXRvci5tZWRpYURldmljZXMuZ2V0VXNlck1lZGlhKHtcbiAgICAgICAgdmlkZW86IHsgZmFjaW5nTW9kZTogXCJ1c2VyXCIsIHdpZHRoOiA0ODAgfSxcbiAgICAgICAgYXVkaW86IGZhbHNlLFxuICAgICAgfSk7XG4gICAgICBzdHJlYW1SZWYuY3VycmVudCA9IHN0cmVhbTtcbiAgICAgIGlmICh2aWRlb1JlZi5jdXJyZW50KSB7XG4gICAgICAgIHZpZGVvUmVmLmN1cnJlbnQuc3JjT2JqZWN0ID0gc3RyZWFtO1xuICAgICAgICBhd2FpdCB2aWRlb1JlZi5jdXJyZW50LnBsYXkoKS5jYXRjaCgoKSA9PiB7fSk7XG4gICAgICB9XG4gICAgICBzZXRDYW1lcmFPbih0cnVlKTtcbiAgICB9IGNhdGNoIHtcbiAgICAgIHNldENhbWVyYUVycm9yKFwiQ2FtZXJhIGlzIG9mZi4gUHJlc2VuY2Ugd2l0aG91dCB2aWRlbyBpcyBhIGNvbXBsZXRlIHNpdHRpbmcuXCIpO1xuICAgIH1cbiAgfVxuXG4gIGZ1bmN0aW9uIHN0b3BDYW1lcmEoKSB7XG4gICAgc3RyZWFtUmVmLmN1cnJlbnQ/LmdldFRyYWNrcygpLmZvckVhY2goKHQpID0+IHQuc3RvcCgpKTtcbiAgICBzdHJlYW1SZWYuY3VycmVudCA9IG51bGw7XG4gICAgc2V0Q2FtZXJhT24oZmFsc2UpO1xuICB9XG5cbiAgZnVuY3Rpb24gYW5zd2VyKHRleHQ6IHN0cmluZykge1xuICAgIGNvbnN0IG5leHQgPSBbLi4uYW5zd2VycywgdGV4dC50cmltKCkgfHwgXCIoc2lsZW50KVwiXTtcbiAgICBzZXRBbnN3ZXJzKG5leHQpO1xuICAgIHNldERyYWZ0KFwiXCIpO1xuICAgIGlmIChuZXh0Lmxlbmd0aCA+PSBxdWVzdGlvbnMubGVuZ3RoKSB7XG4gICAgICBvbkNvbXBsZXRlKHtcbiAgICAgICAgdHVybnM6IHF1ZXN0aW9ucy5sZW5ndGgsXG4gICAgICAgIGFuc3dlcnM6IG5leHQsXG4gICAgICAgIGNhbWVyYU9uLFxuICAgICAgICBkdXJhdGlvblNlYzogTWF0aC5yb3VuZCgoRGF0ZS5ub3coKSAtIHN0YXJ0ZWRSZWYuY3VycmVudCkgLyAxMDAwKSxcbiAgICAgIH0pO1xuICAgIH0gZWxzZSB7XG4gICAgICBzZXRUdXJuSWR4KG5leHQubGVuZ3RoKTtcbiAgICB9XG4gIH1cblxuICBjb25zdCBmaW5pc2hlZCA9IGFuc3dlcnMubGVuZ3RoID49IHF1ZXN0aW9ucy5sZW5ndGg7XG5cbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT1cInctZnVsbCBzcGFjZS15LTRcIj5cbiAgICAgIHtwcm9tcHQgJiYgdHVybklkeCA9PT0gMCAmJiAhZmluaXNoZWQgJiYgKFxuICAgICAgICA8cCBjbGFzc05hbWU9XCJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCBmb250LWJvZHkgbGVhZGluZy1yZWxheGVkIHRleHQtY2VudGVyIHB4LTJcIj57cHJvbXB0fTwvcD5cbiAgICAgICl9XG5cbiAgICAgIHsvKiBQcmVzZW5jZSBzdGFnZSAqL31cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwicmVsYXRpdmUgbXgtYXV0byBhc3BlY3QtdmlkZW8gdy1mdWxsIG1heC13LW1kIG92ZXJmbG93LWhpZGRlbiByb3VuZGVkLTN4bCBib3JkZXIgYm9yZGVyLWJvcmRlci8zMCBiZy1bcmFkaWFsLWdyYWRpZW50KGVsbGlwc2VfYXRfY2VudGVyLCMwZDEwMTdfMCUsIzA3MDkwZV83NSUpXVwiPlxuICAgICAgICA8dmlkZW9cbiAgICAgICAgICByZWY9e3ZpZGVvUmVmfVxuICAgICAgICAgIG11dGVkXG4gICAgICAgICAgcGxheXNJbmxpbmVcbiAgICAgICAgICBjbGFzc05hbWU9e2BoLWZ1bGwgdy1mdWxsIG9iamVjdC1jb3ZlciB0cmFuc2l0aW9uLW9wYWNpdHkgZHVyYXRpb24tNTAwICR7Y2FtZXJhT24gPyBcIm9wYWNpdHktODBcIiA6IFwib3BhY2l0eS0wXCJ9YH1cbiAgICAgICAgLz5cbiAgICAgICAgeyFjYW1lcmFPbiAmJiAoXG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJhYnNvbHV0ZSBpbnNldC0wIGZsZXggZmxleC1jb2wgaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGdhcC0zXCI+XG4gICAgICAgICAgICA8bW90aW9uLmRpdlxuICAgICAgICAgICAgICBjbGFzc05hbWU9XCJoLTIwIHctMjAgcm91bmRlZC1mdWxsIGJvcmRlciBib3JkZXItcHJpbWFyeS80MFwiXG4gICAgICAgICAgICAgIGFuaW1hdGU9e3sgc2NhbGU6IFsxLCAxLjA4LCAxXSwgb3BhY2l0eTogWzAuNiwgMSwgMC42XSB9fVxuICAgICAgICAgICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAzLjIsIHJlcGVhdDogSW5maW5pdHksIGVhc2U6IFwiZWFzZUluT3V0XCIgfX1cbiAgICAgICAgICAgIC8+XG4gICAgICAgICAgICB7Y2FtZXJhRXJyb3IgPyAoXG4gICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInB4LTYgdGV4dC1jZW50ZXIgdGV4dC1bMC43cmVtXSB0ZXh0LW11dGVkLWZvcmVncm91bmQgZm9udC1ib2R5XCI+e2NhbWVyYUVycm9yfTwvcD5cbiAgICAgICAgICAgICkgOiAoXG4gICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInRleHQtWzAuN3JlbV0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGZvbnQtYm9keVwiPkNhbWVyYSBpcyBvcHRpb25hbC4gUHJlc2VuY2UgaXMgbm90LjwvcD5cbiAgICAgICAgICAgICl9XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICl9XG4gICAgICAgIHtjYW1lcmFPbiAmJiAoXG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJhYnNvbHV0ZSBib3R0b20tMyBsZWZ0LTEvMiAtdHJhbnNsYXRlLXgtMS8yXCI+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSByb3VuZGVkLWZ1bGwgYmctYmxhY2svNTAgcHgtMi41IHB5LTEgdGV4dC1bMTBweF0gZm9udC1kaXNwbGF5IHRleHQtZW1lcmFsZC0yMDBcIj5cbiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiaC0xLjUgdy0xLjUgYW5pbWF0ZS1wdWxzZSByb3VuZGVkLWZ1bGwgYmctZW1lcmFsZC00MDBcIiAvPiBwcmVzZW5jZSBvblxuICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICApfVxuICAgICAgPC9kaXY+XG5cbiAgICAgIHshY2FtZXJhT24gJiYgIWZpbmlzaGVkICYmIChcbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGp1c3RpZnktY2VudGVyXCI+XG4gICAgICAgICAgPGJ1dHRvblxuICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiB2b2lkIGVuYWJsZUNhbWVyYSgpfVxuICAgICAgICAgICAgY2xhc3NOYW1lPVwiaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0xLjUgcm91bmRlZC1mdWxsIGJvcmRlciBib3JkZXItYm9yZGVyLzQwIGJnLWNhcmQvNTAgcHgtMy41IHB5LTIgdGV4dC14cyBmb250LWRpc3BsYXkgdGV4dC1mb3JlZ3JvdW5kLzg1IHRyYW5zaXRpb24tY29sb3JzIGhvdmVyOmJvcmRlci1wcmltYXJ5LzQwXCJcbiAgICAgICAgICA+XG4gICAgICAgICAgICA8VmlkZW8gY2xhc3NOYW1lPVwiaC0zLjUgdy0zLjVcIiAvPiBUdXJuIGNhbWVyYSBvblxuICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICA8L2Rpdj5cbiAgICAgICl9XG5cbiAgICAgIHsvKiBFeGNoYW5nZSAqL31cbiAgICAgIHshZmluaXNoZWQgJiYgKFxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInNwYWNlLXktM1wiPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicm91bmRlZC0yeGwgYm9yZGVyIGJvcmRlci1wcmltYXJ5LzI1IGJnLXByaW1hcnkvWzAuMDddIHB4LTQgcHktM1wiPlxuICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC1bMC41OHJlbV0gdXBwZXJjYXNlIHRyYWNraW5nLVswLjJlbV0gdGV4dC1wcmltYXJ5LzgwIGZvbnQtZGlzcGxheVwiPkd1aWRlPC9wPlxuICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwibXQtMSB0ZXh0LXNtIGZvbnQtYm9keSBsZWFkaW5nLXJlbGF4ZWQgdGV4dC1mb3JlZ3JvdW5kLzkwXCI+XG4gICAgICAgICAgICAgIHtxdWVzdGlvbnNbdHVybklkeF19XG4gICAgICAgICAgICA8L3A+XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGl0ZW1zLWVuZCBnYXAtMlwiPlxuICAgICAgICAgICAgPHRleHRhcmVhXG4gICAgICAgICAgICAgIHZhbHVlPXtkcmFmdH1cbiAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBzZXREcmFmdChlLnRhcmdldC52YWx1ZSl9XG4gICAgICAgICAgICAgIHJvd3M9ezJ9XG4gICAgICAgICAgICAgIGF1dG9Gb2N1c1xuICAgICAgICAgICAgICBhcmlhLWxhYmVsPVwiQW5zd2VyIHRoZSBndWlkZVwiXG4gICAgICAgICAgICAgIHBsYWNlaG9sZGVyPVwiQW5zd2VyIGFsb3VkLCBvciB3cml0ZSBvbmUgbGluZeKAplwiXG4gICAgICAgICAgICAgIGNsYXNzTmFtZT1cIm1pbi1oLTExIGZsZXgtMSByZXNpemUtbm9uZSByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWJvcmRlci8zMCBiZy1tdXRlZC8yMCBweC0zLjUgcHktMi41IHRleHQtc20gZm9udC1ib2R5IHRleHQtZm9yZWdyb3VuZCBwbGFjZWhvbGRlcjp0ZXh0LW11dGVkLWZvcmVncm91bmQvNTUgZm9jdXM6Ym9yZGVyLXByaW1hcnkvNDAgZm9jdXM6b3V0bGluZS1ub25lXCJcbiAgICAgICAgICAgIC8+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ3LTExIHNocmluay0wXCIgYXJpYS1oaWRkZW4gLz5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlblwiPlxuICAgICAgICAgICAgPGJ1dHRvblxuICAgICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgICAgb25DbGljaz17Y2FtZXJhT24gPyBzdG9wQ2FtZXJhIDogKCkgPT4gdm9pZCBlbmFibGVDYW1lcmEoKX1cbiAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0xLjUgdGV4dC1bMTFweF0gZm9udC1kaXNwbGF5IHRleHQtbXV0ZWQtZm9yZWdyb3VuZC83MCB0cmFuc2l0aW9uLWNvbG9ycyBob3Zlcjp0ZXh0LWZvcmVncm91bmRcIlxuICAgICAgICAgICAgPlxuICAgICAgICAgICAgICB7Y2FtZXJhT24gPyA8VmlkZW9PZmYgY2xhc3NOYW1lPVwiaC0zLjUgdy0zLjVcIiAvPiA6IDxWaWRlbyBjbGFzc05hbWU9XCJoLTMuNSB3LTMuNVwiIC8+fVxuICAgICAgICAgICAgICB7Y2FtZXJhT24gPyBcIkNhbWVyYSBvZmZcIiA6IFwiQ2FtZXJhIG9uXCJ9XG4gICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgIDxidXR0b25cbiAgICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IGFuc3dlcihkcmFmdCl9XG4gICAgICAgICAgICAgIGRpc2FibGVkPXshZHJhZnQudHJpbSgpfVxuICAgICAgICAgICAgICBjbGFzc05hbWU9XCJpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSByb3VuZGVkLWZ1bGwgYmctcHJpbWFyeSBweC00IHB5LTIgdGV4dC14cyBmb250LWRpc3BsYXkgZm9udC1zZW1pYm9sZCB0ZXh0LXByaW1hcnktZm9yZWdyb3VuZCB0cmFuc2l0aW9uLW9wYWNpdHkgaG92ZXI6b3BhY2l0eS05MCBkaXNhYmxlZDpvcGFjaXR5LTQwXCJcbiAgICAgICAgICAgID5cbiAgICAgICAgICAgICAge3R1cm5JZHggPT09IHF1ZXN0aW9ucy5sZW5ndGggLSAxID8gXCJDbG9zZSB0aGUgY2FsbFwiIDogXCJBbnN3ZXJcIn0g4oaSXG4gICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgPC9kaXY+XG4gICAgICApfVxuXG4gICAgICB7ZmluaXNoZWQgJiYgKFxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZmxleC1jb2wgaXRlbXMtY2VudGVyIGdhcC0yIHB5LTZcIj5cbiAgICAgICAgICA8TG9hZGVyMiBjbGFzc05hbWU9XCJoLTUgdy01IGFuaW1hdGUtc3BpbiB0ZXh0LW11dGVkLWZvcmVncm91bmRcIiBhcmlhLWhpZGRlbiAvPlxuICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInRleHQteHMgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGZvbnQtYm9keVwiPkNsb3NpbmcgdGhlIGNhbGzigKY8L3A+XG4gICAgICAgIDwvZGl2PlxuICAgICAgKX1cbiAgICA8L2Rpdj5cbiAgKTtcbn1cbiJdLCJmaWxlIjoiL3NyYy9jb21wb25lbnRzL3Nlc3Npb24tc2hlbGwvd2lkZ2V0cy9yaWNoL0RpYWxvZ3VlVmlkZW9XaWRnZXQudHN4In0=

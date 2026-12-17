@@ -1,0 +1,162 @@
+/**
+ * The 12 Loop Families — categorical explainer layer over the 400+ loop library.
+ * Each family points to exemplar loop IDs (from src/data/loops.ts).
+ */ const LOOP_FAMILIES = [
+    {
+        slug: "validation",
+        name: "Validation Loops",
+        feels: "Refreshing notifications. Re-reading sent messages. Mood that rises and falls with likes, replies, the absence of replies.",
+        neuroscience: "Dopaminergic mesolimbic pathway hijacked by intermittent reinforcement — same circuit as slot machines (Lembke, Dopamine Nation, 2021).",
+        exampleIds: [
+            "VAL001",
+            "VAL002",
+            "VAL003"
+        ],
+        origin: "Childhood mirror-deficit: love that was conditional on performance.",
+        wayOut: "Practice: do one good thing and tell no one. Do it again tomorrow.",
+        pairedPath: "Karma (anonymous service), Bhakti (inner Beloved)"
+    },
+    {
+        slug: "avoidance",
+        name: "Avoidance Loops",
+        feels: "The task you've moved across 4 to-do lists. Opening 8 tabs to escape the one that matters.",
+        neuroscience: "Anterior cingulate detects effort cost; prefrontal capitulates to immediate relief. Procrastination is emotional regulation, not laziness.",
+        exampleIds: [
+            "AVO001",
+            "AVO002"
+        ],
+        origin: "Task = threat = past punishment for failing similar tasks.",
+        wayOut: "Two-minute rule: open the document. Don't write. Just open it. Daily.",
+        pairedPath: "Raja (yama: tapas), Karma (skill in action)"
+    },
+    {
+        slug: "control",
+        name: "Control Loops",
+        feels: "Re-writing the same email 12 times. Micromanaging others. Body tight before any uncertainty.",
+        neuroscience: "Amygdala chronically activated; prefrontal over-modulating to compensate. Anxiety = control without information.",
+        exampleIds: [
+            "CTL001",
+            "CTL002"
+        ],
+        origin: "Early environment where unpredictability was unsafe.",
+        wayOut: "Practice: hand over one decision per week to someone else. Don't review.",
+        pairedPath: "Bhakti (surrender), Tantra (yes to what is)"
+    },
+    {
+        slug: "performance",
+        name: "Performance Loops",
+        feels: "Always 'on'. Exhausted by small talk. Resume-thinking even during rest.",
+        neuroscience: "Self-evaluative cortex (mPFC) chronically engaged; default mode network can't fully disengage in rest.",
+        exampleIds: [
+            "PER001",
+            "PER002"
+        ],
+        origin: "Love = output. Worth = production.",
+        wayOut: "10 unproductive minutes daily, scheduled. Stare. Wander. Don't justify.",
+        pairedPath: "Karma (fruit-renunciation), Tantra (presence over output)"
+    },
+    {
+        slug: "comparison",
+        name: "Comparison Loops",
+        feels: "Other people's lives feel sharper than yours. Scrolling = subtle ache.",
+        neuroscience: "Social comparison activates same neural circuits as physical pain (dACC). Instagram is a pain machine.",
+        exampleIds: [
+            "CMP001",
+            "CMP002"
+        ],
+        origin: "Sibling/peer ranking; school cultures of relative worth.",
+        wayOut: "30-day fast from one comparison surface. Notice what fills the silence.",
+        pairedPath: "Jnana (who is comparing?), Bhakti (longing redirected)"
+    },
+    {
+        slug: "rumination",
+        name: "Rumination Loops",
+        feels: "The same conversation, replayed at 11:47 PM, with better comebacks each time.",
+        neuroscience: "Default mode network hyperactivity; PFC stuck in narrative simulation.",
+        exampleIds: [
+            "RUM001",
+            "RUM002"
+        ],
+        origin: "Unprocessed emotion seeking resolution through thought (it can't be solved there).",
+        wayOut: "Body-first: when rumination starts, walk 10 minutes. Don't think. Walk.",
+        pairedPath: "Kriya (body-first), Raja (pratyahara)"
+    },
+    {
+        slug: "spiritual-bypass",
+        name: "Spiritual Bypass Loops",
+        feels: "Quoting Rumi instead of feeling. 'It's all one' when something specific is hurting.",
+        neuroscience: "Cognitive reframing without limbic processing — concept overrides feeling, but feeling persists somatically.",
+        exampleIds: [
+            "SPB001",
+            "SPB002"
+        ],
+        origin: "Pain that came before the tools to feel it.",
+        wayOut: "When you reach for a teaching, ask: what am I trying to not feel?",
+        pairedPath: "Tantra (full embrace), Bhakti (sit with the ache)"
+    },
+    {
+        slug: "scarcity",
+        name: "Scarcity Loops",
+        feels: "Money, time, love — never enough. Hoarding. Bracing for loss.",
+        neuroscience: "Cognitive bandwidth narrows under perceived scarcity — Mullainathan & Shafir, Scarcity (2013).",
+        exampleIds: [
+            "SCR001",
+            "SCR002"
+        ],
+        origin: "Early lack — material or emotional — encoded in nervous system.",
+        wayOut: "Daily: name 3 things present. Specific. Concrete. Out loud.",
+        pairedPath: "Karma (trust through doing), Bhakti (faith)"
+    },
+    {
+        slug: "savior",
+        name: "Savior Loops",
+        feels: "Always the helper. Tired but can't say no. Identity built on being needed.",
+        neuroscience: "Caretaking activates reward circuits; saying no triggers shame circuits.",
+        exampleIds: [
+            "SAV001"
+        ],
+        origin: "Parentified child; love earned through usefulness.",
+        wayOut: "Say no once this week, without explanation. Survive it.",
+        pairedPath: "Karma (real service has limits), Jnana (who needs to be needed?)"
+    },
+    {
+        slug: "victim",
+        name: "Victim Loops",
+        feels: "Life happens to you. Patterns repeat. Story of being wronged is well-rehearsed.",
+        neuroscience: "Locus of control externalized; cortisol patterns mimic learned helplessness (Seligman).",
+        exampleIds: [
+            "VCT001"
+        ],
+        origin: "Real powerlessness, often early, that crystallized into identity.",
+        wayOut: "Daily: one small thing fully chosen, not endured.",
+        pairedPath: "Karma (action), Raja (yama)"
+    },
+    {
+        slug: "addictive",
+        name: "Addictive Loops",
+        feels: "Substance, scroll, sugar, sex — the thing that promises peace and delivers more wanting.",
+        neuroscience: "Dopamine deficit state — the activity no longer brings pleasure, only relief from absence.",
+        exampleIds: [
+            "ADX001"
+        ],
+        origin: "Nervous system that hasn't learned: discomfort can be felt, not fled.",
+        wayOut: "30-day fast from the one. Feel what shows up. That's the actual practice.",
+        pairedPath: "Raja (full path), Kriya (body re-regulation)"
+    },
+    {
+        slug: "perfectionism",
+        name: "Perfectionism Loops",
+        feels: "Nothing ships. Standard moves whenever you approach it. Self-criticism dressed as standards.",
+        neuroscience: "Internalized critic (lateral PFC) hyperactive; ventromedial reward muted.",
+        exampleIds: [
+            "PFX001"
+        ],
+        origin: "Love that came after performance, never before.",
+        wayOut: "Ship one thing this week at 70%. Watch what does and doesn't happen.",
+        pairedPath: "Karma (skill, not perfection), Tantra (include the flaw)"
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "LOOP_FAMILIES", { enumerable: true, configurable: true, get(){ return LOOP_FAMILIES }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUE7OztDQUdDLEdBYU0sTUFBTUEsZ0JBQThCO0lBQ3pDO1FBQ0VDLE1BQU07UUFDTkMsTUFBTTtRQUNOQyxPQUFPO1FBQ1BDLGNBQWM7UUFDZEMsWUFBWTtZQUFDO1lBQVU7WUFBVTtTQUFTO1FBQzFDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7WUFBVTtTQUFTO1FBQ2hDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7WUFBVTtTQUFTO1FBQ2hDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7WUFBVTtTQUFTO1FBQ2hDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7WUFBVTtTQUFTO1FBQ2hDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7WUFBVTtTQUFTO1FBQ2hDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7WUFBVTtTQUFTO1FBQ2hDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7WUFBVTtTQUFTO1FBQ2hDQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7U0FBUztRQUN0QkMsUUFBUTtRQUNSQyxRQUFRO1FBQ1JDLFlBQVk7SUFDZDtJQUNBO1FBQ0VQLE1BQU07UUFDTkMsTUFBTTtRQUNOQyxPQUFPO1FBQ1BDLGNBQWM7UUFDZEMsWUFBWTtZQUFDO1NBQVM7UUFDdEJDLFFBQVE7UUFDUkMsUUFBUTtRQUNSQyxZQUFZO0lBQ2Q7SUFDQTtRQUNFUCxNQUFNO1FBQ05DLE1BQU07UUFDTkMsT0FBTztRQUNQQyxjQUFjO1FBQ2RDLFlBQVk7WUFBQztTQUFTO1FBQ3RCQyxRQUFRO1FBQ1JDLFFBQVE7UUFDUkMsWUFBWTtJQUNkO0lBQ0E7UUFDRVAsTUFBTTtRQUNOQyxNQUFNO1FBQ05DLE9BQU87UUFDUEMsY0FBYztRQUNkQyxZQUFZO1lBQUM7U0FBUztRQUN0QkMsUUFBUTtRQUNSQyxRQUFRO1FBQ1JDLFlBQVk7SUFDZDtDQUNEO3FJQUFDIiwibmFtZXMiOlsiTE9PUF9GQU1JTElFUyIsInNsdWciLCJuYW1lIiwiZmVlbHMiLCJuZXVyb3NjaWVuY2UiLCJleGFtcGxlSWRzIiwib3JpZ2luIiwid2F5T3V0IiwicGFpcmVkUGF0aCJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJsb29wRmFtaWxpZXMudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXHJcbiAqIFRoZSAxMiBMb29wIEZhbWlsaWVzIOKAlCBjYXRlZ29yaWNhbCBleHBsYWluZXIgbGF5ZXIgb3ZlciB0aGUgNDAwKyBsb29wIGxpYnJhcnkuXHJcbiAqIEVhY2ggZmFtaWx5IHBvaW50cyB0byBleGVtcGxhciBsb29wIElEcyAoZnJvbSBzcmMvZGF0YS9sb29wcy50cykuXHJcbiAqL1xyXG5cclxuZXhwb3J0IGludGVyZmFjZSBMb29wRmFtaWx5IHtcclxuICBzbHVnOiBzdHJpbmc7XHJcbiAgbmFtZTogc3RyaW5nO1xyXG4gIGZlZWxzOiBzdHJpbmc7ICAgICAgICAgICAgIC8vIHdoYXQgaXQgZmVlbHMgbGlrZSBmcm9tIHRoZSBpbnNpZGVcclxuICBuZXVyb3NjaWVuY2U6IHN0cmluZzsgICAgICAvLyBicmFpbiBob29rXHJcbiAgZXhhbXBsZUlkczogc3RyaW5nW107ICAgICAgLy8gbG9vcCBJRHMgaW4gc3JjL2RhdGEvbG9vcHMudHNcclxuICBvcmlnaW46IHN0cmluZzsgICAgICAgICAgICAvLyB3aGVyZSBpdCB1c3VhbGx5IGNvbWVzIGZyb21cclxuICB3YXlPdXQ6IHN0cmluZzsgICAgICAgICAgICAvLyB0aGUgcHJhY3RpY2VcclxuICBwYWlyZWRQYXRoOiBzdHJpbmc7XHJcbn1cclxuXHJcbmV4cG9ydCBjb25zdCBMT09QX0ZBTUlMSUVTOiBMb29wRmFtaWx5W10gPSBbXHJcbiAge1xyXG4gICAgc2x1ZzogXCJ2YWxpZGF0aW9uXCIsXHJcbiAgICBuYW1lOiBcIlZhbGlkYXRpb24gTG9vcHNcIixcclxuICAgIGZlZWxzOiBcIlJlZnJlc2hpbmcgbm90aWZpY2F0aW9ucy4gUmUtcmVhZGluZyBzZW50IG1lc3NhZ2VzLiBNb29kIHRoYXQgcmlzZXMgYW5kIGZhbGxzIHdpdGggbGlrZXMsIHJlcGxpZXMsIHRoZSBhYnNlbmNlIG9mIHJlcGxpZXMuXCIsXHJcbiAgICBuZXVyb3NjaWVuY2U6IFwiRG9wYW1pbmVyZ2ljIG1lc29saW1iaWMgcGF0aHdheSBoaWphY2tlZCBieSBpbnRlcm1pdHRlbnQgcmVpbmZvcmNlbWVudCDigJQgc2FtZSBjaXJjdWl0IGFzIHNsb3QgbWFjaGluZXMgKExlbWJrZSwgRG9wYW1pbmUgTmF0aW9uLCAyMDIxKS5cIixcclxuICAgIGV4YW1wbGVJZHM6IFtcIlZBTDAwMVwiLCBcIlZBTDAwMlwiLCBcIlZBTDAwM1wiXSxcclxuICAgIG9yaWdpbjogXCJDaGlsZGhvb2QgbWlycm9yLWRlZmljaXQ6IGxvdmUgdGhhdCB3YXMgY29uZGl0aW9uYWwgb24gcGVyZm9ybWFuY2UuXCIsXHJcbiAgICB3YXlPdXQ6IFwiUHJhY3RpY2U6IGRvIG9uZSBnb29kIHRoaW5nIGFuZCB0ZWxsIG5vIG9uZS4gRG8gaXQgYWdhaW4gdG9tb3Jyb3cuXCIsXHJcbiAgICBwYWlyZWRQYXRoOiBcIkthcm1hIChhbm9ueW1vdXMgc2VydmljZSksIEJoYWt0aSAoaW5uZXIgQmVsb3ZlZClcIixcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6IFwiYXZvaWRhbmNlXCIsXHJcbiAgICBuYW1lOiBcIkF2b2lkYW5jZSBMb29wc1wiLFxyXG4gICAgZmVlbHM6IFwiVGhlIHRhc2sgeW91J3ZlIG1vdmVkIGFjcm9zcyA0IHRvLWRvIGxpc3RzLiBPcGVuaW5nIDggdGFicyB0byBlc2NhcGUgdGhlIG9uZSB0aGF0IG1hdHRlcnMuXCIsXHJcbiAgICBuZXVyb3NjaWVuY2U6IFwiQW50ZXJpb3IgY2luZ3VsYXRlIGRldGVjdHMgZWZmb3J0IGNvc3Q7IHByZWZyb250YWwgY2FwaXR1bGF0ZXMgdG8gaW1tZWRpYXRlIHJlbGllZi4gUHJvY3Jhc3RpbmF0aW9uIGlzIGVtb3Rpb25hbCByZWd1bGF0aW9uLCBub3QgbGF6aW5lc3MuXCIsXHJcbiAgICBleGFtcGxlSWRzOiBbXCJBVk8wMDFcIiwgXCJBVk8wMDJcIl0sXHJcbiAgICBvcmlnaW46IFwiVGFzayA9IHRocmVhdCA9IHBhc3QgcHVuaXNobWVudCBmb3IgZmFpbGluZyBzaW1pbGFyIHRhc2tzLlwiLFxyXG4gICAgd2F5T3V0OiBcIlR3by1taW51dGUgcnVsZTogb3BlbiB0aGUgZG9jdW1lbnQuIERvbid0IHdyaXRlLiBKdXN0IG9wZW4gaXQuIERhaWx5LlwiLFxyXG4gICAgcGFpcmVkUGF0aDogXCJSYWphICh5YW1hOiB0YXBhcyksIEthcm1hIChza2lsbCBpbiBhY3Rpb24pXCIsXHJcbiAgfSxcclxuICB7XHJcbiAgICBzbHVnOiBcImNvbnRyb2xcIixcclxuICAgIG5hbWU6IFwiQ29udHJvbCBMb29wc1wiLFxyXG4gICAgZmVlbHM6IFwiUmUtd3JpdGluZyB0aGUgc2FtZSBlbWFpbCAxMiB0aW1lcy4gTWljcm9tYW5hZ2luZyBvdGhlcnMuIEJvZHkgdGlnaHQgYmVmb3JlIGFueSB1bmNlcnRhaW50eS5cIixcclxuICAgIG5ldXJvc2NpZW5jZTogXCJBbXlnZGFsYSBjaHJvbmljYWxseSBhY3RpdmF0ZWQ7IHByZWZyb250YWwgb3Zlci1tb2R1bGF0aW5nIHRvIGNvbXBlbnNhdGUuIEFueGlldHkgPSBjb250cm9sIHdpdGhvdXQgaW5mb3JtYXRpb24uXCIsXHJcbiAgICBleGFtcGxlSWRzOiBbXCJDVEwwMDFcIiwgXCJDVEwwMDJcIl0sXHJcbiAgICBvcmlnaW46IFwiRWFybHkgZW52aXJvbm1lbnQgd2hlcmUgdW5wcmVkaWN0YWJpbGl0eSB3YXMgdW5zYWZlLlwiLFxyXG4gICAgd2F5T3V0OiBcIlByYWN0aWNlOiBoYW5kIG92ZXIgb25lIGRlY2lzaW9uIHBlciB3ZWVrIHRvIHNvbWVvbmUgZWxzZS4gRG9uJ3QgcmV2aWV3LlwiLFxyXG4gICAgcGFpcmVkUGF0aDogXCJCaGFrdGkgKHN1cnJlbmRlciksIFRhbnRyYSAoeWVzIHRvIHdoYXQgaXMpXCIsXHJcbiAgfSxcclxuICB7XHJcbiAgICBzbHVnOiBcInBlcmZvcm1hbmNlXCIsXHJcbiAgICBuYW1lOiBcIlBlcmZvcm1hbmNlIExvb3BzXCIsXHJcbiAgICBmZWVsczogXCJBbHdheXMgJ29uJy4gRXhoYXVzdGVkIGJ5IHNtYWxsIHRhbGsuIFJlc3VtZS10aGlua2luZyBldmVuIGR1cmluZyByZXN0LlwiLFxyXG4gICAgbmV1cm9zY2llbmNlOiBcIlNlbGYtZXZhbHVhdGl2ZSBjb3J0ZXggKG1QRkMpIGNocm9uaWNhbGx5IGVuZ2FnZWQ7IGRlZmF1bHQgbW9kZSBuZXR3b3JrIGNhbid0IGZ1bGx5IGRpc2VuZ2FnZSBpbiByZXN0LlwiLFxyXG4gICAgZXhhbXBsZUlkczogW1wiUEVSMDAxXCIsIFwiUEVSMDAyXCJdLFxyXG4gICAgb3JpZ2luOiBcIkxvdmUgPSBvdXRwdXQuIFdvcnRoID0gcHJvZHVjdGlvbi5cIixcclxuICAgIHdheU91dDogXCIxMCB1bnByb2R1Y3RpdmUgbWludXRlcyBkYWlseSwgc2NoZWR1bGVkLiBTdGFyZS4gV2FuZGVyLiBEb24ndCBqdXN0aWZ5LlwiLFxyXG4gICAgcGFpcmVkUGF0aDogXCJLYXJtYSAoZnJ1aXQtcmVudW5jaWF0aW9uKSwgVGFudHJhIChwcmVzZW5jZSBvdmVyIG91dHB1dClcIixcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6IFwiY29tcGFyaXNvblwiLFxyXG4gICAgbmFtZTogXCJDb21wYXJpc29uIExvb3BzXCIsXHJcbiAgICBmZWVsczogXCJPdGhlciBwZW9wbGUncyBsaXZlcyBmZWVsIHNoYXJwZXIgdGhhbiB5b3Vycy4gU2Nyb2xsaW5nID0gc3VidGxlIGFjaGUuXCIsXHJcbiAgICBuZXVyb3NjaWVuY2U6IFwiU29jaWFsIGNvbXBhcmlzb24gYWN0aXZhdGVzIHNhbWUgbmV1cmFsIGNpcmN1aXRzIGFzIHBoeXNpY2FsIHBhaW4gKGRBQ0MpLiBJbnN0YWdyYW0gaXMgYSBwYWluIG1hY2hpbmUuXCIsXHJcbiAgICBleGFtcGxlSWRzOiBbXCJDTVAwMDFcIiwgXCJDTVAwMDJcIl0sXHJcbiAgICBvcmlnaW46IFwiU2libGluZy9wZWVyIHJhbmtpbmc7IHNjaG9vbCBjdWx0dXJlcyBvZiByZWxhdGl2ZSB3b3J0aC5cIixcclxuICAgIHdheU91dDogXCIzMC1kYXkgZmFzdCBmcm9tIG9uZSBjb21wYXJpc29uIHN1cmZhY2UuIE5vdGljZSB3aGF0IGZpbGxzIHRoZSBzaWxlbmNlLlwiLFxyXG4gICAgcGFpcmVkUGF0aDogXCJKbmFuYSAod2hvIGlzIGNvbXBhcmluZz8pLCBCaGFrdGkgKGxvbmdpbmcgcmVkaXJlY3RlZClcIixcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6IFwicnVtaW5hdGlvblwiLFxyXG4gICAgbmFtZTogXCJSdW1pbmF0aW9uIExvb3BzXCIsXHJcbiAgICBmZWVsczogXCJUaGUgc2FtZSBjb252ZXJzYXRpb24sIHJlcGxheWVkIGF0IDExOjQ3IFBNLCB3aXRoIGJldHRlciBjb21lYmFja3MgZWFjaCB0aW1lLlwiLFxyXG4gICAgbmV1cm9zY2llbmNlOiBcIkRlZmF1bHQgbW9kZSBuZXR3b3JrIGh5cGVyYWN0aXZpdHk7IFBGQyBzdHVjayBpbiBuYXJyYXRpdmUgc2ltdWxhdGlvbi5cIixcclxuICAgIGV4YW1wbGVJZHM6IFtcIlJVTTAwMVwiLCBcIlJVTTAwMlwiXSxcclxuICAgIG9yaWdpbjogXCJVbnByb2Nlc3NlZCBlbW90aW9uIHNlZWtpbmcgcmVzb2x1dGlvbiB0aHJvdWdoIHRob3VnaHQgKGl0IGNhbid0IGJlIHNvbHZlZCB0aGVyZSkuXCIsXHJcbiAgICB3YXlPdXQ6IFwiQm9keS1maXJzdDogd2hlbiBydW1pbmF0aW9uIHN0YXJ0cywgd2FsayAxMCBtaW51dGVzLiBEb24ndCB0aGluay4gV2Fsay5cIixcclxuICAgIHBhaXJlZFBhdGg6IFwiS3JpeWEgKGJvZHktZmlyc3QpLCBSYWphIChwcmF0eWFoYXJhKVwiLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJzcGlyaXR1YWwtYnlwYXNzXCIsXHJcbiAgICBuYW1lOiBcIlNwaXJpdHVhbCBCeXBhc3MgTG9vcHNcIixcclxuICAgIGZlZWxzOiBcIlF1b3RpbmcgUnVtaSBpbnN0ZWFkIG9mIGZlZWxpbmcuICdJdCdzIGFsbCBvbmUnIHdoZW4gc29tZXRoaW5nIHNwZWNpZmljIGlzIGh1cnRpbmcuXCIsXHJcbiAgICBuZXVyb3NjaWVuY2U6IFwiQ29nbml0aXZlIHJlZnJhbWluZyB3aXRob3V0IGxpbWJpYyBwcm9jZXNzaW5nIOKAlCBjb25jZXB0IG92ZXJyaWRlcyBmZWVsaW5nLCBidXQgZmVlbGluZyBwZXJzaXN0cyBzb21hdGljYWxseS5cIixcclxuICAgIGV4YW1wbGVJZHM6IFtcIlNQQjAwMVwiLCBcIlNQQjAwMlwiXSxcclxuICAgIG9yaWdpbjogXCJQYWluIHRoYXQgY2FtZSBiZWZvcmUgdGhlIHRvb2xzIHRvIGZlZWwgaXQuXCIsXHJcbiAgICB3YXlPdXQ6IFwiV2hlbiB5b3UgcmVhY2ggZm9yIGEgdGVhY2hpbmcsIGFzazogd2hhdCBhbSBJIHRyeWluZyB0byBub3QgZmVlbD9cIixcclxuICAgIHBhaXJlZFBhdGg6IFwiVGFudHJhIChmdWxsIGVtYnJhY2UpLCBCaGFrdGkgKHNpdCB3aXRoIHRoZSBhY2hlKVwiLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJzY2FyY2l0eVwiLFxyXG4gICAgbmFtZTogXCJTY2FyY2l0eSBMb29wc1wiLFxyXG4gICAgZmVlbHM6IFwiTW9uZXksIHRpbWUsIGxvdmUg4oCUIG5ldmVyIGVub3VnaC4gSG9hcmRpbmcuIEJyYWNpbmcgZm9yIGxvc3MuXCIsXHJcbiAgICBuZXVyb3NjaWVuY2U6IFwiQ29nbml0aXZlIGJhbmR3aWR0aCBuYXJyb3dzIHVuZGVyIHBlcmNlaXZlZCBzY2FyY2l0eSDigJQgTXVsbGFpbmF0aGFuICYgU2hhZmlyLCBTY2FyY2l0eSAoMjAxMykuXCIsXHJcbiAgICBleGFtcGxlSWRzOiBbXCJTQ1IwMDFcIiwgXCJTQ1IwMDJcIl0sXHJcbiAgICBvcmlnaW46IFwiRWFybHkgbGFjayDigJQgbWF0ZXJpYWwgb3IgZW1vdGlvbmFsIOKAlCBlbmNvZGVkIGluIG5lcnZvdXMgc3lzdGVtLlwiLFxyXG4gICAgd2F5T3V0OiBcIkRhaWx5OiBuYW1lIDMgdGhpbmdzIHByZXNlbnQuIFNwZWNpZmljLiBDb25jcmV0ZS4gT3V0IGxvdWQuXCIsXHJcbiAgICBwYWlyZWRQYXRoOiBcIkthcm1hICh0cnVzdCB0aHJvdWdoIGRvaW5nKSwgQmhha3RpIChmYWl0aClcIixcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6IFwic2F2aW9yXCIsXHJcbiAgICBuYW1lOiBcIlNhdmlvciBMb29wc1wiLFxyXG4gICAgZmVlbHM6IFwiQWx3YXlzIHRoZSBoZWxwZXIuIFRpcmVkIGJ1dCBjYW4ndCBzYXkgbm8uIElkZW50aXR5IGJ1aWx0IG9uIGJlaW5nIG5lZWRlZC5cIixcclxuICAgIG5ldXJvc2NpZW5jZTogXCJDYXJldGFraW5nIGFjdGl2YXRlcyByZXdhcmQgY2lyY3VpdHM7IHNheWluZyBubyB0cmlnZ2VycyBzaGFtZSBjaXJjdWl0cy5cIixcclxuICAgIGV4YW1wbGVJZHM6IFtcIlNBVjAwMVwiXSxcclxuICAgIG9yaWdpbjogXCJQYXJlbnRpZmllZCBjaGlsZDsgbG92ZSBlYXJuZWQgdGhyb3VnaCB1c2VmdWxuZXNzLlwiLFxyXG4gICAgd2F5T3V0OiBcIlNheSBubyBvbmNlIHRoaXMgd2Vlaywgd2l0aG91dCBleHBsYW5hdGlvbi4gU3Vydml2ZSBpdC5cIixcclxuICAgIHBhaXJlZFBhdGg6IFwiS2FybWEgKHJlYWwgc2VydmljZSBoYXMgbGltaXRzKSwgSm5hbmEgKHdobyBuZWVkcyB0byBiZSBuZWVkZWQ/KVwiLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJ2aWN0aW1cIixcclxuICAgIG5hbWU6IFwiVmljdGltIExvb3BzXCIsXHJcbiAgICBmZWVsczogXCJMaWZlIGhhcHBlbnMgdG8geW91LiBQYXR0ZXJucyByZXBlYXQuIFN0b3J5IG9mIGJlaW5nIHdyb25nZWQgaXMgd2VsbC1yZWhlYXJzZWQuXCIsXHJcbiAgICBuZXVyb3NjaWVuY2U6IFwiTG9jdXMgb2YgY29udHJvbCBleHRlcm5hbGl6ZWQ7IGNvcnRpc29sIHBhdHRlcm5zIG1pbWljIGxlYXJuZWQgaGVscGxlc3NuZXNzIChTZWxpZ21hbikuXCIsXHJcbiAgICBleGFtcGxlSWRzOiBbXCJWQ1QwMDFcIl0sXHJcbiAgICBvcmlnaW46IFwiUmVhbCBwb3dlcmxlc3NuZXNzLCBvZnRlbiBlYXJseSwgdGhhdCBjcnlzdGFsbGl6ZWQgaW50byBpZGVudGl0eS5cIixcclxuICAgIHdheU91dDogXCJEYWlseTogb25lIHNtYWxsIHRoaW5nIGZ1bGx5IGNob3Nlbiwgbm90IGVuZHVyZWQuXCIsXHJcbiAgICBwYWlyZWRQYXRoOiBcIkthcm1hIChhY3Rpb24pLCBSYWphICh5YW1hKVwiLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJhZGRpY3RpdmVcIixcclxuICAgIG5hbWU6IFwiQWRkaWN0aXZlIExvb3BzXCIsXHJcbiAgICBmZWVsczogXCJTdWJzdGFuY2UsIHNjcm9sbCwgc3VnYXIsIHNleCDigJQgdGhlIHRoaW5nIHRoYXQgcHJvbWlzZXMgcGVhY2UgYW5kIGRlbGl2ZXJzIG1vcmUgd2FudGluZy5cIixcclxuICAgIG5ldXJvc2NpZW5jZTogXCJEb3BhbWluZSBkZWZpY2l0IHN0YXRlIOKAlCB0aGUgYWN0aXZpdHkgbm8gbG9uZ2VyIGJyaW5ncyBwbGVhc3VyZSwgb25seSByZWxpZWYgZnJvbSBhYnNlbmNlLlwiLFxyXG4gICAgZXhhbXBsZUlkczogW1wiQURYMDAxXCJdLFxyXG4gICAgb3JpZ2luOiBcIk5lcnZvdXMgc3lzdGVtIHRoYXQgaGFzbid0IGxlYXJuZWQ6IGRpc2NvbWZvcnQgY2FuIGJlIGZlbHQsIG5vdCBmbGVkLlwiLFxyXG4gICAgd2F5T3V0OiBcIjMwLWRheSBmYXN0IGZyb20gdGhlIG9uZS4gRmVlbCB3aGF0IHNob3dzIHVwLiBUaGF0J3MgdGhlIGFjdHVhbCBwcmFjdGljZS5cIixcclxuICAgIHBhaXJlZFBhdGg6IFwiUmFqYSAoZnVsbCBwYXRoKSwgS3JpeWEgKGJvZHkgcmUtcmVndWxhdGlvbilcIixcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6IFwicGVyZmVjdGlvbmlzbVwiLFxyXG4gICAgbmFtZTogXCJQZXJmZWN0aW9uaXNtIExvb3BzXCIsXHJcbiAgICBmZWVsczogXCJOb3RoaW5nIHNoaXBzLiBTdGFuZGFyZCBtb3ZlcyB3aGVuZXZlciB5b3UgYXBwcm9hY2ggaXQuIFNlbGYtY3JpdGljaXNtIGRyZXNzZWQgYXMgc3RhbmRhcmRzLlwiLFxyXG4gICAgbmV1cm9zY2llbmNlOiBcIkludGVybmFsaXplZCBjcml0aWMgKGxhdGVyYWwgUEZDKSBoeXBlcmFjdGl2ZTsgdmVudHJvbWVkaWFsIHJld2FyZCBtdXRlZC5cIixcclxuICAgIGV4YW1wbGVJZHM6IFtcIlBGWDAwMVwiXSxcclxuICAgIG9yaWdpbjogXCJMb3ZlIHRoYXQgY2FtZSBhZnRlciBwZXJmb3JtYW5jZSwgbmV2ZXIgYmVmb3JlLlwiLFxyXG4gICAgd2F5T3V0OiBcIlNoaXAgb25lIHRoaW5nIHRoaXMgd2VlayBhdCA3MCUuIFdhdGNoIHdoYXQgZG9lcyBhbmQgZG9lc24ndCBoYXBwZW4uXCIsXHJcbiAgICBwYWlyZWRQYXRoOiBcIkthcm1hIChza2lsbCwgbm90IHBlcmZlY3Rpb24pLCBUYW50cmEgKGluY2x1ZGUgdGhlIGZsYXcpXCIsXHJcbiAgfSxcclxuXTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvaGFuZGJvb2svbG9vcEZhbWlsaWVzLnRzIn0=

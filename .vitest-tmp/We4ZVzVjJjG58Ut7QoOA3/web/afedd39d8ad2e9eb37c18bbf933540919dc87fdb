@@ -1,0 +1,116 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/data/breakthroughs.generated.ts", {"importedNames":["GENERATED_BREAKTHROUGHS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/lib/seoUtils.ts", {"importedNames":["slugify"]});
+// Generates one blog post per generated breakthrough from the canonical
+// breakthrough catalog (src/data/breakthroughs.generated.ts). Mirrors the
+// pattern in loopBlogPosts.ts so the 1000 generated breakthroughs surface
+// on the landing Journal section and /blog without bloating
+// public/blog-posts.json.
+
+
+const CATEGORY_META = {
+    awareness: {
+        label: "Awareness",
+        family: "the **Awareness** family — breakthroughs that happen the instant you catch the mind mid-move and step out of automation into witnessing",
+        invitation: "Pick one ordinary moment today — pouring tea, opening a door, the first ring of a phone — and arrive two seconds early. Watch the movement begin before you are inside it. That gap is where this breakthrough lives."
+    },
+    emotional: {
+        label: "Emotional",
+        family: "the **Emotional** family — breakthroughs where a feeling is allowed to move through cleanly, without suppression, dramatization, or story",
+        invitation: "Next time a strong feeling arrives, drop the narration for sixty seconds. Locate it in the body, let it be exactly as intense as it is, and keep breathing. Feeling without story is the doorway."
+    },
+    pattern: {
+        label: "Pattern",
+        family: "the **Pattern** family — breakthroughs that interrupt a long-running loop at the moment it would normally take over",
+        invitation: "Name your pattern out loud the next time it starts. Not to fight it — naming alone creates a sliver of distance. Then do one small thing the pattern would never do."
+    },
+    relational: {
+        label: "Relational",
+        family: "the **Relational** family — breakthroughs of truth, boundaries, and vulnerability in the presence of another person",
+        invitation: "Choose one person and one unsaid sentence. Say it plainly, without preface or apology-stack, and stay present for what comes back. Relational breakthroughs only happen in the open."
+    },
+    somatic: {
+        label: "Somatic",
+        family: "the **Somatic** family — breakthroughs read directly through the body: breath, tension, movement, and the signals beneath thought",
+        invitation: "Scan the body once and find the loudest sensation. Instead of fixing it, ask what it is communicating — then answer with an action the body recognizes: a long exhale, a shake, a slow stretch."
+    },
+    existential: {
+        label: "Existential",
+        family: "the **Existential** family — breakthroughs of meaning, impermanence, mortality, and the dissolving of the separate self",
+        invitation: "Sit with one unanswerable question — why anything exists, what death is, who is watching your thoughts — and resist resolving it. Let the question do its work. These breakthroughs ripen in the unresolved."
+    },
+    integration: {
+        label: "Integration",
+        family: "the **Integration** family — breakthroughs where head, heart, and gut stop arguing and a fragmented part of you becomes whole",
+        invitation: "Take one decision you keep reopening and check all three centers: what does the head think, the heart feel, the gut know? Write all three answers without editing. Agreement, when it comes, is the breakthrough."
+    }
+};
+const RARITY_NOTE = {
+    common: "Common — most practitioners touch this within their first weeks of real practice.",
+    uncommon: "Uncommon — this one asks for a slightly deeper level of honesty or sensitivity than the everyday breakthroughs.",
+    rare: "Rare — the engine sees this only when awareness has become unusually steady.",
+    epic: "Epic — a marker of sustained practice; most people meet this after months of daily work.",
+    legendary: "Legendary — a once-in-a-journey event. The engine awards it accordingly, and it usually marks a genuine change of band."
+};
+function signalPhrases(bt) {
+    const clean = bt.keywords.filter((k)=>k.length >= 5).slice(0, 4);
+    return clean.length > 0 ? clean : bt.keywords.slice(0, 3);
+}
+function breakthroughToMarkdown(bt) {
+    const meta = CATEGORY_META[bt.category] ?? {
+        label: bt.category,
+        family: `the **${bt.category}** family of the breakthrough catalog`,
+        invitation: "Slow the moment down and watch it from the beginning. Every breakthrough starts as an ordinary moment seen completely."
+    };
+    const rarityLabel = bt.rarity.charAt(0).toUpperCase() + bt.rarity.slice(1);
+    const signals = signalPhrases(bt).map((k)=>`*${k}*`).join(", ");
+    return `> **${bt.id} · ${bt.emoji} ${meta.label}** — ${bt.description}
+
+## What this breakthrough actually is
+
+${bt.description}. It is one of the 1000+ breakthrough moments mapped inside the HOPE engine, sitting in ${meta.family}.
+
+A breakthrough is not an achievement. It is a recognition — something that was always available becomes *noticed*, and the noticing changes the system. The engine's job is simply to see it and say so, in real time.
+
+## The tell-tale signs
+
+The detection layer listens to your journaling, your Guide conversations, and your session reflections. Signal fragments it looks for: ${signals}.
+
+You do not have to perform it. You only have to record honestly. The breakthrough is already happening in your life more often than you think — it is being *seen* that is rare.
+
+## Why the engine ranks it ${rarityLabel.toLowerCase()}
+
+${RARITY_NOTE[bt.rarity] ?? RARITY_NOTE.common} When detected, it awards **${bt.karmaPoints} karma** — the currency the engine uses to keep score of inner work, visible on [your journey](/journey).
+
+Rarity is not a judgment of worth. The common breakthroughs compound fastest; the rare ones mark thresholds. Both matter. Both are yours.
+
+## How to invite it
+
+${meta.invitation}
+
+## Where it fits in the system
+
+Every breakthrough is a loop that lost a round. If this one keeps recurring for you, the pattern underneath it has an entry in the [Loop Library](/loops) — name the loop precisely and the breakthrough stops being occasional and starts being stable.
+
+— HOPE Breakthrough Atlas`;
+}
+function breakthroughsAsBlogPosts() {
+    // Stable, dateless ISO so they don't churn the feed every day.
+    const publishedAt = "2025-01-01T00:00:00.000Z";
+    return __vite_ssr_import_0__.GENERATED_BREAKTHROUGHS.map((bt)=>{
+        const meta = CATEGORY_META[bt.category];
+        const slug = `breakthrough-${__vite_ssr_import_1__.slugify(bt.name)}-${bt.id.toLowerCase()}`;
+        return {
+            slug,
+            title: `${bt.name} — ${bt.id} · The Breakthrough Atlas`,
+            keyword: bt.keywords.join(", "),
+            pillar: `Breakthroughs · ${meta?.label ?? bt.category}`,
+            metaDescription: `${bt.description} — why the HOPE engine ranks this ${bt.rarity} breakthrough, and how to invite it into your own practice.`,
+            content: breakthroughToMarkdown(bt),
+            publishedAt
+        };
+    });
+}
+Object.defineProperty(__vite_ssr_exports__, "breakthroughsAsBlogPosts", { enumerable: true, configurable: true, get(){ return breakthroughsAsBlogPosts }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7QUFBQSx3RUFBd0U7QUFDeEUsMEVBQTBFO0FBQzFFLDBFQUEwRTtBQUMxRSw0REFBNEQ7QUFDNUQsMEJBQTBCO0FBRTBDO0FBQzNCO0FBb0J6QyxNQUFNQSxnQkFBOEM7SUFDbERDLFdBQVc7UUFDVEMsT0FBTztRQUNQQyxRQUNFO1FBQ0ZDLFlBQ0U7SUFDSjtJQUNBQyxXQUFXO1FBQ1RILE9BQU87UUFDUEMsUUFDRTtRQUNGQyxZQUNFO0lBQ0o7SUFDQUUsU0FBUztRQUNQSixPQUFPO1FBQ1BDLFFBQ0U7UUFDRkMsWUFDRTtJQUNKO0lBQ0FHLFlBQVk7UUFDVkwsT0FBTztRQUNQQyxRQUNFO1FBQ0ZDLFlBQ0U7SUFDSjtJQUNBSSxTQUFTO1FBQ1BOLE9BQU87UUFDUEMsUUFDRTtRQUNGQyxZQUNFO0lBQ0o7SUFDQUssYUFBYTtRQUNYUCxPQUFPO1FBQ1BDLFFBQ0U7UUFDRkMsWUFDRTtJQUNKO0lBQ0FNLGFBQWE7UUFDWFIsT0FBTztRQUNQQyxRQUNFO1FBQ0ZDLFlBQ0U7SUFDSjtBQUNGO0FBRUEsTUFBTU8sY0FBc0M7SUFDMUNDLFFBQVE7SUFDUkMsVUFDRTtJQUNGQyxNQUFNO0lBQ05DLE1BQU07SUFDTkMsV0FDRTtBQUNKO0FBRUEsU0FBU0MsY0FBY0MsRUFBeUI7SUFDOUMsTUFBTUMsUUFBUUQsR0FBR0UsUUFBUSxDQUFDQyxNQUFNLENBQUMsQ0FBQ0MsSUFBTUEsRUFBRUMsTUFBTSxJQUFJLEdBQUdDLEtBQUssQ0FBQyxHQUFHO0lBQ2hFLE9BQU9MLE1BQU1JLE1BQU0sR0FBRyxJQUFJSixRQUFRRCxHQUFHRSxRQUFRLENBQUNJLEtBQUssQ0FBQyxHQUFHO0FBQ3pEO0FBRUEsU0FBU0MsdUJBQXVCUCxFQUF5QjtJQUN2RCxNQUFNUSxPQUFPMUIsYUFBYSxDQUFDa0IsR0FBR1MsUUFBUSxDQUFDLElBQUk7UUFDekN6QixPQUFPZ0IsR0FBR1MsUUFBUTtRQUNsQnhCLFFBQVEsQ0FBQyxNQUFNLEVBQUVlLEdBQUdTLFFBQVEsQ0FBQyxxQ0FBcUMsQ0FBQztRQUNuRXZCLFlBQ0U7SUFDSjtJQUNBLE1BQU13QixjQUFjVixHQUFHVyxNQUFNLENBQUNDLE1BQU0sQ0FBQyxHQUFHQyxXQUFXLEtBQUtiLEdBQUdXLE1BQU0sQ0FBQ0wsS0FBSyxDQUFDO0lBQ3hFLE1BQU1RLFVBQVVmLGNBQWNDLElBQzNCZSxHQUFHLENBQUMsQ0FBQ1gsSUFBTSxDQUFDLENBQUMsRUFBRUEsRUFBRSxDQUFDLENBQUMsRUFDbkJZLElBQUksQ0FBQztJQUVSLE9BQU8sQ0FBQyxJQUFJLEVBQUVoQixHQUFHaUIsRUFBRSxDQUFDLEdBQUcsRUFBRWpCLEdBQUdrQixLQUFLLENBQUMsQ0FBQyxFQUFFVixLQUFLeEIsS0FBSyxDQUFDLEtBQUssRUFBRWdCLEdBQUdtQixXQUFXLENBQUM7Ozs7QUFJeEUsRUFBRW5CLEdBQUdtQixXQUFXLENBQUMsd0ZBQXdGLEVBQUVYLEtBQUt2QixNQUFNLENBQUM7Ozs7Ozt1SUFNZ0IsRUFBRTZCLFFBQVE7Ozs7MkJBSXRILEVBQUVKLFlBQVlVLFdBQVcsR0FBRzs7QUFFdkQsRUFBRTNCLFdBQVcsQ0FBQ08sR0FBR1csTUFBTSxDQUFDLElBQUlsQixZQUFZQyxNQUFNLENBQUMsNEJBQTRCLEVBQUVNLEdBQUdxQixXQUFXLENBQUM7Ozs7OztBQU01RixFQUFFYixLQUFLdEIsVUFBVSxDQUFDOzs7Ozs7eUJBTU8sQ0FBQztBQUMxQjtBQUVPLFNBQVNvQztJQUNkLCtEQUErRDtJQUMvRCxNQUFNQyxjQUFjO0lBQ3BCLE9BQU8sNkNBQUNDLENBQW9EVCxHQUFHLENBQUMsQ0FBQ2Y7UUFDL0QsTUFBTVEsT0FBTzFCLGFBQWEsQ0FBQ2tCLEdBQUdTLFFBQVEsQ0FBQztRQUN2QyxNQUFNZ0IsT0FBTyxDQUFDLGFBQWEsRUFBRUMsOEJBQVExQixHQUFHMkIsSUFBSSxFQUFFLENBQUMsRUFBRTNCLEdBQUdpQixFQUFFLENBQUNHLFdBQVcsSUFBSTtRQUN0RSxPQUFPO1lBQ0xLO1lBQ0FHLE9BQU8sR0FBRzVCLEdBQUcyQixJQUFJLENBQUMsR0FBRyxFQUFFM0IsR0FBR2lCLEVBQUUsQ0FBQyx5QkFBeUIsQ0FBQztZQUN2RFksU0FBUzdCLEdBQUdFLFFBQVEsQ0FBQ2MsSUFBSSxDQUFDO1lBQzFCYyxRQUFRLENBQUMsZ0JBQWdCLEVBQUV0QixNQUFNeEIsU0FBU2dCLEdBQUdTLFFBQVEsRUFBRTtZQUN2RHNCLGlCQUFpQixHQUFHL0IsR0FBR21CLFdBQVcsQ0FBQyxrQ0FBa0MsRUFBRW5CLEdBQUdXLE1BQU0sQ0FBQywyREFBMkQsQ0FBQztZQUM3SXFCLFNBQVN6Qix1QkFBdUJQO1lBQ2hDdUI7UUFDRjtJQUNGO0FBQ0Y7MkpBQUEiLCJuYW1lcyI6WyJDQVRFR09SWV9NRVRBIiwiYXdhcmVuZXNzIiwibGFiZWwiLCJmYW1pbHkiLCJpbnZpdGF0aW9uIiwiZW1vdGlvbmFsIiwicGF0dGVybiIsInJlbGF0aW9uYWwiLCJzb21hdGljIiwiZXhpc3RlbnRpYWwiLCJpbnRlZ3JhdGlvbiIsIlJBUklUWV9OT1RFIiwiY29tbW9uIiwidW5jb21tb24iLCJyYXJlIiwiZXBpYyIsImxlZ2VuZGFyeSIsInNpZ25hbFBocmFzZXMiLCJidCIsImNsZWFuIiwia2V5d29yZHMiLCJmaWx0ZXIiLCJrIiwibGVuZ3RoIiwic2xpY2UiLCJicmVha3Rocm91Z2hUb01hcmtkb3duIiwibWV0YSIsImNhdGVnb3J5IiwicmFyaXR5TGFiZWwiLCJyYXJpdHkiLCJjaGFyQXQiLCJ0b1VwcGVyQ2FzZSIsInNpZ25hbHMiLCJtYXAiLCJqb2luIiwiaWQiLCJlbW9qaSIsImRlc2NyaXB0aW9uIiwidG9Mb3dlckNhc2UiLCJrYXJtYVBvaW50cyIsImJyZWFrdGhyb3VnaHNBc0Jsb2dQb3N0cyIsInB1Ymxpc2hlZEF0IiwiR0VORVJBVEVEX0JSRUFLVEhST1VHSFMiLCJzbHVnIiwic2x1Z2lmeSIsIm5hbWUiLCJ0aXRsZSIsImtleXdvcmQiLCJwaWxsYXIiLCJtZXRhRGVzY3JpcHRpb24iLCJjb250ZW50Il0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImJyZWFrdGhyb3VnaEJsb2dQb3N0cy50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvLyBHZW5lcmF0ZXMgb25lIGJsb2cgcG9zdCBwZXIgZ2VuZXJhdGVkIGJyZWFrdGhyb3VnaCBmcm9tIHRoZSBjYW5vbmljYWxcclxuLy8gYnJlYWt0aHJvdWdoIGNhdGFsb2cgKHNyYy9kYXRhL2JyZWFrdGhyb3VnaHMuZ2VuZXJhdGVkLnRzKS4gTWlycm9ycyB0aGVcclxuLy8gcGF0dGVybiBpbiBsb29wQmxvZ1Bvc3RzLnRzIHNvIHRoZSAxMDAwIGdlbmVyYXRlZCBicmVha3Rocm91Z2hzIHN1cmZhY2VcclxuLy8gb24gdGhlIGxhbmRpbmcgSm91cm5hbCBzZWN0aW9uIGFuZCAvYmxvZyB3aXRob3V0IGJsb2F0aW5nXHJcbi8vIHB1YmxpYy9ibG9nLXBvc3RzLmpzb24uXHJcblxyXG5pbXBvcnQgeyBHRU5FUkFURURfQlJFQUtUSFJPVUdIUyB9IGZyb20gXCIuL2JyZWFrdGhyb3VnaHMuZ2VuZXJhdGVkXCI7XHJcbmltcG9ydCB7IHNsdWdpZnkgfSBmcm9tIFwiQC9saWIvc2VvVXRpbHNcIjtcclxuaW1wb3J0IHR5cGUgeyBCbG9nUG9zdCB9IGZyb20gXCIuL2Jsb2dQb3N0c1wiO1xyXG5cclxuaW50ZXJmYWNlIEdlbmVyYXRlZEJyZWFrdGhyb3VnaCB7XHJcbiAgaWQ6IHN0cmluZztcclxuICBuYW1lOiBzdHJpbmc7XHJcbiAgZW1vamk6IHN0cmluZztcclxuICBkZXNjcmlwdGlvbjogc3RyaW5nO1xyXG4gIGtleXdvcmRzOiBzdHJpbmdbXTtcclxuICBjYXRlZ29yeTogc3RyaW5nO1xyXG4gIHJhcml0eTogc3RyaW5nO1xyXG4gIGthcm1hUG9pbnRzOiBudW1iZXI7XHJcbn1cclxuXHJcbmludGVyZmFjZSBDYXRlZ29yeU1ldGEge1xyXG4gIGxhYmVsOiBzdHJpbmc7XHJcbiAgZmFtaWx5OiBzdHJpbmc7XHJcbiAgaW52aXRhdGlvbjogc3RyaW5nO1xyXG59XHJcblxyXG5jb25zdCBDQVRFR09SWV9NRVRBOiBSZWNvcmQ8c3RyaW5nLCBDYXRlZ29yeU1ldGE+ID0ge1xyXG4gIGF3YXJlbmVzczoge1xyXG4gICAgbGFiZWw6IFwiQXdhcmVuZXNzXCIsXHJcbiAgICBmYW1pbHk6XHJcbiAgICAgIFwidGhlICoqQXdhcmVuZXNzKiogZmFtaWx5IOKAlCBicmVha3Rocm91Z2hzIHRoYXQgaGFwcGVuIHRoZSBpbnN0YW50IHlvdSBjYXRjaCB0aGUgbWluZCBtaWQtbW92ZSBhbmQgc3RlcCBvdXQgb2YgYXV0b21hdGlvbiBpbnRvIHdpdG5lc3NpbmdcIixcclxuICAgIGludml0YXRpb246XHJcbiAgICAgIFwiUGljayBvbmUgb3JkaW5hcnkgbW9tZW50IHRvZGF5IOKAlCBwb3VyaW5nIHRlYSwgb3BlbmluZyBhIGRvb3IsIHRoZSBmaXJzdCByaW5nIG9mIGEgcGhvbmUg4oCUIGFuZCBhcnJpdmUgdHdvIHNlY29uZHMgZWFybHkuIFdhdGNoIHRoZSBtb3ZlbWVudCBiZWdpbiBiZWZvcmUgeW91IGFyZSBpbnNpZGUgaXQuIFRoYXQgZ2FwIGlzIHdoZXJlIHRoaXMgYnJlYWt0aHJvdWdoIGxpdmVzLlwiLFxyXG4gIH0sXHJcbiAgZW1vdGlvbmFsOiB7XHJcbiAgICBsYWJlbDogXCJFbW90aW9uYWxcIixcclxuICAgIGZhbWlseTpcclxuICAgICAgXCJ0aGUgKipFbW90aW9uYWwqKiBmYW1pbHkg4oCUIGJyZWFrdGhyb3VnaHMgd2hlcmUgYSBmZWVsaW5nIGlzIGFsbG93ZWQgdG8gbW92ZSB0aHJvdWdoIGNsZWFubHksIHdpdGhvdXQgc3VwcHJlc3Npb24sIGRyYW1hdGl6YXRpb24sIG9yIHN0b3J5XCIsXHJcbiAgICBpbnZpdGF0aW9uOlxyXG4gICAgICBcIk5leHQgdGltZSBhIHN0cm9uZyBmZWVsaW5nIGFycml2ZXMsIGRyb3AgdGhlIG5hcnJhdGlvbiBmb3Igc2l4dHkgc2Vjb25kcy4gTG9jYXRlIGl0IGluIHRoZSBib2R5LCBsZXQgaXQgYmUgZXhhY3RseSBhcyBpbnRlbnNlIGFzIGl0IGlzLCBhbmQga2VlcCBicmVhdGhpbmcuIEZlZWxpbmcgd2l0aG91dCBzdG9yeSBpcyB0aGUgZG9vcndheS5cIixcclxuICB9LFxyXG4gIHBhdHRlcm46IHtcclxuICAgIGxhYmVsOiBcIlBhdHRlcm5cIixcclxuICAgIGZhbWlseTpcclxuICAgICAgXCJ0aGUgKipQYXR0ZXJuKiogZmFtaWx5IOKAlCBicmVha3Rocm91Z2hzIHRoYXQgaW50ZXJydXB0IGEgbG9uZy1ydW5uaW5nIGxvb3AgYXQgdGhlIG1vbWVudCBpdCB3b3VsZCBub3JtYWxseSB0YWtlIG92ZXJcIixcclxuICAgIGludml0YXRpb246XHJcbiAgICAgIFwiTmFtZSB5b3VyIHBhdHRlcm4gb3V0IGxvdWQgdGhlIG5leHQgdGltZSBpdCBzdGFydHMuIE5vdCB0byBmaWdodCBpdCDigJQgbmFtaW5nIGFsb25lIGNyZWF0ZXMgYSBzbGl2ZXIgb2YgZGlzdGFuY2UuIFRoZW4gZG8gb25lIHNtYWxsIHRoaW5nIHRoZSBwYXR0ZXJuIHdvdWxkIG5ldmVyIGRvLlwiLFxyXG4gIH0sXHJcbiAgcmVsYXRpb25hbDoge1xyXG4gICAgbGFiZWw6IFwiUmVsYXRpb25hbFwiLFxyXG4gICAgZmFtaWx5OlxyXG4gICAgICBcInRoZSAqKlJlbGF0aW9uYWwqKiBmYW1pbHkg4oCUIGJyZWFrdGhyb3VnaHMgb2YgdHJ1dGgsIGJvdW5kYXJpZXMsIGFuZCB2dWxuZXJhYmlsaXR5IGluIHRoZSBwcmVzZW5jZSBvZiBhbm90aGVyIHBlcnNvblwiLFxyXG4gICAgaW52aXRhdGlvbjpcclxuICAgICAgXCJDaG9vc2Ugb25lIHBlcnNvbiBhbmQgb25lIHVuc2FpZCBzZW50ZW5jZS4gU2F5IGl0IHBsYWlubHksIHdpdGhvdXQgcHJlZmFjZSBvciBhcG9sb2d5LXN0YWNrLCBhbmQgc3RheSBwcmVzZW50IGZvciB3aGF0IGNvbWVzIGJhY2suIFJlbGF0aW9uYWwgYnJlYWt0aHJvdWdocyBvbmx5IGhhcHBlbiBpbiB0aGUgb3Blbi5cIixcclxuICB9LFxyXG4gIHNvbWF0aWM6IHtcclxuICAgIGxhYmVsOiBcIlNvbWF0aWNcIixcclxuICAgIGZhbWlseTpcclxuICAgICAgXCJ0aGUgKipTb21hdGljKiogZmFtaWx5IOKAlCBicmVha3Rocm91Z2hzIHJlYWQgZGlyZWN0bHkgdGhyb3VnaCB0aGUgYm9keTogYnJlYXRoLCB0ZW5zaW9uLCBtb3ZlbWVudCwgYW5kIHRoZSBzaWduYWxzIGJlbmVhdGggdGhvdWdodFwiLFxyXG4gICAgaW52aXRhdGlvbjpcclxuICAgICAgXCJTY2FuIHRoZSBib2R5IG9uY2UgYW5kIGZpbmQgdGhlIGxvdWRlc3Qgc2Vuc2F0aW9uLiBJbnN0ZWFkIG9mIGZpeGluZyBpdCwgYXNrIHdoYXQgaXQgaXMgY29tbXVuaWNhdGluZyDigJQgdGhlbiBhbnN3ZXIgd2l0aCBhbiBhY3Rpb24gdGhlIGJvZHkgcmVjb2duaXplczogYSBsb25nIGV4aGFsZSwgYSBzaGFrZSwgYSBzbG93IHN0cmV0Y2guXCIsXHJcbiAgfSxcclxuICBleGlzdGVudGlhbDoge1xyXG4gICAgbGFiZWw6IFwiRXhpc3RlbnRpYWxcIixcclxuICAgIGZhbWlseTpcclxuICAgICAgXCJ0aGUgKipFeGlzdGVudGlhbCoqIGZhbWlseSDigJQgYnJlYWt0aHJvdWdocyBvZiBtZWFuaW5nLCBpbXBlcm1hbmVuY2UsIG1vcnRhbGl0eSwgYW5kIHRoZSBkaXNzb2x2aW5nIG9mIHRoZSBzZXBhcmF0ZSBzZWxmXCIsXHJcbiAgICBpbnZpdGF0aW9uOlxyXG4gICAgICBcIlNpdCB3aXRoIG9uZSB1bmFuc3dlcmFibGUgcXVlc3Rpb24g4oCUIHdoeSBhbnl0aGluZyBleGlzdHMsIHdoYXQgZGVhdGggaXMsIHdobyBpcyB3YXRjaGluZyB5b3VyIHRob3VnaHRzIOKAlCBhbmQgcmVzaXN0IHJlc29sdmluZyBpdC4gTGV0IHRoZSBxdWVzdGlvbiBkbyBpdHMgd29yay4gVGhlc2UgYnJlYWt0aHJvdWdocyByaXBlbiBpbiB0aGUgdW5yZXNvbHZlZC5cIixcclxuICB9LFxyXG4gIGludGVncmF0aW9uOiB7XHJcbiAgICBsYWJlbDogXCJJbnRlZ3JhdGlvblwiLFxyXG4gICAgZmFtaWx5OlxyXG4gICAgICBcInRoZSAqKkludGVncmF0aW9uKiogZmFtaWx5IOKAlCBicmVha3Rocm91Z2hzIHdoZXJlIGhlYWQsIGhlYXJ0LCBhbmQgZ3V0IHN0b3AgYXJndWluZyBhbmQgYSBmcmFnbWVudGVkIHBhcnQgb2YgeW91IGJlY29tZXMgd2hvbGVcIixcclxuICAgIGludml0YXRpb246XHJcbiAgICAgIFwiVGFrZSBvbmUgZGVjaXNpb24geW91IGtlZXAgcmVvcGVuaW5nIGFuZCBjaGVjayBhbGwgdGhyZWUgY2VudGVyczogd2hhdCBkb2VzIHRoZSBoZWFkIHRoaW5rLCB0aGUgaGVhcnQgZmVlbCwgdGhlIGd1dCBrbm93PyBXcml0ZSBhbGwgdGhyZWUgYW5zd2VycyB3aXRob3V0IGVkaXRpbmcuIEFncmVlbWVudCwgd2hlbiBpdCBjb21lcywgaXMgdGhlIGJyZWFrdGhyb3VnaC5cIixcclxuICB9LFxyXG59O1xyXG5cclxuY29uc3QgUkFSSVRZX05PVEU6IFJlY29yZDxzdHJpbmcsIHN0cmluZz4gPSB7XHJcbiAgY29tbW9uOiBcIkNvbW1vbiDigJQgbW9zdCBwcmFjdGl0aW9uZXJzIHRvdWNoIHRoaXMgd2l0aGluIHRoZWlyIGZpcnN0IHdlZWtzIG9mIHJlYWwgcHJhY3RpY2UuXCIsXHJcbiAgdW5jb21tb246XHJcbiAgICBcIlVuY29tbW9uIOKAlCB0aGlzIG9uZSBhc2tzIGZvciBhIHNsaWdodGx5IGRlZXBlciBsZXZlbCBvZiBob25lc3R5IG9yIHNlbnNpdGl2aXR5IHRoYW4gdGhlIGV2ZXJ5ZGF5IGJyZWFrdGhyb3VnaHMuXCIsXHJcbiAgcmFyZTogXCJSYXJlIOKAlCB0aGUgZW5naW5lIHNlZXMgdGhpcyBvbmx5IHdoZW4gYXdhcmVuZXNzIGhhcyBiZWNvbWUgdW51c3VhbGx5IHN0ZWFkeS5cIixcclxuICBlcGljOiBcIkVwaWMg4oCUIGEgbWFya2VyIG9mIHN1c3RhaW5lZCBwcmFjdGljZTsgbW9zdCBwZW9wbGUgbWVldCB0aGlzIGFmdGVyIG1vbnRocyBvZiBkYWlseSB3b3JrLlwiLFxyXG4gIGxlZ2VuZGFyeTpcclxuICAgIFwiTGVnZW5kYXJ5IOKAlCBhIG9uY2UtaW4tYS1qb3VybmV5IGV2ZW50LiBUaGUgZW5naW5lIGF3YXJkcyBpdCBhY2NvcmRpbmdseSwgYW5kIGl0IHVzdWFsbHkgbWFya3MgYSBnZW51aW5lIGNoYW5nZSBvZiBiYW5kLlwiLFxyXG59O1xyXG5cclxuZnVuY3Rpb24gc2lnbmFsUGhyYXNlcyhidDogR2VuZXJhdGVkQnJlYWt0aHJvdWdoKTogc3RyaW5nW10ge1xyXG4gIGNvbnN0IGNsZWFuID0gYnQua2V5d29yZHMuZmlsdGVyKChrKSA9PiBrLmxlbmd0aCA+PSA1KS5zbGljZSgwLCA0KTtcclxuICByZXR1cm4gY2xlYW4ubGVuZ3RoID4gMCA/IGNsZWFuIDogYnQua2V5d29yZHMuc2xpY2UoMCwgMyk7XHJcbn1cclxuXHJcbmZ1bmN0aW9uIGJyZWFrdGhyb3VnaFRvTWFya2Rvd24oYnQ6IEdlbmVyYXRlZEJyZWFrdGhyb3VnaCk6IHN0cmluZyB7XHJcbiAgY29uc3QgbWV0YSA9IENBVEVHT1JZX01FVEFbYnQuY2F0ZWdvcnldID8/IHtcclxuICAgIGxhYmVsOiBidC5jYXRlZ29yeSxcclxuICAgIGZhbWlseTogYHRoZSAqKiR7YnQuY2F0ZWdvcnl9KiogZmFtaWx5IG9mIHRoZSBicmVha3Rocm91Z2ggY2F0YWxvZ2AsXHJcbiAgICBpbnZpdGF0aW9uOlxyXG4gICAgICBcIlNsb3cgdGhlIG1vbWVudCBkb3duIGFuZCB3YXRjaCBpdCBmcm9tIHRoZSBiZWdpbm5pbmcuIEV2ZXJ5IGJyZWFrdGhyb3VnaCBzdGFydHMgYXMgYW4gb3JkaW5hcnkgbW9tZW50IHNlZW4gY29tcGxldGVseS5cIixcclxuICB9O1xyXG4gIGNvbnN0IHJhcml0eUxhYmVsID0gYnQucmFyaXR5LmNoYXJBdCgwKS50b1VwcGVyQ2FzZSgpICsgYnQucmFyaXR5LnNsaWNlKDEpO1xyXG4gIGNvbnN0IHNpZ25hbHMgPSBzaWduYWxQaHJhc2VzKGJ0KVxyXG4gICAgLm1hcCgoaykgPT4gYCoke2t9KmApXHJcbiAgICAuam9pbihcIiwgXCIpO1xyXG5cclxuICByZXR1cm4gYD4gKioke2J0LmlkfSDCtyAke2J0LmVtb2ppfSAke21ldGEubGFiZWx9Kiog4oCUICR7YnQuZGVzY3JpcHRpb259XHJcblxyXG4jIyBXaGF0IHRoaXMgYnJlYWt0aHJvdWdoIGFjdHVhbGx5IGlzXHJcblxyXG4ke2J0LmRlc2NyaXB0aW9ufS4gSXQgaXMgb25lIG9mIHRoZSAxMDAwKyBicmVha3Rocm91Z2ggbW9tZW50cyBtYXBwZWQgaW5zaWRlIHRoZSBIT1BFIGVuZ2luZSwgc2l0dGluZyBpbiAke21ldGEuZmFtaWx5fS5cclxuXHJcbkEgYnJlYWt0aHJvdWdoIGlzIG5vdCBhbiBhY2hpZXZlbWVudC4gSXQgaXMgYSByZWNvZ25pdGlvbiDigJQgc29tZXRoaW5nIHRoYXQgd2FzIGFsd2F5cyBhdmFpbGFibGUgYmVjb21lcyAqbm90aWNlZCosIGFuZCB0aGUgbm90aWNpbmcgY2hhbmdlcyB0aGUgc3lzdGVtLiBUaGUgZW5naW5lJ3Mgam9iIGlzIHNpbXBseSB0byBzZWUgaXQgYW5kIHNheSBzbywgaW4gcmVhbCB0aW1lLlxyXG5cclxuIyMgVGhlIHRlbGwtdGFsZSBzaWduc1xyXG5cclxuVGhlIGRldGVjdGlvbiBsYXllciBsaXN0ZW5zIHRvIHlvdXIgam91cm5hbGluZywgeW91ciBHdWlkZSBjb252ZXJzYXRpb25zLCBhbmQgeW91ciBzZXNzaW9uIHJlZmxlY3Rpb25zLiBTaWduYWwgZnJhZ21lbnRzIGl0IGxvb2tzIGZvcjogJHtzaWduYWxzfS5cclxuXHJcbllvdSBkbyBub3QgaGF2ZSB0byBwZXJmb3JtIGl0LiBZb3Ugb25seSBoYXZlIHRvIHJlY29yZCBob25lc3RseS4gVGhlIGJyZWFrdGhyb3VnaCBpcyBhbHJlYWR5IGhhcHBlbmluZyBpbiB5b3VyIGxpZmUgbW9yZSBvZnRlbiB0aGFuIHlvdSB0aGluayDigJQgaXQgaXMgYmVpbmcgKnNlZW4qIHRoYXQgaXMgcmFyZS5cclxuXHJcbiMjIFdoeSB0aGUgZW5naW5lIHJhbmtzIGl0ICR7cmFyaXR5TGFiZWwudG9Mb3dlckNhc2UoKX1cclxuXHJcbiR7UkFSSVRZX05PVEVbYnQucmFyaXR5XSA/PyBSQVJJVFlfTk9URS5jb21tb259IFdoZW4gZGV0ZWN0ZWQsIGl0IGF3YXJkcyAqKiR7YnQua2FybWFQb2ludHN9IGthcm1hKiog4oCUIHRoZSBjdXJyZW5jeSB0aGUgZW5naW5lIHVzZXMgdG8ga2VlcCBzY29yZSBvZiBpbm5lciB3b3JrLCB2aXNpYmxlIG9uIFt5b3VyIGpvdXJuZXldKC9qb3VybmV5KS5cclxuXHJcblJhcml0eSBpcyBub3QgYSBqdWRnbWVudCBvZiB3b3J0aC4gVGhlIGNvbW1vbiBicmVha3Rocm91Z2hzIGNvbXBvdW5kIGZhc3Rlc3Q7IHRoZSByYXJlIG9uZXMgbWFyayB0aHJlc2hvbGRzLiBCb3RoIG1hdHRlci4gQm90aCBhcmUgeW91cnMuXHJcblxyXG4jIyBIb3cgdG8gaW52aXRlIGl0XHJcblxyXG4ke21ldGEuaW52aXRhdGlvbn1cclxuXHJcbiMjIFdoZXJlIGl0IGZpdHMgaW4gdGhlIHN5c3RlbVxyXG5cclxuRXZlcnkgYnJlYWt0aHJvdWdoIGlzIGEgbG9vcCB0aGF0IGxvc3QgYSByb3VuZC4gSWYgdGhpcyBvbmUga2VlcHMgcmVjdXJyaW5nIGZvciB5b3UsIHRoZSBwYXR0ZXJuIHVuZGVybmVhdGggaXQgaGFzIGFuIGVudHJ5IGluIHRoZSBbTG9vcCBMaWJyYXJ5XSgvbG9vcHMpIOKAlCBuYW1lIHRoZSBsb29wIHByZWNpc2VseSBhbmQgdGhlIGJyZWFrdGhyb3VnaCBzdG9wcyBiZWluZyBvY2Nhc2lvbmFsIGFuZCBzdGFydHMgYmVpbmcgc3RhYmxlLlxyXG5cclxu4oCUIEhPUEUgQnJlYWt0aHJvdWdoIEF0bGFzYDtcclxufVxyXG5cclxuZXhwb3J0IGZ1bmN0aW9uIGJyZWFrdGhyb3VnaHNBc0Jsb2dQb3N0cygpOiBCbG9nUG9zdFtdIHtcclxuICAvLyBTdGFibGUsIGRhdGVsZXNzIElTTyBzbyB0aGV5IGRvbid0IGNodXJuIHRoZSBmZWVkIGV2ZXJ5IGRheS5cclxuICBjb25zdCBwdWJsaXNoZWRBdCA9IFwiMjAyNS0wMS0wMVQwMDowMDowMC4wMDBaXCI7XHJcbiAgcmV0dXJuIChHRU5FUkFURURfQlJFQUtUSFJPVUdIUyBhcyBHZW5lcmF0ZWRCcmVha3Rocm91Z2hbXSkubWFwKChidCkgPT4ge1xyXG4gICAgY29uc3QgbWV0YSA9IENBVEVHT1JZX01FVEFbYnQuY2F0ZWdvcnldO1xyXG4gICAgY29uc3Qgc2x1ZyA9IGBicmVha3Rocm91Z2gtJHtzbHVnaWZ5KGJ0Lm5hbWUpfS0ke2J0LmlkLnRvTG93ZXJDYXNlKCl9YDtcclxuICAgIHJldHVybiB7XHJcbiAgICAgIHNsdWcsXHJcbiAgICAgIHRpdGxlOiBgJHtidC5uYW1lfSDigJQgJHtidC5pZH0gwrcgVGhlIEJyZWFrdGhyb3VnaCBBdGxhc2AsXHJcbiAgICAgIGtleXdvcmQ6IGJ0LmtleXdvcmRzLmpvaW4oXCIsIFwiKSxcclxuICAgICAgcGlsbGFyOiBgQnJlYWt0aHJvdWdocyDCtyAke21ldGE/LmxhYmVsID8/IGJ0LmNhdGVnb3J5fWAsXHJcbiAgICAgIG1ldGFEZXNjcmlwdGlvbjogYCR7YnQuZGVzY3JpcHRpb259IOKAlCB3aHkgdGhlIEhPUEUgZW5naW5lIHJhbmtzIHRoaXMgJHtidC5yYXJpdHl9IGJyZWFrdGhyb3VnaCwgYW5kIGhvdyB0byBpbnZpdGUgaXQgaW50byB5b3VyIG93biBwcmFjdGljZS5gLFxyXG4gICAgICBjb250ZW50OiBicmVha3Rocm91Z2hUb01hcmtkb3duKGJ0KSxcclxuICAgICAgcHVibGlzaGVkQXQsXHJcbiAgICB9IHNhdGlzZmllcyBCbG9nUG9zdDtcclxuICB9KTtcclxufVxyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9icmVha3Rocm91Z2hCbG9nUG9zdHMudHMifQ==

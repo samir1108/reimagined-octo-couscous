@@ -1,0 +1,952 @@
+/**
+ * MICRO PRACTICE BANK A — breath_micro, body_micro, attention_micro.
+ * 36 archetypes; the generator composes 10 variants each (120 per subcategory).
+ */ const MICRO_BREATH = [
+    {
+        name: "Box Breath ×4",
+        objective: "Rapid nervous-system regulation via the 4-4-4-4 box.",
+        instruction: "In 4 · hold 4 · out 4 · hold 4. Four full rounds. That's it.",
+        trigger: "when you feel anxious or scattered",
+        experience: "The box's symmetry settles the mind within a minute — the most portable regulation tool known.",
+        widgets: [
+            "breath_timer"
+        ],
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "kriya"
+        ],
+        domains: [
+            "health",
+            "work"
+        ],
+        tags: [
+            "box",
+            "4-4-4-4",
+            "regulation",
+            "quick"
+        ],
+        durationSeconds: 60
+    },
+    {
+        name: "Physiological Sigh",
+        objective: "The fastest known breath reset — two inhales, one long exhale.",
+        instruction: "Two quick inhales through the nose, one long slow exhale through the mouth. Repeat three times.",
+        trigger: "when stress spikes suddenly",
+        experience: "The double inhale reinflates collapsed alveoli; the long exhale engages the brake. Relief is measurable within one round.",
+        widgets: [
+            "breath_timer"
+        ],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "kriya"
+        ],
+        domains: [
+            "health"
+        ],
+        tags: [
+            "sigh",
+            "reset",
+            "fast",
+            "stress"
+        ],
+        durationSeconds: 30
+    },
+    {
+        name: "Three Deep Breaths",
+        objective: "The smallest complete breath practice.",
+        instruction: "Three slow breaths — in through the nose, out through the mouth, each exhale longer than the inhale.",
+        trigger: "before any meeting or transition",
+        experience: "Three breaths mark a boundary. The body reads the pattern as 'safe' and the shoulders drop.",
+        widgets: [],
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "work",
+            "health"
+        ],
+        tags: [
+            "three",
+            "deep",
+            "transition",
+            "boundary"
+        ],
+        durationSeconds: 45
+    },
+    {
+        name: "Extended Exhale",
+        objective: "Activate the parasympathetic brake with a 1:2 inhale-exhale ratio.",
+        instruction: "Inhale for 4 counts, exhale for 8. Six rounds. The exhale is the active ingredient.",
+        trigger: "when the heart races or sleep won't come",
+        experience: "The long exhale is the nervous system's brake pedal — this is its direct application.",
+        widgets: [
+            "breath_timer"
+        ],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "kriya"
+        ],
+        domains: [
+            "health",
+            "rest"
+        ],
+        tags: [
+            "exhale",
+            "ratio",
+            "parasympathetic",
+            "calm"
+        ],
+        durationSeconds: 60
+    },
+    {
+        name: "Nostril Awareness Drop",
+        objective: "Feel the breath's touch at the nostrils for ten seconds.",
+        instruction: "Close the eyes. Feel the cool air entering, the warm air leaving. Ten breaths, nothing more.",
+        trigger: "any time of mental noise",
+        experience: "The nostrils are the breath's front door — ten seconds there is a mini-meditation.",
+        widgets: [],
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "self_care"
+        ],
+        tags: [
+            "nostrils",
+            "touch",
+            "awareness",
+            "ten"
+        ],
+        durationSeconds: 30
+    },
+    {
+        name: "Belly Breath Reset",
+        objective: "Shift from chest breathing to belly breathing in one minute.",
+        instruction: "One hand on the chest, one on the belly. Breathe so only the belly hand moves. Eight breaths.",
+        trigger: "when breathing feels shallow or tight",
+        experience: "Chest breathing is the body's stress posture; the belly breath is its correction — felt within eight breaths.",
+        widgets: [
+            "body_map"
+        ],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health"
+        ],
+        tags: [
+            "belly",
+            "diaphragm",
+            "reset",
+            "shallow"
+        ],
+        durationSeconds: 60
+    },
+    {
+        name: "Counting Breath",
+        objective: "Anchor wandering attention with exhale counting.",
+        instruction: "Count each exhale: one, two, three... ten. Then back to one. If you lose count, begin again.",
+        trigger: "when the mind won't stop racing",
+        experience: "Counting occupies the mind's narration channel — attention slips through the gap it creates.",
+        widgets: [
+            "breath_timer"
+        ],
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning"
+        ],
+        tags: [
+            "counting",
+            "anchor",
+            "exhale",
+            "wandering"
+        ],
+        durationSeconds: 90
+    },
+    {
+        name: "Humming Exhale",
+        objective: "Vagal activation through the hum.",
+        instruction: "Inhale through the nose. Exhale with a soft hum — 'hmmm'. Five rounds. Feel the vibration in the chest.",
+        trigger: "when agitation needs a fast downshift",
+        experience: "The hum vibrates the vagus nerve's pathway — a built-in calming device.",
+        widgets: [
+            "sound_bowl"
+        ],
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health"
+        ],
+        tags: [
+            "hum",
+            "vibration",
+            "vagus",
+            "calm"
+        ],
+        durationSeconds: 45
+    },
+    {
+        name: "Pause Breath",
+        objective: "Feel the natural pause after the exhale.",
+        instruction: "Breathe naturally. After each exhale, rest in the small pause — do not hold it, find it. Ten breaths.",
+        trigger: "when you need stillness without stillness practice",
+        experience: "The pause after exhale is the breath's quiet room — attention resting there is meditation in miniature.",
+        widgets: [
+            "breath_timer"
+        ],
+        dimensions: [
+            "body",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "kriya"
+        ],
+        domains: [
+            "self_care",
+            "rest"
+        ],
+        tags: [
+            "pause",
+            "stillness",
+            "natural",
+            "quiet"
+        ],
+        durationSeconds: 60
+    },
+    {
+        name: "Cooling Breath",
+        objective: "Sheetali's quick version — cool air, calm mind.",
+        instruction: "Curl the tongue (or part the lips slightly). Inhale cool air over the tongue, exhale through the nose. Six rounds.",
+        trigger: "when heat, anger, or frustration rises",
+        experience: "The cooling breath is the body's own air conditioning — felt in the chest within six rounds.",
+        widgets: [],
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health"
+        ],
+        tags: [
+            "cooling",
+            "sheetali",
+            "anger",
+            "heat"
+        ],
+        durationSeconds: 45
+    },
+    {
+        name: "Commute Breath",
+        objective: "Turn red lights and queues into breath practice.",
+        instruction: "At every stop or pause in your commute, take one slow breath — in 4, out 6. That's the whole practice.",
+        trigger: "during commutes, queues, waiting",
+        experience: "The commute becomes hundreds of micro-practices per week — the most available meditation in modern life.",
+        widgets: [],
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "work"
+        ],
+        tags: [
+            "commute",
+            "queue",
+            "waiting",
+            "traffic"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Wake-Up Breath",
+        objective: "The first three breaths of the day, taken consciously.",
+        instruction: "Before rising, take three slow breaths — feeling the belly move. Set nothing. Just breathe.",
+        trigger: "the moment you wake",
+        experience: "The day's first input is the breath instead of the phone — a different day follows.",
+        widgets: [],
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "self_care",
+            "health"
+        ],
+        tags: [
+            "morning",
+            "wake",
+            "first",
+            "belly"
+        ],
+        durationSeconds: 30
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "MICRO_BREATH", { enumerable: true, configurable: true, get(){ return MICRO_BREATH }});
+const MICRO_BODY = [
+    {
+        name: "Feet on the Ground",
+        objective: "Instant grounding through the feet's contact.",
+        instruction: "Feel both feet. Wherever you are. Notice weight, temperature, the floor pressing back. Stay 30 seconds.",
+        trigger: "when anxiety lifts you out of the body",
+        experience: "The feet are the body's anchor points — feeling them relocates attention from head to ground.",
+        widgets: [],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "self_care"
+        ],
+        tags: [
+            "feet",
+            "grounding",
+            "contact",
+            "anxiety"
+        ],
+        durationSeconds: 30
+    },
+    {
+        name: "Shoulder Drop",
+        objective: "Release the day's most common holding pattern.",
+        instruction: "Notice your shoulders. Inhale: lift them to the ears. Exhale: drop them. Three times.",
+        trigger: "at your desk, hourly",
+        experience: "The shoulder lift-and-drop is the fastest postural reset — the body's own undo button.",
+        widgets: [],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "work",
+            "health"
+        ],
+        tags: [
+            "shoulders",
+            "drop",
+            "tension",
+            "desk"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Jaw Release",
+        objective: "Unclench the jaw — the face's most held region.",
+        instruction: "Notice the jaw. Let the tongue drop from the roof of the mouth. Lips part slightly. Three breaths in this softness.",
+        trigger: "when you notice teeth touching",
+        experience: "The jaw holds stress more faithfully than any other region. Releasing it changes the whole face's tone.",
+        widgets: [],
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health"
+        ],
+        tags: [
+            "jaw",
+            "tongue",
+            "release",
+            "face"
+        ],
+        durationSeconds: 30
+    },
+    {
+        name: "Posture Check",
+        objective: "One conscious correction of the sitting posture.",
+        instruction: "Feel the spine. Sit up — not rigid, tall. Crown lifting, tailbone grounding. One breath in the new posture.",
+        trigger: "whenever you catch yourself slumping",
+        experience: "Posture is a verb. One conscious correction interrupts the day's slow collapse.",
+        widgets: [
+            "posture_check"
+        ],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "work",
+            "health"
+        ],
+        tags: [
+            "posture",
+            "spine",
+            "tall",
+            "correction"
+        ],
+        durationSeconds: 15
+    },
+    {
+        name: "Hand Awareness",
+        objective: "Feel the hands — the body's most sensitive instruments.",
+        instruction: "Rub the palms together for five seconds. Feel the warmth. Place them on the thighs. Feel the tingling fade.",
+        trigger: "when attention needs a body anchor",
+        experience: "The hands are exquisitely sensitive — ten seconds of attention there is a complete micro-practice.",
+        widgets: [],
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "self_care"
+        ],
+        tags: [
+            "hands",
+            "palms",
+            "warmth",
+            "sensitive"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Face Scan",
+        objective: "Scan the face for holding — forehead, eyes, jaw, tongue.",
+        instruction: "Scan the face: forehead smooth? Eyes soft? Jaw loose? Tongue resting? Soften whatever you find. Ten seconds.",
+        trigger: "during screen work, hourly",
+        experience: "The face is a holding museum — the scan finds the exhibits and the softening releases them.",
+        widgets: [
+            "body_map"
+        ],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "work"
+        ],
+        tags: [
+            "face",
+            "scan",
+            "forehead",
+            "soften"
+        ],
+        durationSeconds: 15
+    },
+    {
+        name: "Weight Noticing",
+        objective: "Feel the body's weight fully supported.",
+        instruction: "Sit or stand. Feel your weight — on the chair, on the floor, on your feet. Let the support hold everything. Five seconds.",
+        trigger: "when effort feels exhausting",
+        experience: "Weight-noticing reveals the support that was always there — the body is never holding itself alone.",
+        widgets: [],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "self_care",
+            "rest"
+        ],
+        tags: [
+            "weight",
+            "support",
+            "chair",
+            "floor"
+        ],
+        durationSeconds: 15
+    },
+    {
+        name: "Spine Tallening",
+        objective: "One breath of axial extension.",
+        instruction: "Inhale: feel the spine lengthen, crown rising. Exhale: stay tall, relax the effort. Once.",
+        trigger: "before speaking or presenting",
+        experience: "One tall breath changes presence measurably — the body's posture shapes the mind's state.",
+        widgets: [],
+        dimensions: [
+            "body",
+            "action"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "work"
+        ],
+        tags: [
+            "spine",
+            "tall",
+            "extension",
+            "presence"
+        ],
+        durationSeconds: 10
+    },
+    {
+        name: "Belly Softening",
+        objective: "Release the chronic belly hold.",
+        instruction: "Place a hand on the belly. Breathe into the hand. Let the belly be soft — not sucked in, not pushed out. Three breaths.",
+        trigger: "when you notice a tight stomach",
+        experience: "The belly is the body's most common silent clench. Softening it softens the whole trunk.",
+        widgets: [
+            "body_map"
+        ],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health"
+        ],
+        tags: [
+            "belly",
+            "soft",
+            "abdomen",
+            "release"
+        ],
+        durationSeconds: 30
+    },
+    {
+        name: "Neck Freedom",
+        objective: "Free the neck — the body's most overworked joint.",
+        instruction: "Let the head float on the spine — imagine it held by a balloon. Roll the chin slowly once each way. Feel the neck's length.",
+        trigger: "after long reading or screen time",
+        experience: "The neck carries the head's weight and the mind's tension. Freedom there is felt immediately.",
+        widgets: [],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "work"
+        ],
+        tags: [
+            "neck",
+            "freedom",
+            "head",
+            "balloon"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Finger Spread",
+        objective: "Wake the hands' sensitivity.",
+        instruction: "Spread the fingers of both hands wide. Hold five seconds. Release. Feel the tingling in the palms.",
+        trigger: "before creative work",
+        experience: "The hands' cortical map is vast — spreading the fingers briefly lights it up.",
+        widgets: [],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "hatha"
+        ],
+        domains: [
+            "creativity",
+            "health"
+        ],
+        tags: [
+            "fingers",
+            "spread",
+            "hands",
+            "sensitivity"
+        ],
+        durationSeconds: 15
+    },
+    {
+        name: "Whole-Body Flash",
+        objective: "One sweeping attention pass through the entire body.",
+        instruction: "One slow sweep: feet, legs, torso, arms, face, crown — five seconds. Feel the whole body at once.",
+        trigger: "any time — the most portable practice",
+        experience: "The whole-body flash is attention's fastest complete circuit — a full scan in five seconds.",
+        widgets: [],
+        dimensions: [
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "self_care"
+        ],
+        tags: [
+            "whole_body",
+            "sweep",
+            "flash",
+            "scan"
+        ],
+        durationSeconds: 10
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "MICRO_BODY", { enumerable: true, configurable: true, get(){ return MICRO_BODY }});
+const MICRO_ATTENTION = [
+    {
+        name: "Look Up, Name Three",
+        objective: "Break the screen trance with three visual observations.",
+        instruction: "Look up from the screen. Name three things you see — silently, with no opinion attached.",
+        trigger: "every hour of screen work",
+        experience: "The naming interrupts the scrolling trance — attention returns to the room it forgot.",
+        widgets: [],
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "work"
+        ],
+        tags: [
+            "screen",
+            "look_up",
+            "three",
+            "trance"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Sound Hunt",
+        objective: "Find the farthest sound you can hear.",
+        instruction: "Close your eyes for ten seconds. Hunt for the farthest sound in the room or street. Find it. Hold it.",
+        trigger: "when attention feels scattered",
+        experience: "The hunt gives attention a target it accepts — the farthest sound is always hiding in plain sight.",
+        widgets: [
+            "sound_bowl"
+        ],
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning"
+        ],
+        tags: [
+            "sound",
+            "farthest",
+            "hunt",
+            "hearing"
+        ],
+        durationSeconds: 15
+    },
+    {
+        name: "The Present Moment Challenge",
+        objective: "Declare the present moment's exact contents.",
+        instruction: "Ask: what is present right now? Answer in three words — no stories, just contents.",
+        trigger: "when time feels lost",
+        experience: "Three-word declarations collapse the day's fog into the moment's actual contents.",
+        widgets: [
+            "observation_log"
+        ],
+        dimensions: [
+            "thought"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "growth"
+        ],
+        tags: [
+            "present",
+            "moment",
+            "three_words",
+            "contents"
+        ],
+        durationSeconds: 15
+    },
+    {
+        name: "Attention Tracker",
+        objective: "Log where attention went — one line.",
+        instruction: "Pause. Ask: where was my attention for the last ten minutes? Write one honest line.",
+        trigger: "when you catch yourself distracted",
+        experience: "The tracker turns distraction into data — the first step to directing attention on purpose.",
+        widgets: [
+            "observation_log"
+        ],
+        dimensions: [
+            "thought"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "work"
+        ],
+        tags: [
+            "attention",
+            "tracker",
+            "log",
+            "honest"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Thought Catcher",
+        objective: "Catch one thought mid-arrival.",
+        instruction: "Wait for the next thought. Catch it — mid-thought, not after. Note its topic in three words.",
+        trigger: "during any pause in the day",
+        experience: "Catching a thought mid-arrival reveals the mind's speed — and the gap where freedom lives.",
+        widgets: [
+            "observation_log"
+        ],
+        dimensions: [
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning"
+        ],
+        tags: [
+            "thought",
+            "catch",
+            "mid_arrival",
+            "speed"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Single Object",
+        objective: "Give one object sixty seconds of undivided attention.",
+        instruction: "Choose one object — a cup, a pen, a plant. Look at it for sixty seconds. Nothing else.",
+        trigger: "when the mind needs anchoring",
+        experience: "Sixty seconds on one object feels impossibly long at first — that impossibility is the lesson.",
+        widgets: [
+            "focus_beam"
+        ],
+        dimensions: [
+            "thought"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning"
+        ],
+        tags: [
+            "single",
+            "object",
+            "sixty",
+            "undivided"
+        ],
+        durationSeconds: 60
+    },
+    {
+        name: "The Noticing Pause",
+        objective: "Insert one deliberate pause into the day.",
+        instruction: "Stop whatever you are doing. Stand or sit still. Notice three things. Resume.",
+        trigger: "between tasks or meetings",
+        experience: "The pause is the day's smallest boundary — and its most protective.",
+        widgets: [],
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "work",
+            "self_care"
+        ],
+        tags: [
+            "pause",
+            "stop",
+            "notice",
+            "boundary"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Peripheral Vision",
+        objective: "Widen attention to the visual field's edges.",
+        instruction: "Stare at one point. Without moving the eyes, notice the edges of your visual field. Hold the whole field for ten seconds.",
+        trigger: "when focus becomes tunnel vision",
+        experience: "Peripheral widening relaxes the nervous system — narrow focus is stress's signature; wide focus is its antidote.",
+        widgets: [],
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "health",
+            "work"
+        ],
+        tags: [
+            "peripheral",
+            "vision",
+            "wide",
+            "edges"
+        ],
+        durationSeconds: 15
+    },
+    {
+        name: "One Task Only",
+        objective: "Declare single-tasking for the next five minutes.",
+        instruction: "Choose one task. Announce internally: 'Only this.' Do it for five minutes. No switching.",
+        trigger: "when multitasking tempts",
+        experience: "Single-tasking is attention's homecoming — the mind stops paying rent on five rooms at once.",
+        widgets: [
+            "timer"
+        ],
+        dimensions: [
+            "thought",
+            "action"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "work"
+        ],
+        tags: [
+            "single_task",
+            "focus",
+            "five_minutes",
+            "only_this"
+        ],
+        durationSeconds: 300
+    },
+    {
+        name: "The Doorway Bell",
+        objective: "Use every doorway as a mindfulness bell.",
+        instruction: "The next time you cross a doorway, pause for one breath. Feel the threshold. Then cross.",
+        trigger: "every doorway, all day",
+        experience: "Doorways are the day's most frequent transitions — each one becomes a free practice bell.",
+        widgets: [],
+        dimensions: [
+            "thought",
+            "action"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "work",
+            "self_care"
+        ],
+        tags: [
+            "doorway",
+            "threshold",
+            "bell",
+            "transition"
+        ],
+        durationSeconds: 10
+    },
+    {
+        name: "First Look",
+        objective: "See one room as if entering it for the first time.",
+        instruction: "Look around the room you are in. Find one thing you have never noticed. Examine it for ten seconds.",
+        trigger: "when familiarity has gone blind",
+        experience: "Familiarity is attention's enemy. The first-look practice restores the room's strangeness.",
+        widgets: [],
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning"
+        ],
+        tags: [
+            "first_look",
+            "fresh",
+            "familiarity",
+            "noticing"
+        ],
+        durationSeconds: 20
+    },
+    {
+        name: "Count Backwards",
+        objective: "A sharp attention challenge — 50 to 1.",
+        instruction: "Count backwards from 50, one number per breath. Any mistake, start again at 50.",
+        trigger: "when you need to snap into focus",
+        experience: "Backward counting is attention's stair-climber — hard, brief, and effective.",
+        widgets: [
+            "breath_timer"
+        ],
+        dimensions: [
+            "thought"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "work"
+        ],
+        tags: [
+            "counting",
+            "backwards",
+            "challenge",
+            "focus"
+        ],
+        durationSeconds: 60
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "MICRO_ATTENTION", { enumerable: true, configurable: true, get(){ return MICRO_ATTENTION }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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YUFBYTtRQUF1R0MsU0FBUztRQUFtQ0MsWUFBWTtRQUE4RkMsU0FBUyxFQUFFO1FBQUVDLFlBQVk7WUFBQztZQUFXO1NBQU87UUFBRUMsT0FBTztZQUFDO1NBQU87UUFBRUMsU0FBUztZQUFDO1NBQVc7UUFBRUMsTUFBTTtZQUFDO1lBQWM7WUFBUztZQUFlO1NBQVc7UUFBRUMsaUJBQWlCO0lBQUc7SUFDcmdCO1FBQUVWLE1BQU07UUFBbUJDLFdBQVc7UUFBMENDLGFBQWE7UUFBbUZDLFNBQVM7UUFBb0NDLFlBQVk7UUFBZ0ZDLFNBQVM7WUFBQztTQUFlO1FBQUVDLFlBQVk7WUFBQztTQUFVO1FBQUVDLE9BQU87WUFBQztTQUFPO1FBQUVDLFNBQVM7WUFBQztZQUFZO1NBQU87UUFBRUMsTUFBTTtZQUFDO1lBQVk7WUFBYTtZQUFhO1NBQVE7UUFBRUMsaUJBQWlCO0lBQUc7Q0FDemU7eUlBQUMiLCJuYW1lcyI6WyJNSUNST19CUkVBVEgiLCJuYW1lIiwib2JqZWN0aXZlIiwiaW5zdHJ1Y3Rpb24iLCJ0cmlnZ2VyIiwiZXhwZXJpZW5jZSIsIndpZGdldHMiLCJkaW1lbnNpb25zIiwicGF0aHMiLCJkb21haW5zIiwidGFncyIsImR1cmF0aW9uU2Vjb25kcyIsIk1JQ1JPX0JPRFkiLCJNSUNST19BVFRFTlRJT04iXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsibWljcm8tYS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcclxuICogTUlDUk8gUFJBQ1RJQ0UgQkFOSyBBIOKAlCBicmVhdGhfbWljcm8sIGJvZHlfbWljcm8sIGF0dGVudGlvbl9taWNyby5cclxuICogMzYgYXJjaGV0eXBlczsgdGhlIGdlbmVyYXRvciBjb21wb3NlcyAxMCB2YXJpYW50cyBlYWNoICgxMjAgcGVyIHN1YmNhdGVnb3J5KS5cclxuICovXHJcblxyXG5pbXBvcnQgdHlwZSB7IE1pY3JvQXJjaGV0eXBlIH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuXHJcbmV4cG9ydCBjb25zdCBNSUNST19CUkVBVEg6IE1pY3JvQXJjaGV0eXBlW10gPSBbXHJcbiAgeyBuYW1lOiBcIkJveCBCcmVhdGggw5c0XCIsIG9iamVjdGl2ZTogXCJSYXBpZCBuZXJ2b3VzLXN5c3RlbSByZWd1bGF0aW9uIHZpYSB0aGUgNC00LTQtNCBib3guXCIsIGluc3RydWN0aW9uOiBcIkluIDQgwrcgaG9sZCA0IMK3IG91dCA0IMK3IGhvbGQgNC4gRm91ciBmdWxsIHJvdW5kcy4gVGhhdCdzIGl0LlwiLCB0cmlnZ2VyOiBcIndoZW4geW91IGZlZWwgYW54aW91cyBvciBzY2F0dGVyZWRcIiwgZXhwZXJpZW5jZTogXCJUaGUgYm94J3Mgc3ltbWV0cnkgc2V0dGxlcyB0aGUgbWluZCB3aXRoaW4gYSBtaW51dGUg4oCUIHRoZSBtb3N0IHBvcnRhYmxlIHJlZ3VsYXRpb24gdG9vbCBrbm93bi5cIiwgd2lkZ2V0czogW1wiYnJlYXRoX3RpbWVyXCJdLCBkaW1lbnNpb25zOiBbXCJib2R5XCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcImtyaXlhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJ3b3JrXCJdLCB0YWdzOiBbXCJib3hcIiwgXCI0LTQtNC00XCIsIFwicmVndWxhdGlvblwiLCBcInF1aWNrXCJdLCBkdXJhdGlvblNlY29uZHM6IDYwIH0sXHJcbiAgeyBuYW1lOiBcIlBoeXNpb2xvZ2ljYWwgU2lnaFwiLCBvYmplY3RpdmU6IFwiVGhlIGZhc3Rlc3Qga25vd24gYnJlYXRoIHJlc2V0IOKAlCB0d28gaW5oYWxlcywgb25lIGxvbmcgZXhoYWxlLlwiLCBpbnN0cnVjdGlvbjogXCJUd28gcXVpY2sgaW5oYWxlcyB0aHJvdWdoIHRoZSBub3NlLCBvbmUgbG9uZyBzbG93IGV4aGFsZSB0aHJvdWdoIHRoZSBtb3V0aC4gUmVwZWF0IHRocmVlIHRpbWVzLlwiLCB0cmlnZ2VyOiBcIndoZW4gc3RyZXNzIHNwaWtlcyBzdWRkZW5seVwiLCBleHBlcmllbmNlOiBcIlRoZSBkb3VibGUgaW5oYWxlIHJlaW5mbGF0ZXMgY29sbGFwc2VkIGFsdmVvbGk7IHRoZSBsb25nIGV4aGFsZSBlbmdhZ2VzIHRoZSBicmFrZS4gUmVsaWVmIGlzIG1lYXN1cmFibGUgd2l0aGluIG9uZSByb3VuZC5cIiwgd2lkZ2V0czogW1wiYnJlYXRoX3RpbWVyXCJdLCBkaW1lbnNpb25zOiBbXCJib2R5XCJdLCBwYXRoczogW1wia3JpeWFcIl0sIGRvbWFpbnM6IFtcImhlYWx0aFwiXSwgdGFnczogW1wic2lnaFwiLCBcInJlc2V0XCIsIFwiZmFzdFwiLCBcInN0cmVzc1wiXSwgZHVyYXRpb25TZWNvbmRzOiAzMCB9LFxyXG4gIHsgbmFtZTogXCJUaHJlZSBEZWVwIEJyZWF0aHNcIiwgb2JqZWN0aXZlOiBcIlRoZSBzbWFsbGVzdCBjb21wbGV0ZSBicmVhdGggcHJhY3RpY2UuXCIsIGluc3RydWN0aW9uOiBcIlRocmVlIHNsb3cgYnJlYXRocyDigJQgaW4gdGhyb3VnaCB0aGUgbm9zZSwgb3V0IHRocm91Z2ggdGhlIG1vdXRoLCBlYWNoIGV4aGFsZSBsb25nZXIgdGhhbiB0aGUgaW5oYWxlLlwiLCB0cmlnZ2VyOiBcImJlZm9yZSBhbnkgbWVldGluZyBvciB0cmFuc2l0aW9uXCIsIGV4cGVyaWVuY2U6IFwiVGhyZWUgYnJlYXRocyBtYXJrIGEgYm91bmRhcnkuIFRoZSBib2R5IHJlYWRzIHRoZSBwYXR0ZXJuIGFzICdzYWZlJyBhbmQgdGhlIHNob3VsZGVycyBkcm9wLlwiLCB3aWRnZXRzOiBbXSwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJ3b3JrXCIsIFwiaGVhbHRoXCJdLCB0YWdzOiBbXCJ0aHJlZVwiLCBcImRlZXBcIiwgXCJ0cmFuc2l0aW9uXCIsIFwiYm91bmRhcnlcIl0sIGR1cmF0aW9uU2Vjb25kczogNDUgfSxcclxuICB7IG5hbWU6IFwiRXh0ZW5kZWQgRXhoYWxlXCIsIG9iamVjdGl2ZTogXCJBY3RpdmF0ZSB0aGUgcGFyYXN5bXBhdGhldGljIGJyYWtlIHdpdGggYSAxOjIgaW5oYWxlLWV4aGFsZSByYXRpby5cIiwgaW5zdHJ1Y3Rpb246IFwiSW5oYWxlIGZvciA0IGNvdW50cywgZXhoYWxlIGZvciA4LiBTaXggcm91bmRzLiBUaGUgZXhoYWxlIGlzIHRoZSBhY3RpdmUgaW5ncmVkaWVudC5cIiwgdHJpZ2dlcjogXCJ3aGVuIHRoZSBoZWFydCByYWNlcyBvciBzbGVlcCB3b24ndCBjb21lXCIsIGV4cGVyaWVuY2U6IFwiVGhlIGxvbmcgZXhoYWxlIGlzIHRoZSBuZXJ2b3VzIHN5c3RlbSdzIGJyYWtlIHBlZGFsIOKAlCB0aGlzIGlzIGl0cyBkaXJlY3QgYXBwbGljYXRpb24uXCIsIHdpZGdldHM6IFtcImJyZWF0aF90aW1lclwiXSwgZGltZW5zaW9uczogW1wiYm9keVwiXSwgcGF0aHM6IFtcImtyaXlhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJyZXN0XCJdLCB0YWdzOiBbXCJleGhhbGVcIiwgXCJyYXRpb1wiLCBcInBhcmFzeW1wYXRoZXRpY1wiLCBcImNhbG1cIl0sIGR1cmF0aW9uU2Vjb25kczogNjAgfSxcclxuICB7IG5hbWU6IFwiTm9zdHJpbCBBd2FyZW5lc3MgRHJvcFwiLCBvYmplY3RpdmU6IFwiRmVlbCB0aGUgYnJlYXRoJ3MgdG91Y2ggYXQgdGhlIG5vc3RyaWxzIGZvciB0ZW4gc2Vjb25kcy5cIiwgaW5zdHJ1Y3Rpb246IFwiQ2xvc2UgdGhlIGV5ZXMuIEZlZWwgdGhlIGNvb2wgYWlyIGVudGVyaW5nLCB0aGUgd2FybSBhaXIgbGVhdmluZy4gVGVuIGJyZWF0aHMsIG5vdGhpbmcgbW9yZS5cIiwgdHJpZ2dlcjogXCJhbnkgdGltZSBvZiBtZW50YWwgbm9pc2VcIiwgZXhwZXJpZW5jZTogXCJUaGUgbm9zdHJpbHMgYXJlIHRoZSBicmVhdGgncyBmcm9udCBkb29yIOKAlCB0ZW4gc2Vjb25kcyB0aGVyZSBpcyBhIG1pbmktbWVkaXRhdGlvbi5cIiwgd2lkZ2V0czogW10sIGRpbWVuc2lvbnM6IFtcImJvZHlcIiwgXCJ0aG91Z2h0XCJdLCBwYXRoczogW1wicmFqYVwiXSwgZG9tYWluczogW1wic2VsZl9jYXJlXCJdLCB0YWdzOiBbXCJub3N0cmlsc1wiLCBcInRvdWNoXCIsIFwiYXdhcmVuZXNzXCIsIFwidGVuXCJdLCBkdXJhdGlvblNlY29uZHM6IDMwIH0sXHJcbiAgeyBuYW1lOiBcIkJlbGx5IEJyZWF0aCBSZXNldFwiLCBvYmplY3RpdmU6IFwiU2hpZnQgZnJvbSBjaGVzdCBicmVhdGhpbmcgdG8gYmVsbHkgYnJlYXRoaW5nIGluIG9uZSBtaW51dGUuXCIsIGluc3RydWN0aW9uOiBcIk9uZSBoYW5kIG9uIHRoZSBjaGVzdCwgb25lIG9uIHRoZSBiZWxseS4gQnJlYXRoZSBzbyBvbmx5IHRoZSBiZWxseSBoYW5kIG1vdmVzLiBFaWdodCBicmVhdGhzLlwiLCB0cmlnZ2VyOiBcIndoZW4gYnJlYXRoaW5nIGZlZWxzIHNoYWxsb3cgb3IgdGlnaHRcIiwgZXhwZXJpZW5jZTogXCJDaGVzdCBicmVhdGhpbmcgaXMgdGhlIGJvZHkncyBzdHJlc3MgcG9zdHVyZTsgdGhlIGJlbGx5IGJyZWF0aCBpcyBpdHMgY29ycmVjdGlvbiDigJQgZmVsdCB3aXRoaW4gZWlnaHQgYnJlYXRocy5cIiwgd2lkZ2V0czogW1wiYm9keV9tYXBcIl0sIGRpbWVuc2lvbnM6IFtcImJvZHlcIl0sIHBhdGhzOiBbXCJoYXRoYVwiXSwgZG9tYWluczogW1wiaGVhbHRoXCJdLCB0YWdzOiBbXCJiZWxseVwiLCBcImRpYXBocmFnbVwiLCBcInJlc2V0XCIsIFwic2hhbGxvd1wiXSwgZHVyYXRpb25TZWNvbmRzOiA2MCB9LFxyXG4gIHsgbmFtZTogXCJDb3VudGluZyBCcmVhdGhcIiwgb2JqZWN0aXZlOiBcIkFuY2hvciB3YW5kZXJpbmcgYXR0ZW50aW9uIHdpdGggZXhoYWxlIGNvdW50aW5nLlwiLCBpbnN0cnVjdGlvbjogXCJDb3VudCBlYWNoIGV4aGFsZTogb25lLCB0d28sIHRocmVlLi4uIHRlbi4gVGhlbiBiYWNrIHRvIG9uZS4gSWYgeW91IGxvc2UgY291bnQsIGJlZ2luIGFnYWluLlwiLCB0cmlnZ2VyOiBcIndoZW4gdGhlIG1pbmQgd29uJ3Qgc3RvcCByYWNpbmdcIiwgZXhwZXJpZW5jZTogXCJDb3VudGluZyBvY2N1cGllcyB0aGUgbWluZCdzIG5hcnJhdGlvbiBjaGFubmVsIOKAlCBhdHRlbnRpb24gc2xpcHMgdGhyb3VnaCB0aGUgZ2FwIGl0IGNyZWF0ZXMuXCIsIHdpZGdldHM6IFtcImJyZWF0aF90aW1lclwiXSwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiXSwgdGFnczogW1wiY291bnRpbmdcIiwgXCJhbmNob3JcIiwgXCJleGhhbGVcIiwgXCJ3YW5kZXJpbmdcIl0sIGR1cmF0aW9uU2Vjb25kczogOTAgfSxcclxuICB7IG5hbWU6IFwiSHVtbWluZyBFeGhhbGVcIiwgb2JqZWN0aXZlOiBcIlZhZ2FsIGFjdGl2YXRpb24gdGhyb3VnaCB0aGUgaHVtLlwiLCBpbnN0cnVjdGlvbjogXCJJbmhhbGUgdGhyb3VnaCB0aGUgbm9zZS4gRXhoYWxlIHdpdGggYSBzb2Z0IGh1bSDigJQgJ2htbW0nLiBGaXZlIHJvdW5kcy4gRmVlbCB0aGUgdmlicmF0aW9uIGluIHRoZSBjaGVzdC5cIiwgdHJpZ2dlcjogXCJ3aGVuIGFnaXRhdGlvbiBuZWVkcyBhIGZhc3QgZG93bnNoaWZ0XCIsIGV4cGVyaWVuY2U6IFwiVGhlIGh1bSB2aWJyYXRlcyB0aGUgdmFndXMgbmVydmUncyBwYXRod2F5IOKAlCBhIGJ1aWx0LWluIGNhbG1pbmcgZGV2aWNlLlwiLCB3aWRnZXRzOiBbXCJzb3VuZF9ib3dsXCJdLCBkaW1lbnNpb25zOiBbXCJib2R5XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIl0sIHRhZ3M6IFtcImh1bVwiLCBcInZpYnJhdGlvblwiLCBcInZhZ3VzXCIsIFwiY2FsbVwiXSwgZHVyYXRpb25TZWNvbmRzOiA0NSB9LFxyXG4gIHsgbmFtZTogXCJQYXVzZSBCcmVhdGhcIiwgb2JqZWN0aXZlOiBcIkZlZWwgdGhlIG5hdHVyYWwgcGF1c2UgYWZ0ZXIgdGhlIGV4aGFsZS5cIiwgaW5zdHJ1Y3Rpb246IFwiQnJlYXRoZSBuYXR1cmFsbHkuIEFmdGVyIGVhY2ggZXhoYWxlLCByZXN0IGluIHRoZSBzbWFsbCBwYXVzZSDigJQgZG8gbm90IGhvbGQgaXQsIGZpbmQgaXQuIFRlbiBicmVhdGhzLlwiLCB0cmlnZ2VyOiBcIndoZW4geW91IG5lZWQgc3RpbGxuZXNzIHdpdGhvdXQgc3RpbGxuZXNzIHByYWN0aWNlXCIsIGV4cGVyaWVuY2U6IFwiVGhlIHBhdXNlIGFmdGVyIGV4aGFsZSBpcyB0aGUgYnJlYXRoJ3MgcXVpZXQgcm9vbSDigJQgYXR0ZW50aW9uIHJlc3RpbmcgdGhlcmUgaXMgbWVkaXRhdGlvbiBpbiBtaW5pYXR1cmUuXCIsIHdpZGdldHM6IFtcImJyZWF0aF90aW1lclwiXSwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJrcml5YVwiXSwgZG9tYWluczogW1wic2VsZl9jYXJlXCIsIFwicmVzdFwiXSwgdGFnczogW1wicGF1c2VcIiwgXCJzdGlsbG5lc3NcIiwgXCJuYXR1cmFsXCIsIFwicXVpZXRcIl0sIGR1cmF0aW9uU2Vjb25kczogNjAgfSxcclxuICB7IG5hbWU6IFwiQ29vbGluZyBCcmVhdGhcIiwgb2JqZWN0aXZlOiBcIlNoZWV0YWxpJ3MgcXVpY2sgdmVyc2lvbiDigJQgY29vbCBhaXIsIGNhbG0gbWluZC5cIiwgaW5zdHJ1Y3Rpb246IFwiQ3VybCB0aGUgdG9uZ3VlIChvciBwYXJ0IHRoZSBsaXBzIHNsaWdodGx5KS4gSW5oYWxlIGNvb2wgYWlyIG92ZXIgdGhlIHRvbmd1ZSwgZXhoYWxlIHRocm91Z2ggdGhlIG5vc2UuIFNpeCByb3VuZHMuXCIsIHRyaWdnZXI6IFwid2hlbiBoZWF0LCBhbmdlciwgb3IgZnJ1c3RyYXRpb24gcmlzZXNcIiwgZXhwZXJpZW5jZTogXCJUaGUgY29vbGluZyBicmVhdGggaXMgdGhlIGJvZHkncyBvd24gYWlyIGNvbmRpdGlvbmluZyDigJQgZmVsdCBpbiB0aGUgY2hlc3Qgd2l0aGluIHNpeCByb3VuZHMuXCIsIHdpZGdldHM6IFtdLCBkaW1lbnNpb25zOiBbXCJib2R5XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIl0sIHRhZ3M6IFtcImNvb2xpbmdcIiwgXCJzaGVldGFsaVwiLCBcImFuZ2VyXCIsIFwiaGVhdFwiXSwgZHVyYXRpb25TZWNvbmRzOiA0NSB9LFxyXG4gIHsgbmFtZTogXCJDb21tdXRlIEJyZWF0aFwiLCBvYmplY3RpdmU6IFwiVHVybiByZWQgbGlnaHRzIGFuZCBxdWV1ZXMgaW50byBicmVhdGggcHJhY3RpY2UuXCIsIGluc3RydWN0aW9uOiBcIkF0IGV2ZXJ5IHN0b3Agb3IgcGF1c2UgaW4geW91ciBjb21tdXRlLCB0YWtlIG9uZSBzbG93IGJyZWF0aCDigJQgaW4gNCwgb3V0IDYuIFRoYXQncyB0aGUgd2hvbGUgcHJhY3RpY2UuXCIsIHRyaWdnZXI6IFwiZHVyaW5nIGNvbW11dGVzLCBxdWV1ZXMsIHdhaXRpbmdcIiwgZXhwZXJpZW5jZTogXCJUaGUgY29tbXV0ZSBiZWNvbWVzIGh1bmRyZWRzIG9mIG1pY3JvLXByYWN0aWNlcyBwZXIgd2VlayDigJQgdGhlIG1vc3QgYXZhaWxhYmxlIG1lZGl0YXRpb24gaW4gbW9kZXJuIGxpZmUuXCIsIHdpZGdldHM6IFtdLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYm9keVwiXSwgcGF0aHM6IFtcInJhamFcIl0sIGRvbWFpbnM6IFtcIndvcmtcIl0sIHRhZ3M6IFtcImNvbW11dGVcIiwgXCJxdWV1ZVwiLCBcIndhaXRpbmdcIiwgXCJ0cmFmZmljXCJdLCBkdXJhdGlvblNlY29uZHM6IDIwIH0sXHJcbiAgeyBuYW1lOiBcIldha2UtVXAgQnJlYXRoXCIsIG9iamVjdGl2ZTogXCJUaGUgZmlyc3QgdGhyZWUgYnJlYXRocyBvZiB0aGUgZGF5LCB0YWtlbiBjb25zY2lvdXNseS5cIiwgaW5zdHJ1Y3Rpb246IFwiQmVmb3JlIHJpc2luZywgdGFrZSB0aHJlZSBzbG93IGJyZWF0aHMg4oCUIGZlZWxpbmcgdGhlIGJlbGx5IG1vdmUuIFNldCBub3RoaW5nLiBKdXN0IGJyZWF0aGUuXCIsIHRyaWdnZXI6IFwidGhlIG1vbWVudCB5b3Ugd2FrZVwiLCBleHBlcmllbmNlOiBcIlRoZSBkYXkncyBmaXJzdCBpbnB1dCBpcyB0aGUgYnJlYXRoIGluc3RlYWQgb2YgdGhlIHBob25lIOKAlCBhIGRpZmZlcmVudCBkYXkgZm9sbG93cy5cIiwgd2lkZ2V0czogW10sIGRpbWVuc2lvbnM6IFtcImJvZHlcIiwgXCJ0aG91Z2h0XCJdLCBwYXRoczogW1wicmFqYVwiXSwgZG9tYWluczogW1wic2VsZl9jYXJlXCIsIFwiaGVhbHRoXCJdLCB0YWdzOiBbXCJtb3JuaW5nXCIsIFwid2FrZVwiLCBcImZpcnN0XCIsIFwiYmVsbHlcIl0sIGR1cmF0aW9uU2Vjb25kczogMzAgfSxcclxuXTtcclxuXHJcbmV4cG9ydCBjb25zdCBNSUNST19CT0RZOiBNaWNyb0FyY2hldHlwZVtdID0gW1xyXG4gIHsgbmFtZTogXCJGZWV0IG9uIHRoZSBHcm91bmRcIiwgb2JqZWN0aXZlOiBcIkluc3RhbnQgZ3JvdW5kaW5nIHRocm91Z2ggdGhlIGZlZXQncyBjb250YWN0LlwiLCBpbnN0cnVjdGlvbjogXCJGZWVsIGJvdGggZmVldC4gV2hlcmV2ZXIgeW91IGFyZS4gTm90aWNlIHdlaWdodCwgdGVtcGVyYXR1cmUsIHRoZSBmbG9vciBwcmVzc2luZyBiYWNrLiBTdGF5IDMwIHNlY29uZHMuXCIsIHRyaWdnZXI6IFwid2hlbiBhbnhpZXR5IGxpZnRzIHlvdSBvdXQgb2YgdGhlIGJvZHlcIiwgZXhwZXJpZW5jZTogXCJUaGUgZmVldCBhcmUgdGhlIGJvZHkncyBhbmNob3IgcG9pbnRzIOKAlCBmZWVsaW5nIHRoZW0gcmVsb2NhdGVzIGF0dGVudGlvbiBmcm9tIGhlYWQgdG8gZ3JvdW5kLlwiLCB3aWRnZXRzOiBbXSwgZGltZW5zaW9uczogW1wiYm9keVwiXSwgcGF0aHM6IFtcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJzZWxmX2NhcmVcIl0sIHRhZ3M6IFtcImZlZXRcIiwgXCJncm91bmRpbmdcIiwgXCJjb250YWN0XCIsIFwiYW54aWV0eVwiXSwgZHVyYXRpb25TZWNvbmRzOiAzMCB9LFxyXG4gIHsgbmFtZTogXCJTaG91bGRlciBEcm9wXCIsIG9iamVjdGl2ZTogXCJSZWxlYXNlIHRoZSBkYXkncyBtb3N0IGNvbW1vbiBob2xkaW5nIHBhdHRlcm4uXCIsIGluc3RydWN0aW9uOiBcIk5vdGljZSB5b3VyIHNob3VsZGVycy4gSW5oYWxlOiBsaWZ0IHRoZW0gdG8gdGhlIGVhcnMuIEV4aGFsZTogZHJvcCB0aGVtLiBUaHJlZSB0aW1lcy5cIiwgdHJpZ2dlcjogXCJhdCB5b3VyIGRlc2ssIGhvdXJseVwiLCBleHBlcmllbmNlOiBcIlRoZSBzaG91bGRlciBsaWZ0LWFuZC1kcm9wIGlzIHRoZSBmYXN0ZXN0IHBvc3R1cmFsIHJlc2V0IOKAlCB0aGUgYm9keSdzIG93biB1bmRvIGJ1dHRvbi5cIiwgd2lkZ2V0czogW10sIGRpbWVuc2lvbnM6IFtcImJvZHlcIl0sIHBhdGhzOiBbXCJoYXRoYVwiXSwgZG9tYWluczogW1wid29ya1wiLCBcImhlYWx0aFwiXSwgdGFnczogW1wic2hvdWxkZXJzXCIsIFwiZHJvcFwiLCBcInRlbnNpb25cIiwgXCJkZXNrXCJdLCBkdXJhdGlvblNlY29uZHM6IDIwIH0sXHJcbiAgeyBuYW1lOiBcIkphdyBSZWxlYXNlXCIsIG9iamVjdGl2ZTogXCJVbmNsZW5jaCB0aGUgamF3IOKAlCB0aGUgZmFjZSdzIG1vc3QgaGVsZCByZWdpb24uXCIsIGluc3RydWN0aW9uOiBcIk5vdGljZSB0aGUgamF3LiBMZXQgdGhlIHRvbmd1ZSBkcm9wIGZyb20gdGhlIHJvb2Ygb2YgdGhlIG1vdXRoLiBMaXBzIHBhcnQgc2xpZ2h0bHkuIFRocmVlIGJyZWF0aHMgaW4gdGhpcyBzb2Z0bmVzcy5cIiwgdHJpZ2dlcjogXCJ3aGVuIHlvdSBub3RpY2UgdGVldGggdG91Y2hpbmdcIiwgZXhwZXJpZW5jZTogXCJUaGUgamF3IGhvbGRzIHN0cmVzcyBtb3JlIGZhaXRoZnVsbHkgdGhhbiBhbnkgb3RoZXIgcmVnaW9uLiBSZWxlYXNpbmcgaXQgY2hhbmdlcyB0aGUgd2hvbGUgZmFjZSdzIHRvbmUuXCIsIHdpZGdldHM6IFtdLCBkaW1lbnNpb25zOiBbXCJib2R5XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIl0sIHRhZ3M6IFtcImphd1wiLCBcInRvbmd1ZVwiLCBcInJlbGVhc2VcIiwgXCJmYWNlXCJdLCBkdXJhdGlvblNlY29uZHM6IDMwIH0sXHJcbiAgeyBuYW1lOiBcIlBvc3R1cmUgQ2hlY2tcIiwgb2JqZWN0aXZlOiBcIk9uZSBjb25zY2lvdXMgY29ycmVjdGlvbiBvZiB0aGUgc2l0dGluZyBwb3N0dXJlLlwiLCBpbnN0cnVjdGlvbjogXCJGZWVsIHRoZSBzcGluZS4gU2l0IHVwIOKAlCBub3QgcmlnaWQsIHRhbGwuIENyb3duIGxpZnRpbmcsIHRhaWxib25lIGdyb3VuZGluZy4gT25lIGJyZWF0aCBpbiB0aGUgbmV3IHBvc3R1cmUuXCIsIHRyaWdnZXI6IFwid2hlbmV2ZXIgeW91IGNhdGNoIHlvdXJzZWxmIHNsdW1waW5nXCIsIGV4cGVyaWVuY2U6IFwiUG9zdHVyZSBpcyBhIHZlcmIuIE9uZSBjb25zY2lvdXMgY29ycmVjdGlvbiBpbnRlcnJ1cHRzIHRoZSBkYXkncyBzbG93IGNvbGxhcHNlLlwiLCB3aWRnZXRzOiBbXCJwb3N0dXJlX2NoZWNrXCJdLCBkaW1lbnNpb25zOiBbXCJib2R5XCJdLCBwYXRoczogW1wiaGF0aGFcIl0sIGRvbWFpbnM6IFtcIndvcmtcIiwgXCJoZWFsdGhcIl0sIHRhZ3M6IFtcInBvc3R1cmVcIiwgXCJzcGluZVwiLCBcInRhbGxcIiwgXCJjb3JyZWN0aW9uXCJdLCBkdXJhdGlvblNlY29uZHM6IDE1IH0sXHJcbiAgeyBuYW1lOiBcIkhhbmQgQXdhcmVuZXNzXCIsIG9iamVjdGl2ZTogXCJGZWVsIHRoZSBoYW5kcyDigJQgdGhlIGJvZHkncyBtb3N0IHNlbnNpdGl2ZSBpbnN0cnVtZW50cy5cIiwgaW5zdHJ1Y3Rpb246IFwiUnViIHRoZSBwYWxtcyB0b2dldGhlciBmb3IgZml2ZSBzZWNvbmRzLiBGZWVsIHRoZSB3YXJtdGguIFBsYWNlIHRoZW0gb24gdGhlIHRoaWdocy4gRmVlbCB0aGUgdGluZ2xpbmcgZmFkZS5cIiwgdHJpZ2dlcjogXCJ3aGVuIGF0dGVudGlvbiBuZWVkcyBhIGJvZHkgYW5jaG9yXCIsIGV4cGVyaWVuY2U6IFwiVGhlIGhhbmRzIGFyZSBleHF1aXNpdGVseSBzZW5zaXRpdmUg4oCUIHRlbiBzZWNvbmRzIG9mIGF0dGVudGlvbiB0aGVyZSBpcyBhIGNvbXBsZXRlIG1pY3JvLXByYWN0aWNlLlwiLCB3aWRnZXRzOiBbXSwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJoYXRoYVwiXSwgZG9tYWluczogW1wic2VsZl9jYXJlXCJdLCB0YWdzOiBbXCJoYW5kc1wiLCBcInBhbG1zXCIsIFwid2FybXRoXCIsIFwic2Vuc2l0aXZlXCJdLCBkdXJhdGlvblNlY29uZHM6IDIwIH0sXHJcbiAgeyBuYW1lOiBcIkZhY2UgU2NhblwiLCBvYmplY3RpdmU6IFwiU2NhbiB0aGUgZmFjZSBmb3IgaG9sZGluZyDigJQgZm9yZWhlYWQsIGV5ZXMsIGphdywgdG9uZ3VlLlwiLCBpbnN0cnVjdGlvbjogXCJTY2FuIHRoZSBmYWNlOiBmb3JlaGVhZCBzbW9vdGg/IEV5ZXMgc29mdD8gSmF3IGxvb3NlPyBUb25ndWUgcmVzdGluZz8gU29mdGVuIHdoYXRldmVyIHlvdSBmaW5kLiBUZW4gc2Vjb25kcy5cIiwgdHJpZ2dlcjogXCJkdXJpbmcgc2NyZWVuIHdvcmssIGhvdXJseVwiLCBleHBlcmllbmNlOiBcIlRoZSBmYWNlIGlzIGEgaG9sZGluZyBtdXNldW0g4oCUIHRoZSBzY2FuIGZpbmRzIHRoZSBleGhpYml0cyBhbmQgdGhlIHNvZnRlbmluZyByZWxlYXNlcyB0aGVtLlwiLCB3aWRnZXRzOiBbXCJib2R5X21hcFwiXSwgZGltZW5zaW9uczogW1wiYm9keVwiXSwgcGF0aHM6IFtcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJ3b3JrXCJdLCB0YWdzOiBbXCJmYWNlXCIsIFwic2NhblwiLCBcImZvcmVoZWFkXCIsIFwic29mdGVuXCJdLCBkdXJhdGlvblNlY29uZHM6IDE1IH0sXHJcbiAgeyBuYW1lOiBcIldlaWdodCBOb3RpY2luZ1wiLCBvYmplY3RpdmU6IFwiRmVlbCB0aGUgYm9keSdzIHdlaWdodCBmdWxseSBzdXBwb3J0ZWQuXCIsIGluc3RydWN0aW9uOiBcIlNpdCBvciBzdGFuZC4gRmVlbCB5b3VyIHdlaWdodCDigJQgb24gdGhlIGNoYWlyLCBvbiB0aGUgZmxvb3IsIG9uIHlvdXIgZmVldC4gTGV0IHRoZSBzdXBwb3J0IGhvbGQgZXZlcnl0aGluZy4gRml2ZSBzZWNvbmRzLlwiLCB0cmlnZ2VyOiBcIndoZW4gZWZmb3J0IGZlZWxzIGV4aGF1c3RpbmdcIiwgZXhwZXJpZW5jZTogXCJXZWlnaHQtbm90aWNpbmcgcmV2ZWFscyB0aGUgc3VwcG9ydCB0aGF0IHdhcyBhbHdheXMgdGhlcmUg4oCUIHRoZSBib2R5IGlzIG5ldmVyIGhvbGRpbmcgaXRzZWxmIGFsb25lLlwiLCB3aWRnZXRzOiBbXSwgZGltZW5zaW9uczogW1wiYm9keVwiXSwgcGF0aHM6IFtcImhhdGhhXCJdLCBkb21haW5zOiBbXCJzZWxmX2NhcmVcIiwgXCJyZXN0XCJdLCB0YWdzOiBbXCJ3ZWlnaHRcIiwgXCJzdXBwb3J0XCIsIFwiY2hhaXJcIiwgXCJmbG9vclwiXSwgZHVyYXRpb25TZWNvbmRzOiAxNSB9LFxyXG4gIHsgbmFtZTogXCJTcGluZSBUYWxsZW5pbmdcIiwgb2JqZWN0aXZlOiBcIk9uZSBicmVhdGggb2YgYXhpYWwgZXh0ZW5zaW9uLlwiLCBpbnN0cnVjdGlvbjogXCJJbmhhbGU6IGZlZWwgdGhlIHNwaW5lIGxlbmd0aGVuLCBjcm93biByaXNpbmcuIEV4aGFsZTogc3RheSB0YWxsLCByZWxheCB0aGUgZWZmb3J0LiBPbmNlLlwiLCB0cmlnZ2VyOiBcImJlZm9yZSBzcGVha2luZyBvciBwcmVzZW50aW5nXCIsIGV4cGVyaWVuY2U6IFwiT25lIHRhbGwgYnJlYXRoIGNoYW5nZXMgcHJlc2VuY2UgbWVhc3VyYWJseSDigJQgdGhlIGJvZHkncyBwb3N0dXJlIHNoYXBlcyB0aGUgbWluZCdzIHN0YXRlLlwiLCB3aWRnZXRzOiBbXSwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcImFjdGlvblwiXSwgcGF0aHM6IFtcImhhdGhhXCJdLCBkb21haW5zOiBbXCJ3b3JrXCJdLCB0YWdzOiBbXCJzcGluZVwiLCBcInRhbGxcIiwgXCJleHRlbnNpb25cIiwgXCJwcmVzZW5jZVwiXSwgZHVyYXRpb25TZWNvbmRzOiAxMCB9LFxyXG4gIHsgbmFtZTogXCJCZWxseSBTb2Z0ZW5pbmdcIiwgb2JqZWN0aXZlOiBcIlJlbGVhc2UgdGhlIGNocm9uaWMgYmVsbHkgaG9sZC5cIiwgaW5zdHJ1Y3Rpb246IFwiUGxhY2UgYSBoYW5kIG9uIHRoZSBiZWxseS4gQnJlYXRoZSBpbnRvIHRoZSBoYW5kLiBMZXQgdGhlIGJlbGx5IGJlIHNvZnQg4oCUIG5vdCBzdWNrZWQgaW4sIG5vdCBwdXNoZWQgb3V0LiBUaHJlZSBicmVhdGhzLlwiLCB0cmlnZ2VyOiBcIndoZW4geW91IG5vdGljZSBhIHRpZ2h0IHN0b21hY2hcIiwgZXhwZXJpZW5jZTogXCJUaGUgYmVsbHkgaXMgdGhlIGJvZHkncyBtb3N0IGNvbW1vbiBzaWxlbnQgY2xlbmNoLiBTb2Z0ZW5pbmcgaXQgc29mdGVucyB0aGUgd2hvbGUgdHJ1bmsuXCIsIHdpZGdldHM6IFtcImJvZHlfbWFwXCJdLCBkaW1lbnNpb25zOiBbXCJib2R5XCJdLCBwYXRoczogW1wiaGF0aGFcIl0sIGRvbWFpbnM6IFtcImhlYWx0aFwiXSwgdGFnczogW1wiYmVsbHlcIiwgXCJzb2Z0XCIsIFwiYWJkb21lblwiLCBcInJlbGVhc2VcIl0sIGR1cmF0aW9uU2Vjb25kczogMzAgfSxcclxuICB7IG5hbWU6IFwiTmVjayBGcmVlZG9tXCIsIG9iamVjdGl2ZTogXCJGcmVlIHRoZSBuZWNrIOKAlCB0aGUgYm9keSdzIG1vc3Qgb3ZlcndvcmtlZCBqb2ludC5cIiwgaW5zdHJ1Y3Rpb246IFwiTGV0IHRoZSBoZWFkIGZsb2F0IG9uIHRoZSBzcGluZSDigJQgaW1hZ2luZSBpdCBoZWxkIGJ5IGEgYmFsbG9vbi4gUm9sbCB0aGUgY2hpbiBzbG93bHkgb25jZSBlYWNoIHdheS4gRmVlbCB0aGUgbmVjaydzIGxlbmd0aC5cIiwgdHJpZ2dlcjogXCJhZnRlciBsb25nIHJlYWRpbmcgb3Igc2NyZWVuIHRpbWVcIiwgZXhwZXJpZW5jZTogXCJUaGUgbmVjayBjYXJyaWVzIHRoZSBoZWFkJ3Mgd2VpZ2h0IGFuZCB0aGUgbWluZCdzIHRlbnNpb24uIEZyZWVkb20gdGhlcmUgaXMgZmVsdCBpbW1lZGlhdGVseS5cIiwgd2lkZ2V0czogW10sIGRpbWVuc2lvbnM6IFtcImJvZHlcIl0sIHBhdGhzOiBbXCJoYXRoYVwiXSwgZG9tYWluczogW1wiaGVhbHRoXCIsIFwid29ya1wiXSwgdGFnczogW1wibmVja1wiLCBcImZyZWVkb21cIiwgXCJoZWFkXCIsIFwiYmFsbG9vblwiXSwgZHVyYXRpb25TZWNvbmRzOiAyMCB9LFxyXG4gIHsgbmFtZTogXCJGaW5nZXIgU3ByZWFkXCIsIG9iamVjdGl2ZTogXCJXYWtlIHRoZSBoYW5kcycgc2Vuc2l0aXZpdHkuXCIsIGluc3RydWN0aW9uOiBcIlNwcmVhZCB0aGUgZmluZ2VycyBvZiBib3RoIGhhbmRzIHdpZGUuIEhvbGQgZml2ZSBzZWNvbmRzLiBSZWxlYXNlLiBGZWVsIHRoZSB0aW5nbGluZyBpbiB0aGUgcGFsbXMuXCIsIHRyaWdnZXI6IFwiYmVmb3JlIGNyZWF0aXZlIHdvcmtcIiwgZXhwZXJpZW5jZTogXCJUaGUgaGFuZHMnIGNvcnRpY2FsIG1hcCBpcyB2YXN0IOKAlCBzcHJlYWRpbmcgdGhlIGZpbmdlcnMgYnJpZWZseSBsaWdodHMgaXQgdXAuXCIsIHdpZGdldHM6IFtdLCBkaW1lbnNpb25zOiBbXCJib2R5XCJdLCBwYXRoczogW1wiaGF0aGFcIl0sIGRvbWFpbnM6IFtcImNyZWF0aXZpdHlcIiwgXCJoZWFsdGhcIl0sIHRhZ3M6IFtcImZpbmdlcnNcIiwgXCJzcHJlYWRcIiwgXCJoYW5kc1wiLCBcInNlbnNpdGl2aXR5XCJdLCBkdXJhdGlvblNlY29uZHM6IDE1IH0sXHJcbiAgeyBuYW1lOiBcIldob2xlLUJvZHkgRmxhc2hcIiwgb2JqZWN0aXZlOiBcIk9uZSBzd2VlcGluZyBhdHRlbnRpb24gcGFzcyB0aHJvdWdoIHRoZSBlbnRpcmUgYm9keS5cIiwgaW5zdHJ1Y3Rpb246IFwiT25lIHNsb3cgc3dlZXA6IGZlZXQsIGxlZ3MsIHRvcnNvLCBhcm1zLCBmYWNlLCBjcm93biDigJQgZml2ZSBzZWNvbmRzLiBGZWVsIHRoZSB3aG9sZSBib2R5IGF0IG9uY2UuXCIsIHRyaWdnZXI6IFwiYW55IHRpbWUg4oCUIHRoZSBtb3N0IHBvcnRhYmxlIHByYWN0aWNlXCIsIGV4cGVyaWVuY2U6IFwiVGhlIHdob2xlLWJvZHkgZmxhc2ggaXMgYXR0ZW50aW9uJ3MgZmFzdGVzdCBjb21wbGV0ZSBjaXJjdWl0IOKAlCBhIGZ1bGwgc2NhbiBpbiBmaXZlIHNlY29uZHMuXCIsIHdpZGdldHM6IFtdLCBkaW1lbnNpb25zOiBbXCJib2R5XCJdLCBwYXRoczogW1wicmFqYVwiXSwgZG9tYWluczogW1wic2VsZl9jYXJlXCJdLCB0YWdzOiBbXCJ3aG9sZV9ib2R5XCIsIFwic3dlZXBcIiwgXCJmbGFzaFwiLCBcInNjYW5cIl0sIGR1cmF0aW9uU2Vjb25kczogMTAgfSxcclxuXTtcclxuXHJcbmV4cG9ydCBjb25zdCBNSUNST19BVFRFTlRJT046IE1pY3JvQXJjaGV0eXBlW10gPSBbXHJcbiAgeyBuYW1lOiBcIkxvb2sgVXAsIE5hbWUgVGhyZWVcIiwgb2JqZWN0aXZlOiBcIkJyZWFrIHRoZSBzY3JlZW4gdHJhbmNlIHdpdGggdGhyZWUgdmlzdWFsIG9ic2VydmF0aW9ucy5cIiwgaW5zdHJ1Y3Rpb246IFwiTG9vayB1cCBmcm9tIHRoZSBzY3JlZW4uIE5hbWUgdGhyZWUgdGhpbmdzIHlvdSBzZWUg4oCUIHNpbGVudGx5LCB3aXRoIG5vIG9waW5pb24gYXR0YWNoZWQuXCIsIHRyaWdnZXI6IFwiZXZlcnkgaG91ciBvZiBzY3JlZW4gd29ya1wiLCBleHBlcmllbmNlOiBcIlRoZSBuYW1pbmcgaW50ZXJydXB0cyB0aGUgc2Nyb2xsaW5nIHRyYW5jZSDigJQgYXR0ZW50aW9uIHJldHVybnMgdG8gdGhlIHJvb20gaXQgZm9yZ290LlwiLCB3aWRnZXRzOiBbXSwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJ3b3JrXCJdLCB0YWdzOiBbXCJzY3JlZW5cIiwgXCJsb29rX3VwXCIsIFwidGhyZWVcIiwgXCJ0cmFuY2VcIl0sIGR1cmF0aW9uU2Vjb25kczogMjAgfSxcclxuICB7IG5hbWU6IFwiU291bmQgSHVudFwiLCBvYmplY3RpdmU6IFwiRmluZCB0aGUgZmFydGhlc3Qgc291bmQgeW91IGNhbiBoZWFyLlwiLCBpbnN0cnVjdGlvbjogXCJDbG9zZSB5b3VyIGV5ZXMgZm9yIHRlbiBzZWNvbmRzLiBIdW50IGZvciB0aGUgZmFydGhlc3Qgc291bmQgaW4gdGhlIHJvb20gb3Igc3RyZWV0LiBGaW5kIGl0LiBIb2xkIGl0LlwiLCB0cmlnZ2VyOiBcIndoZW4gYXR0ZW50aW9uIGZlZWxzIHNjYXR0ZXJlZFwiLCBleHBlcmllbmNlOiBcIlRoZSBodW50IGdpdmVzIGF0dGVudGlvbiBhIHRhcmdldCBpdCBhY2NlcHRzIOKAlCB0aGUgZmFydGhlc3Qgc291bmQgaXMgYWx3YXlzIGhpZGluZyBpbiBwbGFpbiBzaWdodC5cIiwgd2lkZ2V0czogW1wic291bmRfYm93bFwiXSwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiXSwgdGFnczogW1wic291bmRcIiwgXCJmYXJ0aGVzdFwiLCBcImh1bnRcIiwgXCJoZWFyaW5nXCJdLCBkdXJhdGlvblNlY29uZHM6IDE1IH0sXHJcbiAgeyBuYW1lOiBcIlRoZSBQcmVzZW50IE1vbWVudCBDaGFsbGVuZ2VcIiwgb2JqZWN0aXZlOiBcIkRlY2xhcmUgdGhlIHByZXNlbnQgbW9tZW50J3MgZXhhY3QgY29udGVudHMuXCIsIGluc3RydWN0aW9uOiBcIkFzazogd2hhdCBpcyBwcmVzZW50IHJpZ2h0IG5vdz8gQW5zd2VyIGluIHRocmVlIHdvcmRzIOKAlCBubyBzdG9yaWVzLCBqdXN0IGNvbnRlbnRzLlwiLCB0cmlnZ2VyOiBcIndoZW4gdGltZSBmZWVscyBsb3N0XCIsIGV4cGVyaWVuY2U6IFwiVGhyZWUtd29yZCBkZWNsYXJhdGlvbnMgY29sbGFwc2UgdGhlIGRheSdzIGZvZyBpbnRvIHRoZSBtb21lbnQncyBhY3R1YWwgY29udGVudHMuXCIsIHdpZGdldHM6IFtcIm9ic2VydmF0aW9uX2xvZ1wiXSwgZGltZW5zaW9uczogW1widGhvdWdodFwiXSwgcGF0aHM6IFtcInJhamFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiXSwgdGFnczogW1wicHJlc2VudFwiLCBcIm1vbWVudFwiLCBcInRocmVlX3dvcmRzXCIsIFwiY29udGVudHNcIl0sIGR1cmF0aW9uU2Vjb25kczogMTUgfSxcclxuICB7IG5hbWU6IFwiQXR0ZW50aW9uIFRyYWNrZXJcIiwgb2JqZWN0aXZlOiBcIkxvZyB3aGVyZSBhdHRlbnRpb24gd2VudCDigJQgb25lIGxpbmUuXCIsIGluc3RydWN0aW9uOiBcIlBhdXNlLiBBc2s6IHdoZXJlIHdhcyBteSBhdHRlbnRpb24gZm9yIHRoZSBsYXN0IHRlbiBtaW51dGVzPyBXcml0ZSBvbmUgaG9uZXN0IGxpbmUuXCIsIHRyaWdnZXI6IFwid2hlbiB5b3UgY2F0Y2ggeW91cnNlbGYgZGlzdHJhY3RlZFwiLCBleHBlcmllbmNlOiBcIlRoZSB0cmFja2VyIHR1cm5zIGRpc3RyYWN0aW9uIGludG8gZGF0YSDigJQgdGhlIGZpcnN0IHN0ZXAgdG8gZGlyZWN0aW5nIGF0dGVudGlvbiBvbiBwdXJwb3NlLlwiLCB3aWRnZXRzOiBbXCJvYnNlcnZhdGlvbl9sb2dcIl0sIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcIndvcmtcIl0sIHRhZ3M6IFtcImF0dGVudGlvblwiLCBcInRyYWNrZXJcIiwgXCJsb2dcIiwgXCJob25lc3RcIl0sIGR1cmF0aW9uU2Vjb25kczogMjAgfSxcclxuICB7IG5hbWU6IFwiVGhvdWdodCBDYXRjaGVyXCIsIG9iamVjdGl2ZTogXCJDYXRjaCBvbmUgdGhvdWdodCBtaWQtYXJyaXZhbC5cIiwgaW5zdHJ1Y3Rpb246IFwiV2FpdCBmb3IgdGhlIG5leHQgdGhvdWdodC4gQ2F0Y2ggaXQg4oCUIG1pZC10aG91Z2h0LCBub3QgYWZ0ZXIuIE5vdGUgaXRzIHRvcGljIGluIHRocmVlIHdvcmRzLlwiLCB0cmlnZ2VyOiBcImR1cmluZyBhbnkgcGF1c2UgaW4gdGhlIGRheVwiLCBleHBlcmllbmNlOiBcIkNhdGNoaW5nIGEgdGhvdWdodCBtaWQtYXJyaXZhbCByZXZlYWxzIHRoZSBtaW5kJ3Mgc3BlZWQg4oCUIGFuZCB0aGUgZ2FwIHdoZXJlIGZyZWVkb20gbGl2ZXMuXCIsIHdpZGdldHM6IFtcIm9ic2VydmF0aW9uX2xvZ1wiXSwgZGltZW5zaW9uczogW1widGhvdWdodFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIl0sIHRhZ3M6IFtcInRob3VnaHRcIiwgXCJjYXRjaFwiLCBcIm1pZF9hcnJpdmFsXCIsIFwic3BlZWRcIl0sIGR1cmF0aW9uU2Vjb25kczogMjAgfSxcclxuICB7IG5hbWU6IFwiU2luZ2xlIE9iamVjdFwiLCBvYmplY3RpdmU6IFwiR2l2ZSBvbmUgb2JqZWN0IHNpeHR5IHNlY29uZHMgb2YgdW5kaXZpZGVkIGF0dGVudGlvbi5cIiwgaW5zdHJ1Y3Rpb246IFwiQ2hvb3NlIG9uZSBvYmplY3Qg4oCUIGEgY3VwLCBhIHBlbiwgYSBwbGFudC4gTG9vayBhdCBpdCBmb3Igc2l4dHkgc2Vjb25kcy4gTm90aGluZyBlbHNlLlwiLCB0cmlnZ2VyOiBcIndoZW4gdGhlIG1pbmQgbmVlZHMgYW5jaG9yaW5nXCIsIGV4cGVyaWVuY2U6IFwiU2l4dHkgc2Vjb25kcyBvbiBvbmUgb2JqZWN0IGZlZWxzIGltcG9zc2libHkgbG9uZyBhdCBmaXJzdCDigJQgdGhhdCBpbXBvc3NpYmlsaXR5IGlzIHRoZSBsZXNzb24uXCIsIHdpZGdldHM6IFtcImZvY3VzX2JlYW1cIl0sIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiXSwgdGFnczogW1wic2luZ2xlXCIsIFwib2JqZWN0XCIsIFwic2l4dHlcIiwgXCJ1bmRpdmlkZWRcIl0sIGR1cmF0aW9uU2Vjb25kczogNjAgfSxcclxuICB7IG5hbWU6IFwiVGhlIE5vdGljaW5nIFBhdXNlXCIsIG9iamVjdGl2ZTogXCJJbnNlcnQgb25lIGRlbGliZXJhdGUgcGF1c2UgaW50byB0aGUgZGF5LlwiLCBpbnN0cnVjdGlvbjogXCJTdG9wIHdoYXRldmVyIHlvdSBhcmUgZG9pbmcuIFN0YW5kIG9yIHNpdCBzdGlsbC4gTm90aWNlIHRocmVlIHRoaW5ncy4gUmVzdW1lLlwiLCB0cmlnZ2VyOiBcImJldHdlZW4gdGFza3Mgb3IgbWVldGluZ3NcIiwgZXhwZXJpZW5jZTogXCJUaGUgcGF1c2UgaXMgdGhlIGRheSdzIHNtYWxsZXN0IGJvdW5kYXJ5IOKAlCBhbmQgaXRzIG1vc3QgcHJvdGVjdGl2ZS5cIiwgd2lkZ2V0czogW10sIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJib2R5XCJdLCBwYXRoczogW1wicmFqYVwiXSwgZG9tYWluczogW1wid29ya1wiLCBcInNlbGZfY2FyZVwiXSwgdGFnczogW1wicGF1c2VcIiwgXCJzdG9wXCIsIFwibm90aWNlXCIsIFwiYm91bmRhcnlcIl0sIGR1cmF0aW9uU2Vjb25kczogMjAgfSxcclxuICB7IG5hbWU6IFwiUGVyaXBoZXJhbCBWaXNpb25cIiwgb2JqZWN0aXZlOiBcIldpZGVuIGF0dGVudGlvbiB0byB0aGUgdmlzdWFsIGZpZWxkJ3MgZWRnZXMuXCIsIGluc3RydWN0aW9uOiBcIlN0YXJlIGF0IG9uZSBwb2ludC4gV2l0aG91dCBtb3ZpbmcgdGhlIGV5ZXMsIG5vdGljZSB0aGUgZWRnZXMgb2YgeW91ciB2aXN1YWwgZmllbGQuIEhvbGQgdGhlIHdob2xlIGZpZWxkIGZvciB0ZW4gc2Vjb25kcy5cIiwgdHJpZ2dlcjogXCJ3aGVuIGZvY3VzIGJlY29tZXMgdHVubmVsIHZpc2lvblwiLCBleHBlcmllbmNlOiBcIlBlcmlwaGVyYWwgd2lkZW5pbmcgcmVsYXhlcyB0aGUgbmVydm91cyBzeXN0ZW0g4oCUIG5hcnJvdyBmb2N1cyBpcyBzdHJlc3MncyBzaWduYXR1cmU7IHdpZGUgZm9jdXMgaXMgaXRzIGFudGlkb3RlLlwiLCB3aWRnZXRzOiBbXSwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJ3b3JrXCJdLCB0YWdzOiBbXCJwZXJpcGhlcmFsXCIsIFwidmlzaW9uXCIsIFwid2lkZVwiLCBcImVkZ2VzXCJdLCBkdXJhdGlvblNlY29uZHM6IDE1IH0sXHJcbiAgeyBuYW1lOiBcIk9uZSBUYXNrIE9ubHlcIiwgb2JqZWN0aXZlOiBcIkRlY2xhcmUgc2luZ2xlLXRhc2tpbmcgZm9yIHRoZSBuZXh0IGZpdmUgbWludXRlcy5cIiwgaW5zdHJ1Y3Rpb246IFwiQ2hvb3NlIG9uZSB0YXNrLiBBbm5vdW5jZSBpbnRlcm5hbGx5OiAnT25seSB0aGlzLicgRG8gaXQgZm9yIGZpdmUgbWludXRlcy4gTm8gc3dpdGNoaW5nLlwiLCB0cmlnZ2VyOiBcIndoZW4gbXVsdGl0YXNraW5nIHRlbXB0c1wiLCBleHBlcmllbmNlOiBcIlNpbmdsZS10YXNraW5nIGlzIGF0dGVudGlvbidzIGhvbWVjb21pbmcg4oCUIHRoZSBtaW5kIHN0b3BzIHBheWluZyByZW50IG9uIGZpdmUgcm9vbXMgYXQgb25jZS5cIiwgd2lkZ2V0czogW1widGltZXJcIl0sIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJhY3Rpb25cIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwia2FybWFcIl0sIGRvbWFpbnM6IFtcIndvcmtcIl0sIHRhZ3M6IFtcInNpbmdsZV90YXNrXCIsIFwiZm9jdXNcIiwgXCJmaXZlX21pbnV0ZXNcIiwgXCJvbmx5X3RoaXNcIl0sIGR1cmF0aW9uU2Vjb25kczogMzAwIH0sXHJcbiAgeyBuYW1lOiBcIlRoZSBEb29yd2F5IEJlbGxcIiwgb2JqZWN0aXZlOiBcIlVzZSBldmVyeSBkb29yd2F5IGFzIGEgbWluZGZ1bG5lc3MgYmVsbC5cIiwgaW5zdHJ1Y3Rpb246IFwiVGhlIG5leHQgdGltZSB5b3UgY3Jvc3MgYSBkb29yd2F5LCBwYXVzZSBmb3Igb25lIGJyZWF0aC4gRmVlbCB0aGUgdGhyZXNob2xkLiBUaGVuIGNyb3NzLlwiLCB0cmlnZ2VyOiBcImV2ZXJ5IGRvb3J3YXksIGFsbCBkYXlcIiwgZXhwZXJpZW5jZTogXCJEb29yd2F5cyBhcmUgdGhlIGRheSdzIG1vc3QgZnJlcXVlbnQgdHJhbnNpdGlvbnMg4oCUIGVhY2ggb25lIGJlY29tZXMgYSBmcmVlIHByYWN0aWNlIGJlbGwuXCIsIHdpZGdldHM6IFtdLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYWN0aW9uXCJdLCBwYXRoczogW1wicmFqYVwiXSwgZG9tYWluczogW1wid29ya1wiLCBcInNlbGZfY2FyZVwiXSwgdGFnczogW1wiZG9vcndheVwiLCBcInRocmVzaG9sZFwiLCBcImJlbGxcIiwgXCJ0cmFuc2l0aW9uXCJdLCBkdXJhdGlvblNlY29uZHM6IDEwIH0sXHJcbiAgeyBuYW1lOiBcIkZpcnN0IExvb2tcIiwgb2JqZWN0aXZlOiBcIlNlZSBvbmUgcm9vbSBhcyBpZiBlbnRlcmluZyBpdCBmb3IgdGhlIGZpcnN0IHRpbWUuXCIsIGluc3RydWN0aW9uOiBcIkxvb2sgYXJvdW5kIHRoZSByb29tIHlvdSBhcmUgaW4uIEZpbmQgb25lIHRoaW5nIHlvdSBoYXZlIG5ldmVyIG5vdGljZWQuIEV4YW1pbmUgaXQgZm9yIHRlbiBzZWNvbmRzLlwiLCB0cmlnZ2VyOiBcIndoZW4gZmFtaWxpYXJpdHkgaGFzIGdvbmUgYmxpbmRcIiwgZXhwZXJpZW5jZTogXCJGYW1pbGlhcml0eSBpcyBhdHRlbnRpb24ncyBlbmVteS4gVGhlIGZpcnN0LWxvb2sgcHJhY3RpY2UgcmVzdG9yZXMgdGhlIHJvb20ncyBzdHJhbmdlbmVzcy5cIiwgd2lkZ2V0czogW10sIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJib2R5XCJdLCBwYXRoczogW1wicmFqYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIl0sIHRhZ3M6IFtcImZpcnN0X2xvb2tcIiwgXCJmcmVzaFwiLCBcImZhbWlsaWFyaXR5XCIsIFwibm90aWNpbmdcIl0sIGR1cmF0aW9uU2Vjb25kczogMjAgfSxcclxuICB7IG5hbWU6IFwiQ291bnQgQmFja3dhcmRzXCIsIG9iamVjdGl2ZTogXCJBIHNoYXJwIGF0dGVudGlvbiBjaGFsbGVuZ2Ug4oCUIDUwIHRvIDEuXCIsIGluc3RydWN0aW9uOiBcIkNvdW50IGJhY2t3YXJkcyBmcm9tIDUwLCBvbmUgbnVtYmVyIHBlciBicmVhdGguIEFueSBtaXN0YWtlLCBzdGFydCBhZ2FpbiBhdCA1MC5cIiwgdHJpZ2dlcjogXCJ3aGVuIHlvdSBuZWVkIHRvIHNuYXAgaW50byBmb2N1c1wiLCBleHBlcmllbmNlOiBcIkJhY2t3YXJkIGNvdW50aW5nIGlzIGF0dGVudGlvbidzIHN0YWlyLWNsaW1iZXIg4oCUIGhhcmQsIGJyaWVmLCBhbmQgZWZmZWN0aXZlLlwiLCB3aWRnZXRzOiBbXCJicmVhdGhfdGltZXJcIl0sIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcIndvcmtcIl0sIHRhZ3M6IFtcImNvdW50aW5nXCIsIFwiYmFja3dhcmRzXCIsIFwiY2hhbGxlbmdlXCIsIFwiZm9jdXNcIl0sIGR1cmF0aW9uU2Vjb25kczogNjAgfSxcclxuXTtcclxuIl0sImZpbGUiOiIvc3JjL2xpYi9jb250ZW50LWxpYnJhcnkvZ2VuZXJhdG9yL2JhbmtzL21pY3JvLWEudHMifQ==

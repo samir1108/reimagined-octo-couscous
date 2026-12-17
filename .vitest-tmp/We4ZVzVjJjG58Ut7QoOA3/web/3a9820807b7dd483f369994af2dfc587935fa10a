@@ -1,0 +1,97 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/padmasambhava.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/01-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/03-torso.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/05-whole.jpg?import", {"importedNames":["default"]});
+
+
+
+
+/**
+ * Padmasambhava lineage — Tonglen (giving and taking on the breath).
+ * The reverse of self-protection: breathe in another's pain, breathe out
+ * your own ease. Compassion training — gentle dose for home use. ~15 min.
+ */ const padmasambhavaTonglen = {
+    key: "padmasambhava:tonglen",
+    guruId: "padmasambhava",
+    practiceMatch: "tonglen",
+    title: "Tonglen — Giving and Taking",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 15,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit comfortably. Hands resting easy. Eyes closed or gazing softly down. Tonglen reverses our habitual movement — instead of breathing in pleasure and breathing out discomfort, we will do the opposite. This is not self-punishment. It is the strongest medicine for fear the lineage has ever offered.",
+            caption: "Reverse the habitual breath.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 22000
+        },
+        {
+            id: "flash-rest",
+            modality: "breath",
+            narration: "Begin with a flash of openness. Three breaths in which you do nothing — no agenda, no method. Just spacious sitting. This is the ground from which tonglen is offered.",
+            caption: "Flash of open rest.",
+            prompt: "Inhale open… exhale open…",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 36000
+        },
+        {
+            id: "self-first",
+            modality: "silence",
+            narration: "We begin with ourselves. Bring to mind a place inside you that is hurting tonight — a worry, a fatigue, a fear. Breathe it in as warm dark smoke into the heart. Hold it there a moment, where it dissolves in the openness. Breathe out cool, bright relief into that same place inside you. Repeat. Take in the dark, give back the light — to yourself first.",
+            caption: "For yourself: in dark, out light.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 150000
+        },
+        {
+            id: "loved-one",
+            modality: "silence",
+            narration: "Now bring to mind one person you love who is suffering. See them clearly. Breathe in their dark smoke — their fear, their tiredness, their hurt — into your own heart, where it dissolves. Breathe out into them everything you would wish for them — ease, warmth, courage. Continue gently.",
+            caption: "For someone you love.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 150000
+        },
+        {
+            id: "neutral",
+            modality: "silence",
+            narration: "Now someone you barely know — a stranger from today, a face on a screen, a name you heard in passing. Breathe in whatever shadow they may carry. Breathe out the same warmth. They do not need to know. The exchange happens in you.",
+            caption: "For a stranger.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "difficult",
+            modality: "silence",
+            narration: "Now — and only as far as you can — someone difficult. Someone who has hurt you, or hurts you still. Breathe in their pain, which is the very thing that made them act that way. Breathe out, toward them, the freedom from that pain. If this is too much, return to yourself. The medicine works either way.",
+            caption: "For someone difficult.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "all",
+            modality: "silence",
+            narration: "Finally, expand. All beings, everywhere, who carry the same kind of suffering you just touched — breathe in their dark, breathe out their light. The heart becomes a great furnace that transmutes whatever enters it.",
+            caption: "For all who carry this.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 120000
+        },
+        {
+            id: "close",
+            modality: "narrate",
+            narration: "Let the practice dissolve. Sit quietly. Notice — your own heart did not break under what you took in. It opened. This is the secret tonglen reveals: the heart cannot be wounded by another's pain. Only by closing.",
+            caption: "The heart was not broken. It opened.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 30000
+        }
+    ],
+    closing: "When you walk into the next conversation today, you will carry an invisible exchange already going on inside you. This is the beginning of bodhichitta — the awakened heart. Practice once a day, even briefly. The world quietly grows kinder around such a person."
+};
+Object.defineProperty(__vite_ssr_exports__, "padmasambhavaTonglen", { enumerable: true, configurable: true, get(){ return padmasambhavaTonglen }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7OztBQUMwRDtBQUNVO0FBQ0E7QUFDRDtBQUVuRTs7OztDQUlDLEdBQ00sTUFBTUEsdUJBQTBDO0lBQ3JEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsZUFBZUM7SUFDZkMsU0FBUztRQUFFQyxLQUFLO1FBQU9DLFFBQVE7SUFBTTtJQUNyQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFBRUMsSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBZ0NDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUMzRTtZQUFFTixJQUFJO1lBQWNDLFVBQVU7WUFDNUJDLFdBQVc7WUFDWEMsU0FBUztZQUF1QkksUUFBUTtZQUE2QkgsVUFBVUk7WUFBTUYsUUFBUTtRQUFNO1FBQ3JHO1lBQUVOLElBQUk7WUFBY0MsVUFBVTtZQUM1QkMsV0FBVztZQUNYQyxTQUFTO1lBQXFDQyxVQUFVSztZQUFPSCxRQUFRO1FBQU87UUFDaEY7WUFBRU4sSUFBSTtZQUFhQyxVQUFVO1lBQzNCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBeUJDLFVBQVVLO1lBQU9ILFFBQVE7UUFBTztRQUNwRTtZQUFFTixJQUFJO1lBQVdDLFVBQVU7WUFDekJDLFdBQVc7WUFDWEMsU0FBUztZQUFtQkMsVUFBVUs7WUFBT0gsUUFBUTtRQUFPO1FBQzlEO1lBQUVOLElBQUk7WUFBYUMsVUFBVTtZQUMzQkMsV0FBVztZQUNYQyxTQUFTO1lBQTBCQyxVQUFVSztZQUFPSCxRQUFRO1FBQU87UUFDckU7WUFBRU4sSUFBSTtZQUFPQyxVQUFVO1lBQ3JCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBMkJDLFVBQVVJO1lBQU1GLFFBQVE7UUFBTztRQUNyRTtZQUFFTixJQUFJO1lBQVNDLFVBQVU7WUFDdkJDLFdBQVc7WUFDWEMsU0FBUztZQUF3Q0MsVUFBVUk7WUFBTUYsUUFBUTtRQUFNO0tBQ2xGO0lBQ0RJLFNBQVM7QUFDWDttSkFBRSIsIm5hbWVzIjpbInBhZG1hc2FtYmhhdmFUb25nbGVuIiwia2V5IiwiZ3VydUlkIiwicHJhY3RpY2VNYXRjaCIsInRpdGxlIiwidm9pY2VJZCIsImJhY2tkcm9wSW1hZ2UiLCJwYWRtYUltZyIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJwcm9tcHQiLCJvcGVuIiwiaGVhcnQiLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInBhZG1hc2FtYmhhdmEtdG9uZ2xlbi50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFNlbnNvcmlhbE1hbmlmZXN0IH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuaW1wb3J0IHBhZG1hSW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL3BhZG1hc2FtYmhhdmEuanBnXCI7XHJcbmltcG9ydCBhcnJpdmUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9idWRkaGEtYm9keXNjYW4vMDEtcmVzdC5qcGdcIjtcclxuaW1wb3J0IGhlYXJ0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhLWJvZHlzY2FuLzAzLXRvcnNvLmpwZ1wiO1xyXG5pbXBvcnQgb3BlbiBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS1ib2R5c2Nhbi8wNS13aG9sZS5qcGdcIjtcclxuXHJcbi8qKlxyXG4gKiBQYWRtYXNhbWJoYXZhIGxpbmVhZ2Ug4oCUIFRvbmdsZW4gKGdpdmluZyBhbmQgdGFraW5nIG9uIHRoZSBicmVhdGgpLlxyXG4gKiBUaGUgcmV2ZXJzZSBvZiBzZWxmLXByb3RlY3Rpb246IGJyZWF0aGUgaW4gYW5vdGhlcidzIHBhaW4sIGJyZWF0aGUgb3V0XHJcbiAqIHlvdXIgb3duIGVhc2UuIENvbXBhc3Npb24gdHJhaW5pbmcg4oCUIGdlbnRsZSBkb3NlIGZvciBob21lIHVzZS4gfjE1IG1pbi5cclxuICovXHJcbmV4cG9ydCBjb25zdCBwYWRtYXNhbWJoYXZhVG9uZ2xlbjogU2Vuc29yaWFsTWFuaWZlc3QgPSB7XHJcbiAga2V5OiBcInBhZG1hc2FtYmhhdmE6dG9uZ2xlblwiLFxyXG4gIGd1cnVJZDogXCJwYWRtYXNhbWJoYXZhXCIsXHJcbiAgcHJhY3RpY2VNYXRjaDogXCJ0b25nbGVuXCIsXHJcbiAgdGl0bGU6IFwiVG9uZ2xlbiDigJQgR2l2aW5nIGFuZCBUYWtpbmdcIixcclxuICB2b2ljZUlkOiBcIm9ud0s0ZTlaTHVUQUtxV1cwM0Y5XCIsXHJcbiAgYmFja2Ryb3BJbWFnZTogcGFkbWFJbWcsXHJcbiAgc2Vuc29yczogeyBtaWM6IGZhbHNlLCBjYW1lcmE6IGZhbHNlIH0sXHJcbiAgdG90YWxNaW51dGVzOiAxNSxcclxuICBzdGVwczogW1xyXG4gICAgeyBpZDogXCJhcnJpdmVcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2l0IGNvbWZvcnRhYmx5LiBIYW5kcyByZXN0aW5nIGVhc3kuIEV5ZXMgY2xvc2VkIG9yIGdhemluZyBzb2Z0bHkgZG93bi4gVG9uZ2xlbiByZXZlcnNlcyBvdXIgaGFiaXR1YWwgbW92ZW1lbnQg4oCUIGluc3RlYWQgb2YgYnJlYXRoaW5nIGluIHBsZWFzdXJlIGFuZCBicmVhdGhpbmcgb3V0IGRpc2NvbWZvcnQsIHdlIHdpbGwgZG8gdGhlIG9wcG9zaXRlLiBUaGlzIGlzIG5vdCBzZWxmLXB1bmlzaG1lbnQuIEl0IGlzIHRoZSBzdHJvbmdlc3QgbWVkaWNpbmUgZm9yIGZlYXIgdGhlIGxpbmVhZ2UgaGFzIGV2ZXIgb2ZmZXJlZC5cIixcclxuICAgICAgY2FwdGlvbjogXCJSZXZlcnNlIHRoZSBoYWJpdHVhbCBicmVhdGguXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogMjIwMDAgfSxcclxuICAgIHsgaWQ6IFwiZmxhc2gtcmVzdFwiLCBtb2RhbGl0eTogXCJicmVhdGhcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkJlZ2luIHdpdGggYSBmbGFzaCBvZiBvcGVubmVzcy4gVGhyZWUgYnJlYXRocyBpbiB3aGljaCB5b3UgZG8gbm90aGluZyDigJQgbm8gYWdlbmRhLCBubyBtZXRob2QuIEp1c3Qgc3BhY2lvdXMgc2l0dGluZy4gVGhpcyBpcyB0aGUgZ3JvdW5kIGZyb20gd2hpY2ggdG9uZ2xlbiBpcyBvZmZlcmVkLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkZsYXNoIG9mIG9wZW4gcmVzdC5cIiwgcHJvbXB0OiBcIkluaGFsZSBvcGVu4oCmIGV4aGFsZSBvcGVu4oCmXCIsIGltYWdlVXJsOiBvcGVuLCBob2xkTXM6IDM2MDAwIH0sXHJcbiAgICB7IGlkOiBcInNlbGYtZmlyc3RcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiV2UgYmVnaW4gd2l0aCBvdXJzZWx2ZXMuIEJyaW5nIHRvIG1pbmQgYSBwbGFjZSBpbnNpZGUgeW91IHRoYXQgaXMgaHVydGluZyB0b25pZ2h0IOKAlCBhIHdvcnJ5LCBhIGZhdGlndWUsIGEgZmVhci4gQnJlYXRoZSBpdCBpbiBhcyB3YXJtIGRhcmsgc21va2UgaW50byB0aGUgaGVhcnQuIEhvbGQgaXQgdGhlcmUgYSBtb21lbnQsIHdoZXJlIGl0IGRpc3NvbHZlcyBpbiB0aGUgb3Blbm5lc3MuIEJyZWF0aGUgb3V0IGNvb2wsIGJyaWdodCByZWxpZWYgaW50byB0aGF0IHNhbWUgcGxhY2UgaW5zaWRlIHlvdS4gUmVwZWF0LiBUYWtlIGluIHRoZSBkYXJrLCBnaXZlIGJhY2sgdGhlIGxpZ2h0IOKAlCB0byB5b3Vyc2VsZiBmaXJzdC5cIixcclxuICAgICAgY2FwdGlvbjogXCJGb3IgeW91cnNlbGY6IGluIGRhcmssIG91dCBsaWdodC5cIiwgaW1hZ2VVcmw6IGhlYXJ0LCBob2xkTXM6IDE1MDAwMCB9LFxyXG4gICAgeyBpZDogXCJsb3ZlZC1vbmVcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm93IGJyaW5nIHRvIG1pbmQgb25lIHBlcnNvbiB5b3UgbG92ZSB3aG8gaXMgc3VmZmVyaW5nLiBTZWUgdGhlbSBjbGVhcmx5LiBCcmVhdGhlIGluIHRoZWlyIGRhcmsgc21va2Ug4oCUIHRoZWlyIGZlYXIsIHRoZWlyIHRpcmVkbmVzcywgdGhlaXIgaHVydCDigJQgaW50byB5b3VyIG93biBoZWFydCwgd2hlcmUgaXQgZGlzc29sdmVzLiBCcmVhdGhlIG91dCBpbnRvIHRoZW0gZXZlcnl0aGluZyB5b3Ugd291bGQgd2lzaCBmb3IgdGhlbSDigJQgZWFzZSwgd2FybXRoLCBjb3VyYWdlLiBDb250aW51ZSBnZW50bHkuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiRm9yIHNvbWVvbmUgeW91IGxvdmUuXCIsIGltYWdlVXJsOiBoZWFydCwgaG9sZE1zOiAxNTAwMDAgfSxcclxuICAgIHsgaWQ6IFwibmV1dHJhbFwiLCBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cgc29tZW9uZSB5b3UgYmFyZWx5IGtub3cg4oCUIGEgc3RyYW5nZXIgZnJvbSB0b2RheSwgYSBmYWNlIG9uIGEgc2NyZWVuLCBhIG5hbWUgeW91IGhlYXJkIGluIHBhc3NpbmcuIEJyZWF0aGUgaW4gd2hhdGV2ZXIgc2hhZG93IHRoZXkgbWF5IGNhcnJ5LiBCcmVhdGhlIG91dCB0aGUgc2FtZSB3YXJtdGguIFRoZXkgZG8gbm90IG5lZWQgdG8ga25vdy4gVGhlIGV4Y2hhbmdlIGhhcHBlbnMgaW4geW91LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkZvciBhIHN0cmFuZ2VyLlwiLCBpbWFnZVVybDogaGVhcnQsIGhvbGRNczogMTIwMDAwIH0sXHJcbiAgICB7IGlkOiBcImRpZmZpY3VsdFwiLCBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cg4oCUIGFuZCBvbmx5IGFzIGZhciBhcyB5b3UgY2FuIOKAlCBzb21lb25lIGRpZmZpY3VsdC4gU29tZW9uZSB3aG8gaGFzIGh1cnQgeW91LCBvciBodXJ0cyB5b3Ugc3RpbGwuIEJyZWF0aGUgaW4gdGhlaXIgcGFpbiwgd2hpY2ggaXMgdGhlIHZlcnkgdGhpbmcgdGhhdCBtYWRlIHRoZW0gYWN0IHRoYXQgd2F5LiBCcmVhdGhlIG91dCwgdG93YXJkIHRoZW0sIHRoZSBmcmVlZG9tIGZyb20gdGhhdCBwYWluLiBJZiB0aGlzIGlzIHRvbyBtdWNoLCByZXR1cm4gdG8geW91cnNlbGYuIFRoZSBtZWRpY2luZSB3b3JrcyBlaXRoZXIgd2F5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkZvciBzb21lb25lIGRpZmZpY3VsdC5cIiwgaW1hZ2VVcmw6IGhlYXJ0LCBob2xkTXM6IDEyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJhbGxcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiRmluYWxseSwgZXhwYW5kLiBBbGwgYmVpbmdzLCBldmVyeXdoZXJlLCB3aG8gY2FycnkgdGhlIHNhbWUga2luZCBvZiBzdWZmZXJpbmcgeW91IGp1c3QgdG91Y2hlZCDigJQgYnJlYXRoZSBpbiB0aGVpciBkYXJrLCBicmVhdGhlIG91dCB0aGVpciBsaWdodC4gVGhlIGhlYXJ0IGJlY29tZXMgYSBncmVhdCBmdXJuYWNlIHRoYXQgdHJhbnNtdXRlcyB3aGF0ZXZlciBlbnRlcnMgaXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiRm9yIGFsbCB3aG8gY2FycnkgdGhpcy5cIiwgaW1hZ2VVcmw6IG9wZW4sIGhvbGRNczogMTIwMDAwIH0sXHJcbiAgICB7IGlkOiBcImNsb3NlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkxldCB0aGUgcHJhY3RpY2UgZGlzc29sdmUuIFNpdCBxdWlldGx5LiBOb3RpY2Ug4oCUIHlvdXIgb3duIGhlYXJ0IGRpZCBub3QgYnJlYWsgdW5kZXIgd2hhdCB5b3UgdG9vayBpbi4gSXQgb3BlbmVkLiBUaGlzIGlzIHRoZSBzZWNyZXQgdG9uZ2xlbiByZXZlYWxzOiB0aGUgaGVhcnQgY2Fubm90IGJlIHdvdW5kZWQgYnkgYW5vdGhlcidzIHBhaW4uIE9ubHkgYnkgY2xvc2luZy5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaGUgaGVhcnQgd2FzIG5vdCBicm9rZW4uIEl0IG9wZW5lZC5cIiwgaW1hZ2VVcmw6IG9wZW4sIGhvbGRNczogMzAwMDAgfSxcclxuICBdLFxyXG4gIGNsb3Npbmc6IFwiV2hlbiB5b3Ugd2FsayBpbnRvIHRoZSBuZXh0IGNvbnZlcnNhdGlvbiB0b2RheSwgeW91IHdpbGwgY2FycnkgYW4gaW52aXNpYmxlIGV4Y2hhbmdlIGFscmVhZHkgZ29pbmcgb24gaW5zaWRlIHlvdS4gVGhpcyBpcyB0aGUgYmVnaW5uaW5nIG9mIGJvZGhpY2hpdHRhIOKAlCB0aGUgYXdha2VuZWQgaGVhcnQuIFByYWN0aWNlIG9uY2UgYSBkYXksIGV2ZW4gYnJpZWZseS4gVGhlIHdvcmxkIHF1aWV0bHkgZ3Jvd3Mga2luZGVyIGFyb3VuZCBzdWNoIGEgcGVyc29uLlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMvcGFkbWFzYW1iaGF2YS10b25nbGVuLnRzIn0=

@@ -1,0 +1,81 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/abhinavagupta.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/03-trace-i.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/04-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/05-arunachala-dawn.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/ambient-flame.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+const abhinavaguptaTantricNonDual = {
+    key: "abhinavagupta:tantric-non-dual",
+    guruId: "abhinavagupta",
+    practiceMatch: "tantric non-dual",
+    title: "Tantric Non-Dual — Abhinavagupta's Recognition",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_5__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 14,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Abhinavagupta, the great tenth-century master of Kashmir Shaivism, taught that everything is Shiva. Not as a metaphor. As a literal anatomy of reality. The body, the breath, the thought, the emotion — all are modalities of the one Consciousness. There is nothing to reject. Nothing to transcend. Everything is already the Divine, wearing a costume. Tonight we recognize the costume.",
+            caption: "Everything is Shiva. Wearing costumes.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "recognize-thoughts",
+            modality: "narrate",
+            narration: "Watch the next thought. Do not push it away. Recognize it as Shiva. The thought is not an interruption. It is the Divine thinking itself. The mind is not the enemy. The mind is the dance of Consciousness. You are not the thinker. You are the awareness in which the thought dances. The dancer and the dance are the same.",
+            caption: "The thought is Shiva thinking itself.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 60000
+        },
+        {
+            id: "recognize-body",
+            modality: "narrate",
+            narration: "Feel the body. Every sensation is a frequency of the one vibration. The ache in the back. The warmth in the chest. The hum in the ears. All are Shiva vibrating at different speeds. You do not need to change the body. You need to recognize it. The body is not a trap. It is the temple that built itself.",
+            caption: "The body is Shiva vibrating.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 90000
+        },
+        {
+            id: "recognize-emotion",
+            modality: "narrate",
+            narration: "Feel the emotion that is present — even if it is numbness. That too is Shiva. The Divine is not only peace. The Divine is also the anxiety, the grief, the restlessness. Abhinavagupta said: 'The highest worship is to recognize the Divine in the most painful place.' Find that place. Bow to it. It is not an enemy. It is the face of God you have been avoiding.",
+            caption: "The pain is Shiva's face. Bow to it.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "no-rejection",
+            modality: "silence",
+            narration: "Sit in total acceptance. No part of yourself is excluded. The holy thought and the unholy thought. The peace and the noise. The love and the fear. All are invited. This is the Tantric non-dual recognition: there is no separate self to be liberated. There is only Consciousness, recognizing itself through every experience. You are that recognition.",
+            caption: "No part excluded. All is Consciousness.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly return. The world of forms awaits. But you now know: every form is Shiva wearing a mask. The table. The phone. The face in the mirror. All are the same light, refracted. You can touch the world with this knowledge. It changes nothing. And it changes everything. That is the paradox Abhinavagupta lived. Walk it today.",
+            caption: "Return. Every form is Shiva.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 25000
+        }
+    ],
+    closing: "Abhinavagupta wrote the Tantraloka — a thirty-seven-chapter masterpiece that says: everything is the Divine. You do not need to leave the world. You need to see it correctly. The practice is simple: recognize. Not as a thought. As a vibration. The world is vibrating with one name: Shiva. Listen. It is humming everywhere."
+};
+Object.defineProperty(__vite_ssr_exports__, "abhinavaguptaTantricNonDual", { enumerable: true, configurable: true, get(){ return abhinavaguptaTantricNonDual }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQ2tFO0FBQ0w7QUFDQztBQUNMO0FBQ1c7QUFDYztBQUUzRSxNQUFNQSw4QkFBaUQ7SUFDNURDLEtBQUs7SUFDTEMsUUFBUTtJQUNSQyxlQUFlO0lBQ2ZDLE9BQU87SUFDUEMsU0FBUztJQUNUQyxVQUFVLDZCQUFDQyxDQUFpQ0MsR0FBRztJQUMvQ0MsZUFBZUM7SUFDZkMsU0FBUztRQUFFQyxLQUFLO1FBQU9DLFFBQVE7SUFBTTtJQUNyQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFBRUMsSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBMENDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUNyRjtZQUFFTixJQUFJO1lBQXNCQyxVQUFVO1lBQ3BDQyxXQUFXO1lBQ1hDLFNBQVM7WUFBeUNDLFVBQVVHO1lBQVFELFFBQVE7UUFBTTtRQUNwRjtZQUFFTixJQUFJO1lBQWtCQyxVQUFVO1lBQ2hDQyxXQUFXO1lBQ1hDLFNBQVM7WUFBZ0NDLFVBQVVJO1lBQU1GLFFBQVE7UUFBTTtRQUN6RTtZQUFFTixJQUFJO1lBQXFCQyxVQUFVO1lBQ25DQyxXQUFXO1lBQ1hDLFNBQVM7WUFBd0NDLFVBQVVHO1lBQVFELFFBQVE7UUFBTztRQUNwRjtZQUFFTixJQUFJO1lBQWdCQyxVQUFVO1lBQzlCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBMkNDLFVBQVVJO1lBQU1GLFFBQVE7UUFBTztRQUNyRjtZQUFFTixJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUFnQ0MsVUFBVUs7WUFBTUgsUUFBUTtRQUFNO0tBQzFFO0lBQ0RJLFNBQVM7QUFDWDtpS0FBRSIsIm5hbWVzIjpbImFiaGluYXZhZ3VwdGFUYW50cmljTm9uRHVhbCIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJ2aWRlb1VybCIsImFtYmllbnRGbGFtZSIsInVybCIsImJhY2tkcm9wSW1hZ2UiLCJhYmhpbmF2YWd1cHRhSW1nIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsInRyYWNlSSIsInJlc3QiLCJkYXduIiwiY2xvc2luZyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJhYmhpbmF2YWd1cHRhLXRhbnRyaWMtbm9uLWR1YWwudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCBhYmhpbmF2YWd1cHRhSW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL2FiaGluYXZhZ3VwdGEuanBnXCI7XHJcbmltcG9ydCBhcnJpdmUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9yYW1hbmEvMDEtYXJyaXZlLmpwZ1wiO1xyXG5pbXBvcnQgdHJhY2VJIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzAzLXRyYWNlLWkuanBnXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA0LXJlc3QuanBnXCI7XHJcbmltcG9ydCBkYXduIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA1LWFydW5hY2hhbGEtZGF3bi5qcGdcIjtcclxuaW1wb3J0IGFtYmllbnRGbGFtZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS9hbWJpZW50LWZsYW1lLm1wNC5hc3NldC5qc29uXCI7XHJcblxyXG5leHBvcnQgY29uc3QgYWJoaW5hdmFndXB0YVRhbnRyaWNOb25EdWFsOiBTZW5zb3JpYWxNYW5pZmVzdCA9IHtcclxuICBrZXk6IFwiYWJoaW5hdmFndXB0YTp0YW50cmljLW5vbi1kdWFsXCIsXHJcbiAgZ3VydUlkOiBcImFiaGluYXZhZ3VwdGFcIixcclxuICBwcmFjdGljZU1hdGNoOiBcInRhbnRyaWMgbm9uLWR1YWxcIixcclxuICB0aXRsZTogXCJUYW50cmljIE5vbi1EdWFsIOKAlCBBYmhpbmF2YWd1cHRhJ3MgUmVjb2duaXRpb25cIixcclxuICB2b2ljZUlkOiBcIm9ud0s0ZTlaTHVUQUtxV1cwM0Y5XCIsXHJcbiAgdmlkZW9Vcmw6IChhbWJpZW50RmxhbWUgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgYmFja2Ryb3BJbWFnZTogYWJoaW5hdmFndXB0YUltZyxcclxuICBzZW5zb3JzOiB7IG1pYzogZmFsc2UsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDE0LFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7IGlkOiBcImFycml2ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTaXQuIEFiaGluYXZhZ3VwdGEsIHRoZSBncmVhdCB0ZW50aC1jZW50dXJ5IG1hc3RlciBvZiBLYXNobWlyIFNoYWl2aXNtLCB0YXVnaHQgdGhhdCBldmVyeXRoaW5nIGlzIFNoaXZhLiBOb3QgYXMgYSBtZXRhcGhvci4gQXMgYSBsaXRlcmFsIGFuYXRvbXkgb2YgcmVhbGl0eS4gVGhlIGJvZHksIHRoZSBicmVhdGgsIHRoZSB0aG91Z2h0LCB0aGUgZW1vdGlvbiDigJQgYWxsIGFyZSBtb2RhbGl0aWVzIG9mIHRoZSBvbmUgQ29uc2Npb3VzbmVzcy4gVGhlcmUgaXMgbm90aGluZyB0byByZWplY3QuIE5vdGhpbmcgdG8gdHJhbnNjZW5kLiBFdmVyeXRoaW5nIGlzIGFscmVhZHkgdGhlIERpdmluZSwgd2VhcmluZyBhIGNvc3R1bWUuIFRvbmlnaHQgd2UgcmVjb2duaXplIHRoZSBjb3N0dW1lLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkV2ZXJ5dGhpbmcgaXMgU2hpdmEuIFdlYXJpbmcgY29zdHVtZXMuXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogMjAwMDAgfSxcclxuICAgIHsgaWQ6IFwicmVjb2duaXplLXRob3VnaHRzXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIldhdGNoIHRoZSBuZXh0IHRob3VnaHQuIERvIG5vdCBwdXNoIGl0IGF3YXkuIFJlY29nbml6ZSBpdCBhcyBTaGl2YS4gVGhlIHRob3VnaHQgaXMgbm90IGFuIGludGVycnVwdGlvbi4gSXQgaXMgdGhlIERpdmluZSB0aGlua2luZyBpdHNlbGYuIFRoZSBtaW5kIGlzIG5vdCB0aGUgZW5lbXkuIFRoZSBtaW5kIGlzIHRoZSBkYW5jZSBvZiBDb25zY2lvdXNuZXNzLiBZb3UgYXJlIG5vdCB0aGUgdGhpbmtlci4gWW91IGFyZSB0aGUgYXdhcmVuZXNzIGluIHdoaWNoIHRoZSB0aG91Z2h0IGRhbmNlcy4gVGhlIGRhbmNlciBhbmQgdGhlIGRhbmNlIGFyZSB0aGUgc2FtZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaGUgdGhvdWdodCBpcyBTaGl2YSB0aGlua2luZyBpdHNlbGYuXCIsIGltYWdlVXJsOiB0cmFjZUksIGhvbGRNczogNjAwMDAgfSxcclxuICAgIHsgaWQ6IFwicmVjb2duaXplLWJvZHlcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiRmVlbCB0aGUgYm9keS4gRXZlcnkgc2Vuc2F0aW9uIGlzIGEgZnJlcXVlbmN5IG9mIHRoZSBvbmUgdmlicmF0aW9uLiBUaGUgYWNoZSBpbiB0aGUgYmFjay4gVGhlIHdhcm10aCBpbiB0aGUgY2hlc3QuIFRoZSBodW0gaW4gdGhlIGVhcnMuIEFsbCBhcmUgU2hpdmEgdmlicmF0aW5nIGF0IGRpZmZlcmVudCBzcGVlZHMuIFlvdSBkbyBub3QgbmVlZCB0byBjaGFuZ2UgdGhlIGJvZHkuIFlvdSBuZWVkIHRvIHJlY29nbml6ZSBpdC4gVGhlIGJvZHkgaXMgbm90IGEgdHJhcC4gSXQgaXMgdGhlIHRlbXBsZSB0aGF0IGJ1aWx0IGl0c2VsZi5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaGUgYm9keSBpcyBTaGl2YSB2aWJyYXRpbmcuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDkwMDAwIH0sXHJcbiAgICB7IGlkOiBcInJlY29nbml6ZS1lbW90aW9uXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIkZlZWwgdGhlIGVtb3Rpb24gdGhhdCBpcyBwcmVzZW50IOKAlCBldmVuIGlmIGl0IGlzIG51bWJuZXNzLiBUaGF0IHRvbyBpcyBTaGl2YS4gVGhlIERpdmluZSBpcyBub3Qgb25seSBwZWFjZS4gVGhlIERpdmluZSBpcyBhbHNvIHRoZSBhbnhpZXR5LCB0aGUgZ3JpZWYsIHRoZSByZXN0bGVzc25lc3MuIEFiaGluYXZhZ3VwdGEgc2FpZDogJ1RoZSBoaWdoZXN0IHdvcnNoaXAgaXMgdG8gcmVjb2duaXplIHRoZSBEaXZpbmUgaW4gdGhlIG1vc3QgcGFpbmZ1bCBwbGFjZS4nIEZpbmQgdGhhdCBwbGFjZS4gQm93IHRvIGl0LiBJdCBpcyBub3QgYW4gZW5lbXkuIEl0IGlzIHRoZSBmYWNlIG9mIEdvZCB5b3UgaGF2ZSBiZWVuIGF2b2lkaW5nLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlRoZSBwYWluIGlzIFNoaXZhJ3MgZmFjZS4gQm93IHRvIGl0LlwiLCBpbWFnZVVybDogdHJhY2VJLCBob2xkTXM6IDEyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJuby1yZWplY3Rpb25cIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2l0IGluIHRvdGFsIGFjY2VwdGFuY2UuIE5vIHBhcnQgb2YgeW91cnNlbGYgaXMgZXhjbHVkZWQuIFRoZSBob2x5IHRob3VnaHQgYW5kIHRoZSB1bmhvbHkgdGhvdWdodC4gVGhlIHBlYWNlIGFuZCB0aGUgbm9pc2UuIFRoZSBsb3ZlIGFuZCB0aGUgZmVhci4gQWxsIGFyZSBpbnZpdGVkLiBUaGlzIGlzIHRoZSBUYW50cmljIG5vbi1kdWFsIHJlY29nbml0aW9uOiB0aGVyZSBpcyBubyBzZXBhcmF0ZSBzZWxmIHRvIGJlIGxpYmVyYXRlZC4gVGhlcmUgaXMgb25seSBDb25zY2lvdXNuZXNzLCByZWNvZ25pemluZyBpdHNlbGYgdGhyb3VnaCBldmVyeSBleHBlcmllbmNlLiBZb3UgYXJlIHRoYXQgcmVjb2duaXRpb24uXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTm8gcGFydCBleGNsdWRlZC4gQWxsIGlzIENvbnNjaW91c25lc3MuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDE4MDAwMCB9LFxyXG4gICAgeyBpZDogXCJyZXR1cm5cIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2xvd2x5IHJldHVybi4gVGhlIHdvcmxkIG9mIGZvcm1zIGF3YWl0cy4gQnV0IHlvdSBub3cga25vdzogZXZlcnkgZm9ybSBpcyBTaGl2YSB3ZWFyaW5nIGEgbWFzay4gVGhlIHRhYmxlLiBUaGUgcGhvbmUuIFRoZSBmYWNlIGluIHRoZSBtaXJyb3IuIEFsbCBhcmUgdGhlIHNhbWUgbGlnaHQsIHJlZnJhY3RlZC4gWW91IGNhbiB0b3VjaCB0aGUgd29ybGQgd2l0aCB0aGlzIGtub3dsZWRnZS4gSXQgY2hhbmdlcyBub3RoaW5nLiBBbmQgaXQgY2hhbmdlcyBldmVyeXRoaW5nLiBUaGF0IGlzIHRoZSBwYXJhZG94IEFiaGluYXZhZ3VwdGEgbGl2ZWQuIFdhbGsgaXQgdG9kYXkuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUmV0dXJuLiBFdmVyeSBmb3JtIGlzIFNoaXZhLlwiLCBpbWFnZVVybDogZGF3biwgaG9sZE1zOiAyNTAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJBYmhpbmF2YWd1cHRhIHdyb3RlIHRoZSBUYW50cmFsb2thIOKAlCBhIHRoaXJ0eS1zZXZlbi1jaGFwdGVyIG1hc3RlcnBpZWNlIHRoYXQgc2F5czogZXZlcnl0aGluZyBpcyB0aGUgRGl2aW5lLiBZb3UgZG8gbm90IG5lZWQgdG8gbGVhdmUgdGhlIHdvcmxkLiBZb3UgbmVlZCB0byBzZWUgaXQgY29ycmVjdGx5LiBUaGUgcHJhY3RpY2UgaXMgc2ltcGxlOiByZWNvZ25pemUuIE5vdCBhcyBhIHRob3VnaHQuIEFzIGEgdmlicmF0aW9uLiBUaGUgd29ybGQgaXMgdmlicmF0aW5nIHdpdGggb25lIG5hbWU6IFNoaXZhLiBMaXN0ZW4uIEl0IGlzIGh1bW1pbmcgZXZlcnl3aGVyZS5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL2FiaGluYXZhZ3VwdGEtdGFudHJpYy1ub24tZHVhbC50cyJ9

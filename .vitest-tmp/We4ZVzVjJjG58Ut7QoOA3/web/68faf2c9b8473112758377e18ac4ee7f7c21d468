@@ -1,0 +1,91 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/nanak.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/02-listen.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/05-observer.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/ambient-sky.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+const nanakNaamSimran = {
+    key: "nanak:naam-simran",
+    guruId: "nanak",
+    practiceMatch: "naam simran",
+    title: "Naam Simran — Nanak's Song",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_5__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 11,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Guru Nanak walked thousands of miles singing one truth: there is no Hindu, no Muslim, no boundary that the Beloved cannot cross. Tonight we do not cross boundaries. We sit at the boundary between noise and silence and let the Name carry us across. Naam. The sound that is not a sound. The presence that is not a person.",
+            caption: "Naam — the sound that is not a sound.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "name-the-divine",
+            modality: "voice_reply",
+            narration: "Whisper aloud the name by which you most naturally address the Divine. It does not need to be a Sanskrit word. It can be Love, Peace, Truth, Presence, Allah, Ram, Hari, Tao. Whatever name your heart actually uses. Say it once, clearly, into the room.",
+            caption: "Name the Divine. Your own name.",
+            prompt: "The name my heart knows is…",
+            imageUrl: __vite_ssr_import_2__.default,
+            maxListenMs: 30000
+        },
+        {
+            id: "surrender-head",
+            modality: "narrate",
+            narration: "Nanak said: 'Surrender your head. Surrender your pride. Surrender the clever arguments of the mind.' The head is where you keep your certainty. Place it at the feet of the Name. You do not lose the head. You lose the need to be right. The Name does not care if you are right. It only cares if you are present.",
+            caption: "Surrender the head. The Name does not care.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 60000
+        },
+        {
+            id: "simran-breath",
+            modality: "breath",
+            narration: "Now let the Name ride the breath. Inhale: 'Sat.' Exhale: 'Nam.' Sat Nam. Truth is the Name. Or use whatever pair feels right. The breath becomes the loom. The Name becomes the thread. You are weaving a fabric no one can see. The Beloved sees it.",
+            caption: "Sat Nam. Truth on the breath.",
+            prompt: "Sat… Nam… Sat… Nam…",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "surrender-heart",
+            modality: "narrate",
+            narration: "Nanak sang Japji Sahib at dawn, sitting in the river, for hours. The heart is your river. Let the Name flow through it. Do not force the flow. The river knows the way. You only need to stay in it. If the mind wanders, it is only another wave. The river underneath does not move.",
+            caption: "The river of the heart. Stay in it.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 120000
+        },
+        {
+            id: "sarbat-da-bhala",
+            modality: "narrate",
+            narration: "Nanak closed every prayer with: Sarbat da bhala — may all beings be happy. Not just me. Not just my family. All beings. Hold that wish for thirty seconds. Let it widen until it includes the difficult ones. The Name is not private. It is a broadcast. Send it out.",
+            caption: "Sarbat da bhala. All beings.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "close",
+            modality: "narrate",
+            narration: "Slowly open the eyes. You are the same person. The Name is still sounding. You do not need a temple. You do not need a guru sitting in front of you. You are the temple. The Name is already there. Repeat it once, silently, before you move. That repetition is the door.",
+            caption: "Open eyes. The Name remains.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 25000
+        }
+    ],
+    closing: "Nanak dissolved religion into one truth: no Hindu, no Muslim, only the One. Repeat the Name until the repeater disappears. What remains is the Beloved. Just the sound. Just you."
+};
+Object.defineProperty(__vite_ssr_exports__, "nanakNaamSimran", { enumerable: true, configurable: true, get(){ return nanakNaamSimran }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQ2tEO0FBQ2lCO0FBQ0Y7QUFDSTtBQUNKO0FBQ21CO0FBRTdFLE1BQU1BLGtCQUFxQztJQUNoREMsS0FBSztJQUNMQyxRQUFRO0lBQ1JDLGVBQWU7SUFDZkMsT0FBTztJQUNQQyxTQUFTO0lBQ1RDLFVBQVUsNkJBQUNDLENBQStCQyxHQUFHO0lBQzdDQyxlQUFlQztJQUNmQyxTQUFTO1FBQUVDLEtBQUs7UUFBTUMsUUFBUTtJQUFNO0lBQ3BDQyxjQUFjO0lBQ2RDLE9BQU87UUFDTDtZQUFFQyxJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUF5Q0MsVUFBVUM7WUFBUUMsUUFBUTtRQUFNO1FBQ3BGO1lBQUVOLElBQUk7WUFBbUJDLFVBQVU7WUFDakNDLFdBQVc7WUFDWEMsU0FBUztZQUFtQ0ksUUFBUTtZQUErQkgsVUFBVUk7WUFBTUMsYUFBYTtRQUFNO1FBQ3hIO1lBQUVULElBQUk7WUFBa0JDLFVBQVU7WUFDaENDLFdBQVc7WUFDWEMsU0FBUztZQUErQ0MsVUFBVU07WUFBUUosUUFBUTtRQUFNO1FBQzFGO1lBQUVOLElBQUk7WUFBaUJDLFVBQVU7WUFDL0JDLFdBQVc7WUFDWEMsU0FBUztZQUFpQ0ksUUFBUTtZQUF1QkgsVUFBVU07WUFBUUosUUFBUTtRQUFPO1FBQzVHO1lBQUVOLElBQUk7WUFBbUJDLFVBQVU7WUFDakNDLFdBQVc7WUFDWEMsU0FBUztZQUF1Q0MsVUFBVU87WUFBTUwsUUFBUTtRQUFPO1FBQ2pGO1lBQUVOLElBQUk7WUFBbUJDLFVBQVU7WUFDakNDLFdBQVc7WUFDWEMsU0FBUztZQUFnQ0MsVUFBVUk7WUFBTUYsUUFBUTtRQUFNO1FBQ3pFO1lBQUVOLElBQUk7WUFBU0MsVUFBVTtZQUN2QkMsV0FBVztZQUNYQyxTQUFTO1lBQWdDQyxVQUFVTztZQUFNTCxRQUFRO1FBQU07S0FDMUU7SUFDRE0sU0FDRTtBQUNKO3lJQUFFIiwibmFtZXMiOlsibmFuYWtOYWFtU2ltcmFuIiwia2V5IiwiZ3VydUlkIiwicHJhY3RpY2VNYXRjaCIsInRpdGxlIiwidm9pY2VJZCIsInZpZGVvVXJsIiwiYW1iaWVudFNreSIsInVybCIsImJhY2tkcm9wSW1hZ2UiLCJuYW5ha0ltZyIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJwcm9tcHQiLCJmbG93IiwibWF4TGlzdGVuTXMiLCJjZW50ZXIiLCJyZXN0IiwiY2xvc2luZyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJuYW5hay1uYWFtLXNpbXJhbi50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFNlbnNvcmlhbE1hbmlmZXN0IH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuaW1wb3J0IG5hbmFrSW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL25hbmFrLmpwZ1wiO1xyXG5pbXBvcnQgYXJyaXZlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzAxLWFycml2ZS5qcGdcIjtcclxuaW1wb3J0IGZsb3cgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDItbGlzdGVuLmpwZ1wiO1xyXG5pbXBvcnQgY2VudGVyIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzA1LW9ic2VydmVyLmpwZ1wiO1xyXG5pbXBvcnQgcmVzdCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2tyaXNobmFtdXJ0aS8wNy1yZXR1cm4uanBnXCI7XHJcbmltcG9ydCBhbWJpZW50U2t5IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpL2FtYmllbnQtc2t5Lm1wNC5hc3NldC5qc29uXCI7XHJcblxyXG5leHBvcnQgY29uc3QgbmFuYWtOYWFtU2ltcmFuOiBTZW5zb3JpYWxNYW5pZmVzdCA9IHtcclxuICBrZXk6IFwibmFuYWs6bmFhbS1zaW1yYW5cIixcclxuICBndXJ1SWQ6IFwibmFuYWtcIixcclxuICBwcmFjdGljZU1hdGNoOiBcIm5hYW0gc2ltcmFuXCIsXHJcbiAgdGl0bGU6IFwiTmFhbSBTaW1yYW4g4oCUIE5hbmFrJ3MgU29uZ1wiLFxyXG4gIHZvaWNlSWQ6IFwib253SzRlOVpMdVRBS3FXVzAzRjlcIixcclxuICB2aWRlb1VybDogKGFtYmllbnRTa3kgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgYmFja2Ryb3BJbWFnZTogbmFuYWtJbWcsXHJcbiAgc2Vuc29yczogeyBtaWM6IHRydWUsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDExLFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7IGlkOiBcImFycml2ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTaXQuIEd1cnUgTmFuYWsgd2Fsa2VkIHRob3VzYW5kcyBvZiBtaWxlcyBzaW5naW5nIG9uZSB0cnV0aDogdGhlcmUgaXMgbm8gSGluZHUsIG5vIE11c2xpbSwgbm8gYm91bmRhcnkgdGhhdCB0aGUgQmVsb3ZlZCBjYW5ub3QgY3Jvc3MuIFRvbmlnaHQgd2UgZG8gbm90IGNyb3NzIGJvdW5kYXJpZXMuIFdlIHNpdCBhdCB0aGUgYm91bmRhcnkgYmV0d2VlbiBub2lzZSBhbmQgc2lsZW5jZSBhbmQgbGV0IHRoZSBOYW1lIGNhcnJ5IHVzIGFjcm9zcy4gTmFhbS4gVGhlIHNvdW5kIHRoYXQgaXMgbm90IGEgc291bmQuIFRoZSBwcmVzZW5jZSB0aGF0IGlzIG5vdCBhIHBlcnNvbi5cIixcclxuICAgICAgY2FwdGlvbjogXCJOYWFtIOKAlCB0aGUgc291bmQgdGhhdCBpcyBub3QgYSBzb3VuZC5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJuYW1lLXRoZS1kaXZpbmVcIiwgbW9kYWxpdHk6IFwidm9pY2VfcmVwbHlcIixcclxuICAgICAgbmFycmF0aW9uOiBcIldoaXNwZXIgYWxvdWQgdGhlIG5hbWUgYnkgd2hpY2ggeW91IG1vc3QgbmF0dXJhbGx5IGFkZHJlc3MgdGhlIERpdmluZS4gSXQgZG9lcyBub3QgbmVlZCB0byBiZSBhIFNhbnNrcml0IHdvcmQuIEl0IGNhbiBiZSBMb3ZlLCBQZWFjZSwgVHJ1dGgsIFByZXNlbmNlLCBBbGxhaCwgUmFtLCBIYXJpLCBUYW8uIFdoYXRldmVyIG5hbWUgeW91ciBoZWFydCBhY3R1YWxseSB1c2VzLiBTYXkgaXQgb25jZSwgY2xlYXJseSwgaW50byB0aGUgcm9vbS5cIixcclxuICAgICAgY2FwdGlvbjogXCJOYW1lIHRoZSBEaXZpbmUuIFlvdXIgb3duIG5hbWUuXCIsIHByb21wdDogXCJUaGUgbmFtZSBteSBoZWFydCBrbm93cyBpc+KAplwiLCBpbWFnZVVybDogZmxvdywgbWF4TGlzdGVuTXM6IDMwMDAwIH0sXHJcbiAgICB7IGlkOiBcInN1cnJlbmRlci1oZWFkXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5hbmFrIHNhaWQ6ICdTdXJyZW5kZXIgeW91ciBoZWFkLiBTdXJyZW5kZXIgeW91ciBwcmlkZS4gU3VycmVuZGVyIHRoZSBjbGV2ZXIgYXJndW1lbnRzIG9mIHRoZSBtaW5kLicgVGhlIGhlYWQgaXMgd2hlcmUgeW91IGtlZXAgeW91ciBjZXJ0YWludHkuIFBsYWNlIGl0IGF0IHRoZSBmZWV0IG9mIHRoZSBOYW1lLiBZb3UgZG8gbm90IGxvc2UgdGhlIGhlYWQuIFlvdSBsb3NlIHRoZSBuZWVkIHRvIGJlIHJpZ2h0LiBUaGUgTmFtZSBkb2VzIG5vdCBjYXJlIGlmIHlvdSBhcmUgcmlnaHQuIEl0IG9ubHkgY2FyZXMgaWYgeW91IGFyZSBwcmVzZW50LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlN1cnJlbmRlciB0aGUgaGVhZC4gVGhlIE5hbWUgZG9lcyBub3QgY2FyZS5cIiwgaW1hZ2VVcmw6IGNlbnRlciwgaG9sZE1zOiA2MDAwMCB9LFxyXG4gICAgeyBpZDogXCJzaW1yYW4tYnJlYXRoXCIsIG1vZGFsaXR5OiBcImJyZWF0aFwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm93IGxldCB0aGUgTmFtZSByaWRlIHRoZSBicmVhdGguIEluaGFsZTogJ1NhdC4nIEV4aGFsZTogJ05hbS4nIFNhdCBOYW0uIFRydXRoIGlzIHRoZSBOYW1lLiBPciB1c2Ugd2hhdGV2ZXIgcGFpciBmZWVscyByaWdodC4gVGhlIGJyZWF0aCBiZWNvbWVzIHRoZSBsb29tLiBUaGUgTmFtZSBiZWNvbWVzIHRoZSB0aHJlYWQuIFlvdSBhcmUgd2VhdmluZyBhIGZhYnJpYyBubyBvbmUgY2FuIHNlZS4gVGhlIEJlbG92ZWQgc2VlcyBpdC5cIixcclxuICAgICAgY2FwdGlvbjogXCJTYXQgTmFtLiBUcnV0aCBvbiB0aGUgYnJlYXRoLlwiLCBwcm9tcHQ6IFwiU2F04oCmIE5hbeKApiBTYXTigKYgTmFt4oCmXCIsIGltYWdlVXJsOiBjZW50ZXIsIGhvbGRNczogMTgwMDAwIH0sXHJcbiAgICB7IGlkOiBcInN1cnJlbmRlci1oZWFydFwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOYW5hayBzYW5nIEphcGppIFNhaGliIGF0IGRhd24sIHNpdHRpbmcgaW4gdGhlIHJpdmVyLCBmb3IgaG91cnMuIFRoZSBoZWFydCBpcyB5b3VyIHJpdmVyLiBMZXQgdGhlIE5hbWUgZmxvdyB0aHJvdWdoIGl0LiBEbyBub3QgZm9yY2UgdGhlIGZsb3cuIFRoZSByaXZlciBrbm93cyB0aGUgd2F5LiBZb3Ugb25seSBuZWVkIHRvIHN0YXkgaW4gaXQuIElmIHRoZSBtaW5kIHdhbmRlcnMsIGl0IGlzIG9ubHkgYW5vdGhlciB3YXZlLiBUaGUgcml2ZXIgdW5kZXJuZWF0aCBkb2VzIG5vdCBtb3ZlLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlRoZSByaXZlciBvZiB0aGUgaGVhcnQuIFN0YXkgaW4gaXQuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDEyMDAwMCB9LFxyXG4gICAgeyBpZDogXCJzYXJiYXQtZGEtYmhhbGFcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTmFuYWsgY2xvc2VkIGV2ZXJ5IHByYXllciB3aXRoOiBTYXJiYXQgZGEgYmhhbGEg4oCUIG1heSBhbGwgYmVpbmdzIGJlIGhhcHB5LiBOb3QganVzdCBtZS4gTm90IGp1c3QgbXkgZmFtaWx5LiBBbGwgYmVpbmdzLiBIb2xkIHRoYXQgd2lzaCBmb3IgdGhpcnR5IHNlY29uZHMuIExldCBpdCB3aWRlbiB1bnRpbCBpdCBpbmNsdWRlcyB0aGUgZGlmZmljdWx0IG9uZXMuIFRoZSBOYW1lIGlzIG5vdCBwcml2YXRlLiBJdCBpcyBhIGJyb2FkY2FzdC4gU2VuZCBpdCBvdXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU2FyYmF0IGRhIGJoYWxhLiBBbGwgYmVpbmdzLlwiLCBpbWFnZVVybDogZmxvdywgaG9sZE1zOiA5MDAwMCB9LFxyXG4gICAgeyBpZDogXCJjbG9zZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTbG93bHkgb3BlbiB0aGUgZXllcy4gWW91IGFyZSB0aGUgc2FtZSBwZXJzb24uIFRoZSBOYW1lIGlzIHN0aWxsIHNvdW5kaW5nLiBZb3UgZG8gbm90IG5lZWQgYSB0ZW1wbGUuIFlvdSBkbyBub3QgbmVlZCBhIGd1cnUgc2l0dGluZyBpbiBmcm9udCBvZiB5b3UuIFlvdSBhcmUgdGhlIHRlbXBsZS4gVGhlIE5hbWUgaXMgYWxyZWFkeSB0aGVyZS4gUmVwZWF0IGl0IG9uY2UsIHNpbGVudGx5LCBiZWZvcmUgeW91IG1vdmUuIFRoYXQgcmVwZXRpdGlvbiBpcyB0aGUgZG9vci5cIixcclxuICAgICAgY2FwdGlvbjogXCJPcGVuIGV5ZXMuIFRoZSBOYW1lIHJlbWFpbnMuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDI1MDAwIH0sXHJcbiAgXSxcclxuICBjbG9zaW5nOlxyXG4gICAgXCJOYW5hayBkaXNzb2x2ZWQgcmVsaWdpb24gaW50byBvbmUgdHJ1dGg6IG5vIEhpbmR1LCBubyBNdXNsaW0sIG9ubHkgdGhlIE9uZS4gUmVwZWF0IHRoZSBOYW1lIHVudGlsIHRoZSByZXBlYXRlciBkaXNhcHBlYXJzLiBXaGF0IHJlbWFpbnMgaXMgdGhlIEJlbG92ZWQuIEp1c3QgdGhlIHNvdW5kLiBKdXN0IHlvdS5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL25hbmFrLW5hYW0tc2ltcmFuLnRzIn0=

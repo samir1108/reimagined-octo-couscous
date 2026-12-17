@@ -1,0 +1,16 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/types/practices.ts", {"importedNames":["ALL_PRACTICES"]});
+
+const PRACTICE_CONCEPTS = __vite_ssr_import_0__.ALL_PRACTICES.map((p)=>({
+        id: `concept::practice::${p.id}`,
+        name: p.label,
+        domain: 'transformation',
+        nodeType: 'practice',
+        description: `Practice: ${p.label} (${p.layer}).`,
+        aliases: [
+            p.id
+        ]
+    }));
+Object.defineProperty(__vite_ssr_exports__, "PRACTICE_CONCEPTS", { enumerable: true, configurable: true, get(){ return PRACTICE_CONCEPTS }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTtBQUFrRDtBQUczQyxNQUFNQSxvQkFBNENDLG9DQUFjQyxHQUFHLENBQUMsQ0FBQ0MsSUFBTztRQUNqRkMsSUFBSSxDQUFDLG1CQUFtQixFQUFFRCxFQUFFQyxFQUFFLEVBQUU7UUFDaENDLE1BQU1GLEVBQUVHLEtBQUs7UUFDYkMsUUFBUTtRQUNSQyxVQUFVO1FBQ1ZDLGFBQWEsQ0FBQyxVQUFVLEVBQUVOLEVBQUVHLEtBQUssQ0FBQyxFQUFFLEVBQUVILEVBQUVPLEtBQUssQ0FBQyxFQUFFLENBQUM7UUFDakRDLFNBQVM7WUFBQ1IsRUFBRUMsRUFBRTtTQUFDO0lBQ2pCOzZJQUFJIiwibmFtZXMiOlsiUFJBQ1RJQ0VfQ09OQ0VQVFMiLCJBTExfUFJBQ1RJQ0VTIiwibWFwIiwicCIsImlkIiwibmFtZSIsImxhYmVsIiwiZG9tYWluIiwibm9kZVR5cGUiLCJkZXNjcmlwdGlvbiIsImxheWVyIiwiYWxpYXNlcyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJwcmFjdGljZXNUb0tub3dsZWRnZS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBBTExfUFJBQ1RJQ0VTIH0gZnJvbSAnQC90eXBlcy9wcmFjdGljZXMnO1xyXG5pbXBvcnQgdHlwZSB7IEtub3dsZWRnZUNvbmNlcHRTcGVjIH0gZnJvbSAnLi9jb25jZXB0cyc7XHJcblxyXG5leHBvcnQgY29uc3QgUFJBQ1RJQ0VfQ09OQ0VQVFM6IEtub3dsZWRnZUNvbmNlcHRTcGVjW10gPSBBTExfUFJBQ1RJQ0VTLm1hcCgocCkgPT4gKHtcclxuICBpZDogYGNvbmNlcHQ6OnByYWN0aWNlOjoke3AuaWR9YCxcclxuICBuYW1lOiBwLmxhYmVsLFxyXG4gIGRvbWFpbjogJ3RyYW5zZm9ybWF0aW9uJyxcclxuICBub2RlVHlwZTogJ3ByYWN0aWNlJyxcclxuICBkZXNjcmlwdGlvbjogYFByYWN0aWNlOiAke3AubGFiZWx9ICgke3AubGF5ZXJ9KS5gLFxyXG4gIGFsaWFzZXM6IFtwLmlkXSxcclxufSkpO1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9rbm93bGVkZ2UvcHJhY3RpY2VzVG9Lbm93bGVkZ2UudHMifQ==

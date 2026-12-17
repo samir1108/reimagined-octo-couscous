@@ -1,0 +1,86 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js", {"importedNames":["useEffect","useState"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/design-system/index.ts", {"importedNames":["Button"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/design-system/index.ts", {"importedNames":["Textarea"]});
+
+
+
+
+function IntentionSetter({ prompt = "What is your intention for this session?", placeholder = "I intend to...", maxLength = 200, onComplete, bare = false, externalSeal = false, onReadyChange, registerSeal }) {
+    const [text, setText] = __vite_ssr_import_1__.useState("");
+    const ready = text.trim().length > 0;
+    __vite_ssr_import_1__.useEffect(()=>{
+        onReadyChange?.(ready);
+    }, [
+        ready,
+        onReadyChange
+    ]);
+    __vite_ssr_import_1__.useEffect(()=>{
+        if (!externalSeal) return;
+        registerSeal?.(ready ? ()=>onComplete?.({
+                text: text.trim()
+            }) : null);
+        return ()=>registerSeal?.(null);
+    }, [
+        externalSeal,
+        ready,
+        text,
+        onComplete,
+        registerSeal
+    ]);
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: bare ? "contents" : "flex flex-col items-center gap-6 py-4",
+        children: [
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                className: "text-center text-sm text-muted-foreground",
+                children: prompt
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/IntentionSetter.tsx",
+                lineNumber: 43,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Textarea, {
+                value: text,
+                onChange: (e)=>setText(e.target.value.slice(0, maxLength)),
+                placeholder: placeholder,
+                className: "min-h-[120px] resize-none rounded-2xl border-border/40 bg-background/40 text-base leading-relaxed"
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/IntentionSetter.tsx",
+                lineNumber: 44,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                className: "w-full text-right text-[10px] uppercase tracking-[0.24em] text-muted-foreground/60",
+                children: [
+                    text.length,
+                    " / ",
+                    maxLength
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/IntentionSetter.tsx",
+                lineNumber: 50,
+                columnNumber: 7
+            }, this),
+            !externalSeal && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Button, {
+                disabled: !text.trim(),
+                onClick: ()=>onComplete?.({
+                        text: text.trim()
+                    }),
+                className: "rounded-full px-6",
+                children: "Set intention"
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/IntentionSetter.tsx",
+                lineNumber: 54,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/IntentionSetter.tsx",
+        lineNumber: 42,
+        columnNumber: 5
+    }, this);
+}
+Object.defineProperty(__vite_ssr_exports__, "IntentionSetter", { enumerable: true, configurable: true, get(){ return IntentionSetter }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFBNEM7QUFDSDtBQUNFO0FBZXBDLFNBQVNBLGdCQUFnQixFQUM5QkMsU0FBUywwQ0FBMEMsRUFDbkRDLGNBQWMsZ0JBQWdCLEVBQzlCQyxZQUFZLEdBQUcsRUFDZkMsVUFBVSxFQUNWQyxPQUFPLEtBQUssRUFDWkMsZUFBZSxLQUFLLEVBQ3BCQyxhQUFhLEVBQ2JDLFlBQVksRUFDUztJQUNyQixNQUFNLENBQUNDLE1BQU1DLFFBQVEsR0FBR0MsK0JBQVM7SUFDakMsTUFBTUMsUUFBUUgsS0FBS0ksSUFBSSxHQUFHQyxNQUFNLEdBQUc7SUFFbkNDLGdDQUFVO1FBQ1JSLGdCQUFnQks7SUFDbEIsR0FBRztRQUFDQTtRQUFPTDtLQUFjO0lBRXpCUSxnQ0FBVTtRQUNSLElBQUksQ0FBQ1QsY0FBYztRQUNuQkUsZUFBZUksUUFBUSxJQUFNUixhQUFhO2dCQUFFSyxNQUFNQSxLQUFLSSxJQUFJO1lBQUcsS0FBSztRQUNuRSxPQUFPLElBQU1MLGVBQWU7SUFDOUIsR0FBRztRQUFDRjtRQUFjTTtRQUFPSDtRQUFNTDtRQUFZSTtLQUFhO0lBRXhELHFCQUNFLDZCQUFDUTtRQUFJQyxXQUFXWixPQUFPLGFBQWE7OzBCQUNsQyw2QkFBQ2E7Z0JBQUVELFdBQVU7MEJBQTZDaEI7Ozs7OzswQkFDMUQsNkJBQUNrQjtnQkFDQ0MsT0FBT1g7Z0JBQ1BZLFVBQVUsQ0FBQ0MsSUFBTVosUUFBUVksRUFBRUMsTUFBTSxDQUFDSCxLQUFLLENBQUNJLEtBQUssQ0FBQyxHQUFHckI7Z0JBQ2pERCxhQUFhQTtnQkFDYmUsV0FBVTs7Ozs7OzBCQUVaLDZCQUFDRDtnQkFBSUMsV0FBVTs7b0JBQ1pSLEtBQUtLLE1BQU07b0JBQUM7b0JBQUlYOzs7Ozs7O1lBRWxCLENBQUNHLDhCQUNBLDZCQUFDbUI7Z0JBQ0NDLFVBQVUsQ0FBQ2pCLEtBQUtJLElBQUk7Z0JBQ3BCYyxTQUFTLElBQU12QixhQUFhO3dCQUFFSyxNQUFNQSxLQUFLSSxJQUFJO29CQUFHO2dCQUNoREksV0FBVTswQkFDWDs7Ozs7Ozs7Ozs7O0FBTVQ7eUlBQUEiLCJuYW1lcyI6WyJJbnRlbnRpb25TZXR0ZXIiLCJwcm9tcHQiLCJwbGFjZWhvbGRlciIsIm1heExlbmd0aCIsIm9uQ29tcGxldGUiLCJiYXJlIiwiZXh0ZXJuYWxTZWFsIiwib25SZWFkeUNoYW5nZSIsInJlZ2lzdGVyU2VhbCIsInRleHQiLCJzZXRUZXh0IiwidXNlU3RhdGUiLCJyZWFkeSIsInRyaW0iLCJsZW5ndGgiLCJ1c2VFZmZlY3QiLCJkaXYiLCJjbGFzc05hbWUiLCJwIiwiVGV4dGFyZWEiLCJ2YWx1ZSIsIm9uQ2hhbmdlIiwiZSIsInRhcmdldCIsInNsaWNlIiwiQnV0dG9uIiwiZGlzYWJsZWQiLCJvbkNsaWNrIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIkludGVudGlvblNldHRlci50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gXCJyZWFjdFwiO1xyXG5pbXBvcnQgeyBCdXR0b24gfSBmcm9tIFwiQC9kZXNpZ24tc3lzdGVtXCI7XHJcbmltcG9ydCB7IFRleHRhcmVhIH0gZnJvbSBcIkAvZGVzaWduLXN5c3RlbVwiO1xyXG5cclxuaW50ZXJmYWNlIEludGVudGlvblNldHRlclByb3BzIHtcbiAgLyoqIFJlbmRlciBvbmx5IHRoZSBlbmdpbmUgYm9keTsgdGhlIGtpdCBtb2xlY3VsZSBvd25zIHRoZSBmcmFtZS4gKi9cbiAgYmFyZT86IGJvb2xlYW47XHJcbiAgLyoqIFRoZSBzaGFyZWQgU2VhbERvY2sgb3ducyB0aGUgQ1RBOyB0aGUgZW5naW5lIHJlZ2lzdGVycyBpdHMgY29tcGxldGlvbi4gKi9cclxuICBleHRlcm5hbFNlYWw/OiBib29sZWFuO1xyXG4gIG9uUmVhZHlDaGFuZ2U/OiAocmVhZHk6IGJvb2xlYW4pID0+IHZvaWQ7XHJcbiAgcmVnaXN0ZXJTZWFsPzogKGNvbXBsZXRlOiAoKCkgPT4gdm9pZCkgfCBudWxsKSA9PiB2b2lkO1xyXG4gIHByb21wdD86IHN0cmluZztcclxuICBwbGFjZWhvbGRlcj86IHN0cmluZztcclxuICBtYXhMZW5ndGg/OiBudW1iZXI7XHJcbiAgb25Db21wbGV0ZT86IChwYXlsb2FkOiB7IHRleHQ6IHN0cmluZyB9KSA9PiB2b2lkO1xyXG59XHJcblxyXG5leHBvcnQgZnVuY3Rpb24gSW50ZW50aW9uU2V0dGVyKHtcclxuICBwcm9tcHQgPSBcIldoYXQgaXMgeW91ciBpbnRlbnRpb24gZm9yIHRoaXMgc2Vzc2lvbj9cIixcclxuICBwbGFjZWhvbGRlciA9IFwiSSBpbnRlbmQgdG8uLi5cIixcclxuICBtYXhMZW5ndGggPSAyMDAsXHJcbiAgb25Db21wbGV0ZSxcclxuICBiYXJlID0gZmFsc2UsXHJcbiAgZXh0ZXJuYWxTZWFsID0gZmFsc2UsXHJcbiAgb25SZWFkeUNoYW5nZSxcclxuICByZWdpc3RlclNlYWwsXHJcbn06IEludGVudGlvblNldHRlclByb3BzKSB7XHJcbiAgY29uc3QgW3RleHQsIHNldFRleHRdID0gdXNlU3RhdGUoXCJcIik7XHJcbiAgY29uc3QgcmVhZHkgPSB0ZXh0LnRyaW0oKS5sZW5ndGggPiAwO1xyXG5cclxuICB1c2VFZmZlY3QoKCkgPT4ge1xyXG4gICAgb25SZWFkeUNoYW5nZT8uKHJlYWR5KTtcclxuICB9LCBbcmVhZHksIG9uUmVhZHlDaGFuZ2VdKTtcclxuXHJcbiAgdXNlRWZmZWN0KCgpID0+IHtcclxuICAgIGlmICghZXh0ZXJuYWxTZWFsKSByZXR1cm47XHJcbiAgICByZWdpc3RlclNlYWw/LihyZWFkeSA/ICgpID0+IG9uQ29tcGxldGU/Lih7IHRleHQ6IHRleHQudHJpbSgpIH0pIDogbnVsbCk7XHJcbiAgICByZXR1cm4gKCkgPT4gcmVnaXN0ZXJTZWFsPy4obnVsbCk7XHJcbiAgfSwgW2V4dGVybmFsU2VhbCwgcmVhZHksIHRleHQsIG9uQ29tcGxldGUsIHJlZ2lzdGVyU2VhbF0pO1xuXHJcbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT17YmFyZSA/IFwiY29udGVudHNcIiA6IFwiZmxleCBmbGV4LWNvbCBpdGVtcy1jZW50ZXIgZ2FwLTYgcHktNFwifT5cclxuICAgICAgPHAgY2xhc3NOYW1lPVwidGV4dC1jZW50ZXIgdGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmRcIj57cHJvbXB0fTwvcD5cclxuICAgICAgPFRleHRhcmVhXHJcbiAgICAgICAgdmFsdWU9e3RleHR9XHJcbiAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBzZXRUZXh0KGUudGFyZ2V0LnZhbHVlLnNsaWNlKDAsIG1heExlbmd0aCkpfVxyXG4gICAgICAgIHBsYWNlaG9sZGVyPXtwbGFjZWhvbGRlcn1cclxuICAgICAgICBjbGFzc05hbWU9XCJtaW4taC1bMTIwcHhdIHJlc2l6ZS1ub25lIHJvdW5kZWQtMnhsIGJvcmRlci1ib3JkZXIvNDAgYmctYmFja2dyb3VuZC80MCB0ZXh0LWJhc2UgbGVhZGluZy1yZWxheGVkXCJcclxuICAgICAgLz5cclxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3LWZ1bGwgdGV4dC1yaWdodCB0ZXh0LVsxMHB4XSB1cHBlcmNhc2UgdHJhY2tpbmctWzAuMjRlbV0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kLzYwXCI+XHJcbiAgICAgICAge3RleHQubGVuZ3RofSAvIHttYXhMZW5ndGh9XHJcbiAgICAgIDwvZGl2PlxyXG4gICAgICB7IWV4dGVybmFsU2VhbCAmJiAoXHJcbiAgICAgICAgPEJ1dHRvblxyXG4gICAgICAgICAgZGlzYWJsZWQ9eyF0ZXh0LnRyaW0oKX1cclxuICAgICAgICAgIG9uQ2xpY2s9eygpID0+IG9uQ29tcGxldGU/Lih7IHRleHQ6IHRleHQudHJpbSgpIH0pfVxyXG4gICAgICAgICAgY2xhc3NOYW1lPVwicm91bmRlZC1mdWxsIHB4LTZcIlxyXG4gICAgICAgID5cclxuICAgICAgICAgIFNldCBpbnRlbnRpb25cclxuICAgICAgICA8L0J1dHRvbj5cclxuICAgICAgKX1cclxuICAgIDwvZGl2PlxyXG4gICk7XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2NvbXBvbmVudHMvc2Vzc2lvbi1zaGVsbC93aWRnZXRzL0ludGVudGlvblNldHRlci50c3gifQ==

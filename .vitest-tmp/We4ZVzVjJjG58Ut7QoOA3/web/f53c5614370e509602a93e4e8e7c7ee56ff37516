@@ -1,0 +1,25 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@radix-ui/react-separator/dist/index.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/lib/utils.ts", {"importedNames":["cn"]});
+
+
+
+
+const Separator = /*#__PURE__*/ __vite_ssr_import_1__.forwardRef(({ className, orientation = "horizontal", decorative = true, ...props }, ref)=>/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Root, {
+        ref: ref,
+        decorative: decorative,
+        orientation: orientation,
+        className: __vite_ssr_import_3__.cn(orientation === "horizontal" ? "h-px w-full bg-[linear-gradient(90deg,transparent,hsl(var(--border)),transparent)]" : "h-full w-px bg-[linear-gradient(180deg,transparent,hsl(var(--border)),transparent)]", "shrink-0", className),
+        ...props
+    }, void 0, false, {
+        fileName: "D:/pari/sat-yug/src/components/ui/separator.tsx",
+        lineNumber: 10,
+        columnNumber: 3
+    }, this));
+Separator.displayName = __vite_ssr_import_2__.Root.displayName;
+
+Object.defineProperty(__vite_ssr_exports__, "Separator", { enumerable: true, configurable: true, get(){ return Separator }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFBK0I7QUFDaUM7QUFFL0I7QUFFakMsTUFBTUEsMEJBQVlDLHNCQUFNQyxVQUFVLENBR2hDLENBQUMsRUFBRUMsU0FBUyxFQUFFQyxjQUFjLFlBQVksRUFBRUMsYUFBYSxJQUFJLEVBQUUsR0FBR0MsT0FBTyxFQUFFQyxvQkFDekUsNkJBQUNDLHNCQUFtQkMsSUFBSTtRQUN0QkYsS0FBS0E7UUFDTEYsWUFBWUE7UUFDWkQsYUFBYUE7UUFDYkQsV0FBV08seUJBQ1ROLGdCQUFnQixlQUNaLHVGQUNBLHVGQUNKLFlBQ0FEO1FBRUQsR0FBR0csS0FBSzs7Ozs7O0FBR2JOLFVBQVVXLFdBQVcsR0FBR0gsc0JBQW1CQyxJQUFJLENBQUNFLFdBQVc7OzZIQUV0QyIsIm5hbWVzIjpbIlNlcGFyYXRvciIsIlJlYWN0IiwiZm9yd2FyZFJlZiIsImNsYXNzTmFtZSIsIm9yaWVudGF0aW9uIiwiZGVjb3JhdGl2ZSIsInByb3BzIiwicmVmIiwiU2VwYXJhdG9yUHJpbWl0aXZlIiwiUm9vdCIsImNuIiwiZGlzcGxheU5hbWUiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsic2VwYXJhdG9yLnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgKiBhcyBSZWFjdCBmcm9tIFwicmVhY3RcIjtcclxuaW1wb3J0ICogYXMgU2VwYXJhdG9yUHJpbWl0aXZlIGZyb20gXCJAcmFkaXgtdWkvcmVhY3Qtc2VwYXJhdG9yXCI7XHJcblxyXG5pbXBvcnQgeyBjbiB9IGZyb20gXCJAL2xpYi91dGlsc1wiO1xyXG5cclxuY29uc3QgU2VwYXJhdG9yID0gUmVhY3QuZm9yd2FyZFJlZjxcclxuICBSZWFjdC5FbGVtZW50UmVmPHR5cGVvZiBTZXBhcmF0b3JQcmltaXRpdmUuUm9vdD4sXHJcbiAgUmVhY3QuQ29tcG9uZW50UHJvcHNXaXRob3V0UmVmPHR5cGVvZiBTZXBhcmF0b3JQcmltaXRpdmUuUm9vdD5cclxuPigoeyBjbGFzc05hbWUsIG9yaWVudGF0aW9uID0gXCJob3Jpem9udGFsXCIsIGRlY29yYXRpdmUgPSB0cnVlLCAuLi5wcm9wcyB9LCByZWYpID0+IChcclxuICA8U2VwYXJhdG9yUHJpbWl0aXZlLlJvb3RcclxuICAgIHJlZj17cmVmfVxyXG4gICAgZGVjb3JhdGl2ZT17ZGVjb3JhdGl2ZX1cclxuICAgIG9yaWVudGF0aW9uPXtvcmllbnRhdGlvbn1cclxuICAgIGNsYXNzTmFtZT17Y24oXHJcbiAgICAgIG9yaWVudGF0aW9uID09PSBcImhvcml6b250YWxcIlxyXG4gICAgICAgID8gXCJoLXB4IHctZnVsbCBiZy1bbGluZWFyLWdyYWRpZW50KDkwZGVnLHRyYW5zcGFyZW50LGhzbCh2YXIoLS1ib3JkZXIpKSx0cmFuc3BhcmVudCldXCJcclxuICAgICAgICA6IFwiaC1mdWxsIHctcHggYmctW2xpbmVhci1ncmFkaWVudCgxODBkZWcsdHJhbnNwYXJlbnQsaHNsKHZhcigtLWJvcmRlcikpLHRyYW5zcGFyZW50KV1cIixcclxuICAgICAgXCJzaHJpbmstMFwiLFxyXG4gICAgICBjbGFzc05hbWUsXHJcbiAgICApfVxyXG4gICAgey4uLnByb3BzfVxyXG4gIC8+XHJcbikpO1xyXG5TZXBhcmF0b3IuZGlzcGxheU5hbWUgPSBTZXBhcmF0b3JQcmltaXRpdmUuUm9vdC5kaXNwbGF5TmFtZTtcclxuXHJcbmV4cG9ydCB7IFNlcGFyYXRvciB9O1xyXG4iXSwiZmlsZSI6Ii9zcmMvY29tcG9uZW50cy91aS9zZXBhcmF0b3IudHN4In0=

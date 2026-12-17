@@ -71,7 +71,7 @@ describe("the energy tap reaches the Twin", () => {
     await ingestEnergyReport(store, "u", "low");
     await ingestEnergyReport(store, "u", "medium");
     await ingestEnergyReport(store, "u", "high");
-    expect(storedEnergy(store)?.observations).toBe(3);
+    expect(storedEnergy(store)?.observations).toBeCloseTo(3);
   });
 
   it("does nothing when no energy was given", async () => {

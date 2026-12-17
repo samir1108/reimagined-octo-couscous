@@ -1,0 +1,83 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru-trataka/01-flame.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru-trataka/02-setup.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru-trataka/03-gaze.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru-trataka/04-afterimage.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru-trataka/05-palming.jpg?import", {"importedNames":["default"]});
+
+
+
+
+
+/**
+ * Sadhguru — Trataka (Candle Gaze)
+ * Classical yogic practice of unblinking gaze on a single flame to steady
+ * the mind and awaken the third eye. ~10 minutes. Camera optional (presence
+ * ring), no mic needed — pure visual sadhana.
+ */ const sadhguruTrataka = {
+    key: "sadhguru:trataka",
+    guruId: "sadhguru",
+    practiceMatch: "trataka",
+    title: "Trataka — The Steady Gaze",
+    voiceId: "guru_male",
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: true
+    },
+    totalMinutes: 10,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit in a darkened room. Place a single candle at arm's length, the flame at the level of your eyes. Spine erect. Shoulders soft. Take three slow breaths.",
+            caption: "One flame. One gaze. Begin.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 14000
+        },
+        {
+            id: "soften",
+            modality: "narrate",
+            narration: "Let the eyes be soft, but steady. You are not staring — you are receiving. Allow the flame to enter you. Do not blink unless you must. When tears come, they are blessing the eyes.",
+            caption: "Receive the flame. Do not chase it.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 14000
+        },
+        {
+            id: "gaze",
+            modality: "gaze",
+            narration: "Now, gaze. Only the flame. Only this moment. If thoughts arise, they pass like smoke around the still light. Stay with the flame for the next four minutes.",
+            caption: "Gaze. Only the flame.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 240000
+        },
+        {
+            id: "close",
+            modality: "narrate",
+            narration: "Now gently close your eyes. Do not open them. Watch — there, in the dark behind your eyelids, the flame still burns. This is the inner flame. Stay with it.",
+            caption: "Close the eyes. The flame remains.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 12000
+        },
+        {
+            id: "afterimage",
+            modality: "silence",
+            narration: "Hold the inner flame at the space between your eyebrows — the third eye. As it fades, do not chase it. Rest in the darkness it leaves behind. Three minutes of inner watching.",
+            caption: "Inner flame at the third eye.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "palm",
+            modality: "narrate",
+            narration: "Rub your palms together until they are warm. Cup them gently over your closed eyes. Feel the warmth. Slowly open your eyes into the darkness of your palms first, then into the world.",
+            caption: "Palm the eyes. Return softly.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 14000
+        }
+    ],
+    closing: "Trataka steadies the wandering mind through a single point. Done daily, the flame you gaze on outside becomes the flame that burns within — clear, steady, undisturbed."
+};
+Object.defineProperty(__vite_ssr_exports__, "sadhguruTrataka", { enumerable: true, configurable: true, get(){ return sadhguruTrataka }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFDcUU7QUFDQTtBQUNGO0FBQ1k7QUFDTjtBQUV6RTs7Ozs7Q0FLQyxHQUNNLE1BQU1BLGtCQUFxQztJQUNoREMsS0FBSztJQUNMQyxRQUFRO0lBQ1JDLGVBQWU7SUFDZkMsT0FBTztJQUNQQyxTQUFTO0lBQ1RDLGVBQWVDO0lBQ2ZDLFNBQVM7UUFBRUMsS0FBSztRQUFPQyxRQUFRO0lBQUs7SUFDcENDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQ0VDLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUM7WUFDVkMsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVQztZQUNWQyxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVHO1lBQ1ZELFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUk7WUFDVkYsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVSTtZQUNWRixRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVLO1lBQ1ZILFFBQVE7UUFDVjtLQUNEO0lBQ0RJLFNBQ0U7QUFDSjt5SUFBRSIsIm5hbWVzIjpbInNhZGhndXJ1VHJhdGFrYSIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJiYWNrZHJvcEltYWdlIiwiZmxhbWUiLCJzZW5zb3JzIiwibWljIiwiY2FtZXJhIiwidG90YWxNaW51dGVzIiwic3RlcHMiLCJpZCIsIm1vZGFsaXR5IiwibmFycmF0aW9uIiwiY2FwdGlvbiIsImltYWdlVXJsIiwic2V0dXAiLCJob2xkTXMiLCJnYXplIiwiYWZ0ZXJpbWFnZSIsInBhbG1pbmciLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInNhZGhndXJ1LXRyYXRha2EudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCBmbGFtZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3NhZGhndXJ1LXRyYXRha2EvMDEtZmxhbWUuanBnXCI7XHJcbmltcG9ydCBzZXR1cCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3NhZGhndXJ1LXRyYXRha2EvMDItc2V0dXAuanBnXCI7XHJcbmltcG9ydCBnYXplIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvc2FkaGd1cnUtdHJhdGFrYS8wMy1nYXplLmpwZ1wiO1xyXG5pbXBvcnQgYWZ0ZXJpbWFnZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3NhZGhndXJ1LXRyYXRha2EvMDQtYWZ0ZXJpbWFnZS5qcGdcIjtcclxuaW1wb3J0IHBhbG1pbmcgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9zYWRoZ3VydS10cmF0YWthLzA1LXBhbG1pbmcuanBnXCI7XHJcblxyXG4vKipcclxuICogU2FkaGd1cnUg4oCUIFRyYXRha2EgKENhbmRsZSBHYXplKVxyXG4gKiBDbGFzc2ljYWwgeW9naWMgcHJhY3RpY2Ugb2YgdW5ibGlua2luZyBnYXplIG9uIGEgc2luZ2xlIGZsYW1lIHRvIHN0ZWFkeVxyXG4gKiB0aGUgbWluZCBhbmQgYXdha2VuIHRoZSB0aGlyZCBleWUuIH4xMCBtaW51dGVzLiBDYW1lcmEgb3B0aW9uYWwgKHByZXNlbmNlXHJcbiAqIHJpbmcpLCBubyBtaWMgbmVlZGVkIOKAlCBwdXJlIHZpc3VhbCBzYWRoYW5hLlxyXG4gKi9cclxuZXhwb3J0IGNvbnN0IHNhZGhndXJ1VHJhdGFrYTogU2Vuc29yaWFsTWFuaWZlc3QgPSB7XHJcbiAga2V5OiBcInNhZGhndXJ1OnRyYXRha2FcIixcclxuICBndXJ1SWQ6IFwic2FkaGd1cnVcIixcclxuICBwcmFjdGljZU1hdGNoOiBcInRyYXRha2FcIixcclxuICB0aXRsZTogXCJUcmF0YWthIOKAlCBUaGUgU3RlYWR5IEdhemVcIixcclxuICB2b2ljZUlkOiBcImd1cnVfbWFsZVwiLFxyXG4gIGJhY2tkcm9wSW1hZ2U6IGZsYW1lLFxyXG4gIHNlbnNvcnM6IHsgbWljOiBmYWxzZSwgY2FtZXJhOiB0cnVlIH0sXHJcbiAgdG90YWxNaW51dGVzOiAxMCxcclxuICBzdGVwczogW1xyXG4gICAge1xyXG4gICAgICBpZDogXCJhcnJpdmVcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTaXQgaW4gYSBkYXJrZW5lZCByb29tLiBQbGFjZSBhIHNpbmdsZSBjYW5kbGUgYXQgYXJtJ3MgbGVuZ3RoLCB0aGUgZmxhbWUgYXQgdGhlIGxldmVsIG9mIHlvdXIgZXllcy4gU3BpbmUgZXJlY3QuIFNob3VsZGVycyBzb2Z0LiBUYWtlIHRocmVlIHNsb3cgYnJlYXRocy5cIixcclxuICAgICAgY2FwdGlvbjogXCJPbmUgZmxhbWUuIE9uZSBnYXplLiBCZWdpbi5cIixcclxuICAgICAgaW1hZ2VVcmw6IHNldHVwLFxyXG4gICAgICBob2xkTXM6IDE0MDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwic29mdGVuXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiTGV0IHRoZSBleWVzIGJlIHNvZnQsIGJ1dCBzdGVhZHkuIFlvdSBhcmUgbm90IHN0YXJpbmcg4oCUIHlvdSBhcmUgcmVjZWl2aW5nLiBBbGxvdyB0aGUgZmxhbWUgdG8gZW50ZXIgeW91LiBEbyBub3QgYmxpbmsgdW5sZXNzIHlvdSBtdXN0LiBXaGVuIHRlYXJzIGNvbWUsIHRoZXkgYXJlIGJsZXNzaW5nIHRoZSBleWVzLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJlY2VpdmUgdGhlIGZsYW1lLiBEbyBub3QgY2hhc2UgaXQuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBzZXR1cCxcclxuICAgICAgaG9sZE1zOiAxNDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImdhemVcIixcclxuICAgICAgbW9kYWxpdHk6IFwiZ2F6ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJOb3csIGdhemUuIE9ubHkgdGhlIGZsYW1lLiBPbmx5IHRoaXMgbW9tZW50LiBJZiB0aG91Z2h0cyBhcmlzZSwgdGhleSBwYXNzIGxpa2Ugc21va2UgYXJvdW5kIHRoZSBzdGlsbCBsaWdodC4gU3RheSB3aXRoIHRoZSBmbGFtZSBmb3IgdGhlIG5leHQgZm91ciBtaW51dGVzLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkdhemUuIE9ubHkgdGhlIGZsYW1lLlwiLFxyXG4gICAgICBpbWFnZVVybDogZ2F6ZSxcclxuICAgICAgaG9sZE1zOiAyNDAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJjbG9zZVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIk5vdyBnZW50bHkgY2xvc2UgeW91ciBleWVzLiBEbyBub3Qgb3BlbiB0aGVtLiBXYXRjaCDigJQgdGhlcmUsIGluIHRoZSBkYXJrIGJlaGluZCB5b3VyIGV5ZWxpZHMsIHRoZSBmbGFtZSBzdGlsbCBidXJucy4gVGhpcyBpcyB0aGUgaW5uZXIgZmxhbWUuIFN0YXkgd2l0aCBpdC5cIixcclxuICAgICAgY2FwdGlvbjogXCJDbG9zZSB0aGUgZXllcy4gVGhlIGZsYW1lIHJlbWFpbnMuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBhZnRlcmltYWdlLFxyXG4gICAgICBob2xkTXM6IDEyMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwiYWZ0ZXJpbWFnZVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIkhvbGQgdGhlIGlubmVyIGZsYW1lIGF0IHRoZSBzcGFjZSBiZXR3ZWVuIHlvdXIgZXllYnJvd3Mg4oCUIHRoZSB0aGlyZCBleWUuIEFzIGl0IGZhZGVzLCBkbyBub3QgY2hhc2UgaXQuIFJlc3QgaW4gdGhlIGRhcmtuZXNzIGl0IGxlYXZlcyBiZWhpbmQuIFRocmVlIG1pbnV0ZXMgb2YgaW5uZXIgd2F0Y2hpbmcuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiSW5uZXIgZmxhbWUgYXQgdGhlIHRoaXJkIGV5ZS5cIixcclxuICAgICAgaW1hZ2VVcmw6IGFmdGVyaW1hZ2UsXHJcbiAgICAgIGhvbGRNczogMTgwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwicGFsbVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIlJ1YiB5b3VyIHBhbG1zIHRvZ2V0aGVyIHVudGlsIHRoZXkgYXJlIHdhcm0uIEN1cCB0aGVtIGdlbnRseSBvdmVyIHlvdXIgY2xvc2VkIGV5ZXMuIEZlZWwgdGhlIHdhcm10aC4gU2xvd2x5IG9wZW4geW91ciBleWVzIGludG8gdGhlIGRhcmtuZXNzIG9mIHlvdXIgcGFsbXMgZmlyc3QsIHRoZW4gaW50byB0aGUgd29ybGQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUGFsbSB0aGUgZXllcy4gUmV0dXJuIHNvZnRseS5cIixcclxuICAgICAgaW1hZ2VVcmw6IHBhbG1pbmcsXHJcbiAgICAgIGhvbGRNczogMTQwMDAsXHJcbiAgICB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzpcclxuICAgIFwiVHJhdGFrYSBzdGVhZGllcyB0aGUgd2FuZGVyaW5nIG1pbmQgdGhyb3VnaCBhIHNpbmdsZSBwb2ludC4gRG9uZSBkYWlseSwgdGhlIGZsYW1lIHlvdSBnYXplIG9uIG91dHNpZGUgYmVjb21lcyB0aGUgZmxhbWUgdGhhdCBidXJucyB3aXRoaW4g4oCUIGNsZWFyLCBzdGVhZHksIHVuZGlzdHVyYmVkLlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMvc2FkaGd1cnUtdHJhdGFrYS50cyJ9

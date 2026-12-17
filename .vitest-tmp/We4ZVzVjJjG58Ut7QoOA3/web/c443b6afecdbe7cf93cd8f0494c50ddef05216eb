@@ -1,0 +1,118 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/yogananda.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/02-settle.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/03-watch.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/04-mantra.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/05-pause.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/06-pure-awareness.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/ambient-spiritual-eye.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+
+
+
+/**
+ * Paramahansa Yogananda — Hong-Sau Meditation
+ * Mantra-with-breath internalization. Full sensorial: TTS guidance,
+ * mic breath meter for syncing Hong/Sau, optional camera for stillness presence.
+ * ~14 minutes.
+ */ const yoganandaHongSau = {
+    key: "yogananda:hong-sau",
+    guruId: "yogananda",
+    practiceMatch: "hong-sau",
+    title: "Hong-Sau Meditation",
+    // ElevenLabs "Daniel" — warm, devotional, masculine.
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    videoUrl: __vite_ssr_import_8__.default.url,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 14,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Beloved one, sit upright. Spine straight as a young tree, chin parallel to the floor. Place the hands palms upward on the thighs. Close the eyes gently and lift the gaze slightly upward, toward the point between the eyebrows. We are going home.",
+            caption: "Sit upright. Gaze at the third eye.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 12000
+        },
+        {
+            id: "settle",
+            modality: "breath",
+            narration: "Take three deep breaths. Inhale slowly, tense the whole body, then exhale and let everything drop. Three times. Surrender the body to stillness.",
+            caption: "Three tense-and-release breaths.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 30000
+        },
+        {
+            id: "watch-natural",
+            modality: "breath",
+            narration: "Now do not control the breath at all. Simply watch it. The breath knows how to breathe itself. Become the silent observer at the doorway of the nostrils. Feel the cool air entering, the warm air leaving.",
+            caption: "Watch the breath. Do not control it.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 45000
+        },
+        {
+            id: "introduce-mantra",
+            modality: "narrate",
+            narration: "Now we add the sacred mantra. Hong — pronounced as the breath comes in. Sau — pronounced as the breath goes out. Hong… Sau. This is not chanting. It is a mental whisper, perfectly synchronized with the natural breath.",
+            caption: "Hong (in) — Sau (out).",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 15000
+        },
+        {
+            id: "practice-mantra",
+            modality: "mantra",
+            narration: "Begin now. Mentally repeat Hong on the in-breath, Sau on the out-breath. Whatever the breath does — long, short, deep, shallow — Hong-Sau follows it like a faithful shadow. Continue.",
+            caption: "Hong… Sau… Hong… Sau…",
+            prompt: "Hong (in) — Sau (out)",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 240000
+        },
+        {
+            id: "deepen",
+            modality: "silence",
+            narration: "As the breath slows on its own — and it will — your awareness deepens. Do not push. Do not pull. Just keep the gentle Hong-Sau watch. The breath may grow so subtle it almost disappears. This is good. This is the doorway.",
+            caption: "Let the breath quiet on its own.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 180000
+        },
+        {
+            id: "pause-between",
+            modality: "silence",
+            narration: "Now pay attention to the small pause between breaths — the natural stillness after the exhale, before the next inhale. That pause is your true home. Rest there as long as it lasts. Then Hong-Sau resumes, naturally.",
+            caption: "Rest in the pause between breaths.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 120000
+        },
+        {
+            id: "drop-mantra",
+            modality: "silence",
+            narration: "Slowly let the mantra fade. Let even the watching fade. Sit as pure awareness at the point between the eyebrows. Bathe in the inner light, the inner peace. This is who you are beneath every thought.",
+            caption: "Rest as pure awareness.",
+            imageUrl: __vite_ssr_import_6__.default,
+            holdMs: 90000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly take a deeper breath. Rub the palms together gently and place them over the closed eyes. Open the eyes into the warm darkness of the palms, then into the room. Carry this peace into every action of the day. The kingdom is within you.",
+            caption: "Return slowly. Carry the peace.",
+            imageUrl: __vite_ssr_import_7__.default,
+            holdMs: 15000
+        }
+    ],
+    closing: "You watched the breath, you whispered the sacred name, you rested in the silence behind both. This is Kriya in seed form. Practice daily, beloved — the airplane route to God is the simplest one."
+};
+Object.defineProperty(__vite_ssr_exports__, "yoganandaHongSau", { enumerable: true, configurable: true, get(){ return yoganandaHongSau }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7Ozs7O0FBQzBEO0FBQ007QUFDQTtBQUNGO0FBQ0U7QUFDRjtBQUNpQjtBQUNaO0FBQ3dCO0FBRTNGOzs7OztDQUtDLEdBQ00sTUFBTUEsbUJBQXNDO0lBQ2pEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1AscURBQXFEO0lBQ3JEQyxTQUFTO0lBQ1RDLGVBQWVDO0lBQ2ZDLFVBQVUsNkJBQUNDLENBQStCQyxHQUFHO0lBQzdDQyxTQUFTO1FBQUVDLEtBQUs7UUFBTUMsUUFBUTtJQUFNO0lBQ3BDQyxjQUFjO0lBQ2RDLE9BQU87UUFDTDtZQUNFQyxJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVDO1lBQ1ZDLFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUc7WUFDVkQsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVSTtZQUNWRixRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVLO1lBQ1ZILFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVE8sUUFBUTtZQUNSTixVQUFVSztZQUNWSCxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVPO1lBQ1ZMLFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVU87WUFDVkwsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVUTtZQUNWTixRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVTO1lBQ1ZQLFFBQVE7UUFDVjtLQUNEO0lBQ0RRLFNBQ0U7QUFDSjsySUFBRSIsIm5hbWVzIjpbInlvZ2FuYW5kYUhvbmdTYXUiLCJrZXkiLCJndXJ1SWQiLCJwcmFjdGljZU1hdGNoIiwidGl0bGUiLCJ2b2ljZUlkIiwiYmFja2Ryb3BJbWFnZSIsInlvZ2FuYW5kYUltZyIsInZpZGVvVXJsIiwiYW1iaWVudEV5ZSIsInVybCIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJzZXR0bGUiLCJ3YXRjaCIsIm1hbnRyYSIsInByb21wdCIsInBhdXNlIiwicHVyZUF3YXJlbmVzcyIsInJldHVybkltZyIsImNsb3NpbmciXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsieW9nYW5hbmRhLWhvbmctc2F1LnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgU2Vuc29yaWFsTWFuaWZlc3QgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5pbXBvcnQgeW9nYW5hbmRhSW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL3lvZ2FuYW5kYS5qcGdcIjtcclxuaW1wb3J0IGFycml2ZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3lvZ2FuYW5kYS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCBzZXR0bGUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvMDItc2V0dGxlLmpwZ1wiO1xyXG5pbXBvcnQgd2F0Y2ggZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvMDMtd2F0Y2guanBnXCI7XHJcbmltcG9ydCBtYW50cmEgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvMDQtbWFudHJhLmpwZ1wiO1xyXG5pbXBvcnQgcGF1c2UgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvMDUtcGF1c2UuanBnXCI7XHJcbmltcG9ydCBwdXJlQXdhcmVuZXNzIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwveW9nYW5hbmRhLzA2LXB1cmUtYXdhcmVuZXNzLmpwZ1wiO1xyXG5pbXBvcnQgcmV0dXJuSW1nIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwveW9nYW5hbmRhLzA3LXJldHVybi5qcGdcIjtcclxuaW1wb3J0IGFtYmllbnRFeWUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC95b2dhbmFuZGEvYW1iaWVudC1zcGlyaXR1YWwtZXllLm1wNC5hc3NldC5qc29uXCI7XHJcblxyXG4vKipcclxuICogUGFyYW1haGFuc2EgWW9nYW5hbmRhIOKAlCBIb25nLVNhdSBNZWRpdGF0aW9uXHJcbiAqIE1hbnRyYS13aXRoLWJyZWF0aCBpbnRlcm5hbGl6YXRpb24uIEZ1bGwgc2Vuc29yaWFsOiBUVFMgZ3VpZGFuY2UsXHJcbiAqIG1pYyBicmVhdGggbWV0ZXIgZm9yIHN5bmNpbmcgSG9uZy9TYXUsIG9wdGlvbmFsIGNhbWVyYSBmb3Igc3RpbGxuZXNzIHByZXNlbmNlLlxyXG4gKiB+MTQgbWludXRlcy5cclxuICovXHJcbmV4cG9ydCBjb25zdCB5b2dhbmFuZGFIb25nU2F1OiBTZW5zb3JpYWxNYW5pZmVzdCA9IHtcclxuICBrZXk6IFwieW9nYW5hbmRhOmhvbmctc2F1XCIsXHJcbiAgZ3VydUlkOiBcInlvZ2FuYW5kYVwiLFxyXG4gIHByYWN0aWNlTWF0Y2g6IFwiaG9uZy1zYXVcIixcclxuICB0aXRsZTogXCJIb25nLVNhdSBNZWRpdGF0aW9uXCIsXHJcbiAgLy8gRWxldmVuTGFicyBcIkRhbmllbFwiIOKAlCB3YXJtLCBkZXZvdGlvbmFsLCBtYXNjdWxpbmUuXHJcbiAgdm9pY2VJZDogXCJvbndLNGU5Wkx1VEFLcVdXMDNGOVwiLFxyXG4gIGJhY2tkcm9wSW1hZ2U6IHlvZ2FuYW5kYUltZyxcclxuICB2aWRlb1VybDogKGFtYmllbnRFeWUgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgc2Vuc29yczogeyBtaWM6IHRydWUsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDE0LFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImFycml2ZVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIkJlbG92ZWQgb25lLCBzaXQgdXByaWdodC4gU3BpbmUgc3RyYWlnaHQgYXMgYSB5b3VuZyB0cmVlLCBjaGluIHBhcmFsbGVsIHRvIHRoZSBmbG9vci4gUGxhY2UgdGhlIGhhbmRzIHBhbG1zIHVwd2FyZCBvbiB0aGUgdGhpZ2hzLiBDbG9zZSB0aGUgZXllcyBnZW50bHkgYW5kIGxpZnQgdGhlIGdhemUgc2xpZ2h0bHkgdXB3YXJkLCB0b3dhcmQgdGhlIHBvaW50IGJldHdlZW4gdGhlIGV5ZWJyb3dzLiBXZSBhcmUgZ29pbmcgaG9tZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJTaXQgdXByaWdodC4gR2F6ZSBhdCB0aGUgdGhpcmQgZXllLlwiLFxyXG4gICAgICBpbWFnZVVybDogYXJyaXZlLFxyXG4gICAgICBob2xkTXM6IDEyMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwic2V0dGxlXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcImJyZWF0aFwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJUYWtlIHRocmVlIGRlZXAgYnJlYXRocy4gSW5oYWxlIHNsb3dseSwgdGVuc2UgdGhlIHdob2xlIGJvZHksIHRoZW4gZXhoYWxlIGFuZCBsZXQgZXZlcnl0aGluZyBkcm9wLiBUaHJlZSB0aW1lcy4gU3VycmVuZGVyIHRoZSBib2R5IHRvIHN0aWxsbmVzcy5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaHJlZSB0ZW5zZS1hbmQtcmVsZWFzZSBicmVhdGhzLlwiLFxyXG4gICAgICBpbWFnZVVybDogc2V0dGxlLFxyXG4gICAgICBob2xkTXM6IDMwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwid2F0Y2gtbmF0dXJhbFwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJicmVhdGhcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiTm93IGRvIG5vdCBjb250cm9sIHRoZSBicmVhdGggYXQgYWxsLiBTaW1wbHkgd2F0Y2ggaXQuIFRoZSBicmVhdGgga25vd3MgaG93IHRvIGJyZWF0aGUgaXRzZWxmLiBCZWNvbWUgdGhlIHNpbGVudCBvYnNlcnZlciBhdCB0aGUgZG9vcndheSBvZiB0aGUgbm9zdHJpbHMuIEZlZWwgdGhlIGNvb2wgYWlyIGVudGVyaW5nLCB0aGUgd2FybSBhaXIgbGVhdmluZy5cIixcclxuICAgICAgY2FwdGlvbjogXCJXYXRjaCB0aGUgYnJlYXRoLiBEbyBub3QgY29udHJvbCBpdC5cIixcclxuICAgICAgaW1hZ2VVcmw6IHdhdGNoLFxyXG4gICAgICBob2xkTXM6IDQ1MDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwiaW50cm9kdWNlLW1hbnRyYVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIk5vdyB3ZSBhZGQgdGhlIHNhY3JlZCBtYW50cmEuIEhvbmcg4oCUIHByb25vdW5jZWQgYXMgdGhlIGJyZWF0aCBjb21lcyBpbi4gU2F1IOKAlCBwcm9ub3VuY2VkIGFzIHRoZSBicmVhdGggZ29lcyBvdXQuIEhvbmfigKYgU2F1LiBUaGlzIGlzIG5vdCBjaGFudGluZy4gSXQgaXMgYSBtZW50YWwgd2hpc3BlciwgcGVyZmVjdGx5IHN5bmNocm9uaXplZCB3aXRoIHRoZSBuYXR1cmFsIGJyZWF0aC5cIixcclxuICAgICAgY2FwdGlvbjogXCJIb25nIChpbikg4oCUIFNhdSAob3V0KS5cIixcclxuICAgICAgaW1hZ2VVcmw6IG1hbnRyYSxcclxuICAgICAgaG9sZE1zOiAxNTAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcInByYWN0aWNlLW1hbnRyYVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJtYW50cmFcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiQmVnaW4gbm93LiBNZW50YWxseSByZXBlYXQgSG9uZyBvbiB0aGUgaW4tYnJlYXRoLCBTYXUgb24gdGhlIG91dC1icmVhdGguIFdoYXRldmVyIHRoZSBicmVhdGggZG9lcyDigJQgbG9uZywgc2hvcnQsIGRlZXAsIHNoYWxsb3cg4oCUIEhvbmctU2F1IGZvbGxvd3MgaXQgbGlrZSBhIGZhaXRoZnVsIHNoYWRvdy4gQ29udGludWUuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiSG9uZ+KApiBTYXXigKYgSG9uZ+KApiBTYXXigKZcIixcclxuICAgICAgcHJvbXB0OiBcIkhvbmcgKGluKSDigJQgU2F1IChvdXQpXCIsXHJcbiAgICAgIGltYWdlVXJsOiBtYW50cmEsXHJcbiAgICAgIGhvbGRNczogMjQwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwiZGVlcGVuXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiQXMgdGhlIGJyZWF0aCBzbG93cyBvbiBpdHMgb3duIOKAlCBhbmQgaXQgd2lsbCDigJQgeW91ciBhd2FyZW5lc3MgZGVlcGVucy4gRG8gbm90IHB1c2guIERvIG5vdCBwdWxsLiBKdXN0IGtlZXAgdGhlIGdlbnRsZSBIb25nLVNhdSB3YXRjaC4gVGhlIGJyZWF0aCBtYXkgZ3JvdyBzbyBzdWJ0bGUgaXQgYWxtb3N0IGRpc2FwcGVhcnMuIFRoaXMgaXMgZ29vZC4gVGhpcyBpcyB0aGUgZG9vcndheS5cIixcclxuICAgICAgY2FwdGlvbjogXCJMZXQgdGhlIGJyZWF0aCBxdWlldCBvbiBpdHMgb3duLlwiLFxyXG4gICAgICBpbWFnZVVybDogcGF1c2UsXHJcbiAgICAgIGhvbGRNczogMTgwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwicGF1c2UtYmV0d2VlblwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIk5vdyBwYXkgYXR0ZW50aW9uIHRvIHRoZSBzbWFsbCBwYXVzZSBiZXR3ZWVuIGJyZWF0aHMg4oCUIHRoZSBuYXR1cmFsIHN0aWxsbmVzcyBhZnRlciB0aGUgZXhoYWxlLCBiZWZvcmUgdGhlIG5leHQgaW5oYWxlLiBUaGF0IHBhdXNlIGlzIHlvdXIgdHJ1ZSBob21lLiBSZXN0IHRoZXJlIGFzIGxvbmcgYXMgaXQgbGFzdHMuIFRoZW4gSG9uZy1TYXUgcmVzdW1lcywgbmF0dXJhbGx5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJlc3QgaW4gdGhlIHBhdXNlIGJldHdlZW4gYnJlYXRocy5cIixcclxuICAgICAgaW1hZ2VVcmw6IHBhdXNlLFxyXG4gICAgICBob2xkTXM6IDEyMDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImRyb3AtbWFudHJhXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiU2xvd2x5IGxldCB0aGUgbWFudHJhIGZhZGUuIExldCBldmVuIHRoZSB3YXRjaGluZyBmYWRlLiBTaXQgYXMgcHVyZSBhd2FyZW5lc3MgYXQgdGhlIHBvaW50IGJldHdlZW4gdGhlIGV5ZWJyb3dzLiBCYXRoZSBpbiB0aGUgaW5uZXIgbGlnaHQsIHRoZSBpbm5lciBwZWFjZS4gVGhpcyBpcyB3aG8geW91IGFyZSBiZW5lYXRoIGV2ZXJ5IHRob3VnaHQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUmVzdCBhcyBwdXJlIGF3YXJlbmVzcy5cIixcclxuICAgICAgaW1hZ2VVcmw6IHB1cmVBd2FyZW5lc3MsXHJcbiAgICAgIGhvbGRNczogOTAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJyZXR1cm5cIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTbG93bHkgdGFrZSBhIGRlZXBlciBicmVhdGguIFJ1YiB0aGUgcGFsbXMgdG9nZXRoZXIgZ2VudGx5IGFuZCBwbGFjZSB0aGVtIG92ZXIgdGhlIGNsb3NlZCBleWVzLiBPcGVuIHRoZSBleWVzIGludG8gdGhlIHdhcm0gZGFya25lc3Mgb2YgdGhlIHBhbG1zLCB0aGVuIGludG8gdGhlIHJvb20uIENhcnJ5IHRoaXMgcGVhY2UgaW50byBldmVyeSBhY3Rpb24gb2YgdGhlIGRheS4gVGhlIGtpbmdkb20gaXMgd2l0aGluIHlvdS5cIixcclxuICAgICAgY2FwdGlvbjogXCJSZXR1cm4gc2xvd2x5LiBDYXJyeSB0aGUgcGVhY2UuXCIsXHJcbiAgICAgIGltYWdlVXJsOiByZXR1cm5JbWcsXHJcbiAgICAgIGhvbGRNczogMTUwMDAsXHJcbiAgICB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzpcclxuICAgIFwiWW91IHdhdGNoZWQgdGhlIGJyZWF0aCwgeW91IHdoaXNwZXJlZCB0aGUgc2FjcmVkIG5hbWUsIHlvdSByZXN0ZWQgaW4gdGhlIHNpbGVuY2UgYmVoaW5kIGJvdGguIFRoaXMgaXMgS3JpeWEgaW4gc2VlZCBmb3JtLiBQcmFjdGljZSBkYWlseSwgYmVsb3ZlZCDigJQgdGhlIGFpcnBsYW5lIHJvdXRlIHRvIEdvZCBpcyB0aGUgc2ltcGxlc3Qgb25lLlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMveW9nYW5hbmRhLWhvbmctc2F1LnRzIn0=

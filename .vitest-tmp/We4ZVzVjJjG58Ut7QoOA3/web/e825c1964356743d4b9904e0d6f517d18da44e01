@@ -1,0 +1,39 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@radix-ui/react-checkbox/dist/index.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/lucide-react/dist/cjs/lucide-react.js", {"importedNames":["Check"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/lib/utils.ts", {"importedNames":["cn"]});
+
+
+
+
+
+const Checkbox = /*#__PURE__*/ __vite_ssr_import_1__.forwardRef(({ className, ...props }, ref)=>/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Root, {
+        ref: ref,
+        className: __vite_ssr_import_4__.cn("peer h-4 w-4 shrink-0 rounded-[5px] border border-border/80 bg-background/60 shadow-[inset_0_1px_2px_hsl(0_0%_0%/0.08)] transition-[background-color,border-color,box-shadow] duration-200 data-[state=checked]:border-primary data-[state=checked]:bg-[linear-gradient(135deg,hsl(var(--primary)),hsl(var(--secondary)))] data-[state=checked]:text-primary-foreground data-[state=checked]:shadow-[inset_0_1px_0_hsl(var(--gold-50)/0.4),0_1px_2px_hsl(0_0%_0%/0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50", className),
+        ...props,
+        children: /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Indicator, {
+            className: __vite_ssr_import_4__.cn("flex items-center justify-center text-current"),
+            children: /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.Check, {
+                className: "h-4 w-4"
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/ui/checkbox.tsx",
+                lineNumber: 20,
+                columnNumber: 7
+            }, this)
+        }, void 0, false, {
+            fileName: "D:/pari/sat-yug/src/components/ui/checkbox.tsx",
+            lineNumber: 19,
+            columnNumber: 5
+        }, this)
+    }, void 0, false, {
+        fileName: "D:/pari/sat-yug/src/components/ui/checkbox.tsx",
+        lineNumber: 11,
+        columnNumber: 3
+    }, this));
+Checkbox.displayName = __vite_ssr_import_2__.Root.displayName;
+
+Object.defineProperty(__vite_ssr_exports__, "Checkbox", { enumerable: true, configurable: true, get(){ return Checkbox }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQStCO0FBQytCO0FBQ3pCO0FBRUo7QUFFakMsTUFBTUEseUJBQVdDLHNCQUFNQyxVQUFVLENBRy9CLENBQUMsRUFBRUMsU0FBUyxFQUFFLEdBQUdDLE9BQU8sRUFBRUMsb0JBQzFCLDZCQUFDQyxzQkFBa0JDLElBQUk7UUFDckJGLEtBQUtBO1FBQ0xGLFdBQVdLLHlCQUNULHNvQkFDQUw7UUFFRCxHQUFHQyxLQUFLO2tCQUVULDJDQUFDRSxzQkFBa0JHLFNBQVM7WUFBQ04sV0FBV0sseUJBQUc7c0JBQ3pDLDJDQUFDRTtnQkFBTVAsV0FBVTs7Ozs7Ozs7Ozs7Ozs7OztBQUl2QkgsU0FBU1csV0FBVyxHQUFHTCxzQkFBa0JDLElBQUksQ0FBQ0ksV0FBVzs7MkhBRXJDIiwibmFtZXMiOlsiQ2hlY2tib3giLCJSZWFjdCIsImZvcndhcmRSZWYiLCJjbGFzc05hbWUiLCJwcm9wcyIsInJlZiIsIkNoZWNrYm94UHJpbWl0aXZlIiwiUm9vdCIsImNuIiwiSW5kaWNhdG9yIiwiQ2hlY2siLCJkaXNwbGF5TmFtZSJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJjaGVja2JveC50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0ICogYXMgUmVhY3QgZnJvbSBcInJlYWN0XCI7XHJcbmltcG9ydCAqIGFzIENoZWNrYm94UHJpbWl0aXZlIGZyb20gXCJAcmFkaXgtdWkvcmVhY3QtY2hlY2tib3hcIjtcclxuaW1wb3J0IHsgQ2hlY2sgfSBmcm9tIFwibHVjaWRlLXJlYWN0XCI7XHJcblxyXG5pbXBvcnQgeyBjbiB9IGZyb20gXCJAL2xpYi91dGlsc1wiO1xyXG5cclxuY29uc3QgQ2hlY2tib3ggPSBSZWFjdC5mb3J3YXJkUmVmPFxyXG4gIFJlYWN0LkVsZW1lbnRSZWY8dHlwZW9mIENoZWNrYm94UHJpbWl0aXZlLlJvb3Q+LFxyXG4gIFJlYWN0LkNvbXBvbmVudFByb3BzV2l0aG91dFJlZjx0eXBlb2YgQ2hlY2tib3hQcmltaXRpdmUuUm9vdD5cclxuPigoeyBjbGFzc05hbWUsIC4uLnByb3BzIH0sIHJlZikgPT4gKFxyXG4gIDxDaGVja2JveFByaW1pdGl2ZS5Sb290XHJcbiAgICByZWY9e3JlZn1cclxuICAgIGNsYXNzTmFtZT17Y24oXHJcbiAgICAgIFwicGVlciBoLTQgdy00IHNocmluay0wIHJvdW5kZWQtWzVweF0gYm9yZGVyIGJvcmRlci1ib3JkZXIvODAgYmctYmFja2dyb3VuZC82MCBzaGFkb3ctW2luc2V0XzBfMXB4XzJweF9oc2woMF8wJV8wJS8wLjA4KV0gdHJhbnNpdGlvbi1bYmFja2dyb3VuZC1jb2xvcixib3JkZXItY29sb3IsYm94LXNoYWRvd10gZHVyYXRpb24tMjAwIGRhdGEtW3N0YXRlPWNoZWNrZWRdOmJvcmRlci1wcmltYXJ5IGRhdGEtW3N0YXRlPWNoZWNrZWRdOmJnLVtsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLGhzbCh2YXIoLS1wcmltYXJ5KSksaHNsKHZhcigtLXNlY29uZGFyeSkpKV0gZGF0YS1bc3RhdGU9Y2hlY2tlZF06dGV4dC1wcmltYXJ5LWZvcmVncm91bmQgZGF0YS1bc3RhdGU9Y2hlY2tlZF06c2hhZG93LVtpbnNldF8wXzFweF8wX2hzbCh2YXIoLS1nb2xkLTUwKS8wLjQpLDBfMXB4XzJweF9oc2woMF8wJV8wJS8wLjIpXSBmb2N1cy12aXNpYmxlOm91dGxpbmUtbm9uZSBmb2N1cy12aXNpYmxlOnJpbmctMiBmb2N1cy12aXNpYmxlOnJpbmctcmluZy82MCBmb2N1cy12aXNpYmxlOnJpbmctb2Zmc2V0LTIgZm9jdXMtdmlzaWJsZTpyaW5nLW9mZnNldC1iYWNrZ3JvdW5kIGRpc2FibGVkOmN1cnNvci1ub3QtYWxsb3dlZCBkaXNhYmxlZDpvcGFjaXR5LTUwXCIsXHJcbiAgICAgIGNsYXNzTmFtZSxcclxuICAgICl9XHJcbiAgICB7Li4ucHJvcHN9XHJcbiAgPlxyXG4gICAgPENoZWNrYm94UHJpbWl0aXZlLkluZGljYXRvciBjbGFzc05hbWU9e2NuKFwiZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgdGV4dC1jdXJyZW50XCIpfT5cclxuICAgICAgPENoZWNrIGNsYXNzTmFtZT1cImgtNCB3LTRcIiAvPlxyXG4gICAgPC9DaGVja2JveFByaW1pdGl2ZS5JbmRpY2F0b3I+XHJcbiAgPC9DaGVja2JveFByaW1pdGl2ZS5Sb290PlxyXG4pKTtcclxuQ2hlY2tib3guZGlzcGxheU5hbWUgPSBDaGVja2JveFByaW1pdGl2ZS5Sb290LmRpc3BsYXlOYW1lO1xyXG5cclxuZXhwb3J0IHsgQ2hlY2tib3ggfTtcclxuIl0sImZpbGUiOiIvc3JjL2NvbXBvbmVudHMvdWkvY2hlY2tib3gudHN4In0=

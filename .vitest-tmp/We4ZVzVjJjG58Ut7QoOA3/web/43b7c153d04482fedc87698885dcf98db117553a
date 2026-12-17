@@ -1,0 +1,36 @@
+// Flag contradictory edges: pairs of edges between same nodes with opposing semantics
+function findContradictions(graph) {
+    const out = [];
+    const byPair = new Map();
+    for (const e of graph.edges){
+        const key = [
+            e.sourceId,
+            e.targetId
+        ].sort().join('::');
+        const list = byPair.get(key) || [];
+        list.push(e.id);
+        byPair.set(key, list);
+    }
+    for (const ids of byPair.values()){
+        if (ids.length > 1) {
+            for(let i = 0; i < ids.length; i++){
+                for(let j = i + 1; j < ids.length; j++){
+                    out.push({
+                        a: ids[i],
+                        b: ids[j]
+                    });
+                }
+            }
+        }
+    }
+    return out;
+}
+Object.defineProperty(__vite_ssr_exports__, "findContradictions", { enumerable: true, configurable: true, get(){ return findContradictions }});
+// Simple version bump helper
+function bumpVersion(current) {
+    return (current || 0) + 1;
+}
+Object.defineProperty(__vite_ssr_exports__, "bumpVersion", { enumerable: true, configurable: true, get(){ return bumpVersion }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBRUEsc0ZBQXNGO0FBQy9FLFNBQVNBLG1CQUFtQkMsS0FBcUI7SUFDdEQsTUFBTUMsTUFBdUMsRUFBRTtJQUMvQyxNQUFNQyxTQUFTLElBQUlDO0lBQ25CLEtBQUssTUFBTUMsS0FBS0osTUFBTUssS0FBSyxDQUFFO1FBQzNCLE1BQU1DLE1BQU07WUFBQ0YsRUFBRUcsUUFBUTtZQUFFSCxFQUFFSSxRQUFRO1NBQUMsQ0FBQ0MsSUFBSSxHQUFHQyxJQUFJLENBQUM7UUFDakQsTUFBTUMsT0FBT1QsT0FBT1UsR0FBRyxDQUFDTixRQUFRLEVBQUU7UUFDbENLLEtBQUtFLElBQUksQ0FBQ1QsRUFBRVUsRUFBRTtRQUNkWixPQUFPYSxHQUFHLENBQUNULEtBQUtLO0lBQ2xCO0lBQ0EsS0FBSyxNQUFNSyxPQUFPZCxPQUFPZSxNQUFNLEdBQUk7UUFDakMsSUFBSUQsSUFBSUUsTUFBTSxHQUFHLEdBQUc7WUFDbEIsSUFBSyxJQUFJQyxJQUFJLEdBQUdBLElBQUlILElBQUlFLE1BQU0sRUFBRUMsSUFBSztnQkFDbkMsSUFBSyxJQUFJQyxJQUFJRCxJQUFJLEdBQUdDLElBQUlKLElBQUlFLE1BQU0sRUFBRUUsSUFBSztvQkFDdkNuQixJQUFJWSxJQUFJLENBQUM7d0JBQUVRLEdBQUdMLEdBQUcsQ0FBQ0csRUFBRTt3QkFBRUcsR0FBR04sR0FBRyxDQUFDSSxFQUFFO29CQUFDO2dCQUNsQztZQUNGO1FBQ0Y7SUFDRjtJQUNBLE9BQU9uQjtBQUNUOytJQUFBO0FBRUEsNkJBQTZCO0FBQ3RCLFNBQVNzQixZQUFZQyxPQUFnQjtJQUMxQyxPQUFPLENBQUNBLFdBQVcsS0FBSztBQUMxQjtpSUFBQSIsIm5hbWVzIjpbImZpbmRDb250cmFkaWN0aW9ucyIsImdyYXBoIiwib3V0IiwiYnlQYWlyIiwiTWFwIiwiZSIsImVkZ2VzIiwia2V5Iiwic291cmNlSWQiLCJ0YXJnZXRJZCIsInNvcnQiLCJqb2luIiwibGlzdCIsImdldCIsInB1c2giLCJpZCIsInNldCIsImlkcyIsInZhbHVlcyIsImxlbmd0aCIsImkiLCJqIiwiYSIsImIiLCJidW1wVmVyc2lvbiIsImN1cnJlbnQiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiYWRtaW4udHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBLbm93bGVkZ2VHcmFwaCB9IGZyb20gJ0AvdHlwZXMva25vd2xlZGdlR3JhcGgnO1xyXG5cclxuLy8gRmxhZyBjb250cmFkaWN0b3J5IGVkZ2VzOiBwYWlycyBvZiBlZGdlcyBiZXR3ZWVuIHNhbWUgbm9kZXMgd2l0aCBvcHBvc2luZyBzZW1hbnRpY3NcclxuZXhwb3J0IGZ1bmN0aW9uIGZpbmRDb250cmFkaWN0aW9ucyhncmFwaDogS25vd2xlZGdlR3JhcGgpOiBBcnJheTx7IGE6IHN0cmluZzsgYjogc3RyaW5nIH0+IHtcclxuICBjb25zdCBvdXQ6IEFycmF5PHsgYTogc3RyaW5nOyBiOiBzdHJpbmcgfT4gPSBbXTtcclxuICBjb25zdCBieVBhaXIgPSBuZXcgTWFwPHN0cmluZywgc3RyaW5nW10+KCk7XHJcbiAgZm9yIChjb25zdCBlIG9mIGdyYXBoLmVkZ2VzKSB7XHJcbiAgICBjb25zdCBrZXkgPSBbZS5zb3VyY2VJZCwgZS50YXJnZXRJZF0uc29ydCgpLmpvaW4oJzo6Jyk7XHJcbiAgICBjb25zdCBsaXN0ID0gYnlQYWlyLmdldChrZXkpIHx8IFtdO1xyXG4gICAgbGlzdC5wdXNoKGUuaWQpO1xyXG4gICAgYnlQYWlyLnNldChrZXksIGxpc3QpO1xyXG4gIH1cclxuICBmb3IgKGNvbnN0IGlkcyBvZiBieVBhaXIudmFsdWVzKCkpIHtcclxuICAgIGlmIChpZHMubGVuZ3RoID4gMSkge1xyXG4gICAgICBmb3IgKGxldCBpID0gMDsgaSA8IGlkcy5sZW5ndGg7IGkrKykge1xyXG4gICAgICAgIGZvciAobGV0IGogPSBpICsgMTsgaiA8IGlkcy5sZW5ndGg7IGorKykge1xyXG4gICAgICAgICAgb3V0LnB1c2goeyBhOiBpZHNbaV0sIGI6IGlkc1tqXSB9KTtcclxuICAgICAgICB9XHJcbiAgICAgIH1cclxuICAgIH1cclxuICB9XHJcbiAgcmV0dXJuIG91dDtcclxufVxyXG5cclxuLy8gU2ltcGxlIHZlcnNpb24gYnVtcCBoZWxwZXJcclxuZXhwb3J0IGZ1bmN0aW9uIGJ1bXBWZXJzaW9uKGN1cnJlbnQ/OiBudW1iZXIpOiBudW1iZXIge1xyXG4gIHJldHVybiAoY3VycmVudCB8fCAwKSArIDE7XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2xpYi9rbm93bGVkZ2VHcmFwaC9hZG1pbi50cyJ9

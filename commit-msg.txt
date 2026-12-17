@@ -1,0 +1,16 @@
+Figure widgets: SVG illustrations for every widget
+
+- Added 4 SVG figure components (Meditator, MindField, BodyOutline, BreathOrb) in figures/FigureRegistry.tsx
+- Fixed FigureRegistry: Meditator now uses transparent fill with stroke, BodyOutline uses transparent fill with stroke
+- Added FigureRegistry with getFigure() lookup and FigureId type
+- Added figure block type to spec.ts (schema, contract, renderers)
+- Extended GenericStepWidget.tsx with figure case that renders the figure component
+- Added FigureRegistry with 4 figures: meditator, mind-field, body-outline, breath-orb
+- FigureRegistry includes FAMILY_TINT mapping for 16 families
+- Figures respond to progress/active/tint props, animate with framer-motion
+- GenericStepWidget renders figure block with progress/active/tint
+- Generated widgets now include figure field mapped by family
+- 1005 total widgets (300 core + 705 generated) all render through spec system
+- Figure system: 4 base figures (meditator, mind-field, body-outline, breath-orb) mapped by family
+- Figures are interactive-ready with progress/active/tint props
+- All 115 tests pass, typecheck clean, lint clean

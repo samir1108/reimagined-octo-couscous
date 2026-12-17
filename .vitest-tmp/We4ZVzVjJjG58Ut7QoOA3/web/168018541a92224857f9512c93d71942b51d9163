@@ -1,0 +1,16 @@
+/**
+ * Where the global witness orb may mount.
+ *
+ * AppLayout owns the launcher for the signed-in shell (including its immersive
+ * routes), and live session surfaces own the whole viewport, so the public
+ * mount point stays out of both.
+ */ function shouldMountGlobalOrb(pathname) {
+    if (pathname.startsWith("/app")) return false;
+    if (pathname.includes("/session")) return false;
+    if (pathname.startsWith("/bience")) return false;
+    return true;
+}
+Object.defineProperty(__vite_ssr_exports__, "shouldMountGlobalOrb", { enumerable: true, configurable: true, get(){ return shouldMountGlobalOrb }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUE7Ozs7OztDQU1DLEdBQ00sU0FBU0EscUJBQXFCQyxRQUFnQjtJQUNuRCxJQUFJQSxTQUFTQyxVQUFVLENBQUMsU0FBUyxPQUFPO0lBQ3hDLElBQUlELFNBQVNFLFFBQVEsQ0FBQyxhQUFhLE9BQU87SUFDMUMsSUFBSUYsU0FBU0MsVUFBVSxDQUFDLFlBQVksT0FBTztJQUMzQyxPQUFPO0FBQ1Q7bUpBQUEiLCJuYW1lcyI6WyJzaG91bGRNb3VudEdsb2JhbE9yYiIsInBhdGhuYW1lIiwic3RhcnRzV2l0aCIsImluY2x1ZGVzIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInByZXNlbmNlUm91dGUudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXHJcbiAqIFdoZXJlIHRoZSBnbG9iYWwgd2l0bmVzcyBvcmIgbWF5IG1vdW50LlxyXG4gKlxyXG4gKiBBcHBMYXlvdXQgb3ducyB0aGUgbGF1bmNoZXIgZm9yIHRoZSBzaWduZWQtaW4gc2hlbGwgKGluY2x1ZGluZyBpdHMgaW1tZXJzaXZlXHJcbiAqIHJvdXRlcyksIGFuZCBsaXZlIHNlc3Npb24gc3VyZmFjZXMgb3duIHRoZSB3aG9sZSB2aWV3cG9ydCwgc28gdGhlIHB1YmxpY1xyXG4gKiBtb3VudCBwb2ludCBzdGF5cyBvdXQgb2YgYm90aC5cclxuICovXHJcbmV4cG9ydCBmdW5jdGlvbiBzaG91bGRNb3VudEdsb2JhbE9yYihwYXRobmFtZTogc3RyaW5nKTogYm9vbGVhbiB7XHJcbiAgaWYgKHBhdGhuYW1lLnN0YXJ0c1dpdGgoXCIvYXBwXCIpKSByZXR1cm4gZmFsc2U7XHJcbiAgaWYgKHBhdGhuYW1lLmluY2x1ZGVzKFwiL3Nlc3Npb25cIikpIHJldHVybiBmYWxzZTtcclxuICBpZiAocGF0aG5hbWUuc3RhcnRzV2l0aChcIi9iaWVuY2VcIikpIHJldHVybiBmYWxzZTtcclxuICByZXR1cm4gdHJ1ZTtcclxufVxyXG4iXSwiZmlsZSI6Ii9zcmMvY29tcG9uZW50cy9vcmIvcHJlc2VuY2VSb3V0ZS50cyJ9

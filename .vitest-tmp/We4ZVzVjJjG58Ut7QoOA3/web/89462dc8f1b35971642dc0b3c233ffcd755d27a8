@@ -1,0 +1,81 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/anandamayi.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/04-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/05-arunachala-dawn.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/02-aham.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/ambient-flame.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+const anandamayiMaSpontaneousYoga = {
+    key: "anandamayi-ma:spontaneous-yoga",
+    guruId: "anandamayi-ma",
+    practiceMatch: "spontaneous yoga",
+    title: "Spontaneous Yoga — Anandamayi Ma",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    videoUrl: __vite_ssr_import_5__.default.url,
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 12,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit. Anandamayi Ma moved through the world like a child — laughing, crying, dancing, without any apparent effort. She said: 'I am a body moved by the Beloved.' She did not practice yoga. Yoga happened to her, the way rain happens to a leaf. Tonight we sit not to do yoga, but to let yoga do us.",
+            caption: "Yoga happens to you. Not the other way.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 20000
+        },
+        {
+            id: "surrender-effort",
+            modality: "narrate",
+            narration: "Put down the effort to be spiritual. Anandamayi Ma never tried. She simply allowed. The body wants to sit straight. Let it. The breath wants to slow. Let it. The mind wants to quiet. Let it. You are not the doer. You are the happening. Sit as the happening.",
+            caption: "Put down effort. Be the happening.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 30000
+        },
+        {
+            id: "feel-the-grace",
+            modality: "silence",
+            narration: "Feel the grace that is already flowing. Not as a concept. As a warmth. The breath is grace. The heartbeat is grace. The fact that you are sitting here, willing to sit, is grace. Anandamayi Ma called it the Mother's hand. You can call it what you like. Just feel it. It is not outside you. It is the atmosphere of your own being.",
+            caption: "Feel the grace. It is your atmosphere.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 180000
+        },
+        {
+            id: "surrender-will",
+            modality: "narrate",
+            narration: "Now surrender the will. The part of you that says 'I am doing this.' That part is a small child holding the steering wheel of a car it does not know how to drive. Hand the wheel over. The road knows where it is going. You only need to let go. Anandamayi Ma trusted so completely that she would sometimes stand in the Ganges for hours, not because she chose to, but because the current said stay.",
+            caption: "Hand the wheel over. The road knows.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 90000
+        },
+        {
+            id: "no-goal",
+            modality: "silence",
+            narration: "This sitting has no goal. No attainment. No breakthrough. No nothing. It is already complete. The completeness is not in the future. It is in the sitting. You are not sitting to get somewhere. You are sitting because sitting is the only place where you already are. Rest there.",
+            caption: "No goal. Already complete.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 180000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly return. Anandamayi Ma's life was a celebration without occasion. Let your day be the same. Not because everything is perfect. But because the perfection is in the allowing. The yoga is not in the posture. It is in the permission. You have given permission. Now walk as one who has.",
+            caption: "Return. Walk with permission given.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 25000
+        }
+    ],
+    closing: "Anandamayi Ma said: 'I am a body moved by the Beloved.' You sat as that body. The movement was small — a breath, a thought, a release. But the mover is the same. Carry the knowing that you are not the doer. You are the done. The yoga is already happening. You only needed to notice."
+};
+Object.defineProperty(__vite_ssr_exports__, "anandamayiMaSpontaneousYoga", { enumerable: true, configurable: true, get(){ return anandamayiMaSpontaneousYoga }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQzREO0FBQ0M7QUFDSjtBQUNXO0FBQ1g7QUFDeUI7QUFFM0UsTUFBTUEsOEJBQWlEO0lBQzVEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsVUFBVSw2QkFBQ0MsQ0FBaUNDLEdBQUc7SUFDL0NDLGVBQWVDO0lBQ2ZDLFNBQVM7UUFBRUMsS0FBSztRQUFPQyxRQUFRO0lBQU07SUFDckNDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQUVDLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQTJDQyxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDdEY7WUFBRU4sSUFBSTtZQUFvQkMsVUFBVTtZQUNsQ0MsV0FBVztZQUNYQyxTQUFTO1lBQXNDQyxVQUFVQztZQUFRQyxRQUFRO1FBQU07UUFDakY7WUFBRU4sSUFBSTtZQUFrQkMsVUFBVTtZQUNoQ0MsV0FBVztZQUNYQyxTQUFTO1lBQTBDQyxVQUFVRztZQUFNRCxRQUFRO1FBQU87UUFDcEY7WUFBRU4sSUFBSTtZQUFrQkMsVUFBVTtZQUNoQ0MsV0FBVztZQUNYQyxTQUFTO1lBQXdDQyxVQUFVSTtZQUFNRixRQUFRO1FBQU07UUFDakY7WUFBRU4sSUFBSTtZQUFXQyxVQUFVO1lBQ3pCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBOEJDLFVBQVVHO1lBQU1ELFFBQVE7UUFBTztRQUN4RTtZQUFFTixJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUF1Q0MsVUFBVUs7WUFBTUgsUUFBUTtRQUFNO0tBQ2pGO0lBQ0RJLFNBQVM7QUFDWDtpS0FBRSIsIm5hbWVzIjpbImFuYW5kYW1heWlNYVNwb250YW5lb3VzWW9nYSIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJ2aWRlb1VybCIsImFtYmllbnRGbGFtZSIsInVybCIsImJhY2tkcm9wSW1hZ2UiLCJhbmFuZGFtYXlpSW1nIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsInJlc3QiLCJhaGFtIiwiZGF3biIsImNsb3NpbmciXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiYW5hbmRhbWF5aS1tYS1zcG9udGFuZW91cy15b2dhLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgU2Vuc29yaWFsTWFuaWZlc3QgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5pbXBvcnQgYW5hbmRhbWF5aUltZyBmcm9tIFwiQC9hc3NldHMvbWFzdGVycy9hbmFuZGFtYXlpLmpwZ1wiO1xyXG5pbXBvcnQgYXJyaXZlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzAxLWFycml2ZS5qcGdcIjtcclxuaW1wb3J0IHJlc3QgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9yYW1hbmEvMDQtcmVzdC5qcGdcIjtcclxuaW1wb3J0IGRhd24gZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9yYW1hbmEvMDUtYXJ1bmFjaGFsYS1kYXduLmpwZ1wiO1xyXG5pbXBvcnQgYWhhbSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS8wMi1haGFtLmpwZ1wiO1xyXG5pbXBvcnQgYW1iaWVudEZsYW1lIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hL2FtYmllbnQtZmxhbWUubXA0LmFzc2V0Lmpzb25cIjtcclxuXHJcbmV4cG9ydCBjb25zdCBhbmFuZGFtYXlpTWFTcG9udGFuZW91c1lvZ2E6IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJhbmFuZGFtYXlpLW1hOnNwb250YW5lb3VzLXlvZ2FcIixcclxuICBndXJ1SWQ6IFwiYW5hbmRhbWF5aS1tYVwiLFxyXG4gIHByYWN0aWNlTWF0Y2g6IFwic3BvbnRhbmVvdXMgeW9nYVwiLFxyXG4gIHRpdGxlOiBcIlNwb250YW5lb3VzIFlvZ2Eg4oCUIEFuYW5kYW1heWkgTWFcIixcclxuICB2b2ljZUlkOiBcIm9ud0s0ZTlaTHVUQUtxV1cwM0Y5XCIsXHJcbiAgdmlkZW9Vcmw6IChhbWJpZW50RmxhbWUgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgYmFja2Ryb3BJbWFnZTogYW5hbmRhbWF5aUltZyxcclxuICBzZW5zb3JzOiB7IG1pYzogZmFsc2UsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDEyLFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7IGlkOiBcImFycml2ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTaXQuIEFuYW5kYW1heWkgTWEgbW92ZWQgdGhyb3VnaCB0aGUgd29ybGQgbGlrZSBhIGNoaWxkIOKAlCBsYXVnaGluZywgY3J5aW5nLCBkYW5jaW5nLCB3aXRob3V0IGFueSBhcHBhcmVudCBlZmZvcnQuIFNoZSBzYWlkOiAnSSBhbSBhIGJvZHkgbW92ZWQgYnkgdGhlIEJlbG92ZWQuJyBTaGUgZGlkIG5vdCBwcmFjdGljZSB5b2dhLiBZb2dhIGhhcHBlbmVkIHRvIGhlciwgdGhlIHdheSByYWluIGhhcHBlbnMgdG8gYSBsZWFmLiBUb25pZ2h0IHdlIHNpdCBub3QgdG8gZG8geW9nYSwgYnV0IHRvIGxldCB5b2dhIGRvIHVzLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIllvZ2EgaGFwcGVucyB0byB5b3UuIE5vdCB0aGUgb3RoZXIgd2F5LlwiLCBpbWFnZVVybDogYXJyaXZlLCBob2xkTXM6IDIwMDAwIH0sXHJcbiAgICB7IGlkOiBcInN1cnJlbmRlci1lZmZvcnRcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiUHV0IGRvd24gdGhlIGVmZm9ydCB0byBiZSBzcGlyaXR1YWwuIEFuYW5kYW1heWkgTWEgbmV2ZXIgdHJpZWQuIFNoZSBzaW1wbHkgYWxsb3dlZC4gVGhlIGJvZHkgd2FudHMgdG8gc2l0IHN0cmFpZ2h0LiBMZXQgaXQuIFRoZSBicmVhdGggd2FudHMgdG8gc2xvdy4gTGV0IGl0LiBUaGUgbWluZCB3YW50cyB0byBxdWlldC4gTGV0IGl0LiBZb3UgYXJlIG5vdCB0aGUgZG9lci4gWW91IGFyZSB0aGUgaGFwcGVuaW5nLiBTaXQgYXMgdGhlIGhhcHBlbmluZy5cIixcclxuICAgICAgY2FwdGlvbjogXCJQdXQgZG93biBlZmZvcnQuIEJlIHRoZSBoYXBwZW5pbmcuXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogMzAwMDAgfSxcclxuICAgIHsgaWQ6IFwiZmVlbC10aGUtZ3JhY2VcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiRmVlbCB0aGUgZ3JhY2UgdGhhdCBpcyBhbHJlYWR5IGZsb3dpbmcuIE5vdCBhcyBhIGNvbmNlcHQuIEFzIGEgd2FybXRoLiBUaGUgYnJlYXRoIGlzIGdyYWNlLiBUaGUgaGVhcnRiZWF0IGlzIGdyYWNlLiBUaGUgZmFjdCB0aGF0IHlvdSBhcmUgc2l0dGluZyBoZXJlLCB3aWxsaW5nIHRvIHNpdCwgaXMgZ3JhY2UuIEFuYW5kYW1heWkgTWEgY2FsbGVkIGl0IHRoZSBNb3RoZXIncyBoYW5kLiBZb3UgY2FuIGNhbGwgaXQgd2hhdCB5b3UgbGlrZS4gSnVzdCBmZWVsIGl0LiBJdCBpcyBub3Qgb3V0c2lkZSB5b3UuIEl0IGlzIHRoZSBhdG1vc3BoZXJlIG9mIHlvdXIgb3duIGJlaW5nLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkZlZWwgdGhlIGdyYWNlLiBJdCBpcyB5b3VyIGF0bW9zcGhlcmUuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDE4MDAwMCB9LFxyXG4gICAgeyBpZDogXCJzdXJyZW5kZXItd2lsbFwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3cgc3VycmVuZGVyIHRoZSB3aWxsLiBUaGUgcGFydCBvZiB5b3UgdGhhdCBzYXlzICdJIGFtIGRvaW5nIHRoaXMuJyBUaGF0IHBhcnQgaXMgYSBzbWFsbCBjaGlsZCBob2xkaW5nIHRoZSBzdGVlcmluZyB3aGVlbCBvZiBhIGNhciBpdCBkb2VzIG5vdCBrbm93IGhvdyB0byBkcml2ZS4gSGFuZCB0aGUgd2hlZWwgb3Zlci4gVGhlIHJvYWQga25vd3Mgd2hlcmUgaXQgaXMgZ29pbmcuIFlvdSBvbmx5IG5lZWQgdG8gbGV0IGdvLiBBbmFuZGFtYXlpIE1hIHRydXN0ZWQgc28gY29tcGxldGVseSB0aGF0IHNoZSB3b3VsZCBzb21ldGltZXMgc3RhbmQgaW4gdGhlIEdhbmdlcyBmb3IgaG91cnMsIG5vdCBiZWNhdXNlIHNoZSBjaG9zZSB0bywgYnV0IGJlY2F1c2UgdGhlIGN1cnJlbnQgc2FpZCBzdGF5LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkhhbmQgdGhlIHdoZWVsIG92ZXIuIFRoZSByb2FkIGtub3dzLlwiLCBpbWFnZVVybDogYWhhbSwgaG9sZE1zOiA5MDAwMCB9LFxyXG4gICAgeyBpZDogXCJuby1nb2FsXCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlRoaXMgc2l0dGluZyBoYXMgbm8gZ29hbC4gTm8gYXR0YWlubWVudC4gTm8gYnJlYWt0aHJvdWdoLiBObyBub3RoaW5nLiBJdCBpcyBhbHJlYWR5IGNvbXBsZXRlLiBUaGUgY29tcGxldGVuZXNzIGlzIG5vdCBpbiB0aGUgZnV0dXJlLiBJdCBpcyBpbiB0aGUgc2l0dGluZy4gWW91IGFyZSBub3Qgc2l0dGluZyB0byBnZXQgc29tZXdoZXJlLiBZb3UgYXJlIHNpdHRpbmcgYmVjYXVzZSBzaXR0aW5nIGlzIHRoZSBvbmx5IHBsYWNlIHdoZXJlIHlvdSBhbHJlYWR5IGFyZS4gUmVzdCB0aGVyZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJObyBnb2FsLiBBbHJlYWR5IGNvbXBsZXRlLlwiLCBpbWFnZVVybDogcmVzdCwgaG9sZE1zOiAxODAwMDAgfSxcclxuICAgIHsgaWQ6IFwicmV0dXJuXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNsb3dseSByZXR1cm4uIEFuYW5kYW1heWkgTWEncyBsaWZlIHdhcyBhIGNlbGVicmF0aW9uIHdpdGhvdXQgb2NjYXNpb24uIExldCB5b3VyIGRheSBiZSB0aGUgc2FtZS4gTm90IGJlY2F1c2UgZXZlcnl0aGluZyBpcyBwZXJmZWN0LiBCdXQgYmVjYXVzZSB0aGUgcGVyZmVjdGlvbiBpcyBpbiB0aGUgYWxsb3dpbmcuIFRoZSB5b2dhIGlzIG5vdCBpbiB0aGUgcG9zdHVyZS4gSXQgaXMgaW4gdGhlIHBlcm1pc3Npb24uIFlvdSBoYXZlIGdpdmVuIHBlcm1pc3Npb24uIE5vdyB3YWxrIGFzIG9uZSB3aG8gaGFzLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJldHVybi4gV2FsayB3aXRoIHBlcm1pc3Npb24gZ2l2ZW4uXCIsIGltYWdlVXJsOiBkYXduLCBob2xkTXM6IDI1MDAwIH0sXHJcbiAgXSxcclxuICBjbG9zaW5nOiBcIkFuYW5kYW1heWkgTWEgc2FpZDogJ0kgYW0gYSBib2R5IG1vdmVkIGJ5IHRoZSBCZWxvdmVkLicgWW91IHNhdCBhcyB0aGF0IGJvZHkuIFRoZSBtb3ZlbWVudCB3YXMgc21hbGwg4oCUIGEgYnJlYXRoLCBhIHRob3VnaHQsIGEgcmVsZWFzZS4gQnV0IHRoZSBtb3ZlciBpcyB0aGUgc2FtZS4gQ2FycnkgdGhlIGtub3dpbmcgdGhhdCB5b3UgYXJlIG5vdCB0aGUgZG9lci4gWW91IGFyZSB0aGUgZG9uZS4gVGhlIHlvZ2EgaXMgYWxyZWFkeSBoYXBwZW5pbmcuIFlvdSBvbmx5IG5lZWRlZCB0byBub3RpY2UuXCIsXHJcbn07XHJcbiJdLCJmaWxlIjoiL3NyYy9kYXRhL3NlbnNvcmlhbFByYWN0aWNlcy9hbmFuZGFtYXlpLW1hLXNwb250YW5lb3VzLXlvZ2EudHMifQ==

@@ -1,0 +1,40 @@
+/**
+ * CHAKRA READINESS — a lens, never a diagnosis.
+ * ─────────────────────────────────────────────
+ * Readiness is derived from the body/identity/meaning layers. It gates deeper
+ * energy practices; it does not label a person.
+ */ function chakraReadiness(model) {
+    const body = model.layers.body.state;
+    const identity = model.layers.identity.state;
+    const meaning = model.layers.meaning.state;
+    const score = Math.round((body + identity + meaning) / 3 * 100) / 100;
+    if (score >= 0.7) {
+        return {
+            level: "open",
+            score,
+            label: "Open",
+            note: "Deeper energy practices are available, with grounding after each sit.",
+            allowIntenseEnergy: true
+        };
+    }
+    if (score >= 0.45) {
+        return {
+            level: "emerging",
+            score,
+            label: "Emerging",
+            note: "Gentle energy work only: no retention, no force, short sits.",
+            allowIntenseEnergy: false
+        };
+    }
+    return {
+        level: "grounded",
+        score,
+        label: "Grounded",
+        note: "Body and identity first. Energy practices wait until the base is stable.",
+        allowIntenseEnergy: false
+    };
+}
+Object.defineProperty(__vite_ssr_exports__, "chakraReadiness", { enumerable: true, configurable: true, get(){ return chakraReadiness }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUE7Ozs7O0NBS0MsR0FjTSxTQUFTQSxnQkFBZ0JDLEtBQWlCO0lBQy9DLE1BQU1DLE9BQU9ELE1BQU1FLE1BQU0sQ0FBQ0QsSUFBSSxDQUFDRSxLQUFLO0lBQ3BDLE1BQU1DLFdBQVdKLE1BQU1FLE1BQU0sQ0FBQ0UsUUFBUSxDQUFDRCxLQUFLO0lBQzVDLE1BQU1FLFVBQVVMLE1BQU1FLE1BQU0sQ0FBQ0csT0FBTyxDQUFDRixLQUFLO0lBQzFDLE1BQU1HLFFBQVFDLEtBQUtDLEtBQUssQ0FBQyxDQUFFUCxPQUFPRyxXQUFXQyxPQUFNLElBQUssSUFBSyxPQUFPO0lBRXBFLElBQUlDLFNBQVMsS0FBSztRQUNoQixPQUFPO1lBQ0xHLE9BQU87WUFDUEg7WUFDQUksT0FBTztZQUNQQyxNQUFNO1lBQ05DLG9CQUFvQjtRQUN0QjtJQUNGO0lBRUEsSUFBSU4sU0FBUyxNQUFNO1FBQ2pCLE9BQU87WUFDTEcsT0FBTztZQUNQSDtZQUNBSSxPQUFPO1lBQ1BDLE1BQU07WUFDTkMsb0JBQW9CO1FBQ3RCO0lBQ0Y7SUFFQSxPQUFPO1FBQ0xILE9BQU87UUFDUEg7UUFDQUksT0FBTztRQUNQQyxNQUFNO1FBQ05DLG9CQUFvQjtJQUN0QjtBQUNGO3lJQUFBIiwibmFtZXMiOlsiY2hha3JhUmVhZGluZXNzIiwibW9kZWwiLCJib2R5IiwibGF5ZXJzIiwic3RhdGUiLCJpZGVudGl0eSIsIm1lYW5pbmciLCJzY29yZSIsIk1hdGgiLCJyb3VuZCIsImxldmVsIiwibGFiZWwiLCJub3RlIiwiYWxsb3dJbnRlbnNlRW5lcmd5Il0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImNoYWtyYS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcclxuICogQ0hBS1JBIFJFQURJTkVTUyDigJQgYSBsZW5zLCBuZXZlciBhIGRpYWdub3Npcy5cclxuICog4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAXHJcbiAqIFJlYWRpbmVzcyBpcyBkZXJpdmVkIGZyb20gdGhlIGJvZHkvaWRlbnRpdHkvbWVhbmluZyBsYXllcnMuIEl0IGdhdGVzIGRlZXBlclxyXG4gKiBlbmVyZ3kgcHJhY3RpY2VzOyBpdCBkb2VzIG5vdCBsYWJlbCBhIHBlcnNvbi5cclxuICovXHJcblxyXG5pbXBvcnQgdHlwZSB7IEh1bWFuTW9kZWwgfSBmcm9tIFwiQC9saWIvaHVtYW5Nb2RlbFwiO1xyXG5cclxuZXhwb3J0IHR5cGUgQ2hha3JhUmVhZGluZXNzTGV2ZWwgPSBcImdyb3VuZGVkXCIgfCBcImVtZXJnaW5nXCIgfCBcIm9wZW5cIjtcclxuXHJcbmV4cG9ydCBpbnRlcmZhY2UgQ2hha3JhUmVhZGluZXNzIHtcclxuICBsZXZlbDogQ2hha3JhUmVhZGluZXNzTGV2ZWw7XHJcbiAgc2NvcmU6IG51bWJlcjtcclxuICBsYWJlbDogc3RyaW5nO1xyXG4gIG5vdGU6IHN0cmluZztcclxuICBhbGxvd0ludGVuc2VFbmVyZ3k6IGJvb2xlYW47XHJcbn1cclxuXHJcbmV4cG9ydCBmdW5jdGlvbiBjaGFrcmFSZWFkaW5lc3MobW9kZWw6IEh1bWFuTW9kZWwpOiBDaGFrcmFSZWFkaW5lc3Mge1xyXG4gIGNvbnN0IGJvZHkgPSBtb2RlbC5sYXllcnMuYm9keS5zdGF0ZTtcclxuICBjb25zdCBpZGVudGl0eSA9IG1vZGVsLmxheWVycy5pZGVudGl0eS5zdGF0ZTtcclxuICBjb25zdCBtZWFuaW5nID0gbW9kZWwubGF5ZXJzLm1lYW5pbmcuc3RhdGU7XHJcbiAgY29uc3Qgc2NvcmUgPSBNYXRoLnJvdW5kKCgoYm9keSArIGlkZW50aXR5ICsgbWVhbmluZykgLyAzKSAqIDEwMCkgLyAxMDA7XHJcblxyXG4gIGlmIChzY29yZSA+PSAwLjcpIHtcclxuICAgIHJldHVybiB7XHJcbiAgICAgIGxldmVsOiBcIm9wZW5cIixcclxuICAgICAgc2NvcmUsXHJcbiAgICAgIGxhYmVsOiBcIk9wZW5cIixcclxuICAgICAgbm90ZTogXCJEZWVwZXIgZW5lcmd5IHByYWN0aWNlcyBhcmUgYXZhaWxhYmxlLCB3aXRoIGdyb3VuZGluZyBhZnRlciBlYWNoIHNpdC5cIixcclxuICAgICAgYWxsb3dJbnRlbnNlRW5lcmd5OiB0cnVlLFxyXG4gICAgfTtcclxuICB9XHJcblxyXG4gIGlmIChzY29yZSA+PSAwLjQ1KSB7XHJcbiAgICByZXR1cm4ge1xyXG4gICAgICBsZXZlbDogXCJlbWVyZ2luZ1wiLFxyXG4gICAgICBzY29yZSxcclxuICAgICAgbGFiZWw6IFwiRW1lcmdpbmdcIixcclxuICAgICAgbm90ZTogXCJHZW50bGUgZW5lcmd5IHdvcmsgb25seTogbm8gcmV0ZW50aW9uLCBubyBmb3JjZSwgc2hvcnQgc2l0cy5cIixcclxuICAgICAgYWxsb3dJbnRlbnNlRW5lcmd5OiBmYWxzZSxcclxuICAgIH07XHJcbiAgfVxyXG5cclxuICByZXR1cm4ge1xyXG4gICAgbGV2ZWw6IFwiZ3JvdW5kZWRcIixcclxuICAgIHNjb3JlLFxyXG4gICAgbGFiZWw6IFwiR3JvdW5kZWRcIixcclxuICAgIG5vdGU6IFwiQm9keSBhbmQgaWRlbnRpdHkgZmlyc3QuIEVuZXJneSBwcmFjdGljZXMgd2FpdCB1bnRpbCB0aGUgYmFzZSBpcyBzdGFibGUuXCIsXHJcbiAgICBhbGxvd0ludGVuc2VFbmVyZ3k6IGZhbHNlLFxyXG4gIH07XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2xpYi9wcmVzY3JpcHRpb24vY2hha3JhLnRzIn0=

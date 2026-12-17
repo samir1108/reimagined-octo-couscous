@@ -1,0 +1,88 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/ramana.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/04-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/05-arunachala-dawn.jpg?import", {"importedNames":["default"]});
+
+
+
+
+/**
+ * Witness — Sakshi Eye (cross-traditional sit).
+ * Pure witnessing practice, no master persona — for users who have moved
+ * past needing a guru voice and want raw sakshi-bhav training. ~13 min.
+ */ const witnessSakshiEye = {
+    key: "witness:sakshi-eye",
+    guruId: "witness",
+    practiceMatch: "sakshi",
+    title: "Sakshi Eye — Pure Witness",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 13,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit upright. Eyes closed. No master tonight — only the witness inside you, the one that has been silently present in every experience you have ever had. We will simply give that witness the spotlight, for thirteen minutes.",
+            caption: "No master. Only the witness.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 18000
+        },
+        {
+            id: "first-pass",
+            modality: "silence",
+            narration: "Notice what is being witnessed right now. Sounds in the room. The weight of the body. The breath, moving on its own. Notice that all of this appears in awareness — as if on a screen. The screen does not move when the images move.",
+            caption: "All appears on the screen. Screen is still.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "thoughts-as-objects",
+            modality: "silence",
+            narration: "Now notice the thoughts. They too are appearing in awareness — small objects with shape and edge. The witness does not think the thought; the witness sees the thought. There is a thin gap between the two. Live in that gap.",
+            caption: "Witness sees thought. Live in the gap.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "feelings-as-objects",
+            modality: "silence",
+            narration: "Notice the feeling tone, whatever it is. It too is an object in the field of witnessing. The witness is not anxious, not calm, not bored — it simply registers whichever color is present, then registers when it changes.",
+            caption: "Feeling is object. Witness is unchanged.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "turn-around",
+            modality: "silence",
+            narration: "Now turn the attention around — not to another object, but to the witnessing itself. Who is doing the noticing? Look back along the beam. Do not name it. Do not describe it. Just rest as the looking.",
+            caption: "Turn the attention to the witness itself.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 240000
+        },
+        {
+            id: "no-effort",
+            modality: "silence",
+            narration: "Notice — to be the witness is not an effort. Effort would be another object the witness sees. Drop the effort. What remains, effortless and ever-present, is your true face.",
+            caption: "Drop the effort. Effortless witnessing.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 150000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly let the eyelids lift. Look at the room. Notice — the witness is still here, looking out through your eyes at the room, exactly as it was looking inward a moment ago. Nothing changed. The seer is the same.",
+            caption: "Eyes open. The seer is unchanged.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 22000
+        }
+    ],
+    closing: "Sakshi-bhav — the attitude of the witness — is not a state to enter. It is a fact to recognize. You have just recognized it. The whole rest of the path is letting that recognition settle in deeper, until even the words 'witness' and 'witnessed' fall away."
+};
+Object.defineProperty(__vite_ssr_exports__, "witnessSakshiEye", { enumerable: true, configurable: true, get(){ return witnessSakshiEye }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7OztBQUNvRDtBQUNTO0FBQ0Q7QUFDUTtBQUVwRTs7OztDQUlDLEdBQ00sTUFBTUEsbUJBQXNDO0lBQ2pEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsZUFBZUM7SUFDZkMsU0FBUztRQUFFQyxLQUFLO1FBQU9DLFFBQVE7SUFBTTtJQUNyQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFBRUMsSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBZ0NDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUMzRTtZQUFFTixJQUFJO1lBQWNDLFVBQVU7WUFDNUJDLFdBQVc7WUFDWEMsU0FBUztZQUErQ0MsVUFBVUc7WUFBU0QsUUFBUTtRQUFNO1FBQzNGO1lBQUVOLElBQUk7WUFBdUJDLFVBQVU7WUFDckNDLFdBQVc7WUFDWEMsU0FBUztZQUEwQ0MsVUFBVUc7WUFBU0QsUUFBUTtRQUFPO1FBQ3ZGO1lBQUVOLElBQUk7WUFBdUJDLFVBQVU7WUFDckNDLFdBQVc7WUFDWEMsU0FBUztZQUE0Q0MsVUFBVUc7WUFBU0QsUUFBUTtRQUFPO1FBQ3pGO1lBQUVOLElBQUk7WUFBZUMsVUFBVTtZQUM3QkMsV0FBVztZQUNYQyxTQUFTO1lBQTZDQyxVQUFVRztZQUFTRCxRQUFRO1FBQU87UUFDMUY7WUFBRU4sSUFBSTtZQUFhQyxVQUFVO1lBQzNCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBMkNDLFVBQVVHO1lBQVNELFFBQVE7UUFBTztRQUN4RjtZQUFFTixJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUFxQ0MsVUFBVUk7WUFBTUYsUUFBUTtRQUFNO0tBQy9FO0lBQ0RHLFNBQVM7QUFDWDsySUFBRSIsIm5hbWVzIjpbIndpdG5lc3NTYWtzaGlFeWUiLCJrZXkiLCJndXJ1SWQiLCJwcmFjdGljZU1hdGNoIiwidGl0bGUiLCJ2b2ljZUlkIiwiYmFja2Ryb3BJbWFnZSIsInJhbWFuYUltZyIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJ3aXRuZXNzIiwicmVzdCIsImNsb3NpbmciXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsid2l0bmVzcy1zYWtzaGktZXllLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgU2Vuc29yaWFsTWFuaWZlc3QgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5pbXBvcnQgcmFtYW5hSW1nIGZyb20gXCJAL2Fzc2V0cy9tYXN0ZXJzL3JhbWFuYS5qcGdcIjtcclxuaW1wb3J0IGFycml2ZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCB3aXRuZXNzIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA0LXJlc3QuanBnXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA1LWFydW5hY2hhbGEtZGF3bi5qcGdcIjtcclxuXHJcbi8qKlxyXG4gKiBXaXRuZXNzIOKAlCBTYWtzaGkgRXllIChjcm9zcy10cmFkaXRpb25hbCBzaXQpLlxyXG4gKiBQdXJlIHdpdG5lc3NpbmcgcHJhY3RpY2UsIG5vIG1hc3RlciBwZXJzb25hIOKAlCBmb3IgdXNlcnMgd2hvIGhhdmUgbW92ZWRcclxuICogcGFzdCBuZWVkaW5nIGEgZ3VydSB2b2ljZSBhbmQgd2FudCByYXcgc2Frc2hpLWJoYXYgdHJhaW5pbmcuIH4xMyBtaW4uXHJcbiAqL1xyXG5leHBvcnQgY29uc3Qgd2l0bmVzc1Nha3NoaUV5ZTogU2Vuc29yaWFsTWFuaWZlc3QgPSB7XHJcbiAga2V5OiBcIndpdG5lc3M6c2Frc2hpLWV5ZVwiLFxyXG4gIGd1cnVJZDogXCJ3aXRuZXNzXCIsXHJcbiAgcHJhY3RpY2VNYXRjaDogXCJzYWtzaGlcIixcclxuICB0aXRsZTogXCJTYWtzaGkgRXllIOKAlCBQdXJlIFdpdG5lc3NcIixcclxuICB2b2ljZUlkOiBcIm9ud0s0ZTlaTHVUQUtxV1cwM0Y5XCIsXHJcbiAgYmFja2Ryb3BJbWFnZTogcmFtYW5hSW1nLFxyXG4gIHNlbnNvcnM6IHsgbWljOiBmYWxzZSwgY2FtZXJhOiBmYWxzZSB9LFxyXG4gIHRvdGFsTWludXRlczogMTMsXHJcbiAgc3RlcHM6IFtcclxuICAgIHsgaWQ6IFwiYXJyaXZlXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNpdCB1cHJpZ2h0LiBFeWVzIGNsb3NlZC4gTm8gbWFzdGVyIHRvbmlnaHQg4oCUIG9ubHkgdGhlIHdpdG5lc3MgaW5zaWRlIHlvdSwgdGhlIG9uZSB0aGF0IGhhcyBiZWVuIHNpbGVudGx5IHByZXNlbnQgaW4gZXZlcnkgZXhwZXJpZW5jZSB5b3UgaGF2ZSBldmVyIGhhZC4gV2Ugd2lsbCBzaW1wbHkgZ2l2ZSB0aGF0IHdpdG5lc3MgdGhlIHNwb3RsaWdodCwgZm9yIHRoaXJ0ZWVuIG1pbnV0ZXMuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTm8gbWFzdGVyLiBPbmx5IHRoZSB3aXRuZXNzLlwiLCBpbWFnZVVybDogYXJyaXZlLCBob2xkTXM6IDE4MDAwIH0sXHJcbiAgICB7IGlkOiBcImZpcnN0LXBhc3NcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm90aWNlIHdoYXQgaXMgYmVpbmcgd2l0bmVzc2VkIHJpZ2h0IG5vdy4gU291bmRzIGluIHRoZSByb29tLiBUaGUgd2VpZ2h0IG9mIHRoZSBib2R5LiBUaGUgYnJlYXRoLCBtb3Zpbmcgb24gaXRzIG93bi4gTm90aWNlIHRoYXQgYWxsIG9mIHRoaXMgYXBwZWFycyBpbiBhd2FyZW5lc3Mg4oCUIGFzIGlmIG9uIGEgc2NyZWVuLiBUaGUgc2NyZWVuIGRvZXMgbm90IG1vdmUgd2hlbiB0aGUgaW1hZ2VzIG1vdmUuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiQWxsIGFwcGVhcnMgb24gdGhlIHNjcmVlbi4gU2NyZWVuIGlzIHN0aWxsLlwiLCBpbWFnZVVybDogd2l0bmVzcywgaG9sZE1zOiA5MDAwMCB9LFxyXG4gICAgeyBpZDogXCJ0aG91Z2h0cy1hcy1vYmplY3RzXCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBub3RpY2UgdGhlIHRob3VnaHRzLiBUaGV5IHRvbyBhcmUgYXBwZWFyaW5nIGluIGF3YXJlbmVzcyDigJQgc21hbGwgb2JqZWN0cyB3aXRoIHNoYXBlIGFuZCBlZGdlLiBUaGUgd2l0bmVzcyBkb2VzIG5vdCB0aGluayB0aGUgdGhvdWdodDsgdGhlIHdpdG5lc3Mgc2VlcyB0aGUgdGhvdWdodC4gVGhlcmUgaXMgYSB0aGluIGdhcCBiZXR3ZWVuIHRoZSB0d28uIExpdmUgaW4gdGhhdCBnYXAuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiV2l0bmVzcyBzZWVzIHRob3VnaHQuIExpdmUgaW4gdGhlIGdhcC5cIiwgaW1hZ2VVcmw6IHdpdG5lc3MsIGhvbGRNczogMTIwMDAwIH0sXHJcbiAgICB7IGlkOiBcImZlZWxpbmdzLWFzLW9iamVjdHNcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm90aWNlIHRoZSBmZWVsaW5nIHRvbmUsIHdoYXRldmVyIGl0IGlzLiBJdCB0b28gaXMgYW4gb2JqZWN0IGluIHRoZSBmaWVsZCBvZiB3aXRuZXNzaW5nLiBUaGUgd2l0bmVzcyBpcyBub3QgYW54aW91cywgbm90IGNhbG0sIG5vdCBib3JlZCDigJQgaXQgc2ltcGx5IHJlZ2lzdGVycyB3aGljaGV2ZXIgY29sb3IgaXMgcHJlc2VudCwgdGhlbiByZWdpc3RlcnMgd2hlbiBpdCBjaGFuZ2VzLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkZlZWxpbmcgaXMgb2JqZWN0LiBXaXRuZXNzIGlzIHVuY2hhbmdlZC5cIiwgaW1hZ2VVcmw6IHdpdG5lc3MsIGhvbGRNczogMTIwMDAwIH0sXHJcbiAgICB7IGlkOiBcInR1cm4tYXJvdW5kXCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyB0dXJuIHRoZSBhdHRlbnRpb24gYXJvdW5kIOKAlCBub3QgdG8gYW5vdGhlciBvYmplY3QsIGJ1dCB0byB0aGUgd2l0bmVzc2luZyBpdHNlbGYuIFdobyBpcyBkb2luZyB0aGUgbm90aWNpbmc/IExvb2sgYmFjayBhbG9uZyB0aGUgYmVhbS4gRG8gbm90IG5hbWUgaXQuIERvIG5vdCBkZXNjcmliZSBpdC4gSnVzdCByZXN0IGFzIHRoZSBsb29raW5nLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlR1cm4gdGhlIGF0dGVudGlvbiB0byB0aGUgd2l0bmVzcyBpdHNlbGYuXCIsIGltYWdlVXJsOiB3aXRuZXNzLCBob2xkTXM6IDI0MDAwMCB9LFxyXG4gICAgeyBpZDogXCJuby1lZmZvcnRcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm90aWNlIOKAlCB0byBiZSB0aGUgd2l0bmVzcyBpcyBub3QgYW4gZWZmb3J0LiBFZmZvcnQgd291bGQgYmUgYW5vdGhlciBvYmplY3QgdGhlIHdpdG5lc3Mgc2Vlcy4gRHJvcCB0aGUgZWZmb3J0LiBXaGF0IHJlbWFpbnMsIGVmZm9ydGxlc3MgYW5kIGV2ZXItcHJlc2VudCwgaXMgeW91ciB0cnVlIGZhY2UuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiRHJvcCB0aGUgZWZmb3J0LiBFZmZvcnRsZXNzIHdpdG5lc3NpbmcuXCIsIGltYWdlVXJsOiB3aXRuZXNzLCBob2xkTXM6IDE1MDAwMCB9LFxyXG4gICAgeyBpZDogXCJyZXR1cm5cIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2xvd2x5IGxldCB0aGUgZXllbGlkcyBsaWZ0LiBMb29rIGF0IHRoZSByb29tLiBOb3RpY2Ug4oCUIHRoZSB3aXRuZXNzIGlzIHN0aWxsIGhlcmUsIGxvb2tpbmcgb3V0IHRocm91Z2ggeW91ciBleWVzIGF0IHRoZSByb29tLCBleGFjdGx5IGFzIGl0IHdhcyBsb29raW5nIGlud2FyZCBhIG1vbWVudCBhZ28uIE5vdGhpbmcgY2hhbmdlZC4gVGhlIHNlZXIgaXMgdGhlIHNhbWUuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiRXllcyBvcGVuLiBUaGUgc2VlciBpcyB1bmNoYW5nZWQuXCIsIGltYWdlVXJsOiByZXN0LCBob2xkTXM6IDIyMDAwIH0sXHJcbiAgXSxcclxuICBjbG9zaW5nOiBcIlNha3NoaS1iaGF2IOKAlCB0aGUgYXR0aXR1ZGUgb2YgdGhlIHdpdG5lc3Mg4oCUIGlzIG5vdCBhIHN0YXRlIHRvIGVudGVyLiBJdCBpcyBhIGZhY3QgdG8gcmVjb2duaXplLiBZb3UgaGF2ZSBqdXN0IHJlY29nbml6ZWQgaXQuIFRoZSB3aG9sZSByZXN0IG9mIHRoZSBwYXRoIGlzIGxldHRpbmcgdGhhdCByZWNvZ25pdGlvbiBzZXR0bGUgaW4gZGVlcGVyLCB1bnRpbCBldmVuIHRoZSB3b3JkcyAnd2l0bmVzcycgYW5kICd3aXRuZXNzZWQnIGZhbGwgYXdheS5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL3dpdG5lc3Mtc2Frc2hpLWV5ZS50cyJ9

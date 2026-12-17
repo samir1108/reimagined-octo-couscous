@@ -1,0 +1,615 @@
+/**
+ * The 6 Yoga Paths — each with progressive levels (L0 → L6).
+ * Public Handbook content. SEO-targeted.
+ */ const PATHS = [
+    {
+        slug: "karma",
+        name: "Karma Yoga",
+        essence: "Liberation through action done without attachment to the fruit.",
+        sanskrit: "कर्म योग",
+        origin: "Bhagavad Gita, chapters 2–6. Lived by Krishna, Janaka, Gandhi.",
+        forWhom: "Gut-dominant doers. People whose nervous system needs to move. Founders, parents, builders.",
+        bestBands: "Bands 1–5 (Questioner → Architect). The most universal path.",
+        pairsWellWith: [
+            "bhakti",
+            "jnana"
+        ],
+        traps: [
+            "Workaholism dressed as service — burnout in saffron robes.",
+            "Doing for the praise, then calling it karma yoga.",
+            "Renouncing rest because 'work is worship'."
+        ],
+        oneSutra: {
+            text: "You have a right to action alone, never to its fruits.",
+            source: "Bhagavad Gita 2.47"
+        },
+        famous: [
+            "Krishna",
+            "Janaka",
+            "Vivekananda",
+            "Gandhi",
+            "Mother Teresa"
+        ],
+        levels: [
+            {
+                level: 0,
+                name: "Transactional Action",
+                markers: [
+                    "Every act is a trade",
+                    "Calculates ROI on kindness",
+                    "Resents unreciprocated effort"
+                ],
+                practice: "Notice one act you did today purely for the return.",
+                graduation: "You catch yourself counting — and the counting feels small."
+            },
+            {
+                level: 1,
+                name: "Duty Awareness",
+                markers: [
+                    "Recognizes obligations as gifts, not burdens",
+                    "Begins to act because it's right, not because it pays"
+                ],
+                practice: "Do one small duty (dishes, email, errand) with full attention, no shortcut.",
+                graduation: "Duty stops feeling like punishment."
+            },
+            {
+                level: 2,
+                name: "Service Without Reward",
+                markers: [
+                    "Helps without expecting acknowledgement",
+                    "Mildly uncomfortable when thanked"
+                ],
+                practice: "Once this week: help someone who cannot repay you, and tell no one.",
+                graduation: "Not being thanked stops registering as loss."
+            },
+            {
+                level: 3,
+                name: "Skill in Action",
+                markers: [
+                    "Quality of work rises",
+                    "Effort feels lighter",
+                    "Focus replaces hustle"
+                ],
+                practice: "Pick one daily task. Do it slower, with no other tab open.",
+                graduation: "Work begins to feel like meditation."
+            },
+            {
+                level: 4,
+                name: "Fruit-Renunciation",
+                markers: [
+                    "Outcome no longer dictates mood",
+                    "Praise and blame land equally"
+                ],
+                practice: "Begin one project this month with no announcement of completion.",
+                graduation: "You finish things without needing the world to notice."
+            },
+            {
+                level: 5,
+                name: "Action as Worship",
+                markers: [
+                    "Mundane work feels sacred",
+                    "Decisions get clearer when made for the whole"
+                ],
+                practice: "Before each meaningful action: 'For whom, beyond me?'",
+                graduation: "Selfish action begins to feel physically uncomfortable."
+            },
+            {
+                level: 6,
+                name: "Effortless Action (Nishkama Karma)",
+                markers: [
+                    "Acts emerge without a doer-feeling",
+                    "No accumulation of merit, no need to be 'good'"
+                ],
+                practice: "Drop the practice. Let life move through.",
+                graduation: "There is no graduation. The path has dissolved."
+            }
+        ]
+    },
+    {
+        slug: "bhakti",
+        name: "Bhakti Yoga",
+        essence: "Liberation through love of the divine — surrender, devotion, song.",
+        sanskrit: "भक्ति योग",
+        origin: "Narada Bhakti Sutras. Lived by Mirabai, Chaitanya, Ramakrishna, Rumi.",
+        forWhom: "Heart-dominant. People who cry easily, who need a 'You' to talk to, who are moved by music.",
+        bestBands: "Bands 1–7. Devotion fits any stage; the form changes.",
+        pairsWellWith: [
+            "karma",
+            "tantra"
+        ],
+        traps: [
+            "Emotional bypassing — feeling 'high' instead of becoming clear.",
+            "Guru-worship that replaces self-inquiry.",
+            "Performance devotion (loud kirtan, no silent love)."
+        ],
+        oneSutra: {
+            text: "Devotion is supreme love of the Divine, of the nature of nectar.",
+            source: "Narada Bhakti Sutra 2"
+        },
+        famous: [
+            "Mirabai",
+            "Chaitanya Mahaprabhu",
+            "Ramakrishna",
+            "Rumi",
+            "Hafez",
+            "Anandamayi Ma"
+        ],
+        levels: [
+            {
+                level: 0,
+                name: "Belief",
+                markers: [
+                    "Believes in something larger, abstractly",
+                    "No felt relationship yet"
+                ],
+                practice: "Sit for 2 minutes and say: 'If there is anything larger than me, I am here.'",
+                graduation: "Belief begins to soften into longing."
+            },
+            {
+                level: 1,
+                name: "Longing",
+                markers: [
+                    "A vague homesickness for something unnamed",
+                    "Drawn to temples, music, poetry"
+                ],
+                practice: "Light one candle. Sit. Feel what is missing without trying to name it.",
+                graduation: "Longing stops feeling like lack."
+            },
+            {
+                level: 2,
+                name: "Form-Devotion",
+                markers: [
+                    "Has a chosen form — deity, teacher, beloved",
+                    "Daily ritual feels natural"
+                ],
+                practice: "5 minutes daily with your chosen form. Not asking. Just being with.",
+                graduation: "The form starts to feel alive."
+            },
+            {
+                level: 3,
+                name: "Conversation",
+                markers: [
+                    "Talks to the divine throughout the day",
+                    "Stops needing to be 'spiritual' to do so"
+                ],
+                practice: "Speak silently to your beloved while driving, cooking, walking.",
+                graduation: "The conversation becomes constant."
+            },
+            {
+                level: 4,
+                name: "Tears",
+                markers: [
+                    "Spontaneous tears in remembrance",
+                    "Emotion no longer needs a reason"
+                ],
+                practice: "Allow tears without explaining them.",
+                graduation: "Crying stops being weakness; it becomes nourishment."
+            },
+            {
+                level: 5,
+                name: "Surrender",
+                markers: [
+                    "'Your will, not mine' is felt, not said",
+                    "Decisions begin to make themselves"
+                ],
+                practice: "Hand over one situation this week. Truly.",
+                graduation: "Control begins to feel exhausting compared to surrender."
+            },
+            {
+                level: 6,
+                name: "Union (Ananya Bhakti)",
+                markers: [
+                    "The lover, beloved, and loving are one",
+                    "Solitude and communion stop being opposites"
+                ],
+                practice: "None. Be.",
+                graduation: "There is no graduation. There is no other."
+            }
+        ]
+    },
+    {
+        slug: "jnana",
+        name: "Jnana Yoga",
+        essence: "Liberation through direct inquiry into the nature of the Self.",
+        sanskrit: "ज्ञान योग",
+        origin: "Upanishads, Ashtavakra Gita, Ribhu Gita. Lived by Ramana Maharshi, Nisargadatta, Shankara.",
+        forWhom: "Head-dominant. People who must understand. Engineers, philosophers, the relentlessly logical.",
+        bestBands: "Bands 3–7. Premature inquiry without nervous-system regulation creates dryness.",
+        pairsWellWith: [
+            "raja",
+            "karma"
+        ],
+        traps: [
+            "Intellectual understanding mistaken for realization.",
+            "Bypassing emotion and body — 'I am not the body' as a defense.",
+            "Quoting Ramana while ignoring your own life."
+        ],
+        oneSutra: {
+            text: "Who am I? Investigate this. The 'I' that asks will dissolve.",
+            source: "Ramana Maharshi, Who Am I?"
+        },
+        famous: [
+            "Adi Shankara",
+            "Ashtavakra",
+            "Ramana Maharshi",
+            "Nisargadatta Maharaj",
+            "Atmananda Krishna Menon"
+        ],
+        levels: [
+            {
+                level: 0,
+                name: "Borrowed Concepts",
+                markers: [
+                    "Repeats teachings without testing them",
+                    "'Non-duality' is a word, not an experience"
+                ],
+                practice: "Pick one teaching you 'know'. Ask: have I actually verified this?",
+                graduation: "Concepts begin to feel hollow."
+            },
+            {
+                level: 1,
+                name: "Honest Inquiry",
+                markers: [
+                    "Begins to question own beliefs",
+                    "Comfortable with 'I don't know'"
+                ],
+                practice: "Each evening: 'What did I think today that I never examined?'",
+                graduation: "Not-knowing stops being threatening."
+            },
+            {
+                level: 2,
+                name: "Witness Awareness",
+                markers: [
+                    "Notices the watcher behind thought",
+                    "Brief glimpses of being aware of being aware"
+                ],
+                practice: "Three times daily: 'Who is aware right now?' Wait for the answer.",
+                graduation: "The witness becomes findable on demand."
+            },
+            {
+                level: 3,
+                name: "Self-Inquiry (Atma Vichara)",
+                markers: [
+                    "Tracks the 'I'-thought to its source",
+                    "Notices that the 'I' has no fixed location"
+                ],
+                practice: "Sit for 10 minutes. Whenever a thought arises, ask: 'To whom does this arise?'",
+                graduation: "The 'I' is no longer assumed; it is investigated."
+            },
+            {
+                level: 4,
+                name: "Discrimination (Viveka)",
+                markers: [
+                    "Real / unreal becomes a live distinction",
+                    "What changes is seen as not-self"
+                ],
+                practice: "Daily: list 3 things you assumed were 'you' and notice they come and go.",
+                graduation: "Identification with body/mind weakens noticeably."
+            },
+            {
+                level: 5,
+                name: "Direct Recognition",
+                markers: [
+                    "Sustained recognition of awareness as ground",
+                    "Less need to keep checking"
+                ],
+                practice: "Less practice. More resting as what you already are.",
+                graduation: "Inquiry begins to feel like overkill."
+            },
+            {
+                level: 6,
+                name: "Sahaja (Effortless Knowing)",
+                markers: [
+                    "No seeker remains",
+                    "Daily life and silence are one fabric"
+                ],
+                practice: "None.",
+                graduation: "There is no one to graduate."
+            }
+        ]
+    },
+    {
+        slug: "raja",
+        name: "Raja Yoga",
+        essence: "Liberation through systematic mastery of the mind — the 8-limbed path.",
+        sanskrit: "राज योग",
+        origin: "Patanjali's Yoga Sutras (c. 400 BCE). The 'royal road' — eight limbs (ashtanga).",
+        forWhom: "Discipline-oriented. People who need structure, want a clear curriculum, like measurable progress.",
+        bestBands: "Bands 2–6 (Observer → Channel). Needs basic regulation before pranayama and dharana.",
+        pairsWellWith: [
+            "jnana",
+            "kriya"
+        ],
+        traps: [
+            "Spiritual perfectionism — punishing yourself for missing practice.",
+            "Mistaking concentration for awakening.",
+            "Forcing pranayama without preparation — nervous-system harm."
+        ],
+        oneSutra: {
+            text: "Yoga is the stilling of the fluctuations of the mind.",
+            source: "Yoga Sutra 1.2 — yogaś citta-vṛtti-nirodhaḥ"
+        },
+        famous: [
+            "Patanjali",
+            "Vivekananda",
+            "Krishnamacharya",
+            "B.K.S. Iyengar"
+        ],
+        levels: [
+            {
+                level: 0,
+                name: "Restraint (Yama)",
+                markers: [
+                    "Begins ethical clean-up: less lying, less harm",
+                    "Notices how violations cost peace"
+                ],
+                practice: "Pick one yama (non-harm, truth, non-stealing). Practice it for 30 days.",
+                graduation: "Inner life feels less crowded with guilt."
+            },
+            {
+                level: 1,
+                name: "Observance (Niyama)",
+                markers: [
+                    "Daily rhythm establishes — sleep, study, practice",
+                    "Cleanliness, contentment grow"
+                ],
+                practice: "Fix one daily ritual at the same time each day for 21 days.",
+                graduation: "Discipline stops feeling like effort."
+            },
+            {
+                level: 2,
+                name: "Posture (Asana)",
+                markers: [
+                    "Body can sit still for 20+ minutes without distraction",
+                    "Less physical fidgeting"
+                ],
+                practice: "Hold one seated posture for 15 minutes daily.",
+                graduation: "Body is no longer the obstacle to sitting."
+            },
+            {
+                level: 3,
+                name: "Breath (Pranayama)",
+                markers: [
+                    "Conscious breath available throughout day",
+                    "Anxiety responds to breath, not thought"
+                ],
+                practice: "Nadi shodhana, 5 minutes morning + evening.",
+                graduation: "Breath becomes a reliable lever on state."
+            },
+            {
+                level: 4,
+                name: "Withdrawal (Pratyahara)",
+                markers: [
+                    "Senses no longer enslave attention",
+                    "Can sit with phone in another room without itch"
+                ],
+                practice: "30 minutes daily: eyes closed, senses inward, no input.",
+                graduation: "External stimulation begins to feel optional."
+            },
+            {
+                level: 5,
+                name: "Concentration (Dharana)",
+                markers: [
+                    "Can hold a single object for 5+ uninterrupted minutes",
+                    "Mind responds to instruction"
+                ],
+                practice: "Single-pointed focus on breath or mantra, 20 minutes daily.",
+                graduation: "Mind is now a tool, not a master."
+            },
+            {
+                level: 6,
+                name: "Meditation → Absorption (Dhyana → Samadhi)",
+                markers: [
+                    "Sustained meditation arises without effort",
+                    "Subject-object distinction softens"
+                ],
+                practice: "Sit. The path teaches itself from here.",
+                graduation: "The eighth limb is not graduated to — it absorbs you."
+            }
+        ]
+    },
+    {
+        slug: "kriya",
+        name: "Kriya Yoga",
+        essence: "Liberation through specific energetic techniques that purify body and mind.",
+        sanskrit: "क्रिया योग",
+        origin: "Mahavatar Babaji lineage, popularized by Lahiri Mahasaya, Yukteswar, Yogananda. Also Patanjali (2.1).",
+        forWhom: "People who need a body-first path. Those who can't think their way to peace.",
+        bestBands: "Bands 2–6. Requires a teacher for advanced techniques.",
+        pairsWellWith: [
+            "raja",
+            "tantra"
+        ],
+        traps: [
+            "Technique-collecting without integration.",
+            "Forcing kundalini — psychological destabilization.",
+            "Believing more pranayama = more enlightenment."
+        ],
+        oneSutra: {
+            text: "Tapas, svadhyaya, ishvara-pranidhana — austerity, self-study, surrender — these are kriya yoga.",
+            source: "Yoga Sutra 2.1"
+        },
+        famous: [
+            "Babaji",
+            "Lahiri Mahasaya",
+            "Sri Yukteswar",
+            "Paramahansa Yogananda"
+        ],
+        levels: [
+            {
+                level: 0,
+                name: "Body Awareness",
+                markers: [
+                    "Notices breath without trying to change it",
+                    "Begins to feel sensation, not just think about it"
+                ],
+                practice: "5 minutes daily: scan body head-to-toe, no agenda.",
+                graduation: "Body stops being a stranger."
+            },
+            {
+                level: 1,
+                name: "Energy Awareness",
+                markers: [
+                    "Feels warmth, tingling, subtle currents",
+                    "Notices energetic effect of food, people, places"
+                ],
+                practice: "After breath practice, sit silently and feel the after-effect.",
+                graduation: "Energy is no longer an abstraction."
+            },
+            {
+                level: 2,
+                name: "Cleansing Kriyas",
+                markers: [
+                    "Practices basic shatkarmas (kapalabhati, neti)",
+                    "Body feels lighter, clearer"
+                ],
+                practice: "Kapalabhati 3 rounds × 30 breaths each morning.",
+                graduation: "Body asks for the practice, not the other way around."
+            },
+            {
+                level: 3,
+                name: "Bandhas & Mudras",
+                markers: [
+                    "Energy locks (mula, uddiyana, jalandhara) become natural",
+                    "Subtle anatomy comes online"
+                ],
+                practice: "Learn under guidance. Daily integration in pranayama.",
+                graduation: "Practice begins to use the whole body as instrument."
+            },
+            {
+                level: 4,
+                name: "Spinal Breathing / Kriya Pranayama",
+                markers: [
+                    "Conscious energy circulation through the spine",
+                    "Spontaneous stillness during practice"
+                ],
+                practice: "Taught by a teacher. Daily, 30+ minutes.",
+                graduation: "Practice becomes the rest, not the work."
+            },
+            {
+                level: 5,
+                name: "Kundalini Awakening",
+                markers: [
+                    "Spontaneous energetic phenomena, handled with grounding",
+                    "Old patterns dissolve organically"
+                ],
+                practice: "Maintain regulation. Avoid more intensity.",
+                graduation: "Awakening stabilizes into ordinary, not chasing higher states."
+            },
+            {
+                level: 6,
+                name: "Effortless Spanda (Pulsation)",
+                markers: [
+                    "Body breathes itself",
+                    "Practice continues 24/7 without doer"
+                ],
+                practice: "None.",
+                graduation: "Technique falls away. What remains was always there."
+            }
+        ]
+    },
+    {
+        slug: "tantra",
+        name: "Tantra Yoga",
+        essence: "Liberation through full embrace — nothing rejected, everything used as fuel.",
+        sanskrit: "तन्त्र योग",
+        origin: "Vijnana Bhairava Tantra, Kashmir Shaivism. Lived by Abhinavagupta, Lakshmanjoo.",
+        forWhom: "People who can't pretend life is a problem. Those who want awakening without renouncing.",
+        bestBands: "Bands 4–7 (Navigator → Source). Requires stable foundation; risky earlier.",
+        pairsWellWith: [
+            "bhakti",
+            "kriya"
+        ],
+        traps: [
+            "'Neo-tantra' that's mostly sex with spiritual marketing.",
+            "Bypassing ethics by calling everything 'sacred'.",
+            "Using tantra to justify what jnana would call indulgence."
+        ],
+        oneSutra: {
+            text: "Wherever the mind goes, in the outer or the inner, there is the state of Shiva.",
+            source: "Vijnana Bhairava Tantra 116"
+        },
+        famous: [
+            "Abhinavagupta",
+            "Swami Lakshmanjoo",
+            "Daniel Odier",
+            "Sally Kempton"
+        ],
+        levels: [
+            {
+                level: 0,
+                name: "Sensory Awakening",
+                markers: [
+                    "Notices taste, sound, touch in detail",
+                    "Less numb to ordinary sensation"
+                ],
+                practice: "One meal in silence with full taste attention.",
+                graduation: "Ordinary stops being ordinary."
+            },
+            {
+                level: 1,
+                name: "Yes to What Is",
+                markers: [
+                    "Less argument with reality",
+                    "Includes shadow without acting it out"
+                ],
+                practice: "When you feel resistance, say 'yes' once, fully, and watch what happens.",
+                graduation: "Resistance becomes optional."
+            },
+            {
+                level: 2,
+                name: "Energetic Embodiment",
+                markers: [
+                    "Feels emotion as energy, not story",
+                    "Movement, breath, sound become tools"
+                ],
+                practice: "Move for 10 min daily with no choreography. Let the body lead.",
+                graduation: "Body is now a teacher, not a project."
+            },
+            {
+                level: 3,
+                name: "Polarity Work",
+                markers: [
+                    "Holds opposites — strength + softness, focus + flow",
+                    "Relationships deepen as mirrors"
+                ],
+                practice: "Notice one polarity in yourself daily. Let both be true.",
+                graduation: "Either/or thinking begins to dissolve."
+            },
+            {
+                level: 4,
+                name: "Shakti Recognition",
+                markers: [
+                    "Sees creative energy as sacred",
+                    "Pleasure and presence stop being opposites"
+                ],
+                practice: "Bring full presence to one pleasure daily — without consumption.",
+                graduation: "Pleasure becomes prayer."
+            },
+            {
+                level: 5,
+                name: "Shiva-Shakti Union",
+                markers: [
+                    "Stillness and movement felt as one",
+                    "Outer life is recognized as inner Self in motion"
+                ],
+                practice: "Less practice. More noticing what's already here.",
+                graduation: "There is nothing left to integrate."
+            },
+            {
+                level: 6,
+                name: "Sahaja Tantra",
+                markers: [
+                    "Every moment is the practice",
+                    "No distinction between sacred and profane"
+                ],
+                practice: "None.",
+                graduation: "Life itself is the temple."
+            }
+        ]
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "PATHS", { enumerable: true, configurable: true, get(){ return PATHS }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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Z0JBQ2hCYyxTQUFTO29CQUFDO29CQUFnQztpQkFBNEM7Z0JBQ3RGQyxVQUFVO2dCQUNWQyxZQUFZO1lBQTZCO1NBQzVDO0lBQ0g7Q0FDRDtxSEFBQyIsIm5hbWVzIjpbIlBBVEhTIiwic2x1ZyIsIm5hbWUiLCJlc3NlbmNlIiwic2Fuc2tyaXQiLCJvcmlnaW4iLCJmb3JXaG9tIiwiYmVzdEJhbmRzIiwicGFpcnNXZWxsV2l0aCIsInRyYXBzIiwib25lU3V0cmEiLCJ0ZXh0Iiwic291cmNlIiwiZmFtb3VzIiwibGV2ZWxzIiwibGV2ZWwiLCJtYXJrZXJzIiwicHJhY3RpY2UiLCJncmFkdWF0aW9uIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInBhdGhzLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBUaGUgNiBZb2dhIFBhdGhzIOKAlCBlYWNoIHdpdGggcHJvZ3Jlc3NpdmUgbGV2ZWxzIChMMCDihpIgTDYpLlxyXG4gKiBQdWJsaWMgSGFuZGJvb2sgY29udGVudC4gU0VPLXRhcmdldGVkLlxyXG4gKi9cclxuXHJcbmV4cG9ydCB0eXBlIFBhdGhTbHVnID0gXCJrYXJtYVwiIHwgXCJiaGFrdGlcIiB8IFwiam5hbmFcIiB8IFwicmFqYVwiIHwgXCJrcml5YVwiIHwgXCJ0YW50cmFcIjtcclxuXHJcbmV4cG9ydCBpbnRlcmZhY2UgUGF0aExldmVsIHtcclxuICBsZXZlbDogbnVtYmVyOyAgICAgICAgICAvLyAwLi42XHJcbiAgbmFtZTogc3RyaW5nO1xyXG4gIG1hcmtlcnM6IHN0cmluZ1tdOyAgICAgIC8vIG9ic2VydmFibGUgYmVoYXZpb3Vyc1xyXG4gIHByYWN0aWNlOiBzdHJpbmc7ICAgICAgIC8vIHRoZSBvbmUgcHJhY3RpY2UgdGhhdCBkZWZpbmVzIHRoaXMgbGV2ZWxcclxuICBncmFkdWF0aW9uOiBzdHJpbmc7ICAgICAvLyBob3cgeW91IGtub3cgeW91J3ZlIG1vdmVkXHJcbn1cclxuXHJcbmV4cG9ydCBpbnRlcmZhY2UgUGF0aEVudHJ5IHtcclxuICBzbHVnOiBQYXRoU2x1ZztcclxuICBuYW1lOiBzdHJpbmc7ICAgICAgICAgICAgLy8gXCJLYXJtYSBZb2dhXCJcclxuICBlc3NlbmNlOiBzdHJpbmc7ICAgICAgICAgLy8gMS1saW5lXHJcbiAgc2Fuc2tyaXQ6IHN0cmluZzsgICAgICAgIC8vIGllIOCkleCksOCljeCkriDgpK/gpYvgpJdcclxuICBvcmlnaW46IHN0cmluZzsgICAgICAgICAgLy8gdHJhZGl0aW9uICsgdGV4dFxyXG4gIGZvcldob206IHN0cmluZzsgICAgICAgICAvLyB3aG8gaXQncyBmb3IgKDMtYnJhaW4sIGxpZmUgc3RhZ2UpXHJcbiAgYmVzdEJhbmRzOiBzdHJpbmc7ICAgICAgIC8vIGUuZy4gXCJCYW5kcyAx4oCTNVwiXHJcbiAgcGFpcnNXZWxsV2l0aDogUGF0aFNsdWdbXTtcclxuICB0cmFwczogc3RyaW5nW107XHJcbiAgb25lU3V0cmE6IHsgdGV4dDogc3RyaW5nOyBzb3VyY2U6IHN0cmluZyB9O1xyXG4gIGZhbW91czogc3RyaW5nW107ICAgICAgICAvLyBwcmFjdGl0aW9uZXJzXHJcbiAgbGV2ZWxzOiBQYXRoTGV2ZWxbXTsgICAgIC8vIEwwLi5MNlxyXG59XHJcblxyXG5leHBvcnQgY29uc3QgUEFUSFM6IFBhdGhFbnRyeVtdID0gW1xyXG4gIHtcclxuICAgIHNsdWc6IFwia2FybWFcIixcclxuICAgIG5hbWU6IFwiS2FybWEgWW9nYVwiLFxyXG4gICAgZXNzZW5jZTogXCJMaWJlcmF0aW9uIHRocm91Z2ggYWN0aW9uIGRvbmUgd2l0aG91dCBhdHRhY2htZW50IHRvIHRoZSBmcnVpdC5cIixcclxuICAgIHNhbnNrcml0OiBcIuCkleCksOCljeCkriDgpK/gpYvgpJdcIixcclxuICAgIG9yaWdpbjogXCJCaGFnYXZhZCBHaXRhLCBjaGFwdGVycyAy4oCTNi4gTGl2ZWQgYnkgS3Jpc2huYSwgSmFuYWthLCBHYW5kaGkuXCIsXHJcbiAgICBmb3JXaG9tOiBcIkd1dC1kb21pbmFudCBkb2Vycy4gUGVvcGxlIHdob3NlIG5lcnZvdXMgc3lzdGVtIG5lZWRzIHRvIG1vdmUuIEZvdW5kZXJzLCBwYXJlbnRzLCBidWlsZGVycy5cIixcclxuICAgIGJlc3RCYW5kczogXCJCYW5kcyAx4oCTNSAoUXVlc3Rpb25lciDihpIgQXJjaGl0ZWN0KS4gVGhlIG1vc3QgdW5pdmVyc2FsIHBhdGguXCIsXHJcbiAgICBwYWlyc1dlbGxXaXRoOiBbXCJiaGFrdGlcIiwgXCJqbmFuYVwiXSxcclxuICAgIHRyYXBzOiBbXHJcbiAgICAgIFwiV29ya2Fob2xpc20gZHJlc3NlZCBhcyBzZXJ2aWNlIOKAlCBidXJub3V0IGluIHNhZmZyb24gcm9iZXMuXCIsXHJcbiAgICAgIFwiRG9pbmcgZm9yIHRoZSBwcmFpc2UsIHRoZW4gY2FsbGluZyBpdCBrYXJtYSB5b2dhLlwiLFxyXG4gICAgICBcIlJlbm91bmNpbmcgcmVzdCBiZWNhdXNlICd3b3JrIGlzIHdvcnNoaXAnLlwiLFxyXG4gICAgXSxcclxuICAgIG9uZVN1dHJhOiB7XHJcbiAgICAgIHRleHQ6IFwiWW91IGhhdmUgYSByaWdodCB0byBhY3Rpb24gYWxvbmUsIG5ldmVyIHRvIGl0cyBmcnVpdHMuXCIsXHJcbiAgICAgIHNvdXJjZTogXCJCaGFnYXZhZCBHaXRhIDIuNDdcIixcclxuICAgIH0sXHJcbiAgICBmYW1vdXM6IFtcIktyaXNobmFcIiwgXCJKYW5ha2FcIiwgXCJWaXZla2FuYW5kYVwiLCBcIkdhbmRoaVwiLCBcIk1vdGhlciBUZXJlc2FcIl0sXHJcbiAgICBsZXZlbHM6IFtcclxuICAgICAgeyBsZXZlbDogMCwgbmFtZTogXCJUcmFuc2FjdGlvbmFsIEFjdGlvblwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIkV2ZXJ5IGFjdCBpcyBhIHRyYWRlXCIsIFwiQ2FsY3VsYXRlcyBST0kgb24ga2luZG5lc3NcIiwgXCJSZXNlbnRzIHVucmVjaXByb2NhdGVkIGVmZm9ydFwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJOb3RpY2Ugb25lIGFjdCB5b3UgZGlkIHRvZGF5IHB1cmVseSBmb3IgdGhlIHJldHVybi5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIllvdSBjYXRjaCB5b3Vyc2VsZiBjb3VudGluZyDigJQgYW5kIHRoZSBjb3VudGluZyBmZWVscyBzbWFsbC5cIiB9LFxyXG4gICAgICB7IGxldmVsOiAxLCBuYW1lOiBcIkR1dHkgQXdhcmVuZXNzXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiUmVjb2duaXplcyBvYmxpZ2F0aW9ucyBhcyBnaWZ0cywgbm90IGJ1cmRlbnNcIiwgXCJCZWdpbnMgdG8gYWN0IGJlY2F1c2UgaXQncyByaWdodCwgbm90IGJlY2F1c2UgaXQgcGF5c1wiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJEbyBvbmUgc21hbGwgZHV0eSAoZGlzaGVzLCBlbWFpbCwgZXJyYW5kKSB3aXRoIGZ1bGwgYXR0ZW50aW9uLCBubyBzaG9ydGN1dC5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIkR1dHkgc3RvcHMgZmVlbGluZyBsaWtlIHB1bmlzaG1lbnQuXCIgfSxcclxuICAgICAgeyBsZXZlbDogMiwgbmFtZTogXCJTZXJ2aWNlIFdpdGhvdXQgUmV3YXJkXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiSGVscHMgd2l0aG91dCBleHBlY3RpbmcgYWNrbm93bGVkZ2VtZW50XCIsIFwiTWlsZGx5IHVuY29tZm9ydGFibGUgd2hlbiB0aGFua2VkXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIk9uY2UgdGhpcyB3ZWVrOiBoZWxwIHNvbWVvbmUgd2hvIGNhbm5vdCByZXBheSB5b3UsIGFuZCB0ZWxsIG5vIG9uZS5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIk5vdCBiZWluZyB0aGFua2VkIHN0b3BzIHJlZ2lzdGVyaW5nIGFzIGxvc3MuXCIgfSxcclxuICAgICAgeyBsZXZlbDogMywgbmFtZTogXCJTa2lsbCBpbiBBY3Rpb25cIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJRdWFsaXR5IG9mIHdvcmsgcmlzZXNcIiwgXCJFZmZvcnQgZmVlbHMgbGlnaHRlclwiLCBcIkZvY3VzIHJlcGxhY2VzIGh1c3RsZVwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJQaWNrIG9uZSBkYWlseSB0YXNrLiBEbyBpdCBzbG93ZXIsIHdpdGggbm8gb3RoZXIgdGFiIG9wZW4uXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJXb3JrIGJlZ2lucyB0byBmZWVsIGxpa2UgbWVkaXRhdGlvbi5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA0LCBuYW1lOiBcIkZydWl0LVJlbnVuY2lhdGlvblwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIk91dGNvbWUgbm8gbG9uZ2VyIGRpY3RhdGVzIG1vb2RcIiwgXCJQcmFpc2UgYW5kIGJsYW1lIGxhbmQgZXF1YWxseVwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJCZWdpbiBvbmUgcHJvamVjdCB0aGlzIG1vbnRoIHdpdGggbm8gYW5ub3VuY2VtZW50IG9mIGNvbXBsZXRpb24uXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJZb3UgZmluaXNoIHRoaW5ncyB3aXRob3V0IG5lZWRpbmcgdGhlIHdvcmxkIHRvIG5vdGljZS5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA1LCBuYW1lOiBcIkFjdGlvbiBhcyBXb3JzaGlwXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiTXVuZGFuZSB3b3JrIGZlZWxzIHNhY3JlZFwiLCBcIkRlY2lzaW9ucyBnZXQgY2xlYXJlciB3aGVuIG1hZGUgZm9yIHRoZSB3aG9sZVwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJCZWZvcmUgZWFjaCBtZWFuaW5nZnVsIGFjdGlvbjogJ0ZvciB3aG9tLCBiZXlvbmQgbWU/J1wiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiU2VsZmlzaCBhY3Rpb24gYmVnaW5zIHRvIGZlZWwgcGh5c2ljYWxseSB1bmNvbWZvcnRhYmxlLlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDYsIG5hbWU6IFwiRWZmb3J0bGVzcyBBY3Rpb24gKE5pc2hrYW1hIEthcm1hKVwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIkFjdHMgZW1lcmdlIHdpdGhvdXQgYSBkb2VyLWZlZWxpbmdcIiwgXCJObyBhY2N1bXVsYXRpb24gb2YgbWVyaXQsIG5vIG5lZWQgdG8gYmUgJ2dvb2QnXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIkRyb3AgdGhlIHByYWN0aWNlLiBMZXQgbGlmZSBtb3ZlIHRocm91Z2guXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJUaGVyZSBpcyBubyBncmFkdWF0aW9uLiBUaGUgcGF0aCBoYXMgZGlzc29sdmVkLlwiIH0sXHJcbiAgICBdLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJiaGFrdGlcIixcclxuICAgIG5hbWU6IFwiQmhha3RpIFlvZ2FcIixcclxuICAgIGVzc2VuY2U6IFwiTGliZXJhdGlvbiB0aHJvdWdoIGxvdmUgb2YgdGhlIGRpdmluZSDigJQgc3VycmVuZGVyLCBkZXZvdGlvbiwgc29uZy5cIixcclxuICAgIHNhbnNrcml0OiBcIuCkreCkleCljeCkpOCkvyDgpK/gpYvgpJdcIixcclxuICAgIG9yaWdpbjogXCJOYXJhZGEgQmhha3RpIFN1dHJhcy4gTGl2ZWQgYnkgTWlyYWJhaSwgQ2hhaXRhbnlhLCBSYW1ha3Jpc2huYSwgUnVtaS5cIixcclxuICAgIGZvcldob206IFwiSGVhcnQtZG9taW5hbnQuIFBlb3BsZSB3aG8gY3J5IGVhc2lseSwgd2hvIG5lZWQgYSAnWW91JyB0byB0YWxrIHRvLCB3aG8gYXJlIG1vdmVkIGJ5IG11c2ljLlwiLFxyXG4gICAgYmVzdEJhbmRzOiBcIkJhbmRzIDHigJM3LiBEZXZvdGlvbiBmaXRzIGFueSBzdGFnZTsgdGhlIGZvcm0gY2hhbmdlcy5cIixcclxuICAgIHBhaXJzV2VsbFdpdGg6IFtcImthcm1hXCIsIFwidGFudHJhXCJdLFxyXG4gICAgdHJhcHM6IFtcclxuICAgICAgXCJFbW90aW9uYWwgYnlwYXNzaW5nIOKAlCBmZWVsaW5nICdoaWdoJyBpbnN0ZWFkIG9mIGJlY29taW5nIGNsZWFyLlwiLFxyXG4gICAgICBcIkd1cnUtd29yc2hpcCB0aGF0IHJlcGxhY2VzIHNlbGYtaW5xdWlyeS5cIixcclxuICAgICAgXCJQZXJmb3JtYW5jZSBkZXZvdGlvbiAobG91ZCBraXJ0YW4sIG5vIHNpbGVudCBsb3ZlKS5cIixcclxuICAgIF0sXHJcbiAgICBvbmVTdXRyYToge1xyXG4gICAgICB0ZXh0OiBcIkRldm90aW9uIGlzIHN1cHJlbWUgbG92ZSBvZiB0aGUgRGl2aW5lLCBvZiB0aGUgbmF0dXJlIG9mIG5lY3Rhci5cIixcclxuICAgICAgc291cmNlOiBcIk5hcmFkYSBCaGFrdGkgU3V0cmEgMlwiLFxyXG4gICAgfSxcclxuICAgIGZhbW91czogW1wiTWlyYWJhaVwiLCBcIkNoYWl0YW55YSBNYWhhcHJhYmh1XCIsIFwiUmFtYWtyaXNobmFcIiwgXCJSdW1pXCIsIFwiSGFmZXpcIiwgXCJBbmFuZGFtYXlpIE1hXCJdLFxyXG4gICAgbGV2ZWxzOiBbXHJcbiAgICAgIHsgbGV2ZWw6IDAsIG5hbWU6IFwiQmVsaWVmXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiQmVsaWV2ZXMgaW4gc29tZXRoaW5nIGxhcmdlciwgYWJzdHJhY3RseVwiLCBcIk5vIGZlbHQgcmVsYXRpb25zaGlwIHlldFwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJTaXQgZm9yIDIgbWludXRlcyBhbmQgc2F5OiAnSWYgdGhlcmUgaXMgYW55dGhpbmcgbGFyZ2VyIHRoYW4gbWUsIEkgYW0gaGVyZS4nXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJCZWxpZWYgYmVnaW5zIHRvIHNvZnRlbiBpbnRvIGxvbmdpbmcuXCIgfSxcclxuICAgICAgeyBsZXZlbDogMSwgbmFtZTogXCJMb25naW5nXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiQSB2YWd1ZSBob21lc2lja25lc3MgZm9yIHNvbWV0aGluZyB1bm5hbWVkXCIsIFwiRHJhd24gdG8gdGVtcGxlcywgbXVzaWMsIHBvZXRyeVwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJMaWdodCBvbmUgY2FuZGxlLiBTaXQuIEZlZWwgd2hhdCBpcyBtaXNzaW5nIHdpdGhvdXQgdHJ5aW5nIHRvIG5hbWUgaXQuXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJMb25naW5nIHN0b3BzIGZlZWxpbmcgbGlrZSBsYWNrLlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDIsIG5hbWU6IFwiRm9ybS1EZXZvdGlvblwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIkhhcyBhIGNob3NlbiBmb3JtIOKAlCBkZWl0eSwgdGVhY2hlciwgYmVsb3ZlZFwiLCBcIkRhaWx5IHJpdHVhbCBmZWVscyBuYXR1cmFsXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIjUgbWludXRlcyBkYWlseSB3aXRoIHlvdXIgY2hvc2VuIGZvcm0uIE5vdCBhc2tpbmcuIEp1c3QgYmVpbmcgd2l0aC5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIlRoZSBmb3JtIHN0YXJ0cyB0byBmZWVsIGFsaXZlLlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDMsIG5hbWU6IFwiQ29udmVyc2F0aW9uXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiVGFsa3MgdG8gdGhlIGRpdmluZSB0aHJvdWdob3V0IHRoZSBkYXlcIiwgXCJTdG9wcyBuZWVkaW5nIHRvIGJlICdzcGlyaXR1YWwnIHRvIGRvIHNvXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIlNwZWFrIHNpbGVudGx5IHRvIHlvdXIgYmVsb3ZlZCB3aGlsZSBkcml2aW5nLCBjb29raW5nLCB3YWxraW5nLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiVGhlIGNvbnZlcnNhdGlvbiBiZWNvbWVzIGNvbnN0YW50LlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDQsIG5hbWU6IFwiVGVhcnNcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJTcG9udGFuZW91cyB0ZWFycyBpbiByZW1lbWJyYW5jZVwiLCBcIkVtb3Rpb24gbm8gbG9uZ2VyIG5lZWRzIGEgcmVhc29uXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIkFsbG93IHRlYXJzIHdpdGhvdXQgZXhwbGFpbmluZyB0aGVtLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiQ3J5aW5nIHN0b3BzIGJlaW5nIHdlYWtuZXNzOyBpdCBiZWNvbWVzIG5vdXJpc2htZW50LlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDUsIG5hbWU6IFwiU3VycmVuZGVyXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiJ1lvdXIgd2lsbCwgbm90IG1pbmUnIGlzIGZlbHQsIG5vdCBzYWlkXCIsIFwiRGVjaXNpb25zIGJlZ2luIHRvIG1ha2UgdGhlbXNlbHZlc1wiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJIYW5kIG92ZXIgb25lIHNpdHVhdGlvbiB0aGlzIHdlZWsuIFRydWx5LlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiQ29udHJvbCBiZWdpbnMgdG8gZmVlbCBleGhhdXN0aW5nIGNvbXBhcmVkIHRvIHN1cnJlbmRlci5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA2LCBuYW1lOiBcIlVuaW9uIChBbmFueWEgQmhha3RpKVwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIlRoZSBsb3ZlciwgYmVsb3ZlZCwgYW5kIGxvdmluZyBhcmUgb25lXCIsIFwiU29saXR1ZGUgYW5kIGNvbW11bmlvbiBzdG9wIGJlaW5nIG9wcG9zaXRlc1wiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJOb25lLiBCZS5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIlRoZXJlIGlzIG5vIGdyYWR1YXRpb24uIFRoZXJlIGlzIG5vIG90aGVyLlwiIH0sXHJcbiAgICBdLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJqbmFuYVwiLFxyXG4gICAgbmFtZTogXCJKbmFuYSBZb2dhXCIsXHJcbiAgICBlc3NlbmNlOiBcIkxpYmVyYXRpb24gdGhyb3VnaCBkaXJlY3QgaW5xdWlyeSBpbnRvIHRoZSBuYXR1cmUgb2YgdGhlIFNlbGYuXCIsXHJcbiAgICBzYW5za3JpdDogXCLgpJzgpY3gpJ7gpL7gpKgg4KSv4KWL4KSXXCIsXHJcbiAgICBvcmlnaW46IFwiVXBhbmlzaGFkcywgQXNodGF2YWtyYSBHaXRhLCBSaWJodSBHaXRhLiBMaXZlZCBieSBSYW1hbmEgTWFoYXJzaGksIE5pc2FyZ2FkYXR0YSwgU2hhbmthcmEuXCIsXHJcbiAgICBmb3JXaG9tOiBcIkhlYWQtZG9taW5hbnQuIFBlb3BsZSB3aG8gbXVzdCB1bmRlcnN0YW5kLiBFbmdpbmVlcnMsIHBoaWxvc29waGVycywgdGhlIHJlbGVudGxlc3NseSBsb2dpY2FsLlwiLFxyXG4gICAgYmVzdEJhbmRzOiBcIkJhbmRzIDPigJM3LiBQcmVtYXR1cmUgaW5xdWlyeSB3aXRob3V0IG5lcnZvdXMtc3lzdGVtIHJlZ3VsYXRpb24gY3JlYXRlcyBkcnluZXNzLlwiLFxyXG4gICAgcGFpcnNXZWxsV2l0aDogW1wicmFqYVwiLCBcImthcm1hXCJdLFxyXG4gICAgdHJhcHM6IFtcclxuICAgICAgXCJJbnRlbGxlY3R1YWwgdW5kZXJzdGFuZGluZyBtaXN0YWtlbiBmb3IgcmVhbGl6YXRpb24uXCIsXHJcbiAgICAgIFwiQnlwYXNzaW5nIGVtb3Rpb24gYW5kIGJvZHkg4oCUICdJIGFtIG5vdCB0aGUgYm9keScgYXMgYSBkZWZlbnNlLlwiLFxyXG4gICAgICBcIlF1b3RpbmcgUmFtYW5hIHdoaWxlIGlnbm9yaW5nIHlvdXIgb3duIGxpZmUuXCIsXHJcbiAgICBdLFxyXG4gICAgb25lU3V0cmE6IHtcclxuICAgICAgdGV4dDogXCJXaG8gYW0gST8gSW52ZXN0aWdhdGUgdGhpcy4gVGhlICdJJyB0aGF0IGFza3Mgd2lsbCBkaXNzb2x2ZS5cIixcclxuICAgICAgc291cmNlOiBcIlJhbWFuYSBNYWhhcnNoaSwgV2hvIEFtIEk/XCIsXHJcbiAgICB9LFxyXG4gICAgZmFtb3VzOiBbXCJBZGkgU2hhbmthcmFcIiwgXCJBc2h0YXZha3JhXCIsIFwiUmFtYW5hIE1haGFyc2hpXCIsIFwiTmlzYXJnYWRhdHRhIE1haGFyYWpcIiwgXCJBdG1hbmFuZGEgS3Jpc2huYSBNZW5vblwiXSxcclxuICAgIGxldmVsczogW1xyXG4gICAgICB7IGxldmVsOiAwLCBuYW1lOiBcIkJvcnJvd2VkIENvbmNlcHRzXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiUmVwZWF0cyB0ZWFjaGluZ3Mgd2l0aG91dCB0ZXN0aW5nIHRoZW1cIiwgXCInTm9uLWR1YWxpdHknIGlzIGEgd29yZCwgbm90IGFuIGV4cGVyaWVuY2VcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiUGljayBvbmUgdGVhY2hpbmcgeW91ICdrbm93Jy4gQXNrOiBoYXZlIEkgYWN0dWFsbHkgdmVyaWZpZWQgdGhpcz9cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIkNvbmNlcHRzIGJlZ2luIHRvIGZlZWwgaG9sbG93LlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDEsIG5hbWU6IFwiSG9uZXN0IElucXVpcnlcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJCZWdpbnMgdG8gcXVlc3Rpb24gb3duIGJlbGllZnNcIiwgXCJDb21mb3J0YWJsZSB3aXRoICdJIGRvbid0IGtub3cnXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIkVhY2ggZXZlbmluZzogJ1doYXQgZGlkIEkgdGhpbmsgdG9kYXkgdGhhdCBJIG5ldmVyIGV4YW1pbmVkPydcIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIk5vdC1rbm93aW5nIHN0b3BzIGJlaW5nIHRocmVhdGVuaW5nLlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDIsIG5hbWU6IFwiV2l0bmVzcyBBd2FyZW5lc3NcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJOb3RpY2VzIHRoZSB3YXRjaGVyIGJlaGluZCB0aG91Z2h0XCIsIFwiQnJpZWYgZ2xpbXBzZXMgb2YgYmVpbmcgYXdhcmUgb2YgYmVpbmcgYXdhcmVcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiVGhyZWUgdGltZXMgZGFpbHk6ICdXaG8gaXMgYXdhcmUgcmlnaHQgbm93PycgV2FpdCBmb3IgdGhlIGFuc3dlci5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIlRoZSB3aXRuZXNzIGJlY29tZXMgZmluZGFibGUgb24gZGVtYW5kLlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDMsIG5hbWU6IFwiU2VsZi1JbnF1aXJ5IChBdG1hIFZpY2hhcmEpXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiVHJhY2tzIHRoZSAnSSctdGhvdWdodCB0byBpdHMgc291cmNlXCIsIFwiTm90aWNlcyB0aGF0IHRoZSAnSScgaGFzIG5vIGZpeGVkIGxvY2F0aW9uXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIlNpdCBmb3IgMTAgbWludXRlcy4gV2hlbmV2ZXIgYSB0aG91Z2h0IGFyaXNlcywgYXNrOiAnVG8gd2hvbSBkb2VzIHRoaXMgYXJpc2U/J1wiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiVGhlICdJJyBpcyBubyBsb25nZXIgYXNzdW1lZDsgaXQgaXMgaW52ZXN0aWdhdGVkLlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDQsIG5hbWU6IFwiRGlzY3JpbWluYXRpb24gKFZpdmVrYSlcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJSZWFsIC8gdW5yZWFsIGJlY29tZXMgYSBsaXZlIGRpc3RpbmN0aW9uXCIsIFwiV2hhdCBjaGFuZ2VzIGlzIHNlZW4gYXMgbm90LXNlbGZcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiRGFpbHk6IGxpc3QgMyB0aGluZ3MgeW91IGFzc3VtZWQgd2VyZSAneW91JyBhbmQgbm90aWNlIHRoZXkgY29tZSBhbmQgZ28uXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJJZGVudGlmaWNhdGlvbiB3aXRoIGJvZHkvbWluZCB3ZWFrZW5zIG5vdGljZWFibHkuXCIgfSxcclxuICAgICAgeyBsZXZlbDogNSwgbmFtZTogXCJEaXJlY3QgUmVjb2duaXRpb25cIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJTdXN0YWluZWQgcmVjb2duaXRpb24gb2YgYXdhcmVuZXNzIGFzIGdyb3VuZFwiLCBcIkxlc3MgbmVlZCB0byBrZWVwIGNoZWNraW5nXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIkxlc3MgcHJhY3RpY2UuIE1vcmUgcmVzdGluZyBhcyB3aGF0IHlvdSBhbHJlYWR5IGFyZS5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIklucXVpcnkgYmVnaW5zIHRvIGZlZWwgbGlrZSBvdmVya2lsbC5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA2LCBuYW1lOiBcIlNhaGFqYSAoRWZmb3J0bGVzcyBLbm93aW5nKVwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIk5vIHNlZWtlciByZW1haW5zXCIsIFwiRGFpbHkgbGlmZSBhbmQgc2lsZW5jZSBhcmUgb25lIGZhYnJpY1wiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJOb25lLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiVGhlcmUgaXMgbm8gb25lIHRvIGdyYWR1YXRlLlwiIH0sXHJcbiAgICBdLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJyYWphXCIsXHJcbiAgICBuYW1lOiBcIlJhamEgWW9nYVwiLFxyXG4gICAgZXNzZW5jZTogXCJMaWJlcmF0aW9uIHRocm91Z2ggc3lzdGVtYXRpYyBtYXN0ZXJ5IG9mIHRoZSBtaW5kIOKAlCB0aGUgOC1saW1iZWQgcGF0aC5cIixcclxuICAgIHNhbnNrcml0OiBcIuCksOCkvuCknCDgpK/gpYvgpJdcIixcclxuICAgIG9yaWdpbjogXCJQYXRhbmphbGkncyBZb2dhIFN1dHJhcyAoYy4gNDAwIEJDRSkuIFRoZSAncm95YWwgcm9hZCcg4oCUIGVpZ2h0IGxpbWJzIChhc2h0YW5nYSkuXCIsXHJcbiAgICBmb3JXaG9tOiBcIkRpc2NpcGxpbmUtb3JpZW50ZWQuIFBlb3BsZSB3aG8gbmVlZCBzdHJ1Y3R1cmUsIHdhbnQgYSBjbGVhciBjdXJyaWN1bHVtLCBsaWtlIG1lYXN1cmFibGUgcHJvZ3Jlc3MuXCIsXHJcbiAgICBiZXN0QmFuZHM6IFwiQmFuZHMgMuKAkzYgKE9ic2VydmVyIOKGkiBDaGFubmVsKS4gTmVlZHMgYmFzaWMgcmVndWxhdGlvbiBiZWZvcmUgcHJhbmF5YW1hIGFuZCBkaGFyYW5hLlwiLFxyXG4gICAgcGFpcnNXZWxsV2l0aDogW1wiam5hbmFcIiwgXCJrcml5YVwiXSxcclxuICAgIHRyYXBzOiBbXHJcbiAgICAgIFwiU3Bpcml0dWFsIHBlcmZlY3Rpb25pc20g4oCUIHB1bmlzaGluZyB5b3Vyc2VsZiBmb3IgbWlzc2luZyBwcmFjdGljZS5cIixcclxuICAgICAgXCJNaXN0YWtpbmcgY29uY2VudHJhdGlvbiBmb3IgYXdha2VuaW5nLlwiLFxyXG4gICAgICBcIkZvcmNpbmcgcHJhbmF5YW1hIHdpdGhvdXQgcHJlcGFyYXRpb24g4oCUIG5lcnZvdXMtc3lzdGVtIGhhcm0uXCIsXHJcbiAgICBdLFxyXG4gICAgb25lU3V0cmE6IHtcclxuICAgICAgdGV4dDogXCJZb2dhIGlzIHRoZSBzdGlsbGluZyBvZiB0aGUgZmx1Y3R1YXRpb25zIG9mIHRoZSBtaW5kLlwiLFxyXG4gICAgICBzb3VyY2U6IFwiWW9nYSBTdXRyYSAxLjIg4oCUIHlvZ2HFmyBjaXR0YS124bmbdHRpLW5pcm9kaGHhuKVcIixcclxuICAgIH0sXHJcbiAgICBmYW1vdXM6IFtcIlBhdGFuamFsaVwiLCBcIlZpdmVrYW5hbmRhXCIsIFwiS3Jpc2huYW1hY2hhcnlhXCIsIFwiQi5LLlMuIEl5ZW5nYXJcIl0sXHJcbiAgICBsZXZlbHM6IFtcclxuICAgICAgeyBsZXZlbDogMCwgbmFtZTogXCJSZXN0cmFpbnQgKFlhbWEpXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiQmVnaW5zIGV0aGljYWwgY2xlYW4tdXA6IGxlc3MgbHlpbmcsIGxlc3MgaGFybVwiLCBcIk5vdGljZXMgaG93IHZpb2xhdGlvbnMgY29zdCBwZWFjZVwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJQaWNrIG9uZSB5YW1hIChub24taGFybSwgdHJ1dGgsIG5vbi1zdGVhbGluZykuIFByYWN0aWNlIGl0IGZvciAzMCBkYXlzLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiSW5uZXIgbGlmZSBmZWVscyBsZXNzIGNyb3dkZWQgd2l0aCBndWlsdC5cIiB9LFxyXG4gICAgICB7IGxldmVsOiAxLCBuYW1lOiBcIk9ic2VydmFuY2UgKE5peWFtYSlcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJEYWlseSByaHl0aG0gZXN0YWJsaXNoZXMg4oCUIHNsZWVwLCBzdHVkeSwgcHJhY3RpY2VcIiwgXCJDbGVhbmxpbmVzcywgY29udGVudG1lbnQgZ3Jvd1wiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJGaXggb25lIGRhaWx5IHJpdHVhbCBhdCB0aGUgc2FtZSB0aW1lIGVhY2ggZGF5IGZvciAyMSBkYXlzLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiRGlzY2lwbGluZSBzdG9wcyBmZWVsaW5nIGxpa2UgZWZmb3J0LlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDIsIG5hbWU6IFwiUG9zdHVyZSAoQXNhbmEpXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiQm9keSBjYW4gc2l0IHN0aWxsIGZvciAyMCsgbWludXRlcyB3aXRob3V0IGRpc3RyYWN0aW9uXCIsIFwiTGVzcyBwaHlzaWNhbCBmaWRnZXRpbmdcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiSG9sZCBvbmUgc2VhdGVkIHBvc3R1cmUgZm9yIDE1IG1pbnV0ZXMgZGFpbHkuXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJCb2R5IGlzIG5vIGxvbmdlciB0aGUgb2JzdGFjbGUgdG8gc2l0dGluZy5cIiB9LFxyXG4gICAgICB7IGxldmVsOiAzLCBuYW1lOiBcIkJyZWF0aCAoUHJhbmF5YW1hKVwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIkNvbnNjaW91cyBicmVhdGggYXZhaWxhYmxlIHRocm91Z2hvdXQgZGF5XCIsIFwiQW54aWV0eSByZXNwb25kcyB0byBicmVhdGgsIG5vdCB0aG91Z2h0XCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIk5hZGkgc2hvZGhhbmEsIDUgbWludXRlcyBtb3JuaW5nICsgZXZlbmluZy5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIkJyZWF0aCBiZWNvbWVzIGEgcmVsaWFibGUgbGV2ZXIgb24gc3RhdGUuXCIgfSxcclxuICAgICAgeyBsZXZlbDogNCwgbmFtZTogXCJXaXRoZHJhd2FsIChQcmF0eWFoYXJhKVwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIlNlbnNlcyBubyBsb25nZXIgZW5zbGF2ZSBhdHRlbnRpb25cIiwgXCJDYW4gc2l0IHdpdGggcGhvbmUgaW4gYW5vdGhlciByb29tIHdpdGhvdXQgaXRjaFwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCIzMCBtaW51dGVzIGRhaWx5OiBleWVzIGNsb3NlZCwgc2Vuc2VzIGlud2FyZCwgbm8gaW5wdXQuXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJFeHRlcm5hbCBzdGltdWxhdGlvbiBiZWdpbnMgdG8gZmVlbCBvcHRpb25hbC5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA1LCBuYW1lOiBcIkNvbmNlbnRyYXRpb24gKERoYXJhbmEpXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiQ2FuIGhvbGQgYSBzaW5nbGUgb2JqZWN0IGZvciA1KyB1bmludGVycnVwdGVkIG1pbnV0ZXNcIiwgXCJNaW5kIHJlc3BvbmRzIHRvIGluc3RydWN0aW9uXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIlNpbmdsZS1wb2ludGVkIGZvY3VzIG9uIGJyZWF0aCBvciBtYW50cmEsIDIwIG1pbnV0ZXMgZGFpbHkuXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJNaW5kIGlzIG5vdyBhIHRvb2wsIG5vdCBhIG1hc3Rlci5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA2LCBuYW1lOiBcIk1lZGl0YXRpb24g4oaSIEFic29ycHRpb24gKERoeWFuYSDihpIgU2FtYWRoaSlcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJTdXN0YWluZWQgbWVkaXRhdGlvbiBhcmlzZXMgd2l0aG91dCBlZmZvcnRcIiwgXCJTdWJqZWN0LW9iamVjdCBkaXN0aW5jdGlvbiBzb2Z0ZW5zXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIlNpdC4gVGhlIHBhdGggdGVhY2hlcyBpdHNlbGYgZnJvbSBoZXJlLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiVGhlIGVpZ2h0aCBsaW1iIGlzIG5vdCBncmFkdWF0ZWQgdG8g4oCUIGl0IGFic29yYnMgeW91LlwiIH0sXHJcbiAgICBdLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgc2x1ZzogXCJrcml5YVwiLFxyXG4gICAgbmFtZTogXCJLcml5YSBZb2dhXCIsXHJcbiAgICBlc3NlbmNlOiBcIkxpYmVyYXRpb24gdGhyb3VnaCBzcGVjaWZpYyBlbmVyZ2V0aWMgdGVjaG5pcXVlcyB0aGF0IHB1cmlmeSBib2R5IGFuZCBtaW5kLlwiLFxyXG4gICAgc2Fuc2tyaXQ6IFwi4KSV4KWN4KSw4KS/4KSv4KS+IOCkr+Cli+Ckl1wiLFxyXG4gICAgb3JpZ2luOiBcIk1haGF2YXRhciBCYWJhamkgbGluZWFnZSwgcG9wdWxhcml6ZWQgYnkgTGFoaXJpIE1haGFzYXlhLCBZdWt0ZXN3YXIsIFlvZ2FuYW5kYS4gQWxzbyBQYXRhbmphbGkgKDIuMSkuXCIsXHJcbiAgICBmb3JXaG9tOiBcIlBlb3BsZSB3aG8gbmVlZCBhIGJvZHktZmlyc3QgcGF0aC4gVGhvc2Ugd2hvIGNhbid0IHRoaW5rIHRoZWlyIHdheSB0byBwZWFjZS5cIixcclxuICAgIGJlc3RCYW5kczogXCJCYW5kcyAy4oCTNi4gUmVxdWlyZXMgYSB0ZWFjaGVyIGZvciBhZHZhbmNlZCB0ZWNobmlxdWVzLlwiLFxyXG4gICAgcGFpcnNXZWxsV2l0aDogW1wicmFqYVwiLCBcInRhbnRyYVwiXSxcclxuICAgIHRyYXBzOiBbXHJcbiAgICAgIFwiVGVjaG5pcXVlLWNvbGxlY3Rpbmcgd2l0aG91dCBpbnRlZ3JhdGlvbi5cIixcclxuICAgICAgXCJGb3JjaW5nIGt1bmRhbGluaSDigJQgcHN5Y2hvbG9naWNhbCBkZXN0YWJpbGl6YXRpb24uXCIsXHJcbiAgICAgIFwiQmVsaWV2aW5nIG1vcmUgcHJhbmF5YW1hID0gbW9yZSBlbmxpZ2h0ZW5tZW50LlwiLFxyXG4gICAgXSxcclxuICAgIG9uZVN1dHJhOiB7XHJcbiAgICAgIHRleHQ6IFwiVGFwYXMsIHN2YWRoeWF5YSwgaXNodmFyYS1wcmFuaWRoYW5hIOKAlCBhdXN0ZXJpdHksIHNlbGYtc3R1ZHksIHN1cnJlbmRlciDigJQgdGhlc2UgYXJlIGtyaXlhIHlvZ2EuXCIsXHJcbiAgICAgIHNvdXJjZTogXCJZb2dhIFN1dHJhIDIuMVwiLFxyXG4gICAgfSxcclxuICAgIGZhbW91czogW1wiQmFiYWppXCIsIFwiTGFoaXJpIE1haGFzYXlhXCIsIFwiU3JpIFl1a3Rlc3dhclwiLCBcIlBhcmFtYWhhbnNhIFlvZ2FuYW5kYVwiXSxcclxuICAgIGxldmVsczogW1xyXG4gICAgICB7IGxldmVsOiAwLCBuYW1lOiBcIkJvZHkgQXdhcmVuZXNzXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiTm90aWNlcyBicmVhdGggd2l0aG91dCB0cnlpbmcgdG8gY2hhbmdlIGl0XCIsIFwiQmVnaW5zIHRvIGZlZWwgc2Vuc2F0aW9uLCBub3QganVzdCB0aGluayBhYm91dCBpdFwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCI1IG1pbnV0ZXMgZGFpbHk6IHNjYW4gYm9keSBoZWFkLXRvLXRvZSwgbm8gYWdlbmRhLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiQm9keSBzdG9wcyBiZWluZyBhIHN0cmFuZ2VyLlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDEsIG5hbWU6IFwiRW5lcmd5IEF3YXJlbmVzc1wiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIkZlZWxzIHdhcm10aCwgdGluZ2xpbmcsIHN1YnRsZSBjdXJyZW50c1wiLCBcIk5vdGljZXMgZW5lcmdldGljIGVmZmVjdCBvZiBmb29kLCBwZW9wbGUsIHBsYWNlc1wiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJBZnRlciBicmVhdGggcHJhY3RpY2UsIHNpdCBzaWxlbnRseSBhbmQgZmVlbCB0aGUgYWZ0ZXItZWZmZWN0LlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiRW5lcmd5IGlzIG5vIGxvbmdlciBhbiBhYnN0cmFjdGlvbi5cIiB9LFxyXG4gICAgICB7IGxldmVsOiAyLCBuYW1lOiBcIkNsZWFuc2luZyBLcml5YXNcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJQcmFjdGljZXMgYmFzaWMgc2hhdGthcm1hcyAoa2FwYWxhYmhhdGksIG5ldGkpXCIsIFwiQm9keSBmZWVscyBsaWdodGVyLCBjbGVhcmVyXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIkthcGFsYWJoYXRpIDMgcm91bmRzIMOXIDMwIGJyZWF0aHMgZWFjaCBtb3JuaW5nLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiQm9keSBhc2tzIGZvciB0aGUgcHJhY3RpY2UsIG5vdCB0aGUgb3RoZXIgd2F5IGFyb3VuZC5cIiB9LFxyXG4gICAgICB7IGxldmVsOiAzLCBuYW1lOiBcIkJhbmRoYXMgJiBNdWRyYXNcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJFbmVyZ3kgbG9ja3MgKG11bGEsIHVkZGl5YW5hLCBqYWxhbmRoYXJhKSBiZWNvbWUgbmF0dXJhbFwiLCBcIlN1YnRsZSBhbmF0b215IGNvbWVzIG9ubGluZVwiXSxcclxuICAgICAgICBwcmFjdGljZTogXCJMZWFybiB1bmRlciBndWlkYW5jZS4gRGFpbHkgaW50ZWdyYXRpb24gaW4gcHJhbmF5YW1hLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiUHJhY3RpY2UgYmVnaW5zIHRvIHVzZSB0aGUgd2hvbGUgYm9keSBhcyBpbnN0cnVtZW50LlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDQsIG5hbWU6IFwiU3BpbmFsIEJyZWF0aGluZyAvIEtyaXlhIFByYW5heWFtYVwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIkNvbnNjaW91cyBlbmVyZ3kgY2lyY3VsYXRpb24gdGhyb3VnaCB0aGUgc3BpbmVcIiwgXCJTcG9udGFuZW91cyBzdGlsbG5lc3MgZHVyaW5nIHByYWN0aWNlXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIlRhdWdodCBieSBhIHRlYWNoZXIuIERhaWx5LCAzMCsgbWludXRlcy5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIlByYWN0aWNlIGJlY29tZXMgdGhlIHJlc3QsIG5vdCB0aGUgd29yay5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA1LCBuYW1lOiBcIkt1bmRhbGluaSBBd2FrZW5pbmdcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJTcG9udGFuZW91cyBlbmVyZ2V0aWMgcGhlbm9tZW5hLCBoYW5kbGVkIHdpdGggZ3JvdW5kaW5nXCIsIFwiT2xkIHBhdHRlcm5zIGRpc3NvbHZlIG9yZ2FuaWNhbGx5XCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIk1haW50YWluIHJlZ3VsYXRpb24uIEF2b2lkIG1vcmUgaW50ZW5zaXR5LlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiQXdha2VuaW5nIHN0YWJpbGl6ZXMgaW50byBvcmRpbmFyeSwgbm90IGNoYXNpbmcgaGlnaGVyIHN0YXRlcy5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA2LCBuYW1lOiBcIkVmZm9ydGxlc3MgU3BhbmRhIChQdWxzYXRpb24pXCIsXHJcbiAgICAgICAgbWFya2VyczogW1wiQm9keSBicmVhdGhlcyBpdHNlbGZcIiwgXCJQcmFjdGljZSBjb250aW51ZXMgMjQvNyB3aXRob3V0IGRvZXJcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiTm9uZS5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIlRlY2huaXF1ZSBmYWxscyBhd2F5LiBXaGF0IHJlbWFpbnMgd2FzIGFsd2F5cyB0aGVyZS5cIiB9LFxyXG4gICAgXSxcclxuICB9LFxyXG4gIHtcclxuICAgIHNsdWc6IFwidGFudHJhXCIsXHJcbiAgICBuYW1lOiBcIlRhbnRyYSBZb2dhXCIsXHJcbiAgICBlc3NlbmNlOiBcIkxpYmVyYXRpb24gdGhyb3VnaCBmdWxsIGVtYnJhY2Ug4oCUIG5vdGhpbmcgcmVqZWN0ZWQsIGV2ZXJ5dGhpbmcgdXNlZCBhcyBmdWVsLlwiLFxyXG4gICAgc2Fuc2tyaXQ6IFwi4KSk4KSo4KWN4KSk4KWN4KSwIOCkr+Cli+Ckl1wiLFxyXG4gICAgb3JpZ2luOiBcIlZpam5hbmEgQmhhaXJhdmEgVGFudHJhLCBLYXNobWlyIFNoYWl2aXNtLiBMaXZlZCBieSBBYmhpbmF2YWd1cHRhLCBMYWtzaG1hbmpvby5cIixcclxuICAgIGZvcldob206IFwiUGVvcGxlIHdobyBjYW4ndCBwcmV0ZW5kIGxpZmUgaXMgYSBwcm9ibGVtLiBUaG9zZSB3aG8gd2FudCBhd2FrZW5pbmcgd2l0aG91dCByZW5vdW5jaW5nLlwiLFxyXG4gICAgYmVzdEJhbmRzOiBcIkJhbmRzIDTigJM3IChOYXZpZ2F0b3Ig4oaSIFNvdXJjZSkuIFJlcXVpcmVzIHN0YWJsZSBmb3VuZGF0aW9uOyByaXNreSBlYXJsaWVyLlwiLFxyXG4gICAgcGFpcnNXZWxsV2l0aDogW1wiYmhha3RpXCIsIFwia3JpeWFcIl0sXHJcbiAgICB0cmFwczogW1xyXG4gICAgICBcIidOZW8tdGFudHJhJyB0aGF0J3MgbW9zdGx5IHNleCB3aXRoIHNwaXJpdHVhbCBtYXJrZXRpbmcuXCIsXHJcbiAgICAgIFwiQnlwYXNzaW5nIGV0aGljcyBieSBjYWxsaW5nIGV2ZXJ5dGhpbmcgJ3NhY3JlZCcuXCIsXHJcbiAgICAgIFwiVXNpbmcgdGFudHJhIHRvIGp1c3RpZnkgd2hhdCBqbmFuYSB3b3VsZCBjYWxsIGluZHVsZ2VuY2UuXCIsXHJcbiAgICBdLFxyXG4gICAgb25lU3V0cmE6IHtcclxuICAgICAgdGV4dDogXCJXaGVyZXZlciB0aGUgbWluZCBnb2VzLCBpbiB0aGUgb3V0ZXIgb3IgdGhlIGlubmVyLCB0aGVyZSBpcyB0aGUgc3RhdGUgb2YgU2hpdmEuXCIsXHJcbiAgICAgIHNvdXJjZTogXCJWaWpuYW5hIEJoYWlyYXZhIFRhbnRyYSAxMTZcIixcclxuICAgIH0sXHJcbiAgICBmYW1vdXM6IFtcIkFiaGluYXZhZ3VwdGFcIiwgXCJTd2FtaSBMYWtzaG1hbmpvb1wiLCBcIkRhbmllbCBPZGllclwiLCBcIlNhbGx5IEtlbXB0b25cIl0sXHJcbiAgICBsZXZlbHM6IFtcclxuICAgICAgeyBsZXZlbDogMCwgbmFtZTogXCJTZW5zb3J5IEF3YWtlbmluZ1wiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIk5vdGljZXMgdGFzdGUsIHNvdW5kLCB0b3VjaCBpbiBkZXRhaWxcIiwgXCJMZXNzIG51bWIgdG8gb3JkaW5hcnkgc2Vuc2F0aW9uXCJdLFxyXG4gICAgICAgIHByYWN0aWNlOiBcIk9uZSBtZWFsIGluIHNpbGVuY2Ugd2l0aCBmdWxsIHRhc3RlIGF0dGVudGlvbi5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIk9yZGluYXJ5IHN0b3BzIGJlaW5nIG9yZGluYXJ5LlwiIH0sXHJcbiAgICAgIHsgbGV2ZWw6IDEsIG5hbWU6IFwiWWVzIHRvIFdoYXQgSXNcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJMZXNzIGFyZ3VtZW50IHdpdGggcmVhbGl0eVwiLCBcIkluY2x1ZGVzIHNoYWRvdyB3aXRob3V0IGFjdGluZyBpdCBvdXRcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiV2hlbiB5b3UgZmVlbCByZXNpc3RhbmNlLCBzYXkgJ3llcycgb25jZSwgZnVsbHksIGFuZCB3YXRjaCB3aGF0IGhhcHBlbnMuXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJSZXNpc3RhbmNlIGJlY29tZXMgb3B0aW9uYWwuXCIgfSxcclxuICAgICAgeyBsZXZlbDogMiwgbmFtZTogXCJFbmVyZ2V0aWMgRW1ib2RpbWVudFwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIkZlZWxzIGVtb3Rpb24gYXMgZW5lcmd5LCBub3Qgc3RvcnlcIiwgXCJNb3ZlbWVudCwgYnJlYXRoLCBzb3VuZCBiZWNvbWUgdG9vbHNcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiTW92ZSBmb3IgMTAgbWluIGRhaWx5IHdpdGggbm8gY2hvcmVvZ3JhcGh5LiBMZXQgdGhlIGJvZHkgbGVhZC5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIkJvZHkgaXMgbm93IGEgdGVhY2hlciwgbm90IGEgcHJvamVjdC5cIiB9LFxyXG4gICAgICB7IGxldmVsOiAzLCBuYW1lOiBcIlBvbGFyaXR5IFdvcmtcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJIb2xkcyBvcHBvc2l0ZXMg4oCUIHN0cmVuZ3RoICsgc29mdG5lc3MsIGZvY3VzICsgZmxvd1wiLCBcIlJlbGF0aW9uc2hpcHMgZGVlcGVuIGFzIG1pcnJvcnNcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiTm90aWNlIG9uZSBwb2xhcml0eSBpbiB5b3Vyc2VsZiBkYWlseS4gTGV0IGJvdGggYmUgdHJ1ZS5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIkVpdGhlci9vciB0aGlua2luZyBiZWdpbnMgdG8gZGlzc29sdmUuXCIgfSxcclxuICAgICAgeyBsZXZlbDogNCwgbmFtZTogXCJTaGFrdGkgUmVjb2duaXRpb25cIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJTZWVzIGNyZWF0aXZlIGVuZXJneSBhcyBzYWNyZWRcIiwgXCJQbGVhc3VyZSBhbmQgcHJlc2VuY2Ugc3RvcCBiZWluZyBvcHBvc2l0ZXNcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiQnJpbmcgZnVsbCBwcmVzZW5jZSB0byBvbmUgcGxlYXN1cmUgZGFpbHkg4oCUIHdpdGhvdXQgY29uc3VtcHRpb24uXCIsXHJcbiAgICAgICAgZ3JhZHVhdGlvbjogXCJQbGVhc3VyZSBiZWNvbWVzIHByYXllci5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA1LCBuYW1lOiBcIlNoaXZhLVNoYWt0aSBVbmlvblwiLFxyXG4gICAgICAgIG1hcmtlcnM6IFtcIlN0aWxsbmVzcyBhbmQgbW92ZW1lbnQgZmVsdCBhcyBvbmVcIiwgXCJPdXRlciBsaWZlIGlzIHJlY29nbml6ZWQgYXMgaW5uZXIgU2VsZiBpbiBtb3Rpb25cIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiTGVzcyBwcmFjdGljZS4gTW9yZSBub3RpY2luZyB3aGF0J3MgYWxyZWFkeSBoZXJlLlwiLFxyXG4gICAgICAgIGdyYWR1YXRpb246IFwiVGhlcmUgaXMgbm90aGluZyBsZWZ0IHRvIGludGVncmF0ZS5cIiB9LFxyXG4gICAgICB7IGxldmVsOiA2LCBuYW1lOiBcIlNhaGFqYSBUYW50cmFcIixcclxuICAgICAgICBtYXJrZXJzOiBbXCJFdmVyeSBtb21lbnQgaXMgdGhlIHByYWN0aWNlXCIsIFwiTm8gZGlzdGluY3Rpb24gYmV0d2VlbiBzYWNyZWQgYW5kIHByb2ZhbmVcIl0sXHJcbiAgICAgICAgcHJhY3RpY2U6IFwiTm9uZS5cIixcclxuICAgICAgICBncmFkdWF0aW9uOiBcIkxpZmUgaXRzZWxmIGlzIHRoZSB0ZW1wbGUuXCIgfSxcclxuICAgIF0sXHJcbiAgfSxcclxuXTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvaGFuZGJvb2svcGF0aHMudHMifQ==

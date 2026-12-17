@@ -1,0 +1,310 @@
+const awarenessKickstart7Day = {
+    id: '7day-awareness-kickstart',
+    title: '7-Day Awareness Kickstart',
+    subtitle: 'Your first taste of self-observation',
+    description: 'A gentle introduction to the art of self-observation. Over 7 days, you will learn to watch your thoughts, emotions, and body sensations without trying to change them. This is the foundation of all consciousness work.',
+    duration: 7,
+    category: 'awareness',
+    difficulty: 'beginner',
+    coverGradient: 'from-violet-500 to-purple-600',
+    icon: 'Eye',
+    tags: [
+        'beginner',
+        'observation',
+        'foundation',
+        'awareness'
+    ],
+    curriculum: [
+        {
+            day: 1,
+            title: 'The First Glimpse',
+            theme: 'I am not my thoughts',
+            knowledge: {
+                title: 'The Observer Within',
+                content: `# The Observer Within
+
+Have you ever watched a river flow? You stand on the bank, and the water moves — sometimes fast, sometimes slow, sometimes muddy, sometimes clear. But you, the one watching, remain still.
+
+**Your thoughts are the river. You are the bank.**
+
+This is the most fundamental insight in consciousness work: there is a part of you that can *watch* your thoughts without being swept away by them. We call this the **Witness** or the **Observer**.
+
+## Why This Matters
+
+Most humans live their entire lives identified with their thoughts. They think "I am angry" when really, anger is passing through them like weather through a sky. The sky doesn't become the storm.
+
+Today, we begin the practice of **dis-identification** — gently creating a gap between you and your mental activity.
+
+## The Science
+
+Neuroscience calls this **metacognition** — thinking about thinking. Studies show that even brief periods of self-observation activate the prefrontal cortex and reduce amygdala reactivity. In other words: watching your thoughts literally calms your brain.
+
+## Key Insight
+
+You don't need to stop your thoughts. You don't need to control them. You simply need to **notice** them. That's it. That tiny shift — from being lost in thought to noticing thought — is the beginning of awakening.`,
+                readingTime: 4
+            },
+            practice: {
+                title: 'Thought Counting',
+                description: 'Sit comfortably for 10 minutes. Close your eyes. Your only task is to notice each thought as it arises. Don\'t engage with it, don\'t push it away — simply notice and mentally say "thought." Count how many thoughts arise. There is no right number. The counting itself is the practice of awareness.',
+                durationMinutes: 10,
+                type: 'observation'
+            },
+            reflectionPrompt: 'How many thoughts did you notice? Was it easy or difficult to just watch without engaging? What surprised you about this experience?'
+        },
+        {
+            day: 2,
+            title: 'The Gap Between',
+            theme: 'Finding silence between thoughts',
+            knowledge: {
+                title: 'The Sacred Pause',
+                content: `# The Sacred Pause
+
+Yesterday you learned to notice thoughts. Today we go deeper — into the **gap between thoughts**.
+
+Between every thought, there is a tiny moment of silence. It may last a fraction of a second, but it's there. In the ancient traditions, this gap is called the **doorway to consciousness**.
+
+## Finding the Gap
+
+Imagine two waves in the ocean. Between every two waves, there's a moment where the surface is still. That stillness exists between your thoughts too.
+
+Most people never notice it because they're so focused on the content of their thoughts that they miss the spaces between them. It's like being so focused on the words in a book that you never notice the white space on the page. But without that white space, the words would be unreadable.
+
+## Why the Gap Matters
+
+- In the gap, there is no suffering (suffering requires thought)
+- In the gap, there is pure awareness without content
+- In the gap, you touch your true nature
+
+## The Practice of Pausing
+
+Today, we introduce the **sacred pause** — deliberately inserting moments of stillness into your day. Before you eat, pause. Before you speak, pause. Before you react, pause. Each pause is a mini-meditation, a moment where you step out of the automatic flow of life.`,
+                readingTime: 4
+            },
+            practice: {
+                title: 'Gap Meditation',
+                description: 'Sit quietly for 10 minutes. Watch your thoughts, but this time, pay attention to the SPACES between thoughts. When you notice a gap — even a tiny one — rest in it. Don\'t try to extend it. Just notice it. Over time, the gaps will naturally begin to expand.',
+                durationMinutes: 10,
+                type: 'meditation'
+            },
+            reflectionPrompt: 'Did you find any gaps between your thoughts? What did the gap feel like — even for a moment? How is this different from yesterday\'s practice?'
+        },
+        {
+            day: 3,
+            title: 'The Body Speaks',
+            theme: 'Awareness of physical sensations',
+            knowledge: {
+                title: 'Your Body Knows',
+                content: `# Your Body Knows
+
+We've been watching thoughts. Now let's turn our attention to the body.
+
+Your body is constantly communicating with you — through sensations, tensions, warmth, tingling, heaviness, lightness. But most people are so "in their heads" that they've lost the ability to hear their body's messages.
+
+## The Body Never Lies
+
+Here's something remarkable: your body cannot deceive you. Your mind can create elaborate stories, justify, rationalize, and deny. But your body? It simply feels what it feels.
+
+When someone says something that hurts you, your mind might say "I'm fine," but your stomach tightens, your chest constricts, your shoulders rise. The body is always honest.
+
+## Body Awareness as a Consciousness Tool
+
+In yoga, this is called **pratyahara** — turning attention inward. When you develop the ability to feel your body from the inside, you gain access to a vast intelligence that operates below the level of thought.
+
+## Common Body Signals
+
+| Signal | Possible Message |
+|---|---|
+| Tight shoulders | Carrying responsibility/burden |
+| Clenched jaw | Suppressed anger or stress |
+| Butterflies in stomach | Anxiety or excitement |
+| Warm chest | Love, connection, gratitude |
+| Heavy limbs | Fatigue, depression, surrender |
+
+Today, we practice listening.`,
+                readingTime: 5
+            },
+            practice: {
+                title: 'Body Scan Awareness',
+                description: 'Lie down or sit comfortably. Starting from the top of your head, slowly move your attention through your entire body — forehead, eyes, jaw, neck, shoulders, arms, hands, chest, belly, hips, legs, feet. Spend about 30 seconds on each area. Don\'t try to relax — just NOTICE what you feel. Tension, warmth, numbness, tingling — all are valid.',
+                durationMinutes: 15,
+                type: 'body-scan'
+            },
+            reflectionPrompt: 'What areas of your body held the most tension or sensation? Were there areas you couldn\'t feel at all? What did your body tell you today that your mind had been ignoring?'
+        },
+        {
+            day: 4,
+            title: 'The Emotion Ocean',
+            theme: 'Watching emotions without drowning',
+            knowledge: {
+                title: 'Emotional Awareness',
+                content: `# Emotional Awareness
+
+Day 1: Thoughts. Day 3: Body. Today: Emotions.
+
+Emotions are perhaps the most challenging territory to observe, because they feel so personal, so "real." When you're angry, the anger feels like **you**. When you're sad, the sadness feels like **you**.
+
+But just like thoughts, emotions are visitors. They come and go. The question is: can you watch them without being consumed by them?
+
+## The Three Layers of Emotion
+
+1. **The trigger** — something happens (external event or internal thought)
+2. **The sensation** — a physical feeling arises in the body
+3. **The story** — the mind creates a narrative about the feeling
+
+Most suffering comes from layer 3 — the story. "She shouldn't have said that. This always happens to me. I'll never be happy." The emotion itself (layer 2) typically lasts only 60-90 seconds if you don't feed it with stories.
+
+## The 90-Second Rule
+
+Neuroscientist Jill Bolte Taylor discovered that the chemical process of an emotion in the body takes approximately 90 seconds. After that, any remaining emotional experience is being maintained by your thoughts. You're essentially re-triggering the emotion by replaying the story.
+
+## Today's Shift
+
+Instead of asking "Why do I feel this way?" (which triggers more stories), ask "What does this feel like in my body?" This shifts you from the thinking mind to the feeling body, which is where true emotional processing happens.`,
+                readingTime: 5
+            },
+            practice: {
+                title: 'Emotion Tracking',
+                description: 'Throughout the day, set 5 random alarms. When each alarm goes off, pause and check in: What emotion am I feeling right now? Where do I feel it in my body? What is its intensity on a scale of 1-10? Simply note it without judgment. Don\'t try to change the emotion — just witness it.',
+                durationMinutes: 10,
+                type: 'observation'
+            },
+            reflectionPrompt: 'What emotions did you observe today? Were any of them surprising? Did you notice the difference between the emotion itself and the stories your mind created about it?'
+        },
+        {
+            day: 5,
+            title: 'The Automatic Self',
+            theme: 'Noticing unconscious patterns',
+            knowledge: {
+                title: 'Running on Autopilot',
+                content: `# Running on Autopilot
+
+By now, you've observed thoughts, body sensations, and emotions. Today we look at something even more subtle: your **automatic behaviors**.
+
+## The Unconscious Machine
+
+Research suggests that up to 95% of your daily behavior is automatic — habits, reactions, routines that run without your conscious involvement. You brush your teeth without thinking. You drive familiar routes on autopilot. You react to certain people in predictable ways.
+
+This isn't inherently bad. Automation is efficient. But when you're on autopilot, you're not *alive* — you're a machine running a program.
+
+## Loops: The Hidden Patterns
+
+In HOPE, we call these automatic patterns **loops**. A loop is a behavior pattern that repeats unconsciously:
+
+- **The Validation Loop**: Doing things to earn approval
+- **The Avoidance Loop**: Avoiding discomfort at all costs
+- **The Control Loop**: Trying to control what can't be controlled
+- **The Comparison Loop**: Measuring yourself against others
+
+You don't need to break these loops today. You just need to **see** them. Awareness itself begins the transformation.
+
+## The 3-Second Rule
+
+Before any action today, pause for 3 seconds and ask: "Am I doing this consciously, or is this automatic?" You'll be amazed how many of your actions are robotic.`,
+                readingTime: 5
+            },
+            practice: {
+                title: 'Autopilot Detection',
+                description: 'Choose 3 routine activities today (eating, walking, checking your phone). Before each one, pause for 3 seconds and ask "Am I doing this consciously?" Then do the activity with full awareness — notice every detail. How does the food taste? How does each step feel? What triggers the phone-checking impulse?',
+                durationMinutes: 15,
+                type: 'observation'
+            },
+            reflectionPrompt: 'What automatic behaviors did you catch today? How did it feel to do a routine activity with full awareness? What was different?'
+        },
+        {
+            day: 6,
+            title: 'The Three Brains',
+            theme: 'Head, Heart, and Gut intelligence',
+            knowledge: {
+                title: 'Your Three Intelligence Centers',
+                content: `# Your Three Intelligence Centers
+
+You don't have one brain. You have three.
+
+Modern neuroscience has confirmed what ancient traditions knew: you have complex neural networks in your **head**, your **heart**, and your **gut**. Each processes information differently and has its own form of intelligence.
+
+## Head Intelligence 🧠
+- Logic, analysis, planning, categorization
+- Asks: "What do I think about this?"
+- Strength: Clarity, strategy, understanding
+- Shadow: Overthinking, disconnection from feeling
+
+## Heart Intelligence ❤️
+- Values, connection, meaning, empathy
+- Asks: "What do I feel about this?"
+- Strength: Compassion, intuition, authentic relating
+- Shadow: Sentimentality, people-pleasing
+
+## Gut Intelligence 💪
+- Instinct, boundary, courage, identity
+- Asks: "What do I sense is right?"
+- Strength: Decisiveness, protection, raw truth
+- Shadow: Impulsivity, rigidity
+
+## The Integrated Self
+
+Most people over-rely on one center. Intellectuals live in their heads. Empaths live in their hearts. Instinctual types live in their guts. True wisdom comes from **integrating all three**.
+
+Today, practice consulting all three centers before making any decision — even small ones like what to eat. Notice which center is loudest and which is quietest.`,
+                readingTime: 5
+            },
+            practice: {
+                title: 'Three-Center Check-In',
+                description: 'Three times today, when facing any decision or situation, pause and check in with all three centers: 1) HEAD: What do I think about this? 2) HEART: What do I feel about this? 3) GUT: What does my instinct say? Notice which center speaks first, which is loudest, and whether they agree or disagree.',
+                durationMinutes: 10,
+                type: 'contemplation'
+            },
+            reflectionPrompt: 'Which intelligence center is dominant for you? Were there moments when your head, heart, and gut disagreed? How did you navigate that?'
+        },
+        {
+            day: 7,
+            title: 'The Aware Life',
+            theme: 'Integration and the path forward',
+            knowledge: {
+                title: 'Living Awareness',
+                content: `# Living Awareness — Day 7
+
+Congratulations. Over the past 7 days, you've learned to observe:
+
+- ✅ **Thoughts** — the river of mental activity
+- ✅ **Gaps** — the silence between thoughts
+- ✅ **Body** — physical sensations and messages
+- ✅ **Emotions** — feelings as visitors, not identity
+- ✅ **Patterns** — automatic behaviors and loops
+- ✅ **Three Centers** — head, heart, and gut intelligence
+
+## What You've Actually Been Doing
+
+You've been building the most important capacity in consciousness work: **the Witness**.
+
+The Witness is the part of you that can observe everything — thoughts, emotions, body, behavior — without being consumed by any of it. It's the still center in the spinning wheel of experience.
+
+## The Paradox of Awareness
+
+Here's the beautiful paradox: the moment you become aware of a pattern, you're already free from it. Not free from experiencing it — but free from being *unconsciously controlled* by it.
+
+Awareness doesn't mean you stop having thoughts, emotions, or automatic behaviors. It means you have a **choice** in how you relate to them.
+
+## What's Next?
+
+This 7-day journey was just the beginning. The path of consciousness has no end — it's a lifetime practice that continuously deepens. You've planted a seed. Now it needs daily water (practice), sunlight (knowledge), and patience (self-compassion).
+
+The question isn't "Did I do it perfectly?" The question is: "Am I more aware today than I was 7 days ago?"
+
+If the answer is yes — even slightly — you've succeeded.`,
+                readingTime: 5
+            },
+            practice: {
+                title: 'Integration Meditation',
+                description: 'Sit for 15 minutes. For the first 5 minutes, watch your thoughts (Day 1). For the next 3 minutes, scan your body (Day 3). For 3 minutes, notice your emotions (Day 4). For the final 4 minutes, simply rest in awareness itself — watching everything at once, without focusing on any one thing. This is the Witness.',
+                durationMinutes: 15,
+                type: 'meditation'
+            },
+            reflectionPrompt: 'Looking back at the past 7 days, what has been your biggest insight? How has your relationship with your own mind changed, even slightly? What practice will you continue?'
+        }
+    ]
+};
+Object.defineProperty(__vite_ssr_exports__, "awarenessKickstart7Day", { enumerable: true, configurable: true, get(){ return awarenessKickstart7Day }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBRU8sTUFBTUEseUJBQWtDO0lBQzdDQyxJQUFJO0lBQ0pDLE9BQU87SUFDUEMsVUFBVTtJQUNWQyxhQUFhO0lBQ2JDLFVBQVU7SUFDVkMsVUFBVTtJQUNWQyxZQUFZO0lBQ1pDLGVBQWU7SUFDZkMsTUFBTTtJQUNOQyxNQUFNO1FBQUM7UUFBWTtRQUFlO1FBQWM7S0FBWTtJQUM1REMsWUFBWTtRQUNWO1lBQ0VDLEtBQUs7WUFDTFYsT0FBTztZQUNQVyxPQUFPO1lBQ1BDLFdBQVc7Z0JBQ1RaLE9BQU87Z0JBQ1BhLFNBQVMsQ0FBQzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7c05Bb0JvTSxDQUFDO2dCQUMvTUMsYUFBYTtZQUNmO1lBQ0FDLFVBQVU7Z0JBQ1JmLE9BQU87Z0JBQ1BFLGFBQWE7Z0JBQ2JjLGlCQUFpQjtnQkFDakJDLE1BQU07WUFDUjtZQUNBQyxrQkFBa0I7UUFDcEI7UUFDQTtZQUNFUixLQUFLO1lBQ0xWLE9BQU87WUFDUFcsT0FBTztZQUNQQyxXQUFXO2dCQUNUWixPQUFPO2dCQUNQYSxTQUFTLENBQUM7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OzBRQW9Cd1AsQ0FBQztnQkFDblFDLGFBQWE7WUFDZjtZQUNBQyxVQUFVO2dCQUNSZixPQUFPO2dCQUNQRSxhQUFhO2dCQUNiYyxpQkFBaUI7Z0JBQ2pCQyxNQUFNO1lBQ1I7WUFDQUMsa0JBQWtCO1FBQ3BCO1FBQ0E7WUFDRVIsS0FBSztZQUNMVixPQUFPO1lBQ1BXLE9BQU87WUFDUEMsV0FBVztnQkFDVFosT0FBTztnQkFDUGEsU0FBUyxDQUFDOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs2QkEwQlcsQ0FBQztnQkFDdEJDLGFBQWE7WUFDZjtZQUNBQyxVQUFVO2dCQUNSZixPQUFPO2dCQUNQRSxhQUFhO2dCQUNiYyxpQkFBaUI7Z0JBQ2pCQyxNQUFNO1lBQ1I7WUFDQUMsa0JBQWtCO1FBQ3BCO1FBQ0E7WUFDRVIsS0FBSztZQUNMVixPQUFPO1lBQ1BXLE9BQU87WUFDUEMsV0FBVztnQkFDVFosT0FBTztnQkFDUGEsU0FBUyxDQUFDOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O21PQXNCaU4sQ0FBQztnQkFDNU5DLGFBQWE7WUFDZjtZQUNBQyxVQUFVO2dCQUNSZixPQUFPO2dCQUNQRSxhQUFhO2dCQUNiYyxpQkFBaUI7Z0JBQ2pCQyxNQUFNO1lBQ1I7WUFDQUMsa0JBQWtCO1FBQ3BCO1FBQ0E7WUFDRVIsS0FBSztZQUNMVixPQUFPO1lBQ1BXLE9BQU87WUFDUEMsV0FBVztnQkFDVFosT0FBTztnQkFDUGEsU0FBUyxDQUFDOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztpS0F1QitJLENBQUM7Z0JBQzFKQyxhQUFhO1lBQ2Y7WUFDQUMsVUFBVTtnQkFDUmYsT0FBTztnQkFDUEUsYUFBYTtnQkFDYmMsaUJBQWlCO2dCQUNqQkMsTUFBTTtZQUNSO1lBQ0FDLGtCQUFrQjtRQUNwQjtRQUNBO1lBQ0VSLEtBQUs7WUFDTFYsT0FBTztZQUNQVyxPQUFPO1lBQ1BDLFdBQVc7Z0JBQ1RaLE9BQU87Z0JBQ1BhLFNBQVMsQ0FBQzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztpS0E0QitJLENBQUM7Z0JBQzFKQyxhQUFhO1lBQ2Y7WUFDQUMsVUFBVTtnQkFDUmYsT0FBTztnQkFDUEUsYUFBYTtnQkFDYmMsaUJBQWlCO2dCQUNqQkMsTUFBTTtZQUNSO1lBQ0FDLGtCQUFrQjtRQUNwQjtRQUNBO1lBQ0VSLEtBQUs7WUFDTFYsT0FBTztZQUNQVyxPQUFPO1lBQ1BDLFdBQVc7Z0JBQ1RaLE9BQU87Z0JBQ1BhLFNBQVMsQ0FBQzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7d0RBNkJzQyxDQUFDO2dCQUNqREMsYUFBYTtZQUNmO1lBQ0FDLFVBQVU7Z0JBQ1JmLE9BQU87Z0JBQ1BFLGFBQWE7Z0JBQ2JjLGlCQUFpQjtnQkFDakJDLE1BQU07WUFDUjtZQUNBQyxrQkFBa0I7UUFDcEI7S0FDRDtBQUNIO3VKQUFFIiwibmFtZXMiOlsiYXdhcmVuZXNzS2lja3N0YXJ0N0RheSIsImlkIiwidGl0bGUiLCJzdWJ0aXRsZSIsImRlc2NyaXB0aW9uIiwiZHVyYXRpb24iLCJjYXRlZ29yeSIsImRpZmZpY3VsdHkiLCJjb3ZlckdyYWRpZW50IiwiaWNvbiIsInRhZ3MiLCJjdXJyaWN1bHVtIiwiZGF5IiwidGhlbWUiLCJrbm93bGVkZ2UiLCJjb250ZW50IiwicmVhZGluZ1RpbWUiLCJwcmFjdGljZSIsImR1cmF0aW9uTWludXRlcyIsInR5cGUiLCJyZWZsZWN0aW9uUHJvbXB0Il0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIjdkYXktYXdhcmVuZXNzLWtpY2tzdGFydC50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgdHlwZSB7IFByb2dyYW0gfSBmcm9tICcuLi90eXBlcyc7XHJcblxyXG5leHBvcnQgY29uc3QgYXdhcmVuZXNzS2lja3N0YXJ0N0RheTogUHJvZ3JhbSA9IHtcclxuICBpZDogJzdkYXktYXdhcmVuZXNzLWtpY2tzdGFydCcsXHJcbiAgdGl0bGU6ICc3LURheSBBd2FyZW5lc3MgS2lja3N0YXJ0JyxcclxuICBzdWJ0aXRsZTogJ1lvdXIgZmlyc3QgdGFzdGUgb2Ygc2VsZi1vYnNlcnZhdGlvbicsXHJcbiAgZGVzY3JpcHRpb246ICdBIGdlbnRsZSBpbnRyb2R1Y3Rpb24gdG8gdGhlIGFydCBvZiBzZWxmLW9ic2VydmF0aW9uLiBPdmVyIDcgZGF5cywgeW91IHdpbGwgbGVhcm4gdG8gd2F0Y2ggeW91ciB0aG91Z2h0cywgZW1vdGlvbnMsIGFuZCBib2R5IHNlbnNhdGlvbnMgd2l0aG91dCB0cnlpbmcgdG8gY2hhbmdlIHRoZW0uIFRoaXMgaXMgdGhlIGZvdW5kYXRpb24gb2YgYWxsIGNvbnNjaW91c25lc3Mgd29yay4nLFxyXG4gIGR1cmF0aW9uOiA3LFxyXG4gIGNhdGVnb3J5OiAnYXdhcmVuZXNzJyxcclxuICBkaWZmaWN1bHR5OiAnYmVnaW5uZXInLFxyXG4gIGNvdmVyR3JhZGllbnQ6ICdmcm9tLXZpb2xldC01MDAgdG8tcHVycGxlLTYwMCcsXHJcbiAgaWNvbjogJ0V5ZScsXHJcbiAgdGFnczogWydiZWdpbm5lcicsICdvYnNlcnZhdGlvbicsICdmb3VuZGF0aW9uJywgJ2F3YXJlbmVzcyddLFxyXG4gIGN1cnJpY3VsdW06IFtcclxuICAgIHtcclxuICAgICAgZGF5OiAxLFxyXG4gICAgICB0aXRsZTogJ1RoZSBGaXJzdCBHbGltcHNlJyxcclxuICAgICAgdGhlbWU6ICdJIGFtIG5vdCBteSB0aG91Z2h0cycsXHJcbiAgICAgIGtub3dsZWRnZToge1xyXG4gICAgICAgIHRpdGxlOiAnVGhlIE9ic2VydmVyIFdpdGhpbicsXHJcbiAgICAgICAgY29udGVudDogYCMgVGhlIE9ic2VydmVyIFdpdGhpblxyXG5cclxuSGF2ZSB5b3UgZXZlciB3YXRjaGVkIGEgcml2ZXIgZmxvdz8gWW91IHN0YW5kIG9uIHRoZSBiYW5rLCBhbmQgdGhlIHdhdGVyIG1vdmVzIOKAlCBzb21ldGltZXMgZmFzdCwgc29tZXRpbWVzIHNsb3csIHNvbWV0aW1lcyBtdWRkeSwgc29tZXRpbWVzIGNsZWFyLiBCdXQgeW91LCB0aGUgb25lIHdhdGNoaW5nLCByZW1haW4gc3RpbGwuXHJcblxyXG4qKllvdXIgdGhvdWdodHMgYXJlIHRoZSByaXZlci4gWW91IGFyZSB0aGUgYmFuay4qKlxyXG5cclxuVGhpcyBpcyB0aGUgbW9zdCBmdW5kYW1lbnRhbCBpbnNpZ2h0IGluIGNvbnNjaW91c25lc3Mgd29yazogdGhlcmUgaXMgYSBwYXJ0IG9mIHlvdSB0aGF0IGNhbiAqd2F0Y2gqIHlvdXIgdGhvdWdodHMgd2l0aG91dCBiZWluZyBzd2VwdCBhd2F5IGJ5IHRoZW0uIFdlIGNhbGwgdGhpcyB0aGUgKipXaXRuZXNzKiogb3IgdGhlICoqT2JzZXJ2ZXIqKi5cclxuXHJcbiMjIFdoeSBUaGlzIE1hdHRlcnNcclxuXHJcbk1vc3QgaHVtYW5zIGxpdmUgdGhlaXIgZW50aXJlIGxpdmVzIGlkZW50aWZpZWQgd2l0aCB0aGVpciB0aG91Z2h0cy4gVGhleSB0aGluayBcIkkgYW0gYW5ncnlcIiB3aGVuIHJlYWxseSwgYW5nZXIgaXMgcGFzc2luZyB0aHJvdWdoIHRoZW0gbGlrZSB3ZWF0aGVyIHRocm91Z2ggYSBza3kuIFRoZSBza3kgZG9lc24ndCBiZWNvbWUgdGhlIHN0b3JtLlxyXG5cclxuVG9kYXksIHdlIGJlZ2luIHRoZSBwcmFjdGljZSBvZiAqKmRpcy1pZGVudGlmaWNhdGlvbioqIOKAlCBnZW50bHkgY3JlYXRpbmcgYSBnYXAgYmV0d2VlbiB5b3UgYW5kIHlvdXIgbWVudGFsIGFjdGl2aXR5LlxyXG5cclxuIyMgVGhlIFNjaWVuY2VcclxuXHJcbk5ldXJvc2NpZW5jZSBjYWxscyB0aGlzICoqbWV0YWNvZ25pdGlvbioqIOKAlCB0aGlua2luZyBhYm91dCB0aGlua2luZy4gU3R1ZGllcyBzaG93IHRoYXQgZXZlbiBicmllZiBwZXJpb2RzIG9mIHNlbGYtb2JzZXJ2YXRpb24gYWN0aXZhdGUgdGhlIHByZWZyb250YWwgY29ydGV4IGFuZCByZWR1Y2UgYW15Z2RhbGEgcmVhY3Rpdml0eS4gSW4gb3RoZXIgd29yZHM6IHdhdGNoaW5nIHlvdXIgdGhvdWdodHMgbGl0ZXJhbGx5IGNhbG1zIHlvdXIgYnJhaW4uXHJcblxyXG4jIyBLZXkgSW5zaWdodFxyXG5cclxuWW91IGRvbid0IG5lZWQgdG8gc3RvcCB5b3VyIHRob3VnaHRzLiBZb3UgZG9uJ3QgbmVlZCB0byBjb250cm9sIHRoZW0uIFlvdSBzaW1wbHkgbmVlZCB0byAqKm5vdGljZSoqIHRoZW0uIFRoYXQncyBpdC4gVGhhdCB0aW55IHNoaWZ0IOKAlCBmcm9tIGJlaW5nIGxvc3QgaW4gdGhvdWdodCB0byBub3RpY2luZyB0aG91Z2h0IOKAlCBpcyB0aGUgYmVnaW5uaW5nIG9mIGF3YWtlbmluZy5gLFxyXG4gICAgICAgIHJlYWRpbmdUaW1lOiA0LFxyXG4gICAgICB9LFxyXG4gICAgICBwcmFjdGljZToge1xyXG4gICAgICAgIHRpdGxlOiAnVGhvdWdodCBDb3VudGluZycsXHJcbiAgICAgICAgZGVzY3JpcHRpb246ICdTaXQgY29tZm9ydGFibHkgZm9yIDEwIG1pbnV0ZXMuIENsb3NlIHlvdXIgZXllcy4gWW91ciBvbmx5IHRhc2sgaXMgdG8gbm90aWNlIGVhY2ggdGhvdWdodCBhcyBpdCBhcmlzZXMuIERvblxcJ3QgZW5nYWdlIHdpdGggaXQsIGRvblxcJ3QgcHVzaCBpdCBhd2F5IOKAlCBzaW1wbHkgbm90aWNlIGFuZCBtZW50YWxseSBzYXkgXCJ0aG91Z2h0LlwiIENvdW50IGhvdyBtYW55IHRob3VnaHRzIGFyaXNlLiBUaGVyZSBpcyBubyByaWdodCBudW1iZXIuIFRoZSBjb3VudGluZyBpdHNlbGYgaXMgdGhlIHByYWN0aWNlIG9mIGF3YXJlbmVzcy4nLFxyXG4gICAgICAgIGR1cmF0aW9uTWludXRlczogMTAsXHJcbiAgICAgICAgdHlwZTogJ29ic2VydmF0aW9uJyxcclxuICAgICAgfSxcclxuICAgICAgcmVmbGVjdGlvblByb21wdDogJ0hvdyBtYW55IHRob3VnaHRzIGRpZCB5b3Ugbm90aWNlPyBXYXMgaXQgZWFzeSBvciBkaWZmaWN1bHQgdG8ganVzdCB3YXRjaCB3aXRob3V0IGVuZ2FnaW5nPyBXaGF0IHN1cnByaXNlZCB5b3UgYWJvdXQgdGhpcyBleHBlcmllbmNlPycsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBkYXk6IDIsXHJcbiAgICAgIHRpdGxlOiAnVGhlIEdhcCBCZXR3ZWVuJyxcclxuICAgICAgdGhlbWU6ICdGaW5kaW5nIHNpbGVuY2UgYmV0d2VlbiB0aG91Z2h0cycsXHJcbiAgICAgIGtub3dsZWRnZToge1xyXG4gICAgICAgIHRpdGxlOiAnVGhlIFNhY3JlZCBQYXVzZScsXHJcbiAgICAgICAgY29udGVudDogYCMgVGhlIFNhY3JlZCBQYXVzZVxyXG5cclxuWWVzdGVyZGF5IHlvdSBsZWFybmVkIHRvIG5vdGljZSB0aG91Z2h0cy4gVG9kYXkgd2UgZ28gZGVlcGVyIOKAlCBpbnRvIHRoZSAqKmdhcCBiZXR3ZWVuIHRob3VnaHRzKiouXHJcblxyXG5CZXR3ZWVuIGV2ZXJ5IHRob3VnaHQsIHRoZXJlIGlzIGEgdGlueSBtb21lbnQgb2Ygc2lsZW5jZS4gSXQgbWF5IGxhc3QgYSBmcmFjdGlvbiBvZiBhIHNlY29uZCwgYnV0IGl0J3MgdGhlcmUuIEluIHRoZSBhbmNpZW50IHRyYWRpdGlvbnMsIHRoaXMgZ2FwIGlzIGNhbGxlZCB0aGUgKipkb29yd2F5IHRvIGNvbnNjaW91c25lc3MqKi5cclxuXHJcbiMjIEZpbmRpbmcgdGhlIEdhcFxyXG5cclxuSW1hZ2luZSB0d28gd2F2ZXMgaW4gdGhlIG9jZWFuLiBCZXR3ZWVuIGV2ZXJ5IHR3byB3YXZlcywgdGhlcmUncyBhIG1vbWVudCB3aGVyZSB0aGUgc3VyZmFjZSBpcyBzdGlsbC4gVGhhdCBzdGlsbG5lc3MgZXhpc3RzIGJldHdlZW4geW91ciB0aG91Z2h0cyB0b28uXHJcblxyXG5Nb3N0IHBlb3BsZSBuZXZlciBub3RpY2UgaXQgYmVjYXVzZSB0aGV5J3JlIHNvIGZvY3VzZWQgb24gdGhlIGNvbnRlbnQgb2YgdGhlaXIgdGhvdWdodHMgdGhhdCB0aGV5IG1pc3MgdGhlIHNwYWNlcyBiZXR3ZWVuIHRoZW0uIEl0J3MgbGlrZSBiZWluZyBzbyBmb2N1c2VkIG9uIHRoZSB3b3JkcyBpbiBhIGJvb2sgdGhhdCB5b3UgbmV2ZXIgbm90aWNlIHRoZSB3aGl0ZSBzcGFjZSBvbiB0aGUgcGFnZS4gQnV0IHdpdGhvdXQgdGhhdCB3aGl0ZSBzcGFjZSwgdGhlIHdvcmRzIHdvdWxkIGJlIHVucmVhZGFibGUuXHJcblxyXG4jIyBXaHkgdGhlIEdhcCBNYXR0ZXJzXHJcblxyXG4tIEluIHRoZSBnYXAsIHRoZXJlIGlzIG5vIHN1ZmZlcmluZyAoc3VmZmVyaW5nIHJlcXVpcmVzIHRob3VnaHQpXHJcbi0gSW4gdGhlIGdhcCwgdGhlcmUgaXMgcHVyZSBhd2FyZW5lc3Mgd2l0aG91dCBjb250ZW50XHJcbi0gSW4gdGhlIGdhcCwgeW91IHRvdWNoIHlvdXIgdHJ1ZSBuYXR1cmVcclxuXHJcbiMjIFRoZSBQcmFjdGljZSBvZiBQYXVzaW5nXHJcblxyXG5Ub2RheSwgd2UgaW50cm9kdWNlIHRoZSAqKnNhY3JlZCBwYXVzZSoqIOKAlCBkZWxpYmVyYXRlbHkgaW5zZXJ0aW5nIG1vbWVudHMgb2Ygc3RpbGxuZXNzIGludG8geW91ciBkYXkuIEJlZm9yZSB5b3UgZWF0LCBwYXVzZS4gQmVmb3JlIHlvdSBzcGVhaywgcGF1c2UuIEJlZm9yZSB5b3UgcmVhY3QsIHBhdXNlLiBFYWNoIHBhdXNlIGlzIGEgbWluaS1tZWRpdGF0aW9uLCBhIG1vbWVudCB3aGVyZSB5b3Ugc3RlcCBvdXQgb2YgdGhlIGF1dG9tYXRpYyBmbG93IG9mIGxpZmUuYCxcclxuICAgICAgICByZWFkaW5nVGltZTogNCxcclxuICAgICAgfSxcclxuICAgICAgcHJhY3RpY2U6IHtcclxuICAgICAgICB0aXRsZTogJ0dhcCBNZWRpdGF0aW9uJyxcclxuICAgICAgICBkZXNjcmlwdGlvbjogJ1NpdCBxdWlldGx5IGZvciAxMCBtaW51dGVzLiBXYXRjaCB5b3VyIHRob3VnaHRzLCBidXQgdGhpcyB0aW1lLCBwYXkgYXR0ZW50aW9uIHRvIHRoZSBTUEFDRVMgYmV0d2VlbiB0aG91Z2h0cy4gV2hlbiB5b3Ugbm90aWNlIGEgZ2FwIOKAlCBldmVuIGEgdGlueSBvbmUg4oCUIHJlc3QgaW4gaXQuIERvblxcJ3QgdHJ5IHRvIGV4dGVuZCBpdC4gSnVzdCBub3RpY2UgaXQuIE92ZXIgdGltZSwgdGhlIGdhcHMgd2lsbCBuYXR1cmFsbHkgYmVnaW4gdG8gZXhwYW5kLicsXHJcbiAgICAgICAgZHVyYXRpb25NaW51dGVzOiAxMCxcclxuICAgICAgICB0eXBlOiAnbWVkaXRhdGlvbicsXHJcbiAgICAgIH0sXHJcbiAgICAgIHJlZmxlY3Rpb25Qcm9tcHQ6ICdEaWQgeW91IGZpbmQgYW55IGdhcHMgYmV0d2VlbiB5b3VyIHRob3VnaHRzPyBXaGF0IGRpZCB0aGUgZ2FwIGZlZWwgbGlrZSDigJQgZXZlbiBmb3IgYSBtb21lbnQ/IEhvdyBpcyB0aGlzIGRpZmZlcmVudCBmcm9tIHllc3RlcmRheVxcJ3MgcHJhY3RpY2U/JyxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGRheTogMyxcclxuICAgICAgdGl0bGU6ICdUaGUgQm9keSBTcGVha3MnLFxyXG4gICAgICB0aGVtZTogJ0F3YXJlbmVzcyBvZiBwaHlzaWNhbCBzZW5zYXRpb25zJyxcclxuICAgICAga25vd2xlZGdlOiB7XHJcbiAgICAgICAgdGl0bGU6ICdZb3VyIEJvZHkgS25vd3MnLFxyXG4gICAgICAgIGNvbnRlbnQ6IGAjIFlvdXIgQm9keSBLbm93c1xyXG5cclxuV2UndmUgYmVlbiB3YXRjaGluZyB0aG91Z2h0cy4gTm93IGxldCdzIHR1cm4gb3VyIGF0dGVudGlvbiB0byB0aGUgYm9keS5cclxuXHJcbllvdXIgYm9keSBpcyBjb25zdGFudGx5IGNvbW11bmljYXRpbmcgd2l0aCB5b3Ug4oCUIHRocm91Z2ggc2Vuc2F0aW9ucywgdGVuc2lvbnMsIHdhcm10aCwgdGluZ2xpbmcsIGhlYXZpbmVzcywgbGlnaHRuZXNzLiBCdXQgbW9zdCBwZW9wbGUgYXJlIHNvIFwiaW4gdGhlaXIgaGVhZHNcIiB0aGF0IHRoZXkndmUgbG9zdCB0aGUgYWJpbGl0eSB0byBoZWFyIHRoZWlyIGJvZHkncyBtZXNzYWdlcy5cclxuXHJcbiMjIFRoZSBCb2R5IE5ldmVyIExpZXNcclxuXHJcbkhlcmUncyBzb21ldGhpbmcgcmVtYXJrYWJsZTogeW91ciBib2R5IGNhbm5vdCBkZWNlaXZlIHlvdS4gWW91ciBtaW5kIGNhbiBjcmVhdGUgZWxhYm9yYXRlIHN0b3JpZXMsIGp1c3RpZnksIHJhdGlvbmFsaXplLCBhbmQgZGVueS4gQnV0IHlvdXIgYm9keT8gSXQgc2ltcGx5IGZlZWxzIHdoYXQgaXQgZmVlbHMuXHJcblxyXG5XaGVuIHNvbWVvbmUgc2F5cyBzb21ldGhpbmcgdGhhdCBodXJ0cyB5b3UsIHlvdXIgbWluZCBtaWdodCBzYXkgXCJJJ20gZmluZSxcIiBidXQgeW91ciBzdG9tYWNoIHRpZ2h0ZW5zLCB5b3VyIGNoZXN0IGNvbnN0cmljdHMsIHlvdXIgc2hvdWxkZXJzIHJpc2UuIFRoZSBib2R5IGlzIGFsd2F5cyBob25lc3QuXHJcblxyXG4jIyBCb2R5IEF3YXJlbmVzcyBhcyBhIENvbnNjaW91c25lc3MgVG9vbFxyXG5cclxuSW4geW9nYSwgdGhpcyBpcyBjYWxsZWQgKipwcmF0eWFoYXJhKiog4oCUIHR1cm5pbmcgYXR0ZW50aW9uIGlud2FyZC4gV2hlbiB5b3UgZGV2ZWxvcCB0aGUgYWJpbGl0eSB0byBmZWVsIHlvdXIgYm9keSBmcm9tIHRoZSBpbnNpZGUsIHlvdSBnYWluIGFjY2VzcyB0byBhIHZhc3QgaW50ZWxsaWdlbmNlIHRoYXQgb3BlcmF0ZXMgYmVsb3cgdGhlIGxldmVsIG9mIHRob3VnaHQuXHJcblxyXG4jIyBDb21tb24gQm9keSBTaWduYWxzXHJcblxyXG58IFNpZ25hbCB8IFBvc3NpYmxlIE1lc3NhZ2UgfFxyXG58LS0tfC0tLXxcclxufCBUaWdodCBzaG91bGRlcnMgfCBDYXJyeWluZyByZXNwb25zaWJpbGl0eS9idXJkZW4gfFxyXG58IENsZW5jaGVkIGphdyB8IFN1cHByZXNzZWQgYW5nZXIgb3Igc3RyZXNzIHxcclxufCBCdXR0ZXJmbGllcyBpbiBzdG9tYWNoIHwgQW54aWV0eSBvciBleGNpdGVtZW50IHxcclxufCBXYXJtIGNoZXN0IHwgTG92ZSwgY29ubmVjdGlvbiwgZ3JhdGl0dWRlIHxcclxufCBIZWF2eSBsaW1icyB8IEZhdGlndWUsIGRlcHJlc3Npb24sIHN1cnJlbmRlciB8XHJcblxyXG5Ub2RheSwgd2UgcHJhY3RpY2UgbGlzdGVuaW5nLmAsXHJcbiAgICAgICAgcmVhZGluZ1RpbWU6IDUsXHJcbiAgICAgIH0sXHJcbiAgICAgIHByYWN0aWNlOiB7XHJcbiAgICAgICAgdGl0bGU6ICdCb2R5IFNjYW4gQXdhcmVuZXNzJyxcclxuICAgICAgICBkZXNjcmlwdGlvbjogJ0xpZSBkb3duIG9yIHNpdCBjb21mb3J0YWJseS4gU3RhcnRpbmcgZnJvbSB0aGUgdG9wIG9mIHlvdXIgaGVhZCwgc2xvd2x5IG1vdmUgeW91ciBhdHRlbnRpb24gdGhyb3VnaCB5b3VyIGVudGlyZSBib2R5IOKAlCBmb3JlaGVhZCwgZXllcywgamF3LCBuZWNrLCBzaG91bGRlcnMsIGFybXMsIGhhbmRzLCBjaGVzdCwgYmVsbHksIGhpcHMsIGxlZ3MsIGZlZXQuIFNwZW5kIGFib3V0IDMwIHNlY29uZHMgb24gZWFjaCBhcmVhLiBEb25cXCd0IHRyeSB0byByZWxheCDigJQganVzdCBOT1RJQ0Ugd2hhdCB5b3UgZmVlbC4gVGVuc2lvbiwgd2FybXRoLCBudW1ibmVzcywgdGluZ2xpbmcg4oCUIGFsbCBhcmUgdmFsaWQuJyxcclxuICAgICAgICBkdXJhdGlvbk1pbnV0ZXM6IDE1LFxyXG4gICAgICAgIHR5cGU6ICdib2R5LXNjYW4nLFxyXG4gICAgICB9LFxyXG4gICAgICByZWZsZWN0aW9uUHJvbXB0OiAnV2hhdCBhcmVhcyBvZiB5b3VyIGJvZHkgaGVsZCB0aGUgbW9zdCB0ZW5zaW9uIG9yIHNlbnNhdGlvbj8gV2VyZSB0aGVyZSBhcmVhcyB5b3UgY291bGRuXFwndCBmZWVsIGF0IGFsbD8gV2hhdCBkaWQgeW91ciBib2R5IHRlbGwgeW91IHRvZGF5IHRoYXQgeW91ciBtaW5kIGhhZCBiZWVuIGlnbm9yaW5nPycsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBkYXk6IDQsXHJcbiAgICAgIHRpdGxlOiAnVGhlIEVtb3Rpb24gT2NlYW4nLFxyXG4gICAgICB0aGVtZTogJ1dhdGNoaW5nIGVtb3Rpb25zIHdpdGhvdXQgZHJvd25pbmcnLFxyXG4gICAgICBrbm93bGVkZ2U6IHtcclxuICAgICAgICB0aXRsZTogJ0Vtb3Rpb25hbCBBd2FyZW5lc3MnLFxyXG4gICAgICAgIGNvbnRlbnQ6IGAjIEVtb3Rpb25hbCBBd2FyZW5lc3NcclxuXHJcbkRheSAxOiBUaG91Z2h0cy4gRGF5IDM6IEJvZHkuIFRvZGF5OiBFbW90aW9ucy5cclxuXHJcbkVtb3Rpb25zIGFyZSBwZXJoYXBzIHRoZSBtb3N0IGNoYWxsZW5naW5nIHRlcnJpdG9yeSB0byBvYnNlcnZlLCBiZWNhdXNlIHRoZXkgZmVlbCBzbyBwZXJzb25hbCwgc28gXCJyZWFsLlwiIFdoZW4geW91J3JlIGFuZ3J5LCB0aGUgYW5nZXIgZmVlbHMgbGlrZSAqKnlvdSoqLiBXaGVuIHlvdSdyZSBzYWQsIHRoZSBzYWRuZXNzIGZlZWxzIGxpa2UgKip5b3UqKi5cclxuXHJcbkJ1dCBqdXN0IGxpa2UgdGhvdWdodHMsIGVtb3Rpb25zIGFyZSB2aXNpdG9ycy4gVGhleSBjb21lIGFuZCBnby4gVGhlIHF1ZXN0aW9uIGlzOiBjYW4geW91IHdhdGNoIHRoZW0gd2l0aG91dCBiZWluZyBjb25zdW1lZCBieSB0aGVtP1xyXG5cclxuIyMgVGhlIFRocmVlIExheWVycyBvZiBFbW90aW9uXHJcblxyXG4xLiAqKlRoZSB0cmlnZ2VyKiog4oCUIHNvbWV0aGluZyBoYXBwZW5zIChleHRlcm5hbCBldmVudCBvciBpbnRlcm5hbCB0aG91Z2h0KVxyXG4yLiAqKlRoZSBzZW5zYXRpb24qKiDigJQgYSBwaHlzaWNhbCBmZWVsaW5nIGFyaXNlcyBpbiB0aGUgYm9keVxyXG4zLiAqKlRoZSBzdG9yeSoqIOKAlCB0aGUgbWluZCBjcmVhdGVzIGEgbmFycmF0aXZlIGFib3V0IHRoZSBmZWVsaW5nXHJcblxyXG5Nb3N0IHN1ZmZlcmluZyBjb21lcyBmcm9tIGxheWVyIDMg4oCUIHRoZSBzdG9yeS4gXCJTaGUgc2hvdWxkbid0IGhhdmUgc2FpZCB0aGF0LiBUaGlzIGFsd2F5cyBoYXBwZW5zIHRvIG1lLiBJJ2xsIG5ldmVyIGJlIGhhcHB5LlwiIFRoZSBlbW90aW9uIGl0c2VsZiAobGF5ZXIgMikgdHlwaWNhbGx5IGxhc3RzIG9ubHkgNjAtOTAgc2Vjb25kcyBpZiB5b3UgZG9uJ3QgZmVlZCBpdCB3aXRoIHN0b3JpZXMuXHJcblxyXG4jIyBUaGUgOTAtU2Vjb25kIFJ1bGVcclxuXHJcbk5ldXJvc2NpZW50aXN0IEppbGwgQm9sdGUgVGF5bG9yIGRpc2NvdmVyZWQgdGhhdCB0aGUgY2hlbWljYWwgcHJvY2VzcyBvZiBhbiBlbW90aW9uIGluIHRoZSBib2R5IHRha2VzIGFwcHJveGltYXRlbHkgOTAgc2Vjb25kcy4gQWZ0ZXIgdGhhdCwgYW55IHJlbWFpbmluZyBlbW90aW9uYWwgZXhwZXJpZW5jZSBpcyBiZWluZyBtYWludGFpbmVkIGJ5IHlvdXIgdGhvdWdodHMuIFlvdSdyZSBlc3NlbnRpYWxseSByZS10cmlnZ2VyaW5nIHRoZSBlbW90aW9uIGJ5IHJlcGxheWluZyB0aGUgc3RvcnkuXHJcblxyXG4jIyBUb2RheSdzIFNoaWZ0XHJcblxyXG5JbnN0ZWFkIG9mIGFza2luZyBcIldoeSBkbyBJIGZlZWwgdGhpcyB3YXk/XCIgKHdoaWNoIHRyaWdnZXJzIG1vcmUgc3RvcmllcyksIGFzayBcIldoYXQgZG9lcyB0aGlzIGZlZWwgbGlrZSBpbiBteSBib2R5P1wiIFRoaXMgc2hpZnRzIHlvdSBmcm9tIHRoZSB0aGlua2luZyBtaW5kIHRvIHRoZSBmZWVsaW5nIGJvZHksIHdoaWNoIGlzIHdoZXJlIHRydWUgZW1vdGlvbmFsIHByb2Nlc3NpbmcgaGFwcGVucy5gLFxyXG4gICAgICAgIHJlYWRpbmdUaW1lOiA1LFxyXG4gICAgICB9LFxyXG4gICAgICBwcmFjdGljZToge1xyXG4gICAgICAgIHRpdGxlOiAnRW1vdGlvbiBUcmFja2luZycsXHJcbiAgICAgICAgZGVzY3JpcHRpb246ICdUaHJvdWdob3V0IHRoZSBkYXksIHNldCA1IHJhbmRvbSBhbGFybXMuIFdoZW4gZWFjaCBhbGFybSBnb2VzIG9mZiwgcGF1c2UgYW5kIGNoZWNrIGluOiBXaGF0IGVtb3Rpb24gYW0gSSBmZWVsaW5nIHJpZ2h0IG5vdz8gV2hlcmUgZG8gSSBmZWVsIGl0IGluIG15IGJvZHk/IFdoYXQgaXMgaXRzIGludGVuc2l0eSBvbiBhIHNjYWxlIG9mIDEtMTA/IFNpbXBseSBub3RlIGl0IHdpdGhvdXQganVkZ21lbnQuIERvblxcJ3QgdHJ5IHRvIGNoYW5nZSB0aGUgZW1vdGlvbiDigJQganVzdCB3aXRuZXNzIGl0LicsXHJcbiAgICAgICAgZHVyYXRpb25NaW51dGVzOiAxMCxcclxuICAgICAgICB0eXBlOiAnb2JzZXJ2YXRpb24nLFxyXG4gICAgICB9LFxyXG4gICAgICByZWZsZWN0aW9uUHJvbXB0OiAnV2hhdCBlbW90aW9ucyBkaWQgeW91IG9ic2VydmUgdG9kYXk/IFdlcmUgYW55IG9mIHRoZW0gc3VycHJpc2luZz8gRGlkIHlvdSBub3RpY2UgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgZW1vdGlvbiBpdHNlbGYgYW5kIHRoZSBzdG9yaWVzIHlvdXIgbWluZCBjcmVhdGVkIGFib3V0IGl0PycsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBkYXk6IDUsXHJcbiAgICAgIHRpdGxlOiAnVGhlIEF1dG9tYXRpYyBTZWxmJyxcclxuICAgICAgdGhlbWU6ICdOb3RpY2luZyB1bmNvbnNjaW91cyBwYXR0ZXJucycsXHJcbiAgICAgIGtub3dsZWRnZToge1xyXG4gICAgICAgIHRpdGxlOiAnUnVubmluZyBvbiBBdXRvcGlsb3QnLFxyXG4gICAgICAgIGNvbnRlbnQ6IGAjIFJ1bm5pbmcgb24gQXV0b3BpbG90XHJcblxyXG5CeSBub3csIHlvdSd2ZSBvYnNlcnZlZCB0aG91Z2h0cywgYm9keSBzZW5zYXRpb25zLCBhbmQgZW1vdGlvbnMuIFRvZGF5IHdlIGxvb2sgYXQgc29tZXRoaW5nIGV2ZW4gbW9yZSBzdWJ0bGU6IHlvdXIgKiphdXRvbWF0aWMgYmVoYXZpb3JzKiouXHJcblxyXG4jIyBUaGUgVW5jb25zY2lvdXMgTWFjaGluZVxyXG5cclxuUmVzZWFyY2ggc3VnZ2VzdHMgdGhhdCB1cCB0byA5NSUgb2YgeW91ciBkYWlseSBiZWhhdmlvciBpcyBhdXRvbWF0aWMg4oCUIGhhYml0cywgcmVhY3Rpb25zLCByb3V0aW5lcyB0aGF0IHJ1biB3aXRob3V0IHlvdXIgY29uc2Npb3VzIGludm9sdmVtZW50LiBZb3UgYnJ1c2ggeW91ciB0ZWV0aCB3aXRob3V0IHRoaW5raW5nLiBZb3UgZHJpdmUgZmFtaWxpYXIgcm91dGVzIG9uIGF1dG9waWxvdC4gWW91IHJlYWN0IHRvIGNlcnRhaW4gcGVvcGxlIGluIHByZWRpY3RhYmxlIHdheXMuXHJcblxyXG5UaGlzIGlzbid0IGluaGVyZW50bHkgYmFkLiBBdXRvbWF0aW9uIGlzIGVmZmljaWVudC4gQnV0IHdoZW4geW91J3JlIG9uIGF1dG9waWxvdCwgeW91J3JlIG5vdCAqYWxpdmUqIOKAlCB5b3UncmUgYSBtYWNoaW5lIHJ1bm5pbmcgYSBwcm9ncmFtLlxyXG5cclxuIyMgTG9vcHM6IFRoZSBIaWRkZW4gUGF0dGVybnNcclxuXHJcbkluIEhPUEUsIHdlIGNhbGwgdGhlc2UgYXV0b21hdGljIHBhdHRlcm5zICoqbG9vcHMqKi4gQSBsb29wIGlzIGEgYmVoYXZpb3IgcGF0dGVybiB0aGF0IHJlcGVhdHMgdW5jb25zY2lvdXNseTpcclxuXHJcbi0gKipUaGUgVmFsaWRhdGlvbiBMb29wKio6IERvaW5nIHRoaW5ncyB0byBlYXJuIGFwcHJvdmFsXHJcbi0gKipUaGUgQXZvaWRhbmNlIExvb3AqKjogQXZvaWRpbmcgZGlzY29tZm9ydCBhdCBhbGwgY29zdHNcclxuLSAqKlRoZSBDb250cm9sIExvb3AqKjogVHJ5aW5nIHRvIGNvbnRyb2wgd2hhdCBjYW4ndCBiZSBjb250cm9sbGVkXHJcbi0gKipUaGUgQ29tcGFyaXNvbiBMb29wKio6IE1lYXN1cmluZyB5b3Vyc2VsZiBhZ2FpbnN0IG90aGVyc1xyXG5cclxuWW91IGRvbid0IG5lZWQgdG8gYnJlYWsgdGhlc2UgbG9vcHMgdG9kYXkuIFlvdSBqdXN0IG5lZWQgdG8gKipzZWUqKiB0aGVtLiBBd2FyZW5lc3MgaXRzZWxmIGJlZ2lucyB0aGUgdHJhbnNmb3JtYXRpb24uXHJcblxyXG4jIyBUaGUgMy1TZWNvbmQgUnVsZVxyXG5cclxuQmVmb3JlIGFueSBhY3Rpb24gdG9kYXksIHBhdXNlIGZvciAzIHNlY29uZHMgYW5kIGFzazogXCJBbSBJIGRvaW5nIHRoaXMgY29uc2Npb3VzbHksIG9yIGlzIHRoaXMgYXV0b21hdGljP1wiIFlvdSdsbCBiZSBhbWF6ZWQgaG93IG1hbnkgb2YgeW91ciBhY3Rpb25zIGFyZSByb2JvdGljLmAsXHJcbiAgICAgICAgcmVhZGluZ1RpbWU6IDUsXHJcbiAgICAgIH0sXHJcbiAgICAgIHByYWN0aWNlOiB7XHJcbiAgICAgICAgdGl0bGU6ICdBdXRvcGlsb3QgRGV0ZWN0aW9uJyxcclxuICAgICAgICBkZXNjcmlwdGlvbjogJ0Nob29zZSAzIHJvdXRpbmUgYWN0aXZpdGllcyB0b2RheSAoZWF0aW5nLCB3YWxraW5nLCBjaGVja2luZyB5b3VyIHBob25lKS4gQmVmb3JlIGVhY2ggb25lLCBwYXVzZSBmb3IgMyBzZWNvbmRzIGFuZCBhc2sgXCJBbSBJIGRvaW5nIHRoaXMgY29uc2Npb3VzbHk/XCIgVGhlbiBkbyB0aGUgYWN0aXZpdHkgd2l0aCBmdWxsIGF3YXJlbmVzcyDigJQgbm90aWNlIGV2ZXJ5IGRldGFpbC4gSG93IGRvZXMgdGhlIGZvb2QgdGFzdGU/IEhvdyBkb2VzIGVhY2ggc3RlcCBmZWVsPyBXaGF0IHRyaWdnZXJzIHRoZSBwaG9uZS1jaGVja2luZyBpbXB1bHNlPycsXHJcbiAgICAgICAgZHVyYXRpb25NaW51dGVzOiAxNSxcclxuICAgICAgICB0eXBlOiAnb2JzZXJ2YXRpb24nLFxyXG4gICAgICB9LFxyXG4gICAgICByZWZsZWN0aW9uUHJvbXB0OiAnV2hhdCBhdXRvbWF0aWMgYmVoYXZpb3JzIGRpZCB5b3UgY2F0Y2ggdG9kYXk/IEhvdyBkaWQgaXQgZmVlbCB0byBkbyBhIHJvdXRpbmUgYWN0aXZpdHkgd2l0aCBmdWxsIGF3YXJlbmVzcz8gV2hhdCB3YXMgZGlmZmVyZW50PycsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBkYXk6IDYsXHJcbiAgICAgIHRpdGxlOiAnVGhlIFRocmVlIEJyYWlucycsXHJcbiAgICAgIHRoZW1lOiAnSGVhZCwgSGVhcnQsIGFuZCBHdXQgaW50ZWxsaWdlbmNlJyxcclxuICAgICAga25vd2xlZGdlOiB7XHJcbiAgICAgICAgdGl0bGU6ICdZb3VyIFRocmVlIEludGVsbGlnZW5jZSBDZW50ZXJzJyxcclxuICAgICAgICBjb250ZW50OiBgIyBZb3VyIFRocmVlIEludGVsbGlnZW5jZSBDZW50ZXJzXHJcblxyXG5Zb3UgZG9uJ3QgaGF2ZSBvbmUgYnJhaW4uIFlvdSBoYXZlIHRocmVlLlxyXG5cclxuTW9kZXJuIG5ldXJvc2NpZW5jZSBoYXMgY29uZmlybWVkIHdoYXQgYW5jaWVudCB0cmFkaXRpb25zIGtuZXc6IHlvdSBoYXZlIGNvbXBsZXggbmV1cmFsIG5ldHdvcmtzIGluIHlvdXIgKipoZWFkKiosIHlvdXIgKipoZWFydCoqLCBhbmQgeW91ciAqKmd1dCoqLiBFYWNoIHByb2Nlc3NlcyBpbmZvcm1hdGlvbiBkaWZmZXJlbnRseSBhbmQgaGFzIGl0cyBvd24gZm9ybSBvZiBpbnRlbGxpZ2VuY2UuXHJcblxyXG4jIyBIZWFkIEludGVsbGlnZW5jZSDwn6egXHJcbi0gTG9naWMsIGFuYWx5c2lzLCBwbGFubmluZywgY2F0ZWdvcml6YXRpb25cclxuLSBBc2tzOiBcIldoYXQgZG8gSSB0aGluayBhYm91dCB0aGlzP1wiXHJcbi0gU3RyZW5ndGg6IENsYXJpdHksIHN0cmF0ZWd5LCB1bmRlcnN0YW5kaW5nXHJcbi0gU2hhZG93OiBPdmVydGhpbmtpbmcsIGRpc2Nvbm5lY3Rpb24gZnJvbSBmZWVsaW5nXHJcblxyXG4jIyBIZWFydCBJbnRlbGxpZ2VuY2Ug4p2k77iPXHJcbi0gVmFsdWVzLCBjb25uZWN0aW9uLCBtZWFuaW5nLCBlbXBhdGh5XHJcbi0gQXNrczogXCJXaGF0IGRvIEkgZmVlbCBhYm91dCB0aGlzP1wiXHJcbi0gU3RyZW5ndGg6IENvbXBhc3Npb24sIGludHVpdGlvbiwgYXV0aGVudGljIHJlbGF0aW5nXHJcbi0gU2hhZG93OiBTZW50aW1lbnRhbGl0eSwgcGVvcGxlLXBsZWFzaW5nXHJcblxyXG4jIyBHdXQgSW50ZWxsaWdlbmNlIPCfkqpcclxuLSBJbnN0aW5jdCwgYm91bmRhcnksIGNvdXJhZ2UsIGlkZW50aXR5XHJcbi0gQXNrczogXCJXaGF0IGRvIEkgc2Vuc2UgaXMgcmlnaHQ/XCJcclxuLSBTdHJlbmd0aDogRGVjaXNpdmVuZXNzLCBwcm90ZWN0aW9uLCByYXcgdHJ1dGhcclxuLSBTaGFkb3c6IEltcHVsc2l2aXR5LCByaWdpZGl0eVxyXG5cclxuIyMgVGhlIEludGVncmF0ZWQgU2VsZlxyXG5cclxuTW9zdCBwZW9wbGUgb3Zlci1yZWx5IG9uIG9uZSBjZW50ZXIuIEludGVsbGVjdHVhbHMgbGl2ZSBpbiB0aGVpciBoZWFkcy4gRW1wYXRocyBsaXZlIGluIHRoZWlyIGhlYXJ0cy4gSW5zdGluY3R1YWwgdHlwZXMgbGl2ZSBpbiB0aGVpciBndXRzLiBUcnVlIHdpc2RvbSBjb21lcyBmcm9tICoqaW50ZWdyYXRpbmcgYWxsIHRocmVlKiouXHJcblxyXG5Ub2RheSwgcHJhY3RpY2UgY29uc3VsdGluZyBhbGwgdGhyZWUgY2VudGVycyBiZWZvcmUgbWFraW5nIGFueSBkZWNpc2lvbiDigJQgZXZlbiBzbWFsbCBvbmVzIGxpa2Ugd2hhdCB0byBlYXQuIE5vdGljZSB3aGljaCBjZW50ZXIgaXMgbG91ZGVzdCBhbmQgd2hpY2ggaXMgcXVpZXRlc3QuYCxcclxuICAgICAgICByZWFkaW5nVGltZTogNSxcclxuICAgICAgfSxcclxuICAgICAgcHJhY3RpY2U6IHtcclxuICAgICAgICB0aXRsZTogJ1RocmVlLUNlbnRlciBDaGVjay1JbicsXHJcbiAgICAgICAgZGVzY3JpcHRpb246ICdUaHJlZSB0aW1lcyB0b2RheSwgd2hlbiBmYWNpbmcgYW55IGRlY2lzaW9uIG9yIHNpdHVhdGlvbiwgcGF1c2UgYW5kIGNoZWNrIGluIHdpdGggYWxsIHRocmVlIGNlbnRlcnM6IDEpIEhFQUQ6IFdoYXQgZG8gSSB0aGluayBhYm91dCB0aGlzPyAyKSBIRUFSVDogV2hhdCBkbyBJIGZlZWwgYWJvdXQgdGhpcz8gMykgR1VUOiBXaGF0IGRvZXMgbXkgaW5zdGluY3Qgc2F5PyBOb3RpY2Ugd2hpY2ggY2VudGVyIHNwZWFrcyBmaXJzdCwgd2hpY2ggaXMgbG91ZGVzdCwgYW5kIHdoZXRoZXIgdGhleSBhZ3JlZSBvciBkaXNhZ3JlZS4nLFxyXG4gICAgICAgIGR1cmF0aW9uTWludXRlczogMTAsXHJcbiAgICAgICAgdHlwZTogJ2NvbnRlbXBsYXRpb24nLFxyXG4gICAgICB9LFxyXG4gICAgICByZWZsZWN0aW9uUHJvbXB0OiAnV2hpY2ggaW50ZWxsaWdlbmNlIGNlbnRlciBpcyBkb21pbmFudCBmb3IgeW91PyBXZXJlIHRoZXJlIG1vbWVudHMgd2hlbiB5b3VyIGhlYWQsIGhlYXJ0LCBhbmQgZ3V0IGRpc2FncmVlZD8gSG93IGRpZCB5b3UgbmF2aWdhdGUgdGhhdD8nLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgZGF5OiA3LFxyXG4gICAgICB0aXRsZTogJ1RoZSBBd2FyZSBMaWZlJyxcclxuICAgICAgdGhlbWU6ICdJbnRlZ3JhdGlvbiBhbmQgdGhlIHBhdGggZm9yd2FyZCcsXHJcbiAgICAgIGtub3dsZWRnZToge1xyXG4gICAgICAgIHRpdGxlOiAnTGl2aW5nIEF3YXJlbmVzcycsXHJcbiAgICAgICAgY29udGVudDogYCMgTGl2aW5nIEF3YXJlbmVzcyDigJQgRGF5IDdcclxuXHJcbkNvbmdyYXR1bGF0aW9ucy4gT3ZlciB0aGUgcGFzdCA3IGRheXMsIHlvdSd2ZSBsZWFybmVkIHRvIG9ic2VydmU6XHJcblxyXG4tIOKchSAqKlRob3VnaHRzKiog4oCUIHRoZSByaXZlciBvZiBtZW50YWwgYWN0aXZpdHlcclxuLSDinIUgKipHYXBzKiog4oCUIHRoZSBzaWxlbmNlIGJldHdlZW4gdGhvdWdodHNcclxuLSDinIUgKipCb2R5Kiog4oCUIHBoeXNpY2FsIHNlbnNhdGlvbnMgYW5kIG1lc3NhZ2VzXHJcbi0g4pyFICoqRW1vdGlvbnMqKiDigJQgZmVlbGluZ3MgYXMgdmlzaXRvcnMsIG5vdCBpZGVudGl0eVxyXG4tIOKchSAqKlBhdHRlcm5zKiog4oCUIGF1dG9tYXRpYyBiZWhhdmlvcnMgYW5kIGxvb3BzXHJcbi0g4pyFICoqVGhyZWUgQ2VudGVycyoqIOKAlCBoZWFkLCBoZWFydCwgYW5kIGd1dCBpbnRlbGxpZ2VuY2VcclxuXHJcbiMjIFdoYXQgWW91J3ZlIEFjdHVhbGx5IEJlZW4gRG9pbmdcclxuXHJcbllvdSd2ZSBiZWVuIGJ1aWxkaW5nIHRoZSBtb3N0IGltcG9ydGFudCBjYXBhY2l0eSBpbiBjb25zY2lvdXNuZXNzIHdvcms6ICoqdGhlIFdpdG5lc3MqKi5cclxuXHJcblRoZSBXaXRuZXNzIGlzIHRoZSBwYXJ0IG9mIHlvdSB0aGF0IGNhbiBvYnNlcnZlIGV2ZXJ5dGhpbmcg4oCUIHRob3VnaHRzLCBlbW90aW9ucywgYm9keSwgYmVoYXZpb3Ig4oCUIHdpdGhvdXQgYmVpbmcgY29uc3VtZWQgYnkgYW55IG9mIGl0LiBJdCdzIHRoZSBzdGlsbCBjZW50ZXIgaW4gdGhlIHNwaW5uaW5nIHdoZWVsIG9mIGV4cGVyaWVuY2UuXHJcblxyXG4jIyBUaGUgUGFyYWRveCBvZiBBd2FyZW5lc3NcclxuXHJcbkhlcmUncyB0aGUgYmVhdXRpZnVsIHBhcmFkb3g6IHRoZSBtb21lbnQgeW91IGJlY29tZSBhd2FyZSBvZiBhIHBhdHRlcm4sIHlvdSdyZSBhbHJlYWR5IGZyZWUgZnJvbSBpdC4gTm90IGZyZWUgZnJvbSBleHBlcmllbmNpbmcgaXQg4oCUIGJ1dCBmcmVlIGZyb20gYmVpbmcgKnVuY29uc2Npb3VzbHkgY29udHJvbGxlZCogYnkgaXQuXHJcblxyXG5Bd2FyZW5lc3MgZG9lc24ndCBtZWFuIHlvdSBzdG9wIGhhdmluZyB0aG91Z2h0cywgZW1vdGlvbnMsIG9yIGF1dG9tYXRpYyBiZWhhdmlvcnMuIEl0IG1lYW5zIHlvdSBoYXZlIGEgKipjaG9pY2UqKiBpbiBob3cgeW91IHJlbGF0ZSB0byB0aGVtLlxyXG5cclxuIyMgV2hhdCdzIE5leHQ/XHJcblxyXG5UaGlzIDctZGF5IGpvdXJuZXkgd2FzIGp1c3QgdGhlIGJlZ2lubmluZy4gVGhlIHBhdGggb2YgY29uc2Npb3VzbmVzcyBoYXMgbm8gZW5kIOKAlCBpdCdzIGEgbGlmZXRpbWUgcHJhY3RpY2UgdGhhdCBjb250aW51b3VzbHkgZGVlcGVucy4gWW91J3ZlIHBsYW50ZWQgYSBzZWVkLiBOb3cgaXQgbmVlZHMgZGFpbHkgd2F0ZXIgKHByYWN0aWNlKSwgc3VubGlnaHQgKGtub3dsZWRnZSksIGFuZCBwYXRpZW5jZSAoc2VsZi1jb21wYXNzaW9uKS5cclxuXHJcblRoZSBxdWVzdGlvbiBpc24ndCBcIkRpZCBJIGRvIGl0IHBlcmZlY3RseT9cIiBUaGUgcXVlc3Rpb24gaXM6IFwiQW0gSSBtb3JlIGF3YXJlIHRvZGF5IHRoYW4gSSB3YXMgNyBkYXlzIGFnbz9cIlxyXG5cclxuSWYgdGhlIGFuc3dlciBpcyB5ZXMg4oCUIGV2ZW4gc2xpZ2h0bHkg4oCUIHlvdSd2ZSBzdWNjZWVkZWQuYCxcclxuICAgICAgICByZWFkaW5nVGltZTogNSxcclxuICAgICAgfSxcclxuICAgICAgcHJhY3RpY2U6IHtcclxuICAgICAgICB0aXRsZTogJ0ludGVncmF0aW9uIE1lZGl0YXRpb24nLFxyXG4gICAgICAgIGRlc2NyaXB0aW9uOiAnU2l0IGZvciAxNSBtaW51dGVzLiBGb3IgdGhlIGZpcnN0IDUgbWludXRlcywgd2F0Y2ggeW91ciB0aG91Z2h0cyAoRGF5IDEpLiBGb3IgdGhlIG5leHQgMyBtaW51dGVzLCBzY2FuIHlvdXIgYm9keSAoRGF5IDMpLiBGb3IgMyBtaW51dGVzLCBub3RpY2UgeW91ciBlbW90aW9ucyAoRGF5IDQpLiBGb3IgdGhlIGZpbmFsIDQgbWludXRlcywgc2ltcGx5IHJlc3QgaW4gYXdhcmVuZXNzIGl0c2VsZiDigJQgd2F0Y2hpbmcgZXZlcnl0aGluZyBhdCBvbmNlLCB3aXRob3V0IGZvY3VzaW5nIG9uIGFueSBvbmUgdGhpbmcuIFRoaXMgaXMgdGhlIFdpdG5lc3MuJyxcclxuICAgICAgICBkdXJhdGlvbk1pbnV0ZXM6IDE1LFxyXG4gICAgICAgIHR5cGU6ICdtZWRpdGF0aW9uJyxcclxuICAgICAgfSxcclxuICAgICAgcmVmbGVjdGlvblByb21wdDogJ0xvb2tpbmcgYmFjayBhdCB0aGUgcGFzdCA3IGRheXMsIHdoYXQgaGFzIGJlZW4geW91ciBiaWdnZXN0IGluc2lnaHQ/IEhvdyBoYXMgeW91ciByZWxhdGlvbnNoaXAgd2l0aCB5b3VyIG93biBtaW5kIGNoYW5nZWQsIGV2ZW4gc2xpZ2h0bHk/IFdoYXQgcHJhY3RpY2Ugd2lsbCB5b3UgY29udGludWU/JyxcclxuICAgIH0sXHJcbiAgXSxcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvcHJvZ3JhbXMvYXdhcmVuZXNzLzdkYXktYXdhcmVuZXNzLWtpY2tzdGFydC50cyJ9

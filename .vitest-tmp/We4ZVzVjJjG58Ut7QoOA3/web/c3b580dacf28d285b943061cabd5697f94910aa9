@@ -1,0 +1,166 @@
+// ─── Phase Definitions ─────────────────────────────────────
+const COURSE_PHASES = [
+    {
+        id: 'awakening',
+        name: 'The Awakening',
+        subtitle: 'Discovering the Observer Within',
+        days: [
+            1,
+            14
+        ],
+        description: 'You have lived your entire life on autopilot — reacting, believing every thought, identifying with every emotion. These 14 days crack open the door. You will discover that there is something watching all of it. That discovery changes everything.',
+        icon: 'Eye',
+        gradient: 'from-violet-600 to-indigo-700',
+        keyOutcomes: [
+            'Understand what observation really means',
+            'Experience the "witness gap" for the first time',
+            'Learn the difference between thinking and awareness',
+            'Establish a daily practice rhythm'
+        ]
+    },
+    {
+        id: 'mind',
+        name: 'The Mind Lens',
+        subtitle: 'Understanding Your Mental Machinery',
+        days: [
+            15,
+            30
+        ],
+        description: 'The mind is not you — it is a tool that has taken over. In these 16 days, you will learn how the Head Lens works: thought patterns, cognitive biases, the stories you tell yourself, and the prison of identification. You will learn to use the mind instead of being used by it.',
+        icon: 'Brain',
+        gradient: 'from-cyan-600 to-blue-700',
+        keyOutcomes: [
+            'Map your dominant thought patterns',
+            'Identify cognitive biases in real-time',
+            'Understand rumination vs. productive thinking',
+            'Experience thought-free gaps naturally'
+        ]
+    },
+    {
+        id: 'heart',
+        name: 'The Heart Lens',
+        subtitle: 'Emotional Intelligence Beyond Concepts',
+        days: [
+            31,
+            45
+        ],
+        description: 'Emotions are not the enemy — suppression is. These 15 days teach you to feel fully without being hijacked. You will learn where emotions live in the body, how reactions form before you are aware of them, and how to transform emotional energy instead of acting it out or pushing it down.',
+        icon: 'Heart',
+        gradient: 'from-rose-600 to-pink-700',
+        keyOutcomes: [
+            'Feel emotions without reactivity',
+            'Locate emotions in the body precisely',
+            'Understand emotional triggers and their roots',
+            'Transform emotional energy consciously'
+        ]
+    },
+    {
+        id: 'body',
+        name: 'The Gut Lens',
+        subtitle: 'The Body Knows What the Mind Hides',
+        days: [
+            46,
+            60
+        ],
+        description: 'Your body stores every unprocessed experience, every suppressed emotion, every fear you refused to feel. The Gut Lens teaches you to listen to somatic intelligence — the wisdom that bypasses the mind entirely. These 15 days will change your relationship with your physical form forever.',
+        icon: 'Activity',
+        gradient: 'from-amber-600 to-orange-700',
+        keyOutcomes: [
+            'Read somatic signals accurately',
+            'Release stored tension patterns',
+            'Use the body as a truth detector',
+            'Integrate body wisdom into daily decisions'
+        ]
+    },
+    {
+        id: 'patterns',
+        name: 'Loops & Samskaras',
+        subtitle: 'Breaking the Chains You Cannot See',
+        days: [
+            61,
+            75
+        ],
+        description: 'You are not free — you are running programs installed by childhood, culture, trauma, and repetition. These 15 days expose your loops: the unconscious patterns that hijack your behavior, relationships, and happiness. Seeing them clearly is the first step to dissolving them.',
+        icon: 'Repeat',
+        gradient: 'from-red-600 to-rose-700',
+        keyOutcomes: [
+            'Identify your top 5 active loops',
+            'Understand trigger → reaction → consequence chains',
+            'Practice pattern interruption techniques',
+            'Begin dissolving one major loop'
+        ]
+    },
+    {
+        id: 'inquiry',
+        name: 'Self-Inquiry',
+        subtitle: 'Who Am I? — The Ultimate Question',
+        days: [
+            76,
+            90
+        ],
+        description: 'Atma Vichara — self-inquiry — is the most powerful tool ever discovered for human liberation. For 15 days, you will go beyond observation into the territory of "Who is observing?" This is where the mind turns inward and dissolves into its source. Neti Neti — not this, not this — strips away everything false.',
+        icon: 'Search',
+        gradient: 'from-purple-600 to-violet-800',
+        keyOutcomes: [
+            'Practice Ramana Maharshi\'s "Who Am I?" method',
+            'Experience neti neti (not this, not this)',
+            'Recognize the difference between self and Self',
+            'Touch the space of pure awareness'
+        ]
+    },
+    {
+        id: 'energy',
+        name: 'Energy & Chakras',
+        subtitle: 'The Subtle Architecture of Consciousness',
+        days: [
+            91,
+            105
+        ],
+        description: 'Beyond the physical body lies an energy system mapped by yogis thousands of years ago. These 15 days take you through each chakra — not as philosophy but as felt experience. You will learn to sense energy blockages, understand their psychological correlates, and work with prana directly.',
+        icon: 'Zap',
+        gradient: 'from-emerald-600 to-teal-700',
+        keyOutcomes: [
+            'Feel each chakra as lived experience',
+            'Map psychological patterns to energy centers',
+            'Understand prana and its movement',
+            'Clear major energy blockages'
+        ]
+    },
+    {
+        id: 'integration',
+        name: 'The Four Paths',
+        subtitle: 'From Practice to Living',
+        days: [
+            106,
+            118
+        ],
+        description: 'Knowledge without integration is entertainment. These final 13 days weave everything together through the Four Yoga Paths: Jnana (knowledge), Bhakti (devotion), Karma (action), and Raja (meditation). You will discover which path resonates most deeply and how to make consciousness your way of living — not just a practice.',
+        icon: 'Compass',
+        gradient: 'from-yellow-600 to-amber-700',
+        keyOutcomes: [
+            'Experience each of the four yoga paths',
+            'Identify your dominant path',
+            'Create a personal daily practice blueprint',
+            'Transition from student to practitioner'
+        ]
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "COURSE_PHASES", { enumerable: true, configurable: true, get(){ return COURSE_PHASES }});
+function getPhaseForDay(day) {
+    return COURSE_PHASES.find((p)=>day >= p.days[0] && day <= p.days[1]) ?? COURSE_PHASES[0];
+}
+Object.defineProperty(__vite_ssr_exports__, "getPhaseForDay", { enumerable: true, configurable: true, get(){ return getPhaseForDay }});
+function getPhaseProgress(day) {
+    const phase = getPhaseForDay(day);
+    const daysInPhase = phase.days[1] - phase.days[0] + 1;
+    const dayInPhase = day - phase.days[0];
+    return Math.round(dayInPhase / daysInPhase * 100);
+}
+Object.defineProperty(__vite_ssr_exports__, "getPhaseProgress", { enumerable: true, configurable: true, get(){ return getPhaseProgress }});
+function getOverallProgress(day) {
+    return Math.round((day - 1) / 117 * 100);
+}
+Object.defineProperty(__vite_ssr_exports__, "getOverallProgress", { enumerable: true, configurable: true, get(){ return getOverallProgress }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBRUEsOERBQThEO0FBRXZELE1BQU1BLGdCQUFtQztJQUM5QztRQUNFQyxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBRztTQUFHO1FBQ2JDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO1FBQ1ZDLGFBQWE7WUFDWDtZQUNBO1lBQ0E7WUFDQTtTQUNEO0lBQ0g7SUFDQTtRQUNFUCxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBSTtTQUFHO1FBQ2RDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO1FBQ1ZDLGFBQWE7WUFDWDtZQUNBO1lBQ0E7WUFDQTtTQUNEO0lBQ0g7SUFDQTtRQUNFUCxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBSTtTQUFHO1FBQ2RDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO1FBQ1ZDLGFBQWE7WUFDWDtZQUNBO1lBQ0E7WUFDQTtTQUNEO0lBQ0g7SUFDQTtRQUNFUCxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBSTtTQUFHO1FBQ2RDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO1FBQ1ZDLGFBQWE7WUFDWDtZQUNBO1lBQ0E7WUFDQTtTQUNEO0lBQ0g7SUFDQTtRQUNFUCxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBSTtTQUFHO1FBQ2RDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO1FBQ1ZDLGFBQWE7WUFDWDtZQUNBO1lBQ0E7WUFDQTtTQUNEO0lBQ0g7SUFDQTtRQUNFUCxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBSTtTQUFHO1FBQ2RDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO1FBQ1ZDLGFBQWE7WUFDWDtZQUNBO1lBQ0E7WUFDQTtTQUNEO0lBQ0g7SUFDQTtRQUNFUCxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBSTtTQUFJO1FBQ2ZDLGFBQWE7UUFDYkMsTUFBTTtRQUNOQyxVQUFVO1FBQ1ZDLGFBQWE7WUFDWDtZQUNBO1lBQ0E7WUFDQTtTQUNEO0lBQ0g7SUFDQTtRQUNFUCxJQUFJO1FBQ0pDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxNQUFNO1lBQUM7WUFBSztTQUFJO1FBQ2hCQyxhQUFhO1FBQ2JDLE1BQU07UUFDTkMsVUFBVTtRQUNWQyxhQUFhO1lBQ1g7WUFDQTtZQUNBO1lBQ0E7U0FDRDtJQUNIO0NBQ0Q7cUlBQUM7QUFFSyxTQUFTQyxlQUFlQyxHQUFXO0lBQ3hDLE9BQU9WLGNBQWNXLElBQUksQ0FBQ0MsS0FBS0YsT0FBT0UsRUFBRVIsSUFBSSxDQUFDLEVBQUUsSUFBSU0sT0FBT0UsRUFBRVIsSUFBSSxDQUFDLEVBQUUsS0FBS0osYUFBYSxDQUFDLEVBQUU7QUFDMUY7dUlBQUE7QUFFTyxTQUFTYSxpQkFBaUJILEdBQVc7SUFDMUMsTUFBTUksUUFBUUwsZUFBZUM7SUFDN0IsTUFBTUssY0FBY0QsTUFBTVYsSUFBSSxDQUFDLEVBQUUsR0FBR1UsTUFBTVYsSUFBSSxDQUFDLEVBQUUsR0FBRztJQUNwRCxNQUFNWSxhQUFhTixNQUFNSSxNQUFNVixJQUFJLENBQUMsRUFBRTtJQUN0QyxPQUFPYSxLQUFLQyxLQUFLLENBQUMsVUFBQ0YsR0FBYUQsY0FBZTtBQUNqRDsySUFBQTtBQUVPLFNBQVNJLG1CQUFtQlQsR0FBVztJQUM1QyxPQUFPTyxLQUFLQyxLQUFLLENBQUMsQ0FBRVIsTUFBTSxLQUFLLE1BQU87QUFDeEM7K0lBQUEiLCJuYW1lcyI6WyJDT1VSU0VfUEhBU0VTIiwiaWQiLCJuYW1lIiwic3VidGl0bGUiLCJkYXlzIiwiZGVzY3JpcHRpb24iLCJpY29uIiwiZ3JhZGllbnQiLCJrZXlPdXRjb21lcyIsImdldFBoYXNlRm9yRGF5IiwiZGF5IiwiZmluZCIsInAiLCJnZXRQaGFzZVByb2dyZXNzIiwicGhhc2UiLCJkYXlzSW5QaGFzZSIsImRheUluUGhhc2UiLCJNYXRoIiwicm91bmQiLCJnZXRPdmVyYWxsUHJvZ3Jlc3MiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsicGhhc2VzLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgQ291cnNlUGhhc2VJbmZvIH0gZnJvbSAnLi90eXBlcyc7XHJcblxyXG4vLyDilIDilIDilIAgUGhhc2UgRGVmaW5pdGlvbnMg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAXHJcblxyXG5leHBvcnQgY29uc3QgQ09VUlNFX1BIQVNFUzogQ291cnNlUGhhc2VJbmZvW10gPSBbXHJcbiAge1xyXG4gICAgaWQ6ICdhd2FrZW5pbmcnLFxyXG4gICAgbmFtZTogJ1RoZSBBd2FrZW5pbmcnLFxyXG4gICAgc3VidGl0bGU6ICdEaXNjb3ZlcmluZyB0aGUgT2JzZXJ2ZXIgV2l0aGluJyxcclxuICAgIGRheXM6IFsxLCAxNF0sXHJcbiAgICBkZXNjcmlwdGlvbjogJ1lvdSBoYXZlIGxpdmVkIHlvdXIgZW50aXJlIGxpZmUgb24gYXV0b3BpbG90IOKAlCByZWFjdGluZywgYmVsaWV2aW5nIGV2ZXJ5IHRob3VnaHQsIGlkZW50aWZ5aW5nIHdpdGggZXZlcnkgZW1vdGlvbi4gVGhlc2UgMTQgZGF5cyBjcmFjayBvcGVuIHRoZSBkb29yLiBZb3Ugd2lsbCBkaXNjb3ZlciB0aGF0IHRoZXJlIGlzIHNvbWV0aGluZyB3YXRjaGluZyBhbGwgb2YgaXQuIFRoYXQgZGlzY292ZXJ5IGNoYW5nZXMgZXZlcnl0aGluZy4nLFxyXG4gICAgaWNvbjogJ0V5ZScsXHJcbiAgICBncmFkaWVudDogJ2Zyb20tdmlvbGV0LTYwMCB0by1pbmRpZ28tNzAwJyxcclxuICAgIGtleU91dGNvbWVzOiBbXHJcbiAgICAgICdVbmRlcnN0YW5kIHdoYXQgb2JzZXJ2YXRpb24gcmVhbGx5IG1lYW5zJyxcclxuICAgICAgJ0V4cGVyaWVuY2UgdGhlIFwid2l0bmVzcyBnYXBcIiBmb3IgdGhlIGZpcnN0IHRpbWUnLFxyXG4gICAgICAnTGVhcm4gdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGlua2luZyBhbmQgYXdhcmVuZXNzJyxcclxuICAgICAgJ0VzdGFibGlzaCBhIGRhaWx5IHByYWN0aWNlIHJoeXRobScsXHJcbiAgICBdLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdtaW5kJyxcclxuICAgIG5hbWU6ICdUaGUgTWluZCBMZW5zJyxcclxuICAgIHN1YnRpdGxlOiAnVW5kZXJzdGFuZGluZyBZb3VyIE1lbnRhbCBNYWNoaW5lcnknLFxyXG4gICAgZGF5czogWzE1LCAzMF0sXHJcbiAgICBkZXNjcmlwdGlvbjogJ1RoZSBtaW5kIGlzIG5vdCB5b3Ug4oCUIGl0IGlzIGEgdG9vbCB0aGF0IGhhcyB0YWtlbiBvdmVyLiBJbiB0aGVzZSAxNiBkYXlzLCB5b3Ugd2lsbCBsZWFybiBob3cgdGhlIEhlYWQgTGVucyB3b3JrczogdGhvdWdodCBwYXR0ZXJucywgY29nbml0aXZlIGJpYXNlcywgdGhlIHN0b3JpZXMgeW91IHRlbGwgeW91cnNlbGYsIGFuZCB0aGUgcHJpc29uIG9mIGlkZW50aWZpY2F0aW9uLiBZb3Ugd2lsbCBsZWFybiB0byB1c2UgdGhlIG1pbmQgaW5zdGVhZCBvZiBiZWluZyB1c2VkIGJ5IGl0LicsXHJcbiAgICBpY29uOiAnQnJhaW4nLFxyXG4gICAgZ3JhZGllbnQ6ICdmcm9tLWN5YW4tNjAwIHRvLWJsdWUtNzAwJyxcclxuICAgIGtleU91dGNvbWVzOiBbXHJcbiAgICAgICdNYXAgeW91ciBkb21pbmFudCB0aG91Z2h0IHBhdHRlcm5zJyxcclxuICAgICAgJ0lkZW50aWZ5IGNvZ25pdGl2ZSBiaWFzZXMgaW4gcmVhbC10aW1lJyxcclxuICAgICAgJ1VuZGVyc3RhbmQgcnVtaW5hdGlvbiB2cy4gcHJvZHVjdGl2ZSB0aGlua2luZycsXHJcbiAgICAgICdFeHBlcmllbmNlIHRob3VnaHQtZnJlZSBnYXBzIG5hdHVyYWxseScsXHJcbiAgICBdLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgaWQ6ICdoZWFydCcsXHJcbiAgICBuYW1lOiAnVGhlIEhlYXJ0IExlbnMnLFxyXG4gICAgc3VidGl0bGU6ICdFbW90aW9uYWwgSW50ZWxsaWdlbmNlIEJleW9uZCBDb25jZXB0cycsXHJcbiAgICBkYXlzOiBbMzEsIDQ1XSxcclxuICAgIGRlc2NyaXB0aW9uOiAnRW1vdGlvbnMgYXJlIG5vdCB0aGUgZW5lbXkg4oCUIHN1cHByZXNzaW9uIGlzLiBUaGVzZSAxNSBkYXlzIHRlYWNoIHlvdSB0byBmZWVsIGZ1bGx5IHdpdGhvdXQgYmVpbmcgaGlqYWNrZWQuIFlvdSB3aWxsIGxlYXJuIHdoZXJlIGVtb3Rpb25zIGxpdmUgaW4gdGhlIGJvZHksIGhvdyByZWFjdGlvbnMgZm9ybSBiZWZvcmUgeW91IGFyZSBhd2FyZSBvZiB0aGVtLCBhbmQgaG93IHRvIHRyYW5zZm9ybSBlbW90aW9uYWwgZW5lcmd5IGluc3RlYWQgb2YgYWN0aW5nIGl0IG91dCBvciBwdXNoaW5nIGl0IGRvd24uJyxcclxuICAgIGljb246ICdIZWFydCcsXHJcbiAgICBncmFkaWVudDogJ2Zyb20tcm9zZS02MDAgdG8tcGluay03MDAnLFxyXG4gICAga2V5T3V0Y29tZXM6IFtcclxuICAgICAgJ0ZlZWwgZW1vdGlvbnMgd2l0aG91dCByZWFjdGl2aXR5JyxcclxuICAgICAgJ0xvY2F0ZSBlbW90aW9ucyBpbiB0aGUgYm9keSBwcmVjaXNlbHknLFxyXG4gICAgICAnVW5kZXJzdGFuZCBlbW90aW9uYWwgdHJpZ2dlcnMgYW5kIHRoZWlyIHJvb3RzJyxcclxuICAgICAgJ1RyYW5zZm9ybSBlbW90aW9uYWwgZW5lcmd5IGNvbnNjaW91c2x5JyxcclxuICAgIF0sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2JvZHknLFxyXG4gICAgbmFtZTogJ1RoZSBHdXQgTGVucycsXHJcbiAgICBzdWJ0aXRsZTogJ1RoZSBCb2R5IEtub3dzIFdoYXQgdGhlIE1pbmQgSGlkZXMnLFxyXG4gICAgZGF5czogWzQ2LCA2MF0sXHJcbiAgICBkZXNjcmlwdGlvbjogJ1lvdXIgYm9keSBzdG9yZXMgZXZlcnkgdW5wcm9jZXNzZWQgZXhwZXJpZW5jZSwgZXZlcnkgc3VwcHJlc3NlZCBlbW90aW9uLCBldmVyeSBmZWFyIHlvdSByZWZ1c2VkIHRvIGZlZWwuIFRoZSBHdXQgTGVucyB0ZWFjaGVzIHlvdSB0byBsaXN0ZW4gdG8gc29tYXRpYyBpbnRlbGxpZ2VuY2Ug4oCUIHRoZSB3aXNkb20gdGhhdCBieXBhc3NlcyB0aGUgbWluZCBlbnRpcmVseS4gVGhlc2UgMTUgZGF5cyB3aWxsIGNoYW5nZSB5b3VyIHJlbGF0aW9uc2hpcCB3aXRoIHlvdXIgcGh5c2ljYWwgZm9ybSBmb3JldmVyLicsXHJcbiAgICBpY29uOiAnQWN0aXZpdHknLFxyXG4gICAgZ3JhZGllbnQ6ICdmcm9tLWFtYmVyLTYwMCB0by1vcmFuZ2UtNzAwJyxcclxuICAgIGtleU91dGNvbWVzOiBbXHJcbiAgICAgICdSZWFkIHNvbWF0aWMgc2lnbmFscyBhY2N1cmF0ZWx5JyxcclxuICAgICAgJ1JlbGVhc2Ugc3RvcmVkIHRlbnNpb24gcGF0dGVybnMnLFxyXG4gICAgICAnVXNlIHRoZSBib2R5IGFzIGEgdHJ1dGggZGV0ZWN0b3InLFxyXG4gICAgICAnSW50ZWdyYXRlIGJvZHkgd2lzZG9tIGludG8gZGFpbHkgZGVjaXNpb25zJyxcclxuICAgIF0sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ3BhdHRlcm5zJyxcclxuICAgIG5hbWU6ICdMb29wcyAmIFNhbXNrYXJhcycsXHJcbiAgICBzdWJ0aXRsZTogJ0JyZWFraW5nIHRoZSBDaGFpbnMgWW91IENhbm5vdCBTZWUnLFxyXG4gICAgZGF5czogWzYxLCA3NV0sXHJcbiAgICBkZXNjcmlwdGlvbjogJ1lvdSBhcmUgbm90IGZyZWUg4oCUIHlvdSBhcmUgcnVubmluZyBwcm9ncmFtcyBpbnN0YWxsZWQgYnkgY2hpbGRob29kLCBjdWx0dXJlLCB0cmF1bWEsIGFuZCByZXBldGl0aW9uLiBUaGVzZSAxNSBkYXlzIGV4cG9zZSB5b3VyIGxvb3BzOiB0aGUgdW5jb25zY2lvdXMgcGF0dGVybnMgdGhhdCBoaWphY2sgeW91ciBiZWhhdmlvciwgcmVsYXRpb25zaGlwcywgYW5kIGhhcHBpbmVzcy4gU2VlaW5nIHRoZW0gY2xlYXJseSBpcyB0aGUgZmlyc3Qgc3RlcCB0byBkaXNzb2x2aW5nIHRoZW0uJyxcclxuICAgIGljb246ICdSZXBlYXQnLFxyXG4gICAgZ3JhZGllbnQ6ICdmcm9tLXJlZC02MDAgdG8tcm9zZS03MDAnLFxyXG4gICAga2V5T3V0Y29tZXM6IFtcclxuICAgICAgJ0lkZW50aWZ5IHlvdXIgdG9wIDUgYWN0aXZlIGxvb3BzJyxcclxuICAgICAgJ1VuZGVyc3RhbmQgdHJpZ2dlciDihpIgcmVhY3Rpb24g4oaSIGNvbnNlcXVlbmNlIGNoYWlucycsXHJcbiAgICAgICdQcmFjdGljZSBwYXR0ZXJuIGludGVycnVwdGlvbiB0ZWNobmlxdWVzJyxcclxuICAgICAgJ0JlZ2luIGRpc3NvbHZpbmcgb25lIG1ham9yIGxvb3AnLFxyXG4gICAgXSxcclxuICB9LFxyXG4gIHtcclxuICAgIGlkOiAnaW5xdWlyeScsXHJcbiAgICBuYW1lOiAnU2VsZi1JbnF1aXJ5JyxcclxuICAgIHN1YnRpdGxlOiAnV2hvIEFtIEk/IOKAlCBUaGUgVWx0aW1hdGUgUXVlc3Rpb24nLFxyXG4gICAgZGF5czogWzc2LCA5MF0sXHJcbiAgICBkZXNjcmlwdGlvbjogJ0F0bWEgVmljaGFyYSDigJQgc2VsZi1pbnF1aXJ5IOKAlCBpcyB0aGUgbW9zdCBwb3dlcmZ1bCB0b29sIGV2ZXIgZGlzY292ZXJlZCBmb3IgaHVtYW4gbGliZXJhdGlvbi4gRm9yIDE1IGRheXMsIHlvdSB3aWxsIGdvIGJleW9uZCBvYnNlcnZhdGlvbiBpbnRvIHRoZSB0ZXJyaXRvcnkgb2YgXCJXaG8gaXMgb2JzZXJ2aW5nP1wiIFRoaXMgaXMgd2hlcmUgdGhlIG1pbmQgdHVybnMgaW53YXJkIGFuZCBkaXNzb2x2ZXMgaW50byBpdHMgc291cmNlLiBOZXRpIE5ldGkg4oCUIG5vdCB0aGlzLCBub3QgdGhpcyDigJQgc3RyaXBzIGF3YXkgZXZlcnl0aGluZyBmYWxzZS4nLFxyXG4gICAgaWNvbjogJ1NlYXJjaCcsXHJcbiAgICBncmFkaWVudDogJ2Zyb20tcHVycGxlLTYwMCB0by12aW9sZXQtODAwJyxcclxuICAgIGtleU91dGNvbWVzOiBbXHJcbiAgICAgICdQcmFjdGljZSBSYW1hbmEgTWFoYXJzaGlcXCdzIFwiV2hvIEFtIEk/XCIgbWV0aG9kJyxcclxuICAgICAgJ0V4cGVyaWVuY2UgbmV0aSBuZXRpIChub3QgdGhpcywgbm90IHRoaXMpJyxcclxuICAgICAgJ1JlY29nbml6ZSB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHNlbGYgYW5kIFNlbGYnLFxyXG4gICAgICAnVG91Y2ggdGhlIHNwYWNlIG9mIHB1cmUgYXdhcmVuZXNzJyxcclxuICAgIF0sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2VuZXJneScsXHJcbiAgICBuYW1lOiAnRW5lcmd5ICYgQ2hha3JhcycsXHJcbiAgICBzdWJ0aXRsZTogJ1RoZSBTdWJ0bGUgQXJjaGl0ZWN0dXJlIG9mIENvbnNjaW91c25lc3MnLFxyXG4gICAgZGF5czogWzkxLCAxMDVdLFxyXG4gICAgZGVzY3JpcHRpb246ICdCZXlvbmQgdGhlIHBoeXNpY2FsIGJvZHkgbGllcyBhbiBlbmVyZ3kgc3lzdGVtIG1hcHBlZCBieSB5b2dpcyB0aG91c2FuZHMgb2YgeWVhcnMgYWdvLiBUaGVzZSAxNSBkYXlzIHRha2UgeW91IHRocm91Z2ggZWFjaCBjaGFrcmEg4oCUIG5vdCBhcyBwaGlsb3NvcGh5IGJ1dCBhcyBmZWx0IGV4cGVyaWVuY2UuIFlvdSB3aWxsIGxlYXJuIHRvIHNlbnNlIGVuZXJneSBibG9ja2FnZXMsIHVuZGVyc3RhbmQgdGhlaXIgcHN5Y2hvbG9naWNhbCBjb3JyZWxhdGVzLCBhbmQgd29yayB3aXRoIHByYW5hIGRpcmVjdGx5LicsXHJcbiAgICBpY29uOiAnWmFwJyxcclxuICAgIGdyYWRpZW50OiAnZnJvbS1lbWVyYWxkLTYwMCB0by10ZWFsLTcwMCcsXHJcbiAgICBrZXlPdXRjb21lczogW1xyXG4gICAgICAnRmVlbCBlYWNoIGNoYWtyYSBhcyBsaXZlZCBleHBlcmllbmNlJyxcclxuICAgICAgJ01hcCBwc3ljaG9sb2dpY2FsIHBhdHRlcm5zIHRvIGVuZXJneSBjZW50ZXJzJyxcclxuICAgICAgJ1VuZGVyc3RhbmQgcHJhbmEgYW5kIGl0cyBtb3ZlbWVudCcsXHJcbiAgICAgICdDbGVhciBtYWpvciBlbmVyZ3kgYmxvY2thZ2VzJyxcclxuICAgIF0sXHJcbiAgfSxcclxuICB7XHJcbiAgICBpZDogJ2ludGVncmF0aW9uJyxcclxuICAgIG5hbWU6ICdUaGUgRm91ciBQYXRocycsXHJcbiAgICBzdWJ0aXRsZTogJ0Zyb20gUHJhY3RpY2UgdG8gTGl2aW5nJyxcclxuICAgIGRheXM6IFsxMDYsIDExOF0sXHJcbiAgICBkZXNjcmlwdGlvbjogJ0tub3dsZWRnZSB3aXRob3V0IGludGVncmF0aW9uIGlzIGVudGVydGFpbm1lbnQuIFRoZXNlIGZpbmFsIDEzIGRheXMgd2VhdmUgZXZlcnl0aGluZyB0b2dldGhlciB0aHJvdWdoIHRoZSBGb3VyIFlvZ2EgUGF0aHM6IEpuYW5hIChrbm93bGVkZ2UpLCBCaGFrdGkgKGRldm90aW9uKSwgS2FybWEgKGFjdGlvbiksIGFuZCBSYWphIChtZWRpdGF0aW9uKS4gWW91IHdpbGwgZGlzY292ZXIgd2hpY2ggcGF0aCByZXNvbmF0ZXMgbW9zdCBkZWVwbHkgYW5kIGhvdyB0byBtYWtlIGNvbnNjaW91c25lc3MgeW91ciB3YXkgb2YgbGl2aW5nIOKAlCBub3QganVzdCBhIHByYWN0aWNlLicsXHJcbiAgICBpY29uOiAnQ29tcGFzcycsXHJcbiAgICBncmFkaWVudDogJ2Zyb20teWVsbG93LTYwMCB0by1hbWJlci03MDAnLFxyXG4gICAga2V5T3V0Y29tZXM6IFtcclxuICAgICAgJ0V4cGVyaWVuY2UgZWFjaCBvZiB0aGUgZm91ciB5b2dhIHBhdGhzJyxcclxuICAgICAgJ0lkZW50aWZ5IHlvdXIgZG9taW5hbnQgcGF0aCcsXHJcbiAgICAgICdDcmVhdGUgYSBwZXJzb25hbCBkYWlseSBwcmFjdGljZSBibHVlcHJpbnQnLFxyXG4gICAgICAnVHJhbnNpdGlvbiBmcm9tIHN0dWRlbnQgdG8gcHJhY3RpdGlvbmVyJyxcclxuICAgIF0sXHJcbiAgfSxcclxuXTtcclxuXHJcbmV4cG9ydCBmdW5jdGlvbiBnZXRQaGFzZUZvckRheShkYXk6IG51bWJlcik6IENvdXJzZVBoYXNlSW5mbyB7XHJcbiAgcmV0dXJuIENPVVJTRV9QSEFTRVMuZmluZChwID0+IGRheSA+PSBwLmRheXNbMF0gJiYgZGF5IDw9IHAuZGF5c1sxXSkgPz8gQ09VUlNFX1BIQVNFU1swXTtcclxufVxyXG5cclxuZXhwb3J0IGZ1bmN0aW9uIGdldFBoYXNlUHJvZ3Jlc3MoZGF5OiBudW1iZXIpOiBudW1iZXIge1xyXG4gIGNvbnN0IHBoYXNlID0gZ2V0UGhhc2VGb3JEYXkoZGF5KTtcclxuICBjb25zdCBkYXlzSW5QaGFzZSA9IHBoYXNlLmRheXNbMV0gLSBwaGFzZS5kYXlzWzBdICsgMTtcclxuICBjb25zdCBkYXlJblBoYXNlID0gZGF5IC0gcGhhc2UuZGF5c1swXTtcclxuICByZXR1cm4gTWF0aC5yb3VuZCgoZGF5SW5QaGFzZSAvIGRheXNJblBoYXNlKSAqIDEwMCk7XHJcbn1cclxuXHJcbmV4cG9ydCBmdW5jdGlvbiBnZXRPdmVyYWxsUHJvZ3Jlc3MoZGF5OiBudW1iZXIpOiBudW1iZXIge1xyXG4gIHJldHVybiBNYXRoLnJvdW5kKCgoZGF5IC0gMSkgLyAxMTcpICogMTAwKTtcclxufVxyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9mb3VuZGF0aW9uLWNvdXJzZS9waGFzZXMudHMifQ==

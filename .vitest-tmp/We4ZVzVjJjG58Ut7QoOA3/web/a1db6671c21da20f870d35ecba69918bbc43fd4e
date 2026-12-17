@@ -1,0 +1,94 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/laotzu.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/02-listen.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/05-observer.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/07-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/krishnamurti/ambient-sky.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+/**
+ * Lao Tzu — Wu Wei (effortless action).
+ * The art of doing-by-not-doing. A short standing/sitting practice that
+ * unwinds gripping and lets the natural action emerge. ~12 min.
+ */ const laoTzuWuWei = {
+    key: "lao-tzu:wu-wei",
+    guruId: "lao-tzu",
+    practiceMatch: "wu-wei",
+    title: "Wu Wei — Effortless Action",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    videoUrl: __vite_ssr_import_5__.default.url,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 12,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit, or stand — the Tao does not mind. Hands rest where they fall. Eyes soft. Tonight we practice wu wei — not non-action, but action that does not push the river. The water arrives at the sea without trying. So can you.",
+            caption: "Wu wei — action without pushing.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 18000
+        },
+        {
+            id: "find-the-grip",
+            modality: "breath",
+            narration: "Three breaths. With each exhale, find one place in the body that is gripping — the jaw, the hands, the belly, the brow. Name it silently. Let it release one notch. Just one notch is enough.",
+            caption: "Find the grip. Release one notch.",
+            prompt: "Inhale… exhale and ungrip…",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 45000
+        },
+        {
+            id: "river",
+            modality: "silence",
+            narration: "Now imagine you are sitting beside a slow river. The river is your breath, your thoughts, your day. You are not in the river. You are not stopping the river. You are not even watching every drop. You are simply on the bank.",
+            caption: "On the bank. Not in the river.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "soft-hands",
+            modality: "silence",
+            narration: "Notice the hands. If they are clenched even slightly, let them open like petals at dawn. The Tao Te Ching says the soft and weak overcome the hard and strong. Soft hands are the door.",
+            caption: "Soft hands. The soft overcomes.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 90000
+        },
+        {
+            id: "first-impulse",
+            modality: "silence",
+            narration: "Sit still and wait — not for nothing, but for the first natural impulse that arises without strategy. A small shift of the spine. A breath that wants to be deeper. A thought that genuinely wants attention. Let only that move. Let everything else be unmoved.",
+            caption: "Move only what truly wants to move.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "tomorrow",
+            modality: "narrate",
+            narration: "Tomorrow, choose one task you usually push through. Try doing it with two-percent less force. Notice: the work still gets done. This is wu wei meeting the world. The river arrives.",
+            caption: "Tomorrow: 2 percent less force.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 28000
+        },
+        {
+            id: "close",
+            modality: "silence",
+            narration: "Sit a final breath. Smile faintly — a smile no one else needs to see. The Tao that can be named is not the eternal Tao. So we will not name what just happened.",
+            caption: "Smile faintly. Do not name it.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 60000
+        }
+    ],
+    closing: "Lao Tzu's deepest teaching: the sage acts without acting, teaches without speaking, and ten thousand things are accomplished. Carry one ungripped hand into the next thing you do. The river already knows the way."
+};
+Object.defineProperty(__vite_ssr_exports__, "laoTzuWuWei", { enumerable: true, configurable: true, get(){ return laoTzuWuWei }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7O0FBQ2lEO0FBQ2tCO0FBQ0Y7QUFDSTtBQUNKO0FBQ21CO0FBRXBGOzs7O0NBSUMsR0FDTSxNQUFNQSxjQUFpQztJQUM1Q0MsS0FBSztJQUNMQyxRQUFRO0lBQ1JDLGVBQWU7SUFDZkMsT0FBTztJQUNQQyxTQUFTO0lBQ1RDLGVBQWVDO0lBQ2ZDLFVBQVUsNkJBQUNDLENBQStCQyxHQUFHO0lBQzdDQyxTQUFTO1FBQUVDLEtBQUs7UUFBTUMsUUFBUTtJQUFNO0lBQ3BDQyxjQUFjO0lBQ2RDLE9BQU87UUFDTDtZQUFFQyxJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUFvQ0MsVUFBVUM7WUFBUUMsUUFBUTtRQUFNO1FBQy9FO1lBQUVOLElBQUk7WUFBaUJDLFVBQVU7WUFDL0JDLFdBQVc7WUFDWEMsU0FBUztZQUFxQ0ksUUFBUTtZQUE4QkgsVUFBVUM7WUFBUUMsUUFBUTtRQUFNO1FBQ3RIO1lBQUVOLElBQUk7WUFBU0MsVUFBVTtZQUN2QkMsV0FBVztZQUNYQyxTQUFTO1lBQWtDQyxVQUFVSTtZQUFNRixRQUFRO1FBQU87UUFDNUU7WUFBRU4sSUFBSTtZQUFjQyxVQUFVO1lBQzVCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBbUNDLFVBQVVLO1lBQVFILFFBQVE7UUFBTTtRQUM5RTtZQUFFTixJQUFJO1lBQWlCQyxVQUFVO1lBQy9CQyxXQUFXO1lBQ1hDLFNBQVM7WUFBdUNDLFVBQVVLO1lBQVFILFFBQVE7UUFBTztRQUNuRjtZQUFFTixJQUFJO1lBQVlDLFVBQVU7WUFDMUJDLFdBQVc7WUFDWEMsU0FBUztZQUFtQ0MsVUFBVU07WUFBTUosUUFBUTtRQUFNO1FBQzVFO1lBQUVOLElBQUk7WUFBU0MsVUFBVTtZQUN2QkMsV0FBVztZQUNYQyxTQUFTO1lBQWtDQyxVQUFVTTtZQUFNSixRQUFRO1FBQU07S0FDNUU7SUFDREssU0FBUztBQUNYO2lJQUFFIiwibmFtZXMiOlsibGFvVHp1V3VXZWkiLCJrZXkiLCJndXJ1SWQiLCJwcmFjdGljZU1hdGNoIiwidGl0bGUiLCJ2b2ljZUlkIiwiYmFja2Ryb3BJbWFnZSIsImxhb0ltZyIsInZpZGVvVXJsIiwiYW1iaWVudFNreSIsInVybCIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJhcnJpdmUiLCJob2xkTXMiLCJwcm9tcHQiLCJmbG93IiwiY2VudGVyIiwicmVzdCIsImNsb3NpbmciXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsibGFvLXR6dS13dS13ZWkudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCBsYW9JbWcgZnJvbSBcIkAvYXNzZXRzL21hc3RlcnMvbGFvdHp1LmpwZ1wiO1xyXG5pbXBvcnQgYXJyaXZlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzAxLWFycml2ZS5qcGdcIjtcclxuaW1wb3J0IGZsb3cgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9rcmlzaG5hbXVydGkvMDItbGlzdGVuLmpwZ1wiO1xyXG5pbXBvcnQgY2VudGVyIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpLzA1LW9ic2VydmVyLmpwZ1wiO1xyXG5pbXBvcnQgcmVzdCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2tyaXNobmFtdXJ0aS8wNy1yZXR1cm4uanBnXCI7XHJcbmltcG9ydCBhbWJpZW50U2t5IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwva3Jpc2huYW11cnRpL2FtYmllbnQtc2t5Lm1wNC5hc3NldC5qc29uXCI7XHJcblxyXG4vKipcclxuICogTGFvIFR6dSDigJQgV3UgV2VpIChlZmZvcnRsZXNzIGFjdGlvbikuXHJcbiAqIFRoZSBhcnQgb2YgZG9pbmctYnktbm90LWRvaW5nLiBBIHNob3J0IHN0YW5kaW5nL3NpdHRpbmcgcHJhY3RpY2UgdGhhdFxyXG4gKiB1bndpbmRzIGdyaXBwaW5nIGFuZCBsZXRzIHRoZSBuYXR1cmFsIGFjdGlvbiBlbWVyZ2UuIH4xMiBtaW4uXHJcbiAqL1xyXG5leHBvcnQgY29uc3QgbGFvVHp1V3VXZWk6IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJsYW8tdHp1Ond1LXdlaVwiLFxyXG4gIGd1cnVJZDogXCJsYW8tdHp1XCIsXHJcbiAgcHJhY3RpY2VNYXRjaDogXCJ3dS13ZWlcIixcclxuICB0aXRsZTogXCJXdSBXZWkg4oCUIEVmZm9ydGxlc3MgQWN0aW9uXCIsXHJcbiAgdm9pY2VJZDogXCJvbndLNGU5Wkx1VEFLcVdXMDNGOVwiLFxyXG4gIGJhY2tkcm9wSW1hZ2U6IGxhb0ltZyxcclxuICB2aWRlb1VybDogKGFtYmllbnRTa3kgYXMgeyB1cmw6IHN0cmluZyB9KS51cmwsXHJcbiAgc2Vuc29yczogeyBtaWM6IHRydWUsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDEyLFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7IGlkOiBcImFycml2ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTaXQsIG9yIHN0YW5kIOKAlCB0aGUgVGFvIGRvZXMgbm90IG1pbmQuIEhhbmRzIHJlc3Qgd2hlcmUgdGhleSBmYWxsLiBFeWVzIHNvZnQuIFRvbmlnaHQgd2UgcHJhY3RpY2Ugd3Ugd2VpIOKAlCBub3Qgbm9uLWFjdGlvbiwgYnV0IGFjdGlvbiB0aGF0IGRvZXMgbm90IHB1c2ggdGhlIHJpdmVyLiBUaGUgd2F0ZXIgYXJyaXZlcyBhdCB0aGUgc2VhIHdpdGhvdXQgdHJ5aW5nLiBTbyBjYW4geW91LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIld1IHdlaSDigJQgYWN0aW9uIHdpdGhvdXQgcHVzaGluZy5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAxODAwMCB9LFxyXG4gICAgeyBpZDogXCJmaW5kLXRoZS1ncmlwXCIsIG1vZGFsaXR5OiBcImJyZWF0aFwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiVGhyZWUgYnJlYXRocy4gV2l0aCBlYWNoIGV4aGFsZSwgZmluZCBvbmUgcGxhY2UgaW4gdGhlIGJvZHkgdGhhdCBpcyBncmlwcGluZyDigJQgdGhlIGphdywgdGhlIGhhbmRzLCB0aGUgYmVsbHksIHRoZSBicm93LiBOYW1lIGl0IHNpbGVudGx5LiBMZXQgaXQgcmVsZWFzZSBvbmUgbm90Y2guIEp1c3Qgb25lIG5vdGNoIGlzIGVub3VnaC5cIixcclxuICAgICAgY2FwdGlvbjogXCJGaW5kIHRoZSBncmlwLiBSZWxlYXNlIG9uZSBub3RjaC5cIiwgcHJvbXB0OiBcIkluaGFsZeKApiBleGhhbGUgYW5kIHVuZ3JpcOKAplwiLCBpbWFnZVVybDogYXJyaXZlLCBob2xkTXM6IDQ1MDAwIH0sXHJcbiAgICB7IGlkOiBcInJpdmVyXCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBpbWFnaW5lIHlvdSBhcmUgc2l0dGluZyBiZXNpZGUgYSBzbG93IHJpdmVyLiBUaGUgcml2ZXIgaXMgeW91ciBicmVhdGgsIHlvdXIgdGhvdWdodHMsIHlvdXIgZGF5LiBZb3UgYXJlIG5vdCBpbiB0aGUgcml2ZXIuIFlvdSBhcmUgbm90IHN0b3BwaW5nIHRoZSByaXZlci4gWW91IGFyZSBub3QgZXZlbiB3YXRjaGluZyBldmVyeSBkcm9wLiBZb3UgYXJlIHNpbXBseSBvbiB0aGUgYmFuay5cIixcclxuICAgICAgY2FwdGlvbjogXCJPbiB0aGUgYmFuay4gTm90IGluIHRoZSByaXZlci5cIiwgaW1hZ2VVcmw6IGZsb3csIGhvbGRNczogMTIwMDAwIH0sXHJcbiAgICB7IGlkOiBcInNvZnQtaGFuZHNcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm90aWNlIHRoZSBoYW5kcy4gSWYgdGhleSBhcmUgY2xlbmNoZWQgZXZlbiBzbGlnaHRseSwgbGV0IHRoZW0gb3BlbiBsaWtlIHBldGFscyBhdCBkYXduLiBUaGUgVGFvIFRlIENoaW5nIHNheXMgdGhlIHNvZnQgYW5kIHdlYWsgb3ZlcmNvbWUgdGhlIGhhcmQgYW5kIHN0cm9uZy4gU29mdCBoYW5kcyBhcmUgdGhlIGRvb3IuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU29mdCBoYW5kcy4gVGhlIHNvZnQgb3ZlcmNvbWVzLlwiLCBpbWFnZVVybDogY2VudGVyLCBob2xkTXM6IDkwMDAwIH0sXHJcbiAgICB7IGlkOiBcImZpcnN0LWltcHVsc2VcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2l0IHN0aWxsIGFuZCB3YWl0IOKAlCBub3QgZm9yIG5vdGhpbmcsIGJ1dCBmb3IgdGhlIGZpcnN0IG5hdHVyYWwgaW1wdWxzZSB0aGF0IGFyaXNlcyB3aXRob3V0IHN0cmF0ZWd5LiBBIHNtYWxsIHNoaWZ0IG9mIHRoZSBzcGluZS4gQSBicmVhdGggdGhhdCB3YW50cyB0byBiZSBkZWVwZXIuIEEgdGhvdWdodCB0aGF0IGdlbnVpbmVseSB3YW50cyBhdHRlbnRpb24uIExldCBvbmx5IHRoYXQgbW92ZS4gTGV0IGV2ZXJ5dGhpbmcgZWxzZSBiZSB1bm1vdmVkLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk1vdmUgb25seSB3aGF0IHRydWx5IHdhbnRzIHRvIG1vdmUuXCIsIGltYWdlVXJsOiBjZW50ZXIsIGhvbGRNczogMTgwMDAwIH0sXHJcbiAgICB7IGlkOiBcInRvbW9ycm93XCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlRvbW9ycm93LCBjaG9vc2Ugb25lIHRhc2sgeW91IHVzdWFsbHkgcHVzaCB0aHJvdWdoLiBUcnkgZG9pbmcgaXQgd2l0aCB0d28tcGVyY2VudCBsZXNzIGZvcmNlLiBOb3RpY2U6IHRoZSB3b3JrIHN0aWxsIGdldHMgZG9uZS4gVGhpcyBpcyB3dSB3ZWkgbWVldGluZyB0aGUgd29ybGQuIFRoZSByaXZlciBhcnJpdmVzLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlRvbW9ycm93OiAyIHBlcmNlbnQgbGVzcyBmb3JjZS5cIiwgaW1hZ2VVcmw6IHJlc3QsIGhvbGRNczogMjgwMDAgfSxcclxuICAgIHsgaWQ6IFwiY2xvc2VcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2l0IGEgZmluYWwgYnJlYXRoLiBTbWlsZSBmYWludGx5IOKAlCBhIHNtaWxlIG5vIG9uZSBlbHNlIG5lZWRzIHRvIHNlZS4gVGhlIFRhbyB0aGF0IGNhbiBiZSBuYW1lZCBpcyBub3QgdGhlIGV0ZXJuYWwgVGFvLiBTbyB3ZSB3aWxsIG5vdCBuYW1lIHdoYXQganVzdCBoYXBwZW5lZC5cIixcclxuICAgICAgY2FwdGlvbjogXCJTbWlsZSBmYWludGx5LiBEbyBub3QgbmFtZSBpdC5cIiwgaW1hZ2VVcmw6IHJlc3QsIGhvbGRNczogNjAwMDAgfSxcclxuICBdLFxyXG4gIGNsb3Npbmc6IFwiTGFvIFR6dSdzIGRlZXBlc3QgdGVhY2hpbmc6IHRoZSBzYWdlIGFjdHMgd2l0aG91dCBhY3RpbmcsIHRlYWNoZXMgd2l0aG91dCBzcGVha2luZywgYW5kIHRlbiB0aG91c2FuZCB0aGluZ3MgYXJlIGFjY29tcGxpc2hlZC4gQ2Fycnkgb25lIHVuZ3JpcHBlZCBoYW5kIGludG8gdGhlIG5leHQgdGhpbmcgeW91IGRvLiBUaGUgcml2ZXIgYWxyZWFkeSBrbm93cyB0aGUgd2F5LlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMvbGFvLXR6dS13dS13ZWkudHMifQ==

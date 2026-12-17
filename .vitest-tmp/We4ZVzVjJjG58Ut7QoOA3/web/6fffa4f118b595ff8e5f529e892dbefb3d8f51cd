@@ -1,0 +1,118 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/vitest/dist/index.js", {"importedNames":["describe","expect","it","vi"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@testing-library/react/dist/index.js", {"importedNames":["fireEvent","render","screen"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/components/session-shell/widgets/GenericStepWidget.tsx", {"importedNames":["GenericStepWidget"]});
+
+
+
+
+const spec = {
+    version: 1,
+    title: "Name the weather",
+    seconds: 90,
+    intensity: 1,
+    blocks: [
+        {
+            type: "heading",
+            text: "Name the weather"
+        },
+        {
+            type: "paragraph",
+            text: "No need to explain it."
+        },
+        {
+            type: "choice",
+            prompt: "Which is closest?",
+            options: [
+                {
+                    id: "heavy",
+                    label: "Heavy"
+                },
+                {
+                    id: "open",
+                    label: "Open"
+                },
+                {
+                    id: "unsure",
+                    label: "Unsure"
+                }
+            ]
+        },
+        {
+            type: "input",
+            inputType: "textarea",
+            prompt: "One line, if you want.",
+            minChars: 10
+        }
+    ],
+    safety: "Nothing here is required."
+};
+__vite_ssr_import_1__.describe("GenericStepWidget", ()=>{
+    __vite_ssr_import_1__.it("steps prose, gates choices and text, then seals with the composed payload", ()=>{
+        const onComplete = __vite_ssr_import_1__.vi.fn();
+        __vite_ssr_import_2__.render(/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.GenericStepWidget, {
+            spec: spec,
+            onComplete: onComplete
+        }, void 0, false, {
+            fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/GenericStepWidget.test.tsx",
+            lineNumber: 31,
+            columnNumber: 12
+        }, this));
+        __vite_ssr_import_1__.expect(__vite_ssr_import_2__.screen.getByText(/1 of 4/)).toBeTruthy();
+        __vite_ssr_import_2__.fireEvent.click(__vite_ssr_import_2__.screen.getByRole("button", {
+            name: /continue/i
+        }));
+        __vite_ssr_import_1__.expect(__vite_ssr_import_2__.screen.getByText(/2 of 4/)).toBeTruthy();
+        __vite_ssr_import_2__.fireEvent.click(__vite_ssr_import_2__.screen.getByRole("button", {
+            name: /continue/i
+        }));
+        __vite_ssr_import_1__.expect(__vite_ssr_import_2__.screen.getByText("Which is closest?")).toBeTruthy();
+        const continueButton = __vite_ssr_import_2__.screen.getByRole("button", {
+            name: /continue/i
+        });
+        __vite_ssr_import_1__.expect(continueButton.disabled, "choice gates continue").toBe(true);
+        __vite_ssr_import_2__.fireEvent.click(__vite_ssr_import_2__.screen.getByRole("button", {
+            name: "Heavy"
+        }));
+        __vite_ssr_import_1__.expect(continueButton.disabled).toBe(false);
+        __vite_ssr_import_2__.fireEvent.click(continueButton);
+        const seal = __vite_ssr_import_2__.screen.getByRole("button", {
+            name: /seal it/i
+        });
+        __vite_ssr_import_1__.expect(seal.disabled, "text minimum gates seal").toBe(true);
+        __vite_ssr_import_2__.fireEvent.change(__vite_ssr_import_2__.screen.getByLabelText("One line, if you want."), {
+            target: {
+                value: "There is weight, and it can stay."
+            }
+        });
+        __vite_ssr_import_1__.expect(seal.disabled).toBe(false);
+        __vite_ssr_import_2__.fireEvent.click(seal);
+        __vite_ssr_import_1__.expect(onComplete).toHaveBeenCalledTimes(1);
+        const [payload, summary] = onComplete.mock.calls[0];
+        __vite_ssr_import_1__.expect(payload.specTitle).toBe("Name the weather");
+        __vite_ssr_import_1__.expect(payload.choices).toEqual([
+            [
+                "heavy"
+            ]
+        ]);
+        __vite_ssr_import_1__.expect(payload.responses).toEqual([
+            "There is weight, and it can stay."
+        ]);
+        __vite_ssr_import_1__.expect(payload.blocks).toBe(4);
+        __vite_ssr_import_1__.expect(summary).toContain("Name the weather");
+    });
+    __vite_ssr_import_1__.it("shows the safety line beside the practice", ()=>{
+        __vite_ssr_import_2__.render(/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_3__.GenericStepWidget, {
+            spec: spec,
+            onComplete: __vite_ssr_import_1__.vi.fn()
+        }, void 0, false, {
+            fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/GenericStepWidget.test.tsx",
+            lineNumber: 66,
+            columnNumber: 12
+        }, this));
+        __vite_ssr_import_1__.expect(__vite_ssr_import_2__.screen.getByText("Nothing here is required.")).toBeTruthy();
+    });
+});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFBa0Q7QUFDaUI7QUFDWDtBQUd4RCxNQUFNQSxPQUFtQjtJQUN2QkMsU0FBUztJQUNUQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsV0FBVztJQUNYQyxRQUFRO1FBQ047WUFBRUMsTUFBTTtZQUFXQyxNQUFNO1FBQW1CO1FBQzVDO1lBQUVELE1BQU07WUFBYUMsTUFBTTtRQUF5QjtRQUNwRDtZQUNFRCxNQUFNO1lBQ05FLFFBQVE7WUFDUkMsU0FBUztnQkFDUDtvQkFBRUMsSUFBSTtvQkFBU0MsT0FBTztnQkFBUTtnQkFDOUI7b0JBQUVELElBQUk7b0JBQVFDLE9BQU87Z0JBQU87Z0JBQzVCO29CQUFFRCxJQUFJO29CQUFVQyxPQUFPO2dCQUFTO2FBQ2pDO1FBQ0g7UUFDQTtZQUFFTCxNQUFNO1lBQVNNLFdBQVc7WUFBWUosUUFBUTtZQUEwQkssVUFBVTtRQUFHO0tBQ3hGO0lBQ0RDLFFBQVE7QUFDVjtBQUVBQywrQkFBUyxxQkFBcUI7SUFDNUJDLHlCQUFHLDZFQUE2RTtRQUM5RSxNQUFNQyxhQUFhQyx5QkFBR0MsRUFBRTtRQUN4QkMsMkNBQU8sNkJBQUNDO1lBQWtCckIsTUFBTUE7WUFBTWlCLFlBQVlBOzs7Ozs7UUFFbERLLDZCQUFPQyw2QkFBT0MsU0FBUyxDQUFDLFdBQVdDLFVBQVU7UUFDN0NDLGdDQUFVQyxLQUFLLENBQUNKLDZCQUFPSyxTQUFTLENBQUMsVUFBVTtZQUFFQyxNQUFNO1FBQVk7UUFFL0RQLDZCQUFPQyw2QkFBT0MsU0FBUyxDQUFDLFdBQVdDLFVBQVU7UUFDN0NDLGdDQUFVQyxLQUFLLENBQUNKLDZCQUFPSyxTQUFTLENBQUMsVUFBVTtZQUFFQyxNQUFNO1FBQVk7UUFFL0RQLDZCQUFPQyw2QkFBT0MsU0FBUyxDQUFDLHNCQUFzQkMsVUFBVTtRQUN4RCxNQUFNSyxpQkFBaUJQLDZCQUFPSyxTQUFTLENBQUMsVUFBVTtZQUFFQyxNQUFNO1FBQVk7UUFDdEVQLDZCQUFPUSxlQUFlQyxRQUFRLEVBQUUseUJBQXlCQyxJQUFJLENBQUM7UUFFOUROLGdDQUFVQyxLQUFLLENBQUNKLDZCQUFPSyxTQUFTLENBQUMsVUFBVTtZQUFFQyxNQUFNO1FBQVE7UUFDM0RQLDZCQUFPUSxlQUFlQyxRQUFRLEVBQUVDLElBQUksQ0FBQztRQUNyQ04sZ0NBQVVDLEtBQUssQ0FBQ0c7UUFFaEIsTUFBTUcsT0FBT1YsNkJBQU9LLFNBQVMsQ0FBQyxVQUFVO1lBQUVDLE1BQU07UUFBVztRQUMzRFAsNkJBQU9XLEtBQUtGLFFBQVEsRUFBRSwyQkFBMkJDLElBQUksQ0FBQztRQUV0RE4sZ0NBQVVRLE1BQU0sQ0FBQ1gsNkJBQU9ZLGNBQWMsQ0FBQywyQkFBMkI7WUFDaEVDLFFBQVE7Z0JBQUVDLE9BQU87WUFBb0M7UUFDdkQ7UUFDQWYsNkJBQU9XLEtBQUtGLFFBQVEsRUFBRUMsSUFBSSxDQUFDO1FBQzNCTixnQ0FBVUMsS0FBSyxDQUFDTTtRQUVoQlgsNkJBQU9MLFlBQVlxQixxQkFBcUIsQ0FBQztRQUN6QyxNQUFNLENBQUNDLFNBQVNDLFFBQVEsR0FBR3ZCLFdBQVd3QixJQUFJLENBQUNDLEtBQUssQ0FBQyxFQUFFO1FBQ25EcEIsNkJBQU9pQixRQUFRSSxTQUFTLEVBQUVYLElBQUksQ0FBQztRQUMvQlYsNkJBQU9pQixRQUFRSyxPQUFPLEVBQUVDLE9BQU8sQ0FBQztZQUFDO2dCQUFDO2FBQVE7U0FBQztRQUMzQ3ZCLDZCQUFPaUIsUUFBUU8sU0FBUyxFQUFFRCxPQUFPLENBQUM7WUFBQztTQUFvQztRQUN2RXZCLDZCQUFPaUIsUUFBUWxDLE1BQU0sRUFBRTJCLElBQUksQ0FBQztRQUM1QlYsNkJBQU9rQixTQUFTTyxTQUFTLENBQUM7SUFDNUI7SUFFQS9CLHlCQUFHLDZDQUE2QztRQUM5Q0ksMkNBQU8sNkJBQUNDO1lBQWtCckIsTUFBTUE7WUFBTWlCLFlBQVlDLHlCQUFHQyxFQUFFOzs7Ozs7UUFDdkRHLDZCQUFPQyw2QkFBT0MsU0FBUyxDQUFDLDhCQUE4QkMsVUFBVTtJQUNsRTtBQUNGIiwibmFtZXMiOlsic3BlYyIsInZlcnNpb24iLCJ0aXRsZSIsInNlY29uZHMiLCJpbnRlbnNpdHkiLCJibG9ja3MiLCJ0eXBlIiwidGV4dCIsInByb21wdCIsIm9wdGlvbnMiLCJpZCIsImxhYmVsIiwiaW5wdXRUeXBlIiwibWluQ2hhcnMiLCJzYWZldHkiLCJkZXNjcmliZSIsIml0Iiwib25Db21wbGV0ZSIsInZpIiwiZm4iLCJyZW5kZXIiLCJHZW5lcmljU3RlcFdpZGdldCIsImV4cGVjdCIsInNjcmVlbiIsImdldEJ5VGV4dCIsInRvQmVUcnV0aHkiLCJmaXJlRXZlbnQiLCJjbGljayIsImdldEJ5Um9sZSIsIm5hbWUiLCJjb250aW51ZUJ1dHRvbiIsImRpc2FibGVkIiwidG9CZSIsInNlYWwiLCJjaGFuZ2UiLCJnZXRCeUxhYmVsVGV4dCIsInRhcmdldCIsInZhbHVlIiwidG9IYXZlQmVlbkNhbGxlZFRpbWVzIiwicGF5bG9hZCIsInN1bW1hcnkiLCJtb2NrIiwiY2FsbHMiLCJzcGVjVGl0bGUiLCJjaG9pY2VzIiwidG9FcXVhbCIsInJlc3BvbnNlcyIsInRvQ29udGFpbiJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJHZW5lcmljU3RlcFdpZGdldC50ZXN0LnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBkZXNjcmliZSwgZXhwZWN0LCBpdCwgdmkgfSBmcm9tIFwidml0ZXN0XCI7XG5pbXBvcnQgeyBmaXJlRXZlbnQsIHJlbmRlciwgc2NyZWVuIH0gZnJvbSBcIkB0ZXN0aW5nLWxpYnJhcnkvcmVhY3RcIjtcbmltcG9ydCB7IEdlbmVyaWNTdGVwV2lkZ2V0IH0gZnJvbSBcIi4vR2VuZXJpY1N0ZXBXaWRnZXRcIjtcbmltcG9ydCB0eXBlIHsgV2lkZ2V0U3BlYyB9IGZyb20gXCJAL2xpYi9zZXNzaW9uLXNoZWxsL3dpZGdldHMvc3BlY1wiO1xuXG5jb25zdCBzcGVjOiBXaWRnZXRTcGVjID0ge1xuICB2ZXJzaW9uOiAxLFxuICB0aXRsZTogXCJOYW1lIHRoZSB3ZWF0aGVyXCIsXG4gIHNlY29uZHM6IDkwLFxuICBpbnRlbnNpdHk6IDEsXG4gIGJsb2NrczogW1xuICAgIHsgdHlwZTogXCJoZWFkaW5nXCIsIHRleHQ6IFwiTmFtZSB0aGUgd2VhdGhlclwiIH0sXG4gICAgeyB0eXBlOiBcInBhcmFncmFwaFwiLCB0ZXh0OiBcIk5vIG5lZWQgdG8gZXhwbGFpbiBpdC5cIiB9LFxuICAgIHtcbiAgICAgIHR5cGU6IFwiY2hvaWNlXCIsXG4gICAgICBwcm9tcHQ6IFwiV2hpY2ggaXMgY2xvc2VzdD9cIixcbiAgICAgIG9wdGlvbnM6IFtcbiAgICAgICAgeyBpZDogXCJoZWF2eVwiLCBsYWJlbDogXCJIZWF2eVwiIH0sXG4gICAgICAgIHsgaWQ6IFwib3BlblwiLCBsYWJlbDogXCJPcGVuXCIgfSxcbiAgICAgICAgeyBpZDogXCJ1bnN1cmVcIiwgbGFiZWw6IFwiVW5zdXJlXCIgfSxcbiAgICAgIF0sXG4gICAgfSxcbiAgICB7IHR5cGU6IFwiaW5wdXRcIiwgaW5wdXRUeXBlOiBcInRleHRhcmVhXCIsIHByb21wdDogXCJPbmUgbGluZSwgaWYgeW91IHdhbnQuXCIsIG1pbkNoYXJzOiAxMCB9LFxuICBdLFxuICBzYWZldHk6IFwiTm90aGluZyBoZXJlIGlzIHJlcXVpcmVkLlwiLFxufTtcblxuZGVzY3JpYmUoXCJHZW5lcmljU3RlcFdpZGdldFwiLCAoKSA9PiB7XG4gIGl0KFwic3RlcHMgcHJvc2UsIGdhdGVzIGNob2ljZXMgYW5kIHRleHQsIHRoZW4gc2VhbHMgd2l0aCB0aGUgY29tcG9zZWQgcGF5bG9hZFwiLCAoKSA9PiB7XG4gICAgY29uc3Qgb25Db21wbGV0ZSA9IHZpLmZuKCk7XG4gICAgcmVuZGVyKDxHZW5lcmljU3RlcFdpZGdldCBzcGVjPXtzcGVjfSBvbkNvbXBsZXRlPXtvbkNvbXBsZXRlfSAvPik7XG5cbiAgICBleHBlY3Qoc2NyZWVuLmdldEJ5VGV4dCgvMSBvZiA0LykpLnRvQmVUcnV0aHkoKTtcbiAgICBmaXJlRXZlbnQuY2xpY2soc2NyZWVuLmdldEJ5Um9sZShcImJ1dHRvblwiLCB7IG5hbWU6IC9jb250aW51ZS9pIH0pKTtcblxuICAgIGV4cGVjdChzY3JlZW4uZ2V0QnlUZXh0KC8yIG9mIDQvKSkudG9CZVRydXRoeSgpO1xuICAgIGZpcmVFdmVudC5jbGljayhzY3JlZW4uZ2V0QnlSb2xlKFwiYnV0dG9uXCIsIHsgbmFtZTogL2NvbnRpbnVlL2kgfSkpO1xuXG4gICAgZXhwZWN0KHNjcmVlbi5nZXRCeVRleHQoXCJXaGljaCBpcyBjbG9zZXN0P1wiKSkudG9CZVRydXRoeSgpO1xuICAgIGNvbnN0IGNvbnRpbnVlQnV0dG9uID0gc2NyZWVuLmdldEJ5Um9sZShcImJ1dHRvblwiLCB7IG5hbWU6IC9jb250aW51ZS9pIH0pIGFzIEhUTUxCdXR0b25FbGVtZW50O1xuICAgIGV4cGVjdChjb250aW51ZUJ1dHRvbi5kaXNhYmxlZCwgXCJjaG9pY2UgZ2F0ZXMgY29udGludWVcIikudG9CZSh0cnVlKTtcblxuICAgIGZpcmVFdmVudC5jbGljayhzY3JlZW4uZ2V0QnlSb2xlKFwiYnV0dG9uXCIsIHsgbmFtZTogXCJIZWF2eVwiIH0pKTtcbiAgICBleHBlY3QoY29udGludWVCdXR0b24uZGlzYWJsZWQpLnRvQmUoZmFsc2UpO1xuICAgIGZpcmVFdmVudC5jbGljayhjb250aW51ZUJ1dHRvbik7XG5cbiAgICBjb25zdCBzZWFsID0gc2NyZWVuLmdldEJ5Um9sZShcImJ1dHRvblwiLCB7IG5hbWU6IC9zZWFsIGl0L2kgfSkgYXMgSFRNTEJ1dHRvbkVsZW1lbnQ7XG4gICAgZXhwZWN0KHNlYWwuZGlzYWJsZWQsIFwidGV4dCBtaW5pbXVtIGdhdGVzIHNlYWxcIikudG9CZSh0cnVlKTtcblxuICAgIGZpcmVFdmVudC5jaGFuZ2Uoc2NyZWVuLmdldEJ5TGFiZWxUZXh0KFwiT25lIGxpbmUsIGlmIHlvdSB3YW50LlwiKSwge1xuICAgICAgdGFyZ2V0OiB7IHZhbHVlOiBcIlRoZXJlIGlzIHdlaWdodCwgYW5kIGl0IGNhbiBzdGF5LlwiIH0sXG4gICAgfSk7XG4gICAgZXhwZWN0KHNlYWwuZGlzYWJsZWQpLnRvQmUoZmFsc2UpO1xuICAgIGZpcmVFdmVudC5jbGljayhzZWFsKTtcblxuICAgIGV4cGVjdChvbkNvbXBsZXRlKS50b0hhdmVCZWVuQ2FsbGVkVGltZXMoMSk7XG4gICAgY29uc3QgW3BheWxvYWQsIHN1bW1hcnldID0gb25Db21wbGV0ZS5tb2NrLmNhbGxzWzBdO1xuICAgIGV4cGVjdChwYXlsb2FkLnNwZWNUaXRsZSkudG9CZShcIk5hbWUgdGhlIHdlYXRoZXJcIik7XG4gICAgZXhwZWN0KHBheWxvYWQuY2hvaWNlcykudG9FcXVhbChbW1wiaGVhdnlcIl1dKTtcbiAgICBleHBlY3QocGF5bG9hZC5yZXNwb25zZXMpLnRvRXF1YWwoW1wiVGhlcmUgaXMgd2VpZ2h0LCBhbmQgaXQgY2FuIHN0YXkuXCJdKTtcbiAgICBleHBlY3QocGF5bG9hZC5ibG9ja3MpLnRvQmUoNCk7XG4gICAgZXhwZWN0KHN1bW1hcnkpLnRvQ29udGFpbihcIk5hbWUgdGhlIHdlYXRoZXJcIik7XG4gIH0pO1xuXG4gIGl0KFwic2hvd3MgdGhlIHNhZmV0eSBsaW5lIGJlc2lkZSB0aGUgcHJhY3RpY2VcIiwgKCkgPT4ge1xuICAgIHJlbmRlcig8R2VuZXJpY1N0ZXBXaWRnZXQgc3BlYz17c3BlY30gb25Db21wbGV0ZT17dmkuZm4oKX0gLz4pO1xuICAgIGV4cGVjdChzY3JlZW4uZ2V0QnlUZXh0KFwiTm90aGluZyBoZXJlIGlzIHJlcXVpcmVkLlwiKSkudG9CZVRydXRoeSgpO1xuICB9KTtcbn0pOyJdLCJmaWxlIjoiRDovcGFyaS9zYXQteXVnL3NyYy9jb21wb25lbnRzL3Nlc3Npb24tc2hlbGwvd2lkZ2V0cy9HZW5lcmljU3RlcFdpZGdldC50ZXN0LnRzeCJ9

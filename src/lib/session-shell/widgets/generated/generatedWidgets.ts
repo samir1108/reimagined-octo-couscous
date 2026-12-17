@@ -17,6 +17,7 @@
 import type { StepWidgetDefinition, WidgetConfig, WidgetEngine, WidgetFamily } from "../types";
 import type { WidgetSpec, WidgetBlock } from "../spec";
 import { WIDGET_SPEC_VERSION } from "../spec";
+import { FAMILY_TINT } from "@/components/session-shell/widgets/figures/FigureRegistry";
 
 type Intensity = 1 | 2 | 3 | 4 | 5;
 
@@ -518,6 +519,30 @@ function withGateContext(config: WidgetConfig, gate: string, energyScale: number
 
 type SpecBlock = WidgetSpec["blocks"][number];
 
+/** Family → figure: which illustration depicts this family's practice. */
+const FAMILY_FIGURE: Record<WidgetFamily, "meditator" | "mind-field" | "body-outline" | "breath-orb"> = {
+  stillness: "meditator",
+  breath: "breath-orb",
+  body: "body-outline",
+  heart: "mind-field",
+  mind: "mind-field",
+  shadow: "mind-field",
+  devotion: "meditator",
+  sound: "meditator",
+  movement: "body-outline",
+  energy: "breath-orb",
+  nature: "meditator",
+  focus: "mind-field",
+  sleep: "meditator",
+  integration: "body-outline",
+  relational: "meditator",
+  challenge: "mind-field",
+};
+
+function figureForFamily(family: WidgetFamily) {
+  return FAMILY_FIGURE[family] ?? "meditator";
+}
+
 /**
  * Archetype -> spec composition.
  *
@@ -543,7 +568,8 @@ function specFor(
     blocks.push({ id: `${arch.stem}_b${bi}`, ...block } as WidgetBlock);
   };
 
-  push({ type: "paragraph", text: arch.description });
+  // The figure leads: every generated sitting opens with its living illustration.
+  push({ type: "figure", figure: figureForFamily(arch.family), tint: FAMILY_TINT[arch.family], caption: arch.label });
 
   switch (arch.stem) {
     case "gen_still_arrival":

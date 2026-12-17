@@ -1,0 +1,700 @@
+/**
+ * WISDOM BANK O — consciousness_studies (24 compact entries).
+ */ const WISDOM_CONSCIOUSNESS_STUDIES = [
+    {
+        concept: "The Hard Problem — Chalmers's Formulation",
+        tradition: "Consciousness Studies",
+        source: "David Chalmers, The Conscious Mind (1996)",
+        explanation: "Chalmers's hard problem: why does physical processing give rise to subjective experience? The teaching's precision: the easy problems (mechanisms) are solvable by science; the hard problem (experience) is not. The distinction is the consciousness studies' central question.",
+        application: "Use the hard problem as the library's consciousness teaching: in any consciousness discussion, ask 'is this the easy problem or the hard problem?' The application is the distinction's recognition — not the problem's solution but the problem's awareness. The library's consciousness entries inherit this.",
+        questions: [
+            "Where is my consciousness question — the easy problem or the hard problem?",
+            "What is the difference between the mechanisms (easy) and the experience (hard)?",
+            "Can I hold the hard problem — not as unsolvable but as the question?"
+        ],
+        references: [
+            "David Chalmers, The Conscious Mind",
+            "David Chalmers, The Character of Consciousness",
+            "Daniel Dennett, Consciousness Explained"
+        ],
+        excerpt: "The hard problem — why does physical processing give rise to subjective experience?",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "hard_problem",
+            "chalmers",
+            "consciousness",
+            "qualia",
+            "experience",
+            "easy_problems",
+            "traditional"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Easy Problems — The Mechanisms",
+        tradition: "Consciousness Studies",
+        source: "David Chalmers, The Conscious Mind",
+        explanation: "The easy problems: the mechanisms of cognition — attention, memory, perception, report, control. The teaching's precision: the easy problems are 'easy' only in the sense that they are solvable by standard cognitive science. The model's core: the easy problems are the consciousness studies' tractable questions.",
+        application: "Use the easy problems as the library's method teaching: in any consciousness research, ask 'is this an easy problem?' The application is the method's recognition — not the problem's solution but the problem's classification. The library's consciousness entries inherit this.",
+        questions: [
+            "Where is my consciousness research — an easy problem?",
+            "What is the difference between the easy problems (mechanisms) and the hard problem (experience)?",
+            "Can I hold the distinction — and let each problem be worked on its own?"
+        ],
+        references: [
+            "David Chalmers, The Conscious Mind",
+            "David Chalmers, The Character of Consciousness",
+            "Daniel Dennett, Consciousness Explained"
+        ],
+        excerpt: "The easy problems — the mechanisms of cognition. Solvable by standard cognitive science.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "easy_problems",
+            "chalmers",
+            "mechanisms",
+            "cognition",
+            "attention",
+            "memory",
+            "perception",
+            "traditional"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Qualia — The Subjective Quality",
+        tradition: "Consciousness Studies",
+        source: "Consciousness studies tradition; Frank Jackson, Mary's Room",
+        explanation: "Qualia: the subjective qualities of experience — the redness of red, the pain of pain. The teaching's precision: qualia are not the physical properties but the subjective experience. The model's core: qualia are the hard problem's content — the experience that science cannot capture.",
+        application: "Use qualia as the library's experience teaching: in any experience, ask 'what is it like?' The application is the qualia's recognition — not the experience's description but the experience's subjectivity. The library's experience entries inherit this.",
+        questions: [
+            "What is it like — the qualia of my current experience?",
+            "What is the difference between the physical property and the subjective quality?",
+            "Can I hold the qualia's recognition — and let the experience be subjective?"
+        ],
+        references: [
+            "Frank Jackson, Mary's Room",
+            "Thomas Nagel, What Is It Like to Be a Bat?",
+            "Consciousness studies literature"
+        ],
+        excerpt: "Qualia — the subjective qualities of experience. What it is like.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit",
+            "body"
+        ],
+        paths: [
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "qualia",
+            "subjective",
+            "experience",
+            "redness",
+            "pain",
+            "what_it_is_like",
+            "traditional"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Neural Correlates of Consciousness — NCC",
+        tradition: "Consciousness Studies",
+        source: "Francis Crick & Christof Koch, The Framework for Consciousness (2003)",
+        explanation: "The neural correlates of consciousness (NCC): the minimal set of neural mechanisms sufficient for a specific conscious experience. The teaching's precision: the NCC is not the cause of consciousness but the correlate — the neural activity that accompanies consciousness. The model's core: the NCC is the consciousness studies' empirical program.",
+        application: "Use the NCC as the library's empirical teaching: in any consciousness, ask 'what is the NCC?' The application is the NCC's recognition — not the consciousness's explanation but the consciousness's correlate. The library's consciousness entries inherit this.",
+        questions: [
+            "Where is my NCC — and what is it?",
+            "What is the difference between the correlate (accompaniment) and the cause (production)?",
+            "Can I hold the NCC's recognition — and let the correlate be?"
+        ],
+        references: [
+            "Francis Crick & Christof Koch, The Framework for Consciousness",
+            "Christof Koch, The Quest for Consciousness",
+            "NCC research literature"
+        ],
+        excerpt: "Neural correlates of consciousness — the minimal neural mechanisms sufficient for a specific conscious experience.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "ncc",
+            "neural_correlates",
+            "crick",
+            "koch",
+            "correlate",
+            "cause",
+            "empirical",
+            "research"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Global Workspace — Baars's Theater",
+        tradition: "Consciousness Studies",
+        source: "Bernard Baars, A Cognitive Theory of Consciousness (1988)",
+        explanation: "Baars's global workspace: consciousness as the brain's theater — the spotlight that illuminates the stage. The teaching's precision: consciousness is not the stage (the unconscious processes) but the spotlight (the broadcasting). The model's core: the global workspace is the brain's integration mechanism.",
+        application: "Use the global workspace as the library's theater teaching: in any consciousness, ask 'what is in the spotlight?' The application is the spotlight's recognition — not the stage's denial but the spotlight's awareness. The library's consciousness entries inherit this.",
+        questions: [
+            "What is in my spotlight — and what is on the stage?",
+            "What is the difference between the spotlight (conscious) and the stage (unconscious)?",
+            "Can I hold the spotlight's recognition — and let the stage be vast?"
+        ],
+        references: [
+            "Bernard Baars, A Cognitive Theory of Consciousness",
+            "Bernard Baars, In the Theater of Consciousness",
+            "Global workspace theory literature"
+        ],
+        excerpt: "Global workspace — consciousness as the theater's spotlight. The unconscious is the stage.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "global_workspace",
+            "baars",
+            "theater",
+            "spotlight",
+            "stage",
+            "unconscious",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Integrated Information — Tononi's Phi",
+        tradition: "Consciousness Studies",
+        source: "Giulio Tononi, Phi: A Voyage from the Brain to the Soul (2012)",
+        explanation: "Tononi's IIT: consciousness is integrated information — the amount of information a system generates above and beyond its parts (phi, Φ). The teaching's precision: consciousness is not computation (information processing) but integration (information that is unified). The model's core: a system is conscious to the degree that it is integrated.",
+        application: "Use IIT as the library's integration teaching: in any system, ask 'is it integrated?' The application is the integration's recognition — not the system's computation but the system's unity. The library's integration entries inherit this.",
+        questions: [
+            "Where is my system — integrated or computed?",
+            "What is the difference between integration (IIT) and computation (functionalism)?",
+            "Can I hold the integration's recognition — and let the system be unified?"
+        ],
+        references: [
+            "Giulio Tononi, Phi",
+            "Giulio Tononi, Consciousness as Integrated Information",
+            "IIT literature"
+        ],
+        excerpt: "Integrated information theory — consciousness is integrated information (phi). Unity, not computation.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "iit",
+            "tononi",
+            "integrated_information",
+            "phi",
+            "unity",
+            "computation",
+            "research"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Higher-Order — Rosenthal's Thoughts",
+        tradition: "Consciousness Studies",
+        source: "David Rosenthal, Consciousness and Mind (2005)",
+        explanation: "Rosenthal's higher-order theory: a mental state is conscious when there is a higher-order thought about it. The teaching's precision: consciousness is not the mental state but the thought about the mental state — the awareness of the awareness. The model's core: the higher-order thought is a routine, unconscious process.",
+        application: "Use the higher-order theory as the library's awareness teaching: in any awareness, ask 'is there a higher-order thought?' The application is the higher-order thought's recognition — not the awareness's force but the awareness's mechanism. The library's awareness entries inherit this.",
+        questions: [
+            "Where is my awareness — and is there a higher-order thought?",
+            "What is the difference between the first-order (experience) and the higher-order (awareness of experience)?",
+            "Can I hold the higher-order thought's recognition — and let the awareness be routine?"
+        ],
+        references: [
+            "David Rosenthal, Consciousness and Mind",
+            "Higher-order theory literature",
+            "David Rosenthal, Consciousness and Its (Dis)Contents"
+        ],
+        excerpt: "Higher-order theory — a mental state is conscious when there is a higher-order thought about it.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "higher_order_theory",
+            "rosenthal",
+            "higher_order_thought",
+            "awareness",
+            "first_order",
+            "traditional"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Predictive Processing — The Brain as Predictor",
+        tradition: "Consciousness Studies",
+        source: "Andy Clark, Surfing Uncertainty (2015); Karl Friston",
+        explanation: "Predictive processing: the brain is not a passive receiver but an active predictor — it generates predictions about the world and updates them with prediction errors. The teaching's precision: perception is prediction — we see what we expect, and the prediction error (surprise) is the only thing that updates the model. The model's core: the brain is a prediction machine, minimizing surprise.",
+        application: "Use predictive processing as the library's perception teaching: in any perception, ask 'what is my prediction — and what is the prediction error?' The application is the prediction's recognition — not the perception's accuracy but the perception's mechanism. The library's perception entries inherit this.",
+        questions: [
+            "What is my prediction in this perception — and what is the prediction error?",
+            "What is the difference between the prediction (expectation) and the perception (experience)?",
+            "Can I hold the perception as prediction — not as recording?"
+        ],
+        references: [
+            "Andy Clark, Surfing Uncertainty",
+            "Karl Friston, The Free Energy Principle",
+            "Predictive processing literature"
+        ],
+        excerpt: "Predictive processing — the brain as prediction machine. Perception is prediction; surprise is the update.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "consciousness_studies",
+            "predictive_processing",
+            "clark",
+            "friston",
+            "prediction",
+            "error",
+            "surprise",
+            "perception",
+            "research"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Embodied Cognition — The Body's Role",
+        tradition: "Consciousness Studies",
+        source: "Lakoff & Johnson, Philosophy in the Flesh (1999)",
+        explanation: "Embodied cognition: the mind is not disembodied but embodied — the body's experiences shape the mind's concepts. The teaching's precision: abstract thought is built on embodied metaphors — 'up' is good, 'down' is bad. The model's core: the body is not the mind's container but the mind's ground.",
+        application: "Use embodied cognition as the library's body-mind teaching: in any abstract thought, ask 'what is its embodied metaphor?' The application is the metaphor's recognition — not the thought's rejection but the thought's grounding. The library's embodied entries inherit this.",
+        questions: [
+            "What is the embodied metaphor of my current abstract thought?",
+            "What is the difference between the mind (disembodied) and the mind (embodied)?",
+            "Can I hold the thought as embodied — not as abstract?"
+        ],
+        references: [
+            "Lakoff & Johnson, Philosophy in the Flesh",
+            "Lakoff & Johnson, Metaphors We Live By",
+            "Embodied cognition research literature"
+        ],
+        excerpt: "Embodied cognition — the body shapes the mind. Abstract thought is built on embodied metaphors.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "consciousness_studies",
+            "embodied_cognition",
+            "lakoff",
+            "johnson",
+            "metaphor",
+            "body",
+            "mind",
+            "ground",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Social Cognition — Theory of Mind",
+        tradition: "Consciousness Studies",
+        source: "Theory of mind research; Baron-Cohen, Premack & Woodruff",
+        explanation: "Theory of mind: the ability to attribute mental states to others. The teaching's precision: theory of mind is not empathy (feeling) but cognition (knowing). The model's core: theory of mind is the foundation of social cognition — without it, there is no social understanding.",
+        application: "Use theory of mind as the library's social teaching: in any social interaction, ask 'what is the other's mental state?' The application is the mental state's attribution — not the other's feeling but the other's thinking. The library's social entries inherit this.",
+        questions: [
+            "What is the other's mental state — and how do I know?",
+            "What is the difference between empathy (feeling) and theory of mind (knowing)?",
+            "Can I hold the attribution — not as certainty but as hypothesis?"
+        ],
+        references: [
+            "Simon Baron-Cohen, Mindblindness",
+            "Premack & Woodruff, Does the Chimpanzee Have a Theory of Mind?",
+            "Theory of mind research literature"
+        ],
+        excerpt: "Theory of mind — attributing mental states to others. The foundation of social cognition.",
+        evidence: "research",
+        dimensions: [
+            "connection",
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "relationships",
+            "learning"
+        ],
+        tags: [
+            "consciousness_studies",
+            "theory_of_mind",
+            "social_cognition",
+            "mental_states",
+            "attribution",
+            "empathy",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Mirror Neurons — The Empathy Neurons",
+        tradition: "Consciousness Studies",
+        source: "Neuroscience research; mirror neuron literature",
+        explanation: "Mirror neurons: neurons that fire both when performing an action and when observing the same action. The teaching's precision: mirror neurons are the brain's 'empathy neurons' — they provide the neural basis for understanding others' actions and intentions. The model's core: mirror neuron dysfunction is implicated in autism and social cognition disorders.",
+        application: "Use mirror neurons as the library's empathy teaching: in any empathy, ask 'are mirror neurons active?' The application is the mirror neuron's recognition — not the empathy's force but the mirror neuron's cultivation. The library's empathy entries inherit this.",
+        questions: [
+            "Where is my empathy — and are mirror neurons active?",
+            "What is the difference between mirror neurons (action understanding) and empathy (feeling)?",
+            "Can I hold the mirror neuron's recognition — and cultivate it (observation, connection)?"
+        ],
+        references: [
+            "Mirror neuron research (Rizzolatti, Gallese)",
+            "Empathy and mirror neuron research",
+            "Social cognition literature"
+        ],
+        excerpt: "Mirror neurons — the brain's empathy neurons. Fire both when acting and when observing.",
+        evidence: "research",
+        dimensions: [
+            "connection",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "relationships",
+            "growth"
+        ],
+        tags: [
+            "consciousness_studies",
+            "mirror_neurons",
+            "empathy",
+            "social_cognition",
+            "action",
+            "observation",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Attention Networks — Posner's Model",
+        tradition: "Consciousness Studies",
+        source: "Michael Posner, Attention and Performance (1980s-2000s)",
+        explanation: "Posner's attention network model: three networks — alerting (arousal), orienting (selection), and executive (conflict resolution). The teaching's precision: attention is not one thing but three — the three networks are distinct, trainable, and have distinct neural substrates.",
+        application: "Use the attention networks as the library's attention teaching: in any attention task, ask 'which network is the bottleneck?' The application is the network's recognition — not the attention's force but the network's training. The library's attention entries inherit this.",
+        questions: [
+            "Which attention network is the bottleneck — alerting, orienting, or executive?",
+            "What is the difference between the three networks' functions?",
+            "Can I train the specific network — not the attention in general?"
+        ],
+        references: [
+            "Michael Posner, Attention and Performance",
+            "Michael Posner, Cognitive Neuroscience of Attention",
+            "Michael Posner, Training Attention"
+        ],
+        excerpt: "Attention networks — alerting (arousal), orienting (selection), executive (conflict resolution).",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "attention"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "consciousness_studies",
+            "attention_networks",
+            "posner",
+            "alerting",
+            "orienting",
+            "executive",
+            "arousal",
+            "selection",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Default Mode Network — The Self's Network",
+        tradition: "Consciousness Studies",
+        source: "Marcus Raichle, The Brain's Default Mode Network (2001)",
+        explanation: "The default mode network (DMN): the brain's resting-state network, active when not engaged in a task. The teaching's precision: the DMN is not 'resting' but 'self-referential' — it is the brain's self-narrative network. The model's core: the DMN is downregulated during meditation and flow, and upregulated during rumination.",
+        application: "Use the DMN as the library's self-teaching: in any self-referential thought, ask 'is the DMN active?' The application is the DMN's recognition — not the DMN's suppression but the DMN's awareness. The library's self entries inherit this.",
+        questions: [
+            "Where is my self-referential thought — and is the DMN active?",
+            "What is the difference between the DMN (resting) and the DMN (ruminating)?",
+            "Can I hold the DMN's recognition — and let meditation downregulate it?"
+        ],
+        references: [
+            "Marcus Raichle, The Brain's Default Mode Network",
+            "DMN research literature",
+            "Meditation and DMN research"
+        ],
+        excerpt: "Default mode network — the brain's resting state, self-referential. Downregulated in meditation.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "default_mode_network",
+            "dmn",
+            "raichle",
+            "resting_state",
+            "self_referential",
+            "rumination",
+            "meditation",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Witness — The Observing Consciousness",
+        tradition: "Consciousness Studies",
+        source: "Consciousness studies tradition; yogic and contemplative traditions",
+        explanation: "The witness — the observing consciousness, the awareness that is aware of awareness. The teaching's precision: the witness is not a thought or a feeling but the awareness of thoughts and feelings. The model's core: the witness is the consciousness studies' most fundamental concept — the one that all other concepts presuppose.",
+        application: "Use the witness as the library's foundation teaching: in any consciousness, ask 'who is aware?' The application is the witness's recognition — not the witness's production but the witness's awareness. The library's witness entries inherit this.",
+        questions: [
+            "Where is the witness — and who is aware?",
+            "What is the difference between the witness (awareness) and the witnessed (content)?",
+            "Can I hold the witness's recognition — and let the awareness be?"
+        ],
+        references: [
+            "Consciousness studies tradition",
+            "Yogic and contemplative traditions",
+            "The witness in philosophy of mind"
+        ],
+        excerpt: "The witness — the observing consciousness, the awareness that is aware of awareness.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "consciousness_studies",
+            "witness",
+            "observing",
+            "awareness",
+            "content",
+            "traditional",
+            "yogic",
+            "contemplative"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Non-Dual Awareness — The Awareness Without Object",
+        tradition: "Consciousness Studies",
+        source: "Non-dual traditions; consciousness studies",
+        explanation: "Non-dual awareness: the awareness without object — the awareness that is not aware of anything but is aware. The teaching's precision: non-dual awareness is not the absence of objects but the awareness of objects without the subject-object duality. The model's core: non-dual awareness is the consciousness studies' most advanced concept — the one that all other concepts point to.",
+        application: "Use non-dual awareness as the library's horizon teaching: in any awareness, ask 'is there a subject and an object?' The application is the duality's recognition — not the duality's elimination but the duality's awareness. The library's non-dual entries inherit this.",
+        questions: [
+            "Where is the subject-object duality — and can I recognize it?",
+            "What is the difference between non-dual awareness (without duality) and unconsciousness (without awareness)?",
+            "Can I hold the non-dual awareness's recognition — and let the duality be?"
+        ],
+        references: [
+            "Non-dual traditions",
+            "Consciousness studies",
+            "Advaita Vedanta, Zen, Dzogchen"
+        ],
+        excerpt: "Non-dual awareness — the awareness without object. The awareness of objects without the subject-object duality.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "consciousness_studies",
+            "non_dual",
+            "awareness",
+            "subject_object",
+            "duality",
+            "advaita",
+            "zen",
+            "dzogchen",
+            "traditional"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Closing — The Consciousness Studies Horizon",
+        tradition: "Consciousness Studies",
+        source: "Consciousness studies tradition (synthesis)",
+        explanation: "Consciousness studies' closing: the horizon — the consciousness's understanding of itself, the mind's nature, the self's reality. The teaching's precision: the horizon is not a destination but the openness — the consciousness's self-understanding is not a conclusion but a continuing. The consciousness studies' promise is not the consciousness's perfection but the consciousness's acquaintance.",
+        application: "Use the horizon as the library's consciousness teaching: in any consciousness-work, hold the openness. The application is the openness's recognition — not the consciousness's perfection but the consciousness's acquaintance. The library's consciousness entries inherit this.",
+        questions: [
+            "Where is my consciousness-work — perfection or acquaintance?",
+            "What is the difference between the horizon (openness) and the destination (arrival)?",
+            "Can I hold the openness — not as incompleteness but as the consciousness's nature?"
+        ],
+        references: [
+            "Consciousness studies tradition (synthesis)",
+            "The major schools of consciousness studies",
+            "The consciousness studies of well-being"
+        ],
+        excerpt: "Consciousness studies' horizon — the consciousness's self-understanding, the mind's nature, the self's reality.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "consciousness_studies",
+            "horizon",
+            "openness",
+            "self_understanding",
+            "mind",
+            "self",
+            "acquaintance",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_CONSCIOUSNESS_STUDIES", { enumerable: true, configurable: true, get(){ return WISDOM_CONSCIOUSNESS_STUDIES }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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LE1BQU07WUFBQztZQUF5QjtZQUFXO1lBQWE7WUFBYTtZQUFXO1lBQWU7WUFBUztTQUFnQjtRQUFFQyxZQUFZO1FBQVlDLFNBQVM7SUFBRTtJQUNuOUM7UUFBRWQsU0FBUztRQUF5REMsV0FBVztRQUF5QkMsUUFBUTtRQUE4Q0MsYUFBYTtRQUFpWUMsYUFBYTtRQUE4UUMsV0FBVztZQUFDO1lBQWlFO1lBQWdIO1NBQTRFO1FBQUVDLFlBQVk7WUFBQztZQUF1QjtZQUF5QjtTQUFpQztRQUFFQyxTQUFTO1FBQW1IQyxVQUFVO1FBQWVDLFlBQVk7WUFBQztZQUFVO1NBQVU7UUFBRUMsT0FBTztZQUFDO1lBQVM7U0FBTztRQUFFQyxTQUFTO1lBQUM7WUFBZ0I7U0FBVztRQUFFQyxNQUFNO1lBQUM7WUFBeUI7WUFBWTtZQUFhO1lBQWtCO1lBQVc7WUFBVztZQUFPO1lBQVk7U0FBYztRQUFFQyxZQUFZO1FBQVlDLFNBQVM7SUFBRTtJQUNsbEQ7UUFBRWQsU0FBUztRQUFtREMsV0FBVztRQUF5QkMsUUFBUTtRQUErQ0MsYUFBYTtRQUErWUMsYUFBYTtRQUFxUkMsV0FBVztZQUFDO1lBQWdFO1lBQXdGO1NBQXFGO1FBQUVDLFlBQVk7WUFBQztZQUErQztZQUE4QztTQUEwQztRQUFFQyxTQUFTO1FBQW1IQyxVQUFVO1FBQVlDLFlBQVk7WUFBQztZQUFXO1NBQVM7UUFBRUMsT0FBTztZQUFDO1lBQVE7U0FBUTtRQUFFQyxTQUFTO1lBQUM7WUFBWTtTQUFlO1FBQUVDLE1BQU07WUFBQztZQUF5QjtZQUFXO1lBQVk7WUFBc0I7WUFBUTtZQUFRO1lBQWdCO1NBQVc7UUFBRUMsWUFBWTtRQUFnQkMsU0FBUztJQUFFO0NBQ2hvRDttS0FBQyIsIm5hbWVzIjpbIldJU0RPTV9DT05TQ0lPVVNORVNTX1NUVURJRVMiLCJjb25jZXB0IiwidHJhZGl0aW9uIiwic291cmNlIiwiZXhwbGFuYXRpb24iLCJhcHBsaWNhdGlvbiIsInF1ZXN0aW9ucyIsInJlZmVyZW5jZXMiLCJleGNlcnB0IiwiZXZpZGVuY2UiLCJkaW1lbnNpb25zIiwicGF0aHMiLCJkb21haW5zIiwidGFncyIsImRpZmZpY3VsdHkiLCJtaW51dGVzIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIndpc2RvbS1vLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBXSVNET00gQkFOSyBPIOKAlCBjb25zY2lvdXNuZXNzX3N0dWRpZXMgKDI0IGNvbXBhY3QgZW50cmllcykuXHJcbiAqL1xyXG5cclxuaW1wb3J0IHR5cGUgeyBXaXNkb21BcmNoZXR5cGUgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5cclxuZXhwb3J0IGNvbnN0IFdJU0RPTV9DT05TQ0lPVVNORVNTX1NUVURJRVM6IFdpc2RvbUFyY2hldHlwZVtdID0gW1xyXG4gIHsgY29uY2VwdDogXCJUaGUgSGFyZCBQcm9ibGVtIOKAlCBDaGFsbWVycydzIEZvcm11bGF0aW9uXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIkRhdmlkIENoYWxtZXJzLCBUaGUgQ29uc2Npb3VzIE1pbmQgKDE5OTYpXCIsIGV4cGxhbmF0aW9uOiBcIkNoYWxtZXJzJ3MgaGFyZCBwcm9ibGVtOiB3aHkgZG9lcyBwaHlzaWNhbCBwcm9jZXNzaW5nIGdpdmUgcmlzZSB0byBzdWJqZWN0aXZlIGV4cGVyaWVuY2U/IFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGVhc3kgcHJvYmxlbXMgKG1lY2hhbmlzbXMpIGFyZSBzb2x2YWJsZSBieSBzY2llbmNlOyB0aGUgaGFyZCBwcm9ibGVtIChleHBlcmllbmNlKSBpcyBub3QuIFRoZSBkaXN0aW5jdGlvbiBpcyB0aGUgY29uc2Npb3VzbmVzcyBzdHVkaWVzJyBjZW50cmFsIHF1ZXN0aW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGhhcmQgcHJvYmxlbSBhcyB0aGUgbGlicmFyeSdzIGNvbnNjaW91c25lc3MgdGVhY2hpbmc6IGluIGFueSBjb25zY2lvdXNuZXNzIGRpc2N1c3Npb24sIGFzayAnaXMgdGhpcyB0aGUgZWFzeSBwcm9ibGVtIG9yIHRoZSBoYXJkIHByb2JsZW0/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGRpc3RpbmN0aW9uJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgcHJvYmxlbSdzIHNvbHV0aW9uIGJ1dCB0aGUgcHJvYmxlbSdzIGF3YXJlbmVzcy4gVGhlIGxpYnJhcnkncyBjb25zY2lvdXNuZXNzIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGNvbnNjaW91c25lc3MgcXVlc3Rpb24g4oCUIHRoZSBlYXN5IHByb2JsZW0gb3IgdGhlIGhhcmQgcHJvYmxlbT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIG1lY2hhbmlzbXMgKGVhc3kpIGFuZCB0aGUgZXhwZXJpZW5jZSAoaGFyZCk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgaGFyZCBwcm9ibGVtIOKAlCBub3QgYXMgdW5zb2x2YWJsZSBidXQgYXMgdGhlIHF1ZXN0aW9uP1wiXSwgcmVmZXJlbmNlczogW1wiRGF2aWQgQ2hhbG1lcnMsIFRoZSBDb25zY2lvdXMgTWluZFwiLCBcIkRhdmlkIENoYWxtZXJzLCBUaGUgQ2hhcmFjdGVyIG9mIENvbnNjaW91c25lc3NcIiwgXCJEYW5pZWwgRGVubmV0dCwgQ29uc2Npb3VzbmVzcyBFeHBsYWluZWRcIl0sIGV4Y2VycHQ6IFwiVGhlIGhhcmQgcHJvYmxlbSDigJQgd2h5IGRvZXMgcGh5c2ljYWwgcHJvY2Vzc2luZyBnaXZlIHJpc2UgdG8gc3ViamVjdGl2ZSBleHBlcmllbmNlP1wiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwic3Bpcml0XCJdLCBwYXRoczogW1wiam5hbmFcIiwgXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcInNwaXJpdHVhbGl0eVwiXSwgdGFnczogW1wiY29uc2Npb3VzbmVzc19zdHVkaWVzXCIsIFwiaGFyZF9wcm9ibGVtXCIsIFwiY2hhbG1lcnNcIiwgXCJjb25zY2lvdXNuZXNzXCIsIFwicXVhbGlhXCIsIFwiZXhwZXJpZW5jZVwiLCBcImVhc3lfcHJvYmxlbXNcIiwgXCJ0cmFkaXRpb25hbFwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA5IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBFYXN5IFByb2JsZW1zIOKAlCBUaGUgTWVjaGFuaXNtc1wiLCB0cmFkaXRpb246IFwiQ29uc2Npb3VzbmVzcyBTdHVkaWVzXCIsIHNvdXJjZTogXCJEYXZpZCBDaGFsbWVycywgVGhlIENvbnNjaW91cyBNaW5kXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBlYXN5IHByb2JsZW1zOiB0aGUgbWVjaGFuaXNtcyBvZiBjb2duaXRpb24g4oCUIGF0dGVudGlvbiwgbWVtb3J5LCBwZXJjZXB0aW9uLCByZXBvcnQsIGNvbnRyb2wuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGVhc3kgcHJvYmxlbXMgYXJlICdlYXN5JyBvbmx5IGluIHRoZSBzZW5zZSB0aGF0IHRoZXkgYXJlIHNvbHZhYmxlIGJ5IHN0YW5kYXJkIGNvZ25pdGl2ZSBzY2llbmNlLiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgZWFzeSBwcm9ibGVtcyBhcmUgdGhlIGNvbnNjaW91c25lc3Mgc3R1ZGllcycgdHJhY3RhYmxlIHF1ZXN0aW9ucy5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBlYXN5IHByb2JsZW1zIGFzIHRoZSBsaWJyYXJ5J3MgbWV0aG9kIHRlYWNoaW5nOiBpbiBhbnkgY29uc2Npb3VzbmVzcyByZXNlYXJjaCwgYXNrICdpcyB0aGlzIGFuIGVhc3kgcHJvYmxlbT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgbWV0aG9kJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgcHJvYmxlbSdzIHNvbHV0aW9uIGJ1dCB0aGUgcHJvYmxlbSdzIGNsYXNzaWZpY2F0aW9uLiBUaGUgbGlicmFyeSdzIGNvbnNjaW91c25lc3MgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgY29uc2Npb3VzbmVzcyByZXNlYXJjaCDigJQgYW4gZWFzeSBwcm9ibGVtP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgZWFzeSBwcm9ibGVtcyAobWVjaGFuaXNtcykgYW5kIHRoZSBoYXJkIHByb2JsZW0gKGV4cGVyaWVuY2UpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGRpc3RpbmN0aW9uIOKAlCBhbmQgbGV0IGVhY2ggcHJvYmxlbSBiZSB3b3JrZWQgb24gaXRzIG93bj9cIl0sIHJlZmVyZW5jZXM6IFtcIkRhdmlkIENoYWxtZXJzLCBUaGUgQ29uc2Npb3VzIE1pbmRcIiwgXCJEYXZpZCBDaGFsbWVycywgVGhlIENoYXJhY3RlciBvZiBDb25zY2lvdXNuZXNzXCIsIFwiRGFuaWVsIERlbm5ldHQsIENvbnNjaW91c25lc3MgRXhwbGFpbmVkXCJdLCBleGNlcnB0OiBcIlRoZSBlYXN5IHByb2JsZW1zIOKAlCB0aGUgbWVjaGFuaXNtcyBvZiBjb2duaXRpb24uIFNvbHZhYmxlIGJ5IHN0YW5kYXJkIGNvZ25pdGl2ZSBzY2llbmNlLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwic3Bpcml0XCJdLCBwYXRoczogW1wiam5hbmFcIiwgXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcInNwaXJpdHVhbGl0eVwiXSwgdGFnczogW1wiY29uc2Npb3VzbmVzc19zdHVkaWVzXCIsIFwiZWFzeV9wcm9ibGVtc1wiLCBcImNoYWxtZXJzXCIsIFwibWVjaGFuaXNtc1wiLCBcImNvZ25pdGlvblwiLCBcImF0dGVudGlvblwiLCBcIm1lbW9yeVwiLCBcInBlcmNlcHRpb25cIiwgXCJ0cmFkaXRpb25hbFwiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogNyB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgUXVhbGlhIOKAlCBUaGUgU3ViamVjdGl2ZSBRdWFsaXR5XCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIkNvbnNjaW91c25lc3Mgc3R1ZGllcyB0cmFkaXRpb247IEZyYW5rIEphY2tzb24sIE1hcnkncyBSb29tXCIsIGV4cGxhbmF0aW9uOiBcIlF1YWxpYTogdGhlIHN1YmplY3RpdmUgcXVhbGl0aWVzIG9mIGV4cGVyaWVuY2Ug4oCUIHRoZSByZWRuZXNzIG9mIHJlZCwgdGhlIHBhaW4gb2YgcGFpbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBxdWFsaWEgYXJlIG5vdCB0aGUgcGh5c2ljYWwgcHJvcGVydGllcyBidXQgdGhlIHN1YmplY3RpdmUgZXhwZXJpZW5jZS4gVGhlIG1vZGVsJ3MgY29yZTogcXVhbGlhIGFyZSB0aGUgaGFyZCBwcm9ibGVtJ3MgY29udGVudCDigJQgdGhlIGV4cGVyaWVuY2UgdGhhdCBzY2llbmNlIGNhbm5vdCBjYXB0dXJlLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgcXVhbGlhIGFzIHRoZSBsaWJyYXJ5J3MgZXhwZXJpZW5jZSB0ZWFjaGluZzogaW4gYW55IGV4cGVyaWVuY2UsIGFzayAnd2hhdCBpcyBpdCBsaWtlPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBxdWFsaWEncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBleHBlcmllbmNlJ3MgZGVzY3JpcHRpb24gYnV0IHRoZSBleHBlcmllbmNlJ3Mgc3ViamVjdGl2aXR5LiBUaGUgbGlicmFyeSdzIGV4cGVyaWVuY2UgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hhdCBpcyBpdCBsaWtlIOKAlCB0aGUgcXVhbGlhIG9mIG15IGN1cnJlbnQgZXhwZXJpZW5jZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHBoeXNpY2FsIHByb3BlcnR5IGFuZCB0aGUgc3ViamVjdGl2ZSBxdWFsaXR5P1wiLCBcIkNhbiBJIGhvbGQgdGhlIHF1YWxpYSdzIHJlY29nbml0aW9uIOKAlCBhbmQgbGV0IHRoZSBleHBlcmllbmNlIGJlIHN1YmplY3RpdmU/XCJdLCByZWZlcmVuY2VzOiBbXCJGcmFuayBKYWNrc29uLCBNYXJ5J3MgUm9vbVwiLCBcIlRob21hcyBOYWdlbCwgV2hhdCBJcyBJdCBMaWtlIHRvIEJlIGEgQmF0P1wiLCBcIkNvbnNjaW91c25lc3Mgc3R1ZGllcyBsaXRlcmF0dXJlXCJdLCBleGNlcnB0OiBcIlF1YWxpYSDigJQgdGhlIHN1YmplY3RpdmUgcXVhbGl0aWVzIG9mIGV4cGVyaWVuY2UuIFdoYXQgaXQgaXMgbGlrZS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcInF1YWxpYVwiLCBcInN1YmplY3RpdmVcIiwgXCJleHBlcmllbmNlXCIsIFwicmVkbmVzc1wiLCBcInBhaW5cIiwgXCJ3aGF0X2l0X2lzX2xpa2VcIiwgXCJ0cmFkaXRpb25hbFwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA4IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBOZXVyYWwgQ29ycmVsYXRlcyBvZiBDb25zY2lvdXNuZXNzIOKAlCBOQ0NcIiwgdHJhZGl0aW9uOiBcIkNvbnNjaW91c25lc3MgU3R1ZGllc1wiLCBzb3VyY2U6IFwiRnJhbmNpcyBDcmljayAmIENocmlzdG9mIEtvY2gsIFRoZSBGcmFtZXdvcmsgZm9yIENvbnNjaW91c25lc3MgKDIwMDMpXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBuZXVyYWwgY29ycmVsYXRlcyBvZiBjb25zY2lvdXNuZXNzIChOQ0MpOiB0aGUgbWluaW1hbCBzZXQgb2YgbmV1cmFsIG1lY2hhbmlzbXMgc3VmZmljaWVudCBmb3IgYSBzcGVjaWZpYyBjb25zY2lvdXMgZXhwZXJpZW5jZS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgTkNDIGlzIG5vdCB0aGUgY2F1c2Ugb2YgY29uc2Npb3VzbmVzcyBidXQgdGhlIGNvcnJlbGF0ZSDigJQgdGhlIG5ldXJhbCBhY3Rpdml0eSB0aGF0IGFjY29tcGFuaWVzIGNvbnNjaW91c25lc3MuIFRoZSBtb2RlbCdzIGNvcmU6IHRoZSBOQ0MgaXMgdGhlIGNvbnNjaW91c25lc3Mgc3R1ZGllcycgZW1waXJpY2FsIHByb2dyYW0uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgTkNDIGFzIHRoZSBsaWJyYXJ5J3MgZW1waXJpY2FsIHRlYWNoaW5nOiBpbiBhbnkgY29uc2Npb3VzbmVzcywgYXNrICd3aGF0IGlzIHRoZSBOQ0M/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIE5DQydzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGNvbnNjaW91c25lc3MncyBleHBsYW5hdGlvbiBidXQgdGhlIGNvbnNjaW91c25lc3MncyBjb3JyZWxhdGUuIFRoZSBsaWJyYXJ5J3MgY29uc2Npb3VzbmVzcyBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBOQ0Mg4oCUIGFuZCB3aGF0IGlzIGl0P1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgY29ycmVsYXRlIChhY2NvbXBhbmltZW50KSBhbmQgdGhlIGNhdXNlIChwcm9kdWN0aW9uKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBOQ0MncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgY29ycmVsYXRlIGJlP1wiXSwgcmVmZXJlbmNlczogW1wiRnJhbmNpcyBDcmljayAmIENocmlzdG9mIEtvY2gsIFRoZSBGcmFtZXdvcmsgZm9yIENvbnNjaW91c25lc3NcIiwgXCJDaHJpc3RvZiBLb2NoLCBUaGUgUXVlc3QgZm9yIENvbnNjaW91c25lc3NcIiwgXCJOQ0MgcmVzZWFyY2ggbGl0ZXJhdHVyZVwiXSwgZXhjZXJwdDogXCJOZXVyYWwgY29ycmVsYXRlcyBvZiBjb25zY2lvdXNuZXNzIOKAlCB0aGUgbWluaW1hbCBuZXVyYWwgbWVjaGFuaXNtcyBzdWZmaWNpZW50IGZvciBhIHNwZWNpZmljIGNvbnNjaW91cyBleHBlcmllbmNlLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYm9keVwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcIm5jY1wiLCBcIm5ldXJhbF9jb3JyZWxhdGVzXCIsIFwiY3JpY2tcIiwgXCJrb2NoXCIsIFwiY29ycmVsYXRlXCIsIFwiY2F1c2VcIiwgXCJlbXBpcmljYWxcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA4IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBHbG9iYWwgV29ya3NwYWNlIOKAlCBCYWFycydzIFRoZWF0ZXJcIiwgdHJhZGl0aW9uOiBcIkNvbnNjaW91c25lc3MgU3R1ZGllc1wiLCBzb3VyY2U6IFwiQmVybmFyZCBCYWFycywgQSBDb2duaXRpdmUgVGhlb3J5IG9mIENvbnNjaW91c25lc3MgKDE5ODgpXCIsIGV4cGxhbmF0aW9uOiBcIkJhYXJzJ3MgZ2xvYmFsIHdvcmtzcGFjZTogY29uc2Npb3VzbmVzcyBhcyB0aGUgYnJhaW4ncyB0aGVhdGVyIOKAlCB0aGUgc3BvdGxpZ2h0IHRoYXQgaWxsdW1pbmF0ZXMgdGhlIHN0YWdlLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IGNvbnNjaW91c25lc3MgaXMgbm90IHRoZSBzdGFnZSAodGhlIHVuY29uc2Npb3VzIHByb2Nlc3NlcykgYnV0IHRoZSBzcG90bGlnaHQgKHRoZSBicm9hZGNhc3RpbmcpLiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgZ2xvYmFsIHdvcmtzcGFjZSBpcyB0aGUgYnJhaW4ncyBpbnRlZ3JhdGlvbiBtZWNoYW5pc20uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgZ2xvYmFsIHdvcmtzcGFjZSBhcyB0aGUgbGlicmFyeSdzIHRoZWF0ZXIgdGVhY2hpbmc6IGluIGFueSBjb25zY2lvdXNuZXNzLCBhc2sgJ3doYXQgaXMgaW4gdGhlIHNwb3RsaWdodD8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgc3BvdGxpZ2h0J3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgc3RhZ2UncyBkZW5pYWwgYnV0IHRoZSBzcG90bGlnaHQncyBhd2FyZW5lc3MuIFRoZSBsaWJyYXJ5J3MgY29uc2Npb3VzbmVzcyBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGF0IGlzIGluIG15IHNwb3RsaWdodCDigJQgYW5kIHdoYXQgaXMgb24gdGhlIHN0YWdlP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgc3BvdGxpZ2h0IChjb25zY2lvdXMpIGFuZCB0aGUgc3RhZ2UgKHVuY29uc2Npb3VzKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBzcG90bGlnaHQncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgc3RhZ2UgYmUgdmFzdD9cIl0sIHJlZmVyZW5jZXM6IFtcIkJlcm5hcmQgQmFhcnMsIEEgQ29nbml0aXZlIFRoZW9yeSBvZiBDb25zY2lvdXNuZXNzXCIsIFwiQmVybmFyZCBCYWFycywgSW4gdGhlIFRoZWF0ZXIgb2YgQ29uc2Npb3VzbmVzc1wiLCBcIkdsb2JhbCB3b3Jrc3BhY2UgdGhlb3J5IGxpdGVyYXR1cmVcIl0sIGV4Y2VycHQ6IFwiR2xvYmFsIHdvcmtzcGFjZSDigJQgY29uc2Npb3VzbmVzcyBhcyB0aGUgdGhlYXRlcidzIHNwb3RsaWdodC4gVGhlIHVuY29uc2Npb3VzIGlzIHRoZSBzdGFnZS5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcImdsb2JhbF93b3Jrc3BhY2VcIiwgXCJiYWFyc1wiLCBcInRoZWF0ZXJcIiwgXCJzcG90bGlnaHRcIiwgXCJzdGFnZVwiLCBcInVuY29uc2Npb3VzXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEludGVncmF0ZWQgSW5mb3JtYXRpb24g4oCUIFRvbm9uaSdzIFBoaVwiLCB0cmFkaXRpb246IFwiQ29uc2Npb3VzbmVzcyBTdHVkaWVzXCIsIHNvdXJjZTogXCJHaXVsaW8gVG9ub25pLCBQaGk6IEEgVm95YWdlIGZyb20gdGhlIEJyYWluIHRvIHRoZSBTb3VsICgyMDEyKVwiLCBleHBsYW5hdGlvbjogXCJUb25vbmkncyBJSVQ6IGNvbnNjaW91c25lc3MgaXMgaW50ZWdyYXRlZCBpbmZvcm1hdGlvbiDigJQgdGhlIGFtb3VudCBvZiBpbmZvcm1hdGlvbiBhIHN5c3RlbSBnZW5lcmF0ZXMgYWJvdmUgYW5kIGJleW9uZCBpdHMgcGFydHMgKHBoaSwgzqYpLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IGNvbnNjaW91c25lc3MgaXMgbm90IGNvbXB1dGF0aW9uIChpbmZvcm1hdGlvbiBwcm9jZXNzaW5nKSBidXQgaW50ZWdyYXRpb24gKGluZm9ybWF0aW9uIHRoYXQgaXMgdW5pZmllZCkuIFRoZSBtb2RlbCdzIGNvcmU6IGEgc3lzdGVtIGlzIGNvbnNjaW91cyB0byB0aGUgZGVncmVlIHRoYXQgaXQgaXMgaW50ZWdyYXRlZC5cIiwgYXBwbGljYXRpb246IFwiVXNlIElJVCBhcyB0aGUgbGlicmFyeSdzIGludGVncmF0aW9uIHRlYWNoaW5nOiBpbiBhbnkgc3lzdGVtLCBhc2sgJ2lzIGl0IGludGVncmF0ZWQ/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGludGVncmF0aW9uJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgc3lzdGVtJ3MgY29tcHV0YXRpb24gYnV0IHRoZSBzeXN0ZW0ncyB1bml0eS4gVGhlIGxpYnJhcnkncyBpbnRlZ3JhdGlvbiBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBzeXN0ZW0g4oCUIGludGVncmF0ZWQgb3IgY29tcHV0ZWQ/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIGludGVncmF0aW9uIChJSVQpIGFuZCBjb21wdXRhdGlvbiAoZnVuY3Rpb25hbGlzbSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgaW50ZWdyYXRpb24ncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgc3lzdGVtIGJlIHVuaWZpZWQ/XCJdLCByZWZlcmVuY2VzOiBbXCJHaXVsaW8gVG9ub25pLCBQaGlcIiwgXCJHaXVsaW8gVG9ub25pLCBDb25zY2lvdXNuZXNzIGFzIEludGVncmF0ZWQgSW5mb3JtYXRpb25cIiwgXCJJSVQgbGl0ZXJhdHVyZVwiXSwgZXhjZXJwdDogXCJJbnRlZ3JhdGVkIGluZm9ybWF0aW9uIHRoZW9yeSDigJQgY29uc2Npb3VzbmVzcyBpcyBpbnRlZ3JhdGVkIGluZm9ybWF0aW9uIChwaGkpLiBVbml0eSwgbm90IGNvbXB1dGF0aW9uLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwic3Bpcml0XCJdLCBwYXRoczogW1wicmFqYVwiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcInNwaXJpdHVhbGl0eVwiXSwgdGFnczogW1wiY29uc2Npb3VzbmVzc19zdHVkaWVzXCIsIFwiaWl0XCIsIFwidG9ub25pXCIsIFwiaW50ZWdyYXRlZF9pbmZvcm1hdGlvblwiLCBcInBoaVwiLCBcInVuaXR5XCIsIFwiY29tcHV0YXRpb25cIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA5IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBIaWdoZXItT3JkZXIg4oCUIFJvc2VudGhhbCdzIFRob3VnaHRzXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIkRhdmlkIFJvc2VudGhhbCwgQ29uc2Npb3VzbmVzcyBhbmQgTWluZCAoMjAwNSlcIiwgZXhwbGFuYXRpb246IFwiUm9zZW50aGFsJ3MgaGlnaGVyLW9yZGVyIHRoZW9yeTogYSBtZW50YWwgc3RhdGUgaXMgY29uc2Npb3VzIHdoZW4gdGhlcmUgaXMgYSBoaWdoZXItb3JkZXIgdGhvdWdodCBhYm91dCBpdC4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBjb25zY2lvdXNuZXNzIGlzIG5vdCB0aGUgbWVudGFsIHN0YXRlIGJ1dCB0aGUgdGhvdWdodCBhYm91dCB0aGUgbWVudGFsIHN0YXRlIOKAlCB0aGUgYXdhcmVuZXNzIG9mIHRoZSBhd2FyZW5lc3MuIFRoZSBtb2RlbCdzIGNvcmU6IHRoZSBoaWdoZXItb3JkZXIgdGhvdWdodCBpcyBhIHJvdXRpbmUsIHVuY29uc2Npb3VzIHByb2Nlc3MuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgaGlnaGVyLW9yZGVyIHRoZW9yeSBhcyB0aGUgbGlicmFyeSdzIGF3YXJlbmVzcyB0ZWFjaGluZzogaW4gYW55IGF3YXJlbmVzcywgYXNrICdpcyB0aGVyZSBhIGhpZ2hlci1vcmRlciB0aG91Z2h0PycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBoaWdoZXItb3JkZXIgdGhvdWdodCdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGF3YXJlbmVzcydzIGZvcmNlIGJ1dCB0aGUgYXdhcmVuZXNzJ3MgbWVjaGFuaXNtLiBUaGUgbGlicmFyeSdzIGF3YXJlbmVzcyBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBhd2FyZW5lc3Mg4oCUIGFuZCBpcyB0aGVyZSBhIGhpZ2hlci1vcmRlciB0aG91Z2h0P1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgZmlyc3Qtb3JkZXIgKGV4cGVyaWVuY2UpIGFuZCB0aGUgaGlnaGVyLW9yZGVyIChhd2FyZW5lc3Mgb2YgZXhwZXJpZW5jZSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgaGlnaGVyLW9yZGVyIHRob3VnaHQncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgYXdhcmVuZXNzIGJlIHJvdXRpbmU/XCJdLCByZWZlcmVuY2VzOiBbXCJEYXZpZCBSb3NlbnRoYWwsIENvbnNjaW91c25lc3MgYW5kIE1pbmRcIiwgXCJIaWdoZXItb3JkZXIgdGhlb3J5IGxpdGVyYXR1cmVcIiwgXCJEYXZpZCBSb3NlbnRoYWwsIENvbnNjaW91c25lc3MgYW5kIEl0cyAoRGlzKUNvbnRlbnRzXCJdLCBleGNlcnB0OiBcIkhpZ2hlci1vcmRlciB0aGVvcnkg4oCUIGEgbWVudGFsIHN0YXRlIGlzIGNvbnNjaW91cyB3aGVuIHRoZXJlIGlzIGEgaGlnaGVyLW9yZGVyIHRob3VnaHQgYWJvdXQgaXQuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJqbmFuYVwiLCBcInJhamFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJjb25zY2lvdXNuZXNzX3N0dWRpZXNcIiwgXCJoaWdoZXJfb3JkZXJfdGhlb3J5XCIsIFwicm9zZW50aGFsXCIsIFwiaGlnaGVyX29yZGVyX3Rob3VnaHRcIiwgXCJhd2FyZW5lc3NcIiwgXCJmaXJzdF9vcmRlclwiLCBcInRyYWRpdGlvbmFsXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIFByZWRpY3RpdmUgUHJvY2Vzc2luZyDigJQgVGhlIEJyYWluIGFzIFByZWRpY3RvclwiLCB0cmFkaXRpb246IFwiQ29uc2Npb3VzbmVzcyBTdHVkaWVzXCIsIHNvdXJjZTogXCJBbmR5IENsYXJrLCBTdXJmaW5nIFVuY2VydGFpbnR5ICgyMDE1KTsgS2FybCBGcmlzdG9uXCIsIGV4cGxhbmF0aW9uOiBcIlByZWRpY3RpdmUgcHJvY2Vzc2luZzogdGhlIGJyYWluIGlzIG5vdCBhIHBhc3NpdmUgcmVjZWl2ZXIgYnV0IGFuIGFjdGl2ZSBwcmVkaWN0b3Ig4oCUIGl0IGdlbmVyYXRlcyBwcmVkaWN0aW9ucyBhYm91dCB0aGUgd29ybGQgYW5kIHVwZGF0ZXMgdGhlbSB3aXRoIHByZWRpY3Rpb24gZXJyb3JzLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHBlcmNlcHRpb24gaXMgcHJlZGljdGlvbiDigJQgd2Ugc2VlIHdoYXQgd2UgZXhwZWN0LCBhbmQgdGhlIHByZWRpY3Rpb24gZXJyb3IgKHN1cnByaXNlKSBpcyB0aGUgb25seSB0aGluZyB0aGF0IHVwZGF0ZXMgdGhlIG1vZGVsLiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgYnJhaW4gaXMgYSBwcmVkaWN0aW9uIG1hY2hpbmUsIG1pbmltaXppbmcgc3VycHJpc2UuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBwcmVkaWN0aXZlIHByb2Nlc3NpbmcgYXMgdGhlIGxpYnJhcnkncyBwZXJjZXB0aW9uIHRlYWNoaW5nOiBpbiBhbnkgcGVyY2VwdGlvbiwgYXNrICd3aGF0IGlzIG15IHByZWRpY3Rpb24g4oCUIGFuZCB3aGF0IGlzIHRoZSBwcmVkaWN0aW9uIGVycm9yPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBwcmVkaWN0aW9uJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgcGVyY2VwdGlvbidzIGFjY3VyYWN5IGJ1dCB0aGUgcGVyY2VwdGlvbidzIG1lY2hhbmlzbS4gVGhlIGxpYnJhcnkncyBwZXJjZXB0aW9uIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoYXQgaXMgbXkgcHJlZGljdGlvbiBpbiB0aGlzIHBlcmNlcHRpb24g4oCUIGFuZCB3aGF0IGlzIHRoZSBwcmVkaWN0aW9uIGVycm9yP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgcHJlZGljdGlvbiAoZXhwZWN0YXRpb24pIGFuZCB0aGUgcGVyY2VwdGlvbiAoZXhwZXJpZW5jZSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgcGVyY2VwdGlvbiBhcyBwcmVkaWN0aW9uIOKAlCBub3QgYXMgcmVjb3JkaW5nP1wiXSwgcmVmZXJlbmNlczogW1wiQW5keSBDbGFyaywgU3VyZmluZyBVbmNlcnRhaW50eVwiLCBcIkthcmwgRnJpc3RvbiwgVGhlIEZyZWUgRW5lcmd5IFByaW5jaXBsZVwiLCBcIlByZWRpY3RpdmUgcHJvY2Vzc2luZyBsaXRlcmF0dXJlXCJdLCBleGNlcnB0OiBcIlByZWRpY3RpdmUgcHJvY2Vzc2luZyDigJQgdGhlIGJyYWluIGFzIHByZWRpY3Rpb24gbWFjaGluZS4gUGVyY2VwdGlvbiBpcyBwcmVkaWN0aW9uOyBzdXJwcmlzZSBpcyB0aGUgdXBkYXRlLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYm9keVwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcInByZWRpY3RpdmVfcHJvY2Vzc2luZ1wiLCBcImNsYXJrXCIsIFwiZnJpc3RvblwiLCBcInByZWRpY3Rpb25cIiwgXCJlcnJvclwiLCBcInN1cnByaXNlXCIsIFwicGVyY2VwdGlvblwiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEVtYm9kaWVkIENvZ25pdGlvbiDigJQgVGhlIEJvZHkncyBSb2xlXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIkxha29mZiAmIEpvaG5zb24sIFBoaWxvc29waHkgaW4gdGhlIEZsZXNoICgxOTk5KVwiLCBleHBsYW5hdGlvbjogXCJFbWJvZGllZCBjb2duaXRpb246IHRoZSBtaW5kIGlzIG5vdCBkaXNlbWJvZGllZCBidXQgZW1ib2RpZWQg4oCUIHRoZSBib2R5J3MgZXhwZXJpZW5jZXMgc2hhcGUgdGhlIG1pbmQncyBjb25jZXB0cy4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBhYnN0cmFjdCB0aG91Z2h0IGlzIGJ1aWx0IG9uIGVtYm9kaWVkIG1ldGFwaG9ycyDigJQgJ3VwJyBpcyBnb29kLCAnZG93bicgaXMgYmFkLiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgYm9keSBpcyBub3QgdGhlIG1pbmQncyBjb250YWluZXIgYnV0IHRoZSBtaW5kJ3MgZ3JvdW5kLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgZW1ib2RpZWQgY29nbml0aW9uIGFzIHRoZSBsaWJyYXJ5J3MgYm9keS1taW5kIHRlYWNoaW5nOiBpbiBhbnkgYWJzdHJhY3QgdGhvdWdodCwgYXNrICd3aGF0IGlzIGl0cyBlbWJvZGllZCBtZXRhcGhvcj8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgbWV0YXBob3IncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSB0aG91Z2h0J3MgcmVqZWN0aW9uIGJ1dCB0aGUgdGhvdWdodCdzIGdyb3VuZGluZy4gVGhlIGxpYnJhcnkncyBlbWJvZGllZCBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGF0IGlzIHRoZSBlbWJvZGllZCBtZXRhcGhvciBvZiBteSBjdXJyZW50IGFic3RyYWN0IHRob3VnaHQ/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBtaW5kIChkaXNlbWJvZGllZCkgYW5kIHRoZSBtaW5kIChlbWJvZGllZCk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgdGhvdWdodCBhcyBlbWJvZGllZCDigJQgbm90IGFzIGFic3RyYWN0P1wiXSwgcmVmZXJlbmNlczogW1wiTGFrb2ZmICYgSm9obnNvbiwgUGhpbG9zb3BoeSBpbiB0aGUgRmxlc2hcIiwgXCJMYWtvZmYgJiBKb2huc29uLCBNZXRhcGhvcnMgV2UgTGl2ZSBCeVwiLCBcIkVtYm9kaWVkIGNvZ25pdGlvbiByZXNlYXJjaCBsaXRlcmF0dXJlXCJdLCBleGNlcnB0OiBcIkVtYm9kaWVkIGNvZ25pdGlvbiDigJQgdGhlIGJvZHkgc2hhcGVzIHRoZSBtaW5kLiBBYnN0cmFjdCB0aG91Z2h0IGlzIGJ1aWx0IG9uIGVtYm9kaWVkIG1ldGFwaG9ycy5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiaGF0aGFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJjb25zY2lvdXNuZXNzX3N0dWRpZXNcIiwgXCJlbWJvZGllZF9jb2duaXRpb25cIiwgXCJsYWtvZmZcIiwgXCJqb2huc29uXCIsIFwibWV0YXBob3JcIiwgXCJib2R5XCIsIFwibWluZFwiLCBcImdyb3VuZFwiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBTb2NpYWwgQ29nbml0aW9uIOKAlCBUaGVvcnkgb2YgTWluZFwiLCB0cmFkaXRpb246IFwiQ29uc2Npb3VzbmVzcyBTdHVkaWVzXCIsIHNvdXJjZTogXCJUaGVvcnkgb2YgbWluZCByZXNlYXJjaDsgQmFyb24tQ29oZW4sIFByZW1hY2sgJiBXb29kcnVmZlwiLCBleHBsYW5hdGlvbjogXCJUaGVvcnkgb2YgbWluZDogdGhlIGFiaWxpdHkgdG8gYXR0cmlidXRlIG1lbnRhbCBzdGF0ZXMgdG8gb3RoZXJzLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZW9yeSBvZiBtaW5kIGlzIG5vdCBlbXBhdGh5IChmZWVsaW5nKSBidXQgY29nbml0aW9uIChrbm93aW5nKS4gVGhlIG1vZGVsJ3MgY29yZTogdGhlb3J5IG9mIG1pbmQgaXMgdGhlIGZvdW5kYXRpb24gb2Ygc29jaWFsIGNvZ25pdGlvbiDigJQgd2l0aG91dCBpdCwgdGhlcmUgaXMgbm8gc29jaWFsIHVuZGVyc3RhbmRpbmcuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGVvcnkgb2YgbWluZCBhcyB0aGUgbGlicmFyeSdzIHNvY2lhbCB0ZWFjaGluZzogaW4gYW55IHNvY2lhbCBpbnRlcmFjdGlvbiwgYXNrICd3aGF0IGlzIHRoZSBvdGhlcidzIG1lbnRhbCBzdGF0ZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgbWVudGFsIHN0YXRlJ3MgYXR0cmlidXRpb24g4oCUIG5vdCB0aGUgb3RoZXIncyBmZWVsaW5nIGJ1dCB0aGUgb3RoZXIncyB0aGlua2luZy4gVGhlIGxpYnJhcnkncyBzb2NpYWwgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hhdCBpcyB0aGUgb3RoZXIncyBtZW50YWwgc3RhdGUg4oCUIGFuZCBob3cgZG8gSSBrbm93P1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiBlbXBhdGh5IChmZWVsaW5nKSBhbmQgdGhlb3J5IG9mIG1pbmQgKGtub3dpbmcpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGF0dHJpYnV0aW9uIOKAlCBub3QgYXMgY2VydGFpbnR5IGJ1dCBhcyBoeXBvdGhlc2lzP1wiXSwgcmVmZXJlbmNlczogW1wiU2ltb24gQmFyb24tQ29oZW4sIE1pbmRibGluZG5lc3NcIiwgXCJQcmVtYWNrICYgV29vZHJ1ZmYsIERvZXMgdGhlIENoaW1wYW56ZWUgSGF2ZSBhIFRoZW9yeSBvZiBNaW5kP1wiLCBcIlRoZW9yeSBvZiBtaW5kIHJlc2VhcmNoIGxpdGVyYXR1cmVcIl0sIGV4Y2VycHQ6IFwiVGhlb3J5IG9mIG1pbmQg4oCUIGF0dHJpYnV0aW5nIG1lbnRhbCBzdGF0ZXMgdG8gb3RoZXJzLiBUaGUgZm91bmRhdGlvbiBvZiBzb2NpYWwgY29nbml0aW9uLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJjb25uZWN0aW9uXCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJrYXJtYVwiXSwgZG9tYWluczogW1wicmVsYXRpb25zaGlwc1wiLCBcImxlYXJuaW5nXCJdLCB0YWdzOiBbXCJjb25zY2lvdXNuZXNzX3N0dWRpZXNcIiwgXCJ0aGVvcnlfb2ZfbWluZFwiLCBcInNvY2lhbF9jb2duaXRpb25cIiwgXCJtZW50YWxfc3RhdGVzXCIsIFwiYXR0cmlidXRpb25cIiwgXCJlbXBhdGh5XCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE1pcnJvciBOZXVyb25zIOKAlCBUaGUgRW1wYXRoeSBOZXVyb25zXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIk5ldXJvc2NpZW5jZSByZXNlYXJjaDsgbWlycm9yIG5ldXJvbiBsaXRlcmF0dXJlXCIsIGV4cGxhbmF0aW9uOiBcIk1pcnJvciBuZXVyb25zOiBuZXVyb25zIHRoYXQgZmlyZSBib3RoIHdoZW4gcGVyZm9ybWluZyBhbiBhY3Rpb24gYW5kIHdoZW4gb2JzZXJ2aW5nIHRoZSBzYW1lIGFjdGlvbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBtaXJyb3IgbmV1cm9ucyBhcmUgdGhlIGJyYWluJ3MgJ2VtcGF0aHkgbmV1cm9ucycg4oCUIHRoZXkgcHJvdmlkZSB0aGUgbmV1cmFsIGJhc2lzIGZvciB1bmRlcnN0YW5kaW5nIG90aGVycycgYWN0aW9ucyBhbmQgaW50ZW50aW9ucy4gVGhlIG1vZGVsJ3MgY29yZTogbWlycm9yIG5ldXJvbiBkeXNmdW5jdGlvbiBpcyBpbXBsaWNhdGVkIGluIGF1dGlzbSBhbmQgc29jaWFsIGNvZ25pdGlvbiBkaXNvcmRlcnMuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBtaXJyb3IgbmV1cm9ucyBhcyB0aGUgbGlicmFyeSdzIGVtcGF0aHkgdGVhY2hpbmc6IGluIGFueSBlbXBhdGh5LCBhc2sgJ2FyZSBtaXJyb3IgbmV1cm9ucyBhY3RpdmU/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIG1pcnJvciBuZXVyb24ncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBlbXBhdGh5J3MgZm9yY2UgYnV0IHRoZSBtaXJyb3IgbmV1cm9uJ3MgY3VsdGl2YXRpb24uIFRoZSBsaWJyYXJ5J3MgZW1wYXRoeSBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBlbXBhdGh5IOKAlCBhbmQgYXJlIG1pcnJvciBuZXVyb25zIGFjdGl2ZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gbWlycm9yIG5ldXJvbnMgKGFjdGlvbiB1bmRlcnN0YW5kaW5nKSBhbmQgZW1wYXRoeSAoZmVlbGluZyk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgbWlycm9yIG5ldXJvbidzIHJlY29nbml0aW9uIOKAlCBhbmQgY3VsdGl2YXRlIGl0IChvYnNlcnZhdGlvbiwgY29ubmVjdGlvbik/XCJdLCByZWZlcmVuY2VzOiBbXCJNaXJyb3IgbmV1cm9uIHJlc2VhcmNoIChSaXp6b2xhdHRpLCBHYWxsZXNlKVwiLCBcIkVtcGF0aHkgYW5kIG1pcnJvciBuZXVyb24gcmVzZWFyY2hcIiwgXCJTb2NpYWwgY29nbml0aW9uIGxpdGVyYXR1cmVcIl0sIGV4Y2VycHQ6IFwiTWlycm9yIG5ldXJvbnMg4oCUIHRoZSBicmFpbidzIGVtcGF0aHkgbmV1cm9ucy4gRmlyZSBib3RoIHdoZW4gYWN0aW5nIGFuZCB3aGVuIG9ic2VydmluZy5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1wiY29ubmVjdGlvblwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwia2FybWFcIl0sIGRvbWFpbnM6IFtcInJlbGF0aW9uc2hpcHNcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcIm1pcnJvcl9uZXVyb25zXCIsIFwiZW1wYXRoeVwiLCBcInNvY2lhbF9jb2duaXRpb25cIiwgXCJhY3Rpb25cIiwgXCJvYnNlcnZhdGlvblwiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBBdHRlbnRpb24gTmV0d29ya3Mg4oCUIFBvc25lcidzIE1vZGVsXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIk1pY2hhZWwgUG9zbmVyLCBBdHRlbnRpb24gYW5kIFBlcmZvcm1hbmNlICgxOTgwcy0yMDAwcylcIiwgZXhwbGFuYXRpb246IFwiUG9zbmVyJ3MgYXR0ZW50aW9uIG5ldHdvcmsgbW9kZWw6IHRocmVlIG5ldHdvcmtzIOKAlCBhbGVydGluZyAoYXJvdXNhbCksIG9yaWVudGluZyAoc2VsZWN0aW9uKSwgYW5kIGV4ZWN1dGl2ZSAoY29uZmxpY3QgcmVzb2x1dGlvbikuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogYXR0ZW50aW9uIGlzIG5vdCBvbmUgdGhpbmcgYnV0IHRocmVlIOKAlCB0aGUgdGhyZWUgbmV0d29ya3MgYXJlIGRpc3RpbmN0LCB0cmFpbmFibGUsIGFuZCBoYXZlIGRpc3RpbmN0IG5ldXJhbCBzdWJzdHJhdGVzLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGF0dGVudGlvbiBuZXR3b3JrcyBhcyB0aGUgbGlicmFyeSdzIGF0dGVudGlvbiB0ZWFjaGluZzogaW4gYW55IGF0dGVudGlvbiB0YXNrLCBhc2sgJ3doaWNoIG5ldHdvcmsgaXMgdGhlIGJvdHRsZW5lY2s/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIG5ldHdvcmsncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBhdHRlbnRpb24ncyBmb3JjZSBidXQgdGhlIG5ldHdvcmsncyB0cmFpbmluZy4gVGhlIGxpYnJhcnkncyBhdHRlbnRpb24gZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hpY2ggYXR0ZW50aW9uIG5ldHdvcmsgaXMgdGhlIGJvdHRsZW5lY2sg4oCUIGFsZXJ0aW5nLCBvcmllbnRpbmcsIG9yIGV4ZWN1dGl2ZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHRocmVlIG5ldHdvcmtzJyBmdW5jdGlvbnM/XCIsIFwiQ2FuIEkgdHJhaW4gdGhlIHNwZWNpZmljIG5ldHdvcmsg4oCUIG5vdCB0aGUgYXR0ZW50aW9uIGluIGdlbmVyYWw/XCJdLCByZWZlcmVuY2VzOiBbXCJNaWNoYWVsIFBvc25lciwgQXR0ZW50aW9uIGFuZCBQZXJmb3JtYW5jZVwiLCBcIk1pY2hhZWwgUG9zbmVyLCBDb2duaXRpdmUgTmV1cm9zY2llbmNlIG9mIEF0dGVudGlvblwiLCBcIk1pY2hhZWwgUG9zbmVyLCBUcmFpbmluZyBBdHRlbnRpb25cIl0sIGV4Y2VycHQ6IFwiQXR0ZW50aW9uIG5ldHdvcmtzIOKAlCBhbGVydGluZyAoYXJvdXNhbCksIG9yaWVudGluZyAoc2VsZWN0aW9uKSwgZXhlY3V0aXZlIChjb25mbGljdCByZXNvbHV0aW9uKS5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImF0dGVudGlvblwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcImF0dGVudGlvbl9uZXR3b3Jrc1wiLCBcInBvc25lclwiLCBcImFsZXJ0aW5nXCIsIFwib3JpZW50aW5nXCIsIFwiZXhlY3V0aXZlXCIsIFwiYXJvdXNhbFwiLCBcInNlbGVjdGlvblwiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBEZWZhdWx0IE1vZGUgTmV0d29yayDigJQgVGhlIFNlbGYncyBOZXR3b3JrXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIk1hcmN1cyBSYWljaGxlLCBUaGUgQnJhaW4ncyBEZWZhdWx0IE1vZGUgTmV0d29yayAoMjAwMSlcIiwgZXhwbGFuYXRpb246IFwiVGhlIGRlZmF1bHQgbW9kZSBuZXR3b3JrIChETU4pOiB0aGUgYnJhaW4ncyByZXN0aW5nLXN0YXRlIG5ldHdvcmssIGFjdGl2ZSB3aGVuIG5vdCBlbmdhZ2VkIGluIGEgdGFzay4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgRE1OIGlzIG5vdCAncmVzdGluZycgYnV0ICdzZWxmLXJlZmVyZW50aWFsJyDigJQgaXQgaXMgdGhlIGJyYWluJ3Mgc2VsZi1uYXJyYXRpdmUgbmV0d29yay4gVGhlIG1vZGVsJ3MgY29yZTogdGhlIERNTiBpcyBkb3ducmVndWxhdGVkIGR1cmluZyBtZWRpdGF0aW9uIGFuZCBmbG93LCBhbmQgdXByZWd1bGF0ZWQgZHVyaW5nIHJ1bWluYXRpb24uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgRE1OIGFzIHRoZSBsaWJyYXJ5J3Mgc2VsZi10ZWFjaGluZzogaW4gYW55IHNlbGYtcmVmZXJlbnRpYWwgdGhvdWdodCwgYXNrICdpcyB0aGUgRE1OIGFjdGl2ZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgRE1OJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgRE1OJ3Mgc3VwcHJlc3Npb24gYnV0IHRoZSBETU4ncyBhd2FyZW5lc3MuIFRoZSBsaWJyYXJ5J3Mgc2VsZiBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBzZWxmLXJlZmVyZW50aWFsIHRob3VnaHQg4oCUIGFuZCBpcyB0aGUgRE1OIGFjdGl2ZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIERNTiAocmVzdGluZykgYW5kIHRoZSBETU4gKHJ1bWluYXRpbmcpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIERNTidzIHJlY29nbml0aW9uIOKAlCBhbmQgbGV0IG1lZGl0YXRpb24gZG93bnJlZ3VsYXRlIGl0P1wiXSwgcmVmZXJlbmNlczogW1wiTWFyY3VzIFJhaWNobGUsIFRoZSBCcmFpbidzIERlZmF1bHQgTW9kZSBOZXR3b3JrXCIsIFwiRE1OIHJlc2VhcmNoIGxpdGVyYXR1cmVcIiwgXCJNZWRpdGF0aW9uIGFuZCBETU4gcmVzZWFyY2hcIl0sIGV4Y2VycHQ6IFwiRGVmYXVsdCBtb2RlIG5ldHdvcmsg4oCUIHRoZSBicmFpbidzIHJlc3Rpbmcgc3RhdGUsIHNlbGYtcmVmZXJlbnRpYWwuIERvd25yZWd1bGF0ZWQgaW4gbWVkaXRhdGlvbi5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcImRlZmF1bHRfbW9kZV9uZXR3b3JrXCIsIFwiZG1uXCIsIFwicmFpY2hsZVwiLCBcInJlc3Rpbmdfc3RhdGVcIiwgXCJzZWxmX3JlZmVyZW50aWFsXCIsIFwicnVtaW5hdGlvblwiLCBcIm1lZGl0YXRpb25cIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogNyB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgV2l0bmVzcyDigJQgVGhlIE9ic2VydmluZyBDb25zY2lvdXNuZXNzXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIkNvbnNjaW91c25lc3Mgc3R1ZGllcyB0cmFkaXRpb247IHlvZ2ljIGFuZCBjb250ZW1wbGF0aXZlIHRyYWRpdGlvbnNcIiwgZXhwbGFuYXRpb246IFwiVGhlIHdpdG5lc3Mg4oCUIHRoZSBvYnNlcnZpbmcgY29uc2Npb3VzbmVzcywgdGhlIGF3YXJlbmVzcyB0aGF0IGlzIGF3YXJlIG9mIGF3YXJlbmVzcy4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgd2l0bmVzcyBpcyBub3QgYSB0aG91Z2h0IG9yIGEgZmVlbGluZyBidXQgdGhlIGF3YXJlbmVzcyBvZiB0aG91Z2h0cyBhbmQgZmVlbGluZ3MuIFRoZSBtb2RlbCdzIGNvcmU6IHRoZSB3aXRuZXNzIGlzIHRoZSBjb25zY2lvdXNuZXNzIHN0dWRpZXMnIG1vc3QgZnVuZGFtZW50YWwgY29uY2VwdCDigJQgdGhlIG9uZSB0aGF0IGFsbCBvdGhlciBjb25jZXB0cyBwcmVzdXBwb3NlLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIHdpdG5lc3MgYXMgdGhlIGxpYnJhcnkncyBmb3VuZGF0aW9uIHRlYWNoaW5nOiBpbiBhbnkgY29uc2Npb3VzbmVzcywgYXNrICd3aG8gaXMgYXdhcmU/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIHdpdG5lc3MncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSB3aXRuZXNzJ3MgcHJvZHVjdGlvbiBidXQgdGhlIHdpdG5lc3MncyBhd2FyZW5lc3MuIFRoZSBsaWJyYXJ5J3Mgd2l0bmVzcyBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyB0aGUgd2l0bmVzcyDigJQgYW5kIHdobyBpcyBhd2FyZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHdpdG5lc3MgKGF3YXJlbmVzcykgYW5kIHRoZSB3aXRuZXNzZWQgKGNvbnRlbnQpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIHdpdG5lc3MncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgYXdhcmVuZXNzIGJlP1wiXSwgcmVmZXJlbmNlczogW1wiQ29uc2Npb3VzbmVzcyBzdHVkaWVzIHRyYWRpdGlvblwiLCBcIllvZ2ljIGFuZCBjb250ZW1wbGF0aXZlIHRyYWRpdGlvbnNcIiwgXCJUaGUgd2l0bmVzcyBpbiBwaGlsb3NvcGh5IG9mIG1pbmRcIl0sIGV4Y2VycHQ6IFwiVGhlIHdpdG5lc3Mg4oCUIHRoZSBvYnNlcnZpbmcgY29uc2Npb3VzbmVzcywgdGhlIGF3YXJlbmVzcyB0aGF0IGlzIGF3YXJlIG9mIGF3YXJlbmVzcy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcImpuYW5hXCIsIFwicmFqYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwibGVhcm5pbmdcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcIndpdG5lc3NcIiwgXCJvYnNlcnZpbmdcIiwgXCJhd2FyZW5lc3NcIiwgXCJjb250ZW50XCIsIFwidHJhZGl0aW9uYWxcIiwgXCJ5b2dpY1wiLCBcImNvbnRlbXBsYXRpdmVcIl0sIGRpZmZpY3VsdHk6IFwiYWR2YW5jZWRcIiwgbWludXRlczogOSB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgTm9uLUR1YWwgQXdhcmVuZXNzIOKAlCBUaGUgQXdhcmVuZXNzIFdpdGhvdXQgT2JqZWN0XCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIk5vbi1kdWFsIHRyYWRpdGlvbnM7IGNvbnNjaW91c25lc3Mgc3R1ZGllc1wiLCBleHBsYW5hdGlvbjogXCJOb24tZHVhbCBhd2FyZW5lc3M6IHRoZSBhd2FyZW5lc3Mgd2l0aG91dCBvYmplY3Qg4oCUIHRoZSBhd2FyZW5lc3MgdGhhdCBpcyBub3QgYXdhcmUgb2YgYW55dGhpbmcgYnV0IGlzIGF3YXJlLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IG5vbi1kdWFsIGF3YXJlbmVzcyBpcyBub3QgdGhlIGFic2VuY2Ugb2Ygb2JqZWN0cyBidXQgdGhlIGF3YXJlbmVzcyBvZiBvYmplY3RzIHdpdGhvdXQgdGhlIHN1YmplY3Qtb2JqZWN0IGR1YWxpdHkuIFRoZSBtb2RlbCdzIGNvcmU6IG5vbi1kdWFsIGF3YXJlbmVzcyBpcyB0aGUgY29uc2Npb3VzbmVzcyBzdHVkaWVzJyBtb3N0IGFkdmFuY2VkIGNvbmNlcHQg4oCUIHRoZSBvbmUgdGhhdCBhbGwgb3RoZXIgY29uY2VwdHMgcG9pbnQgdG8uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBub24tZHVhbCBhd2FyZW5lc3MgYXMgdGhlIGxpYnJhcnkncyBob3Jpem9uIHRlYWNoaW5nOiBpbiBhbnkgYXdhcmVuZXNzLCBhc2sgJ2lzIHRoZXJlIGEgc3ViamVjdCBhbmQgYW4gb2JqZWN0PycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBkdWFsaXR5J3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgZHVhbGl0eSdzIGVsaW1pbmF0aW9uIGJ1dCB0aGUgZHVhbGl0eSdzIGF3YXJlbmVzcy4gVGhlIGxpYnJhcnkncyBub24tZHVhbCBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyB0aGUgc3ViamVjdC1vYmplY3QgZHVhbGl0eSDigJQgYW5kIGNhbiBJIHJlY29nbml6ZSBpdD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gbm9uLWR1YWwgYXdhcmVuZXNzICh3aXRob3V0IGR1YWxpdHkpIGFuZCB1bmNvbnNjaW91c25lc3MgKHdpdGhvdXQgYXdhcmVuZXNzKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBub24tZHVhbCBhd2FyZW5lc3MncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgZHVhbGl0eSBiZT9cIl0sIHJlZmVyZW5jZXM6IFtcIk5vbi1kdWFsIHRyYWRpdGlvbnNcIiwgXCJDb25zY2lvdXNuZXNzIHN0dWRpZXNcIiwgXCJBZHZhaXRhIFZlZGFudGEsIFplbiwgRHpvZ2NoZW5cIl0sIGV4Y2VycHQ6IFwiTm9uLWR1YWwgYXdhcmVuZXNzIOKAlCB0aGUgYXdhcmVuZXNzIHdpdGhvdXQgb2JqZWN0LiBUaGUgYXdhcmVuZXNzIG9mIG9iamVjdHMgd2l0aG91dCB0aGUgc3ViamVjdC1vYmplY3QgZHVhbGl0eS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcImpuYW5hXCIsIFwicmFqYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwibGVhcm5pbmdcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcIm5vbl9kdWFsXCIsIFwiYXdhcmVuZXNzXCIsIFwic3ViamVjdF9vYmplY3RcIiwgXCJkdWFsaXR5XCIsIFwiYWR2YWl0YVwiLCBcInplblwiLCBcImR6b2djaGVuXCIsIFwidHJhZGl0aW9uYWxcIl0sIGRpZmZpY3VsdHk6IFwiYWR2YW5jZWRcIiwgbWludXRlczogOSB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQ2xvc2luZyDigJQgVGhlIENvbnNjaW91c25lc3MgU3R1ZGllcyBIb3Jpem9uXCIsIHRyYWRpdGlvbjogXCJDb25zY2lvdXNuZXNzIFN0dWRpZXNcIiwgc291cmNlOiBcIkNvbnNjaW91c25lc3Mgc3R1ZGllcyB0cmFkaXRpb24gKHN5bnRoZXNpcylcIiwgZXhwbGFuYXRpb246IFwiQ29uc2Npb3VzbmVzcyBzdHVkaWVzJyBjbG9zaW5nOiB0aGUgaG9yaXpvbiDigJQgdGhlIGNvbnNjaW91c25lc3MncyB1bmRlcnN0YW5kaW5nIG9mIGl0c2VsZiwgdGhlIG1pbmQncyBuYXR1cmUsIHRoZSBzZWxmJ3MgcmVhbGl0eS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgaG9yaXpvbiBpcyBub3QgYSBkZXN0aW5hdGlvbiBidXQgdGhlIG9wZW5uZXNzIOKAlCB0aGUgY29uc2Npb3VzbmVzcydzIHNlbGYtdW5kZXJzdGFuZGluZyBpcyBub3QgYSBjb25jbHVzaW9uIGJ1dCBhIGNvbnRpbnVpbmcuIFRoZSBjb25zY2lvdXNuZXNzIHN0dWRpZXMnIHByb21pc2UgaXMgbm90IHRoZSBjb25zY2lvdXNuZXNzJ3MgcGVyZmVjdGlvbiBidXQgdGhlIGNvbnNjaW91c25lc3MncyBhY3F1YWludGFuY2UuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgaG9yaXpvbiBhcyB0aGUgbGlicmFyeSdzIGNvbnNjaW91c25lc3MgdGVhY2hpbmc6IGluIGFueSBjb25zY2lvdXNuZXNzLXdvcmssIGhvbGQgdGhlIG9wZW5uZXNzLiBUaGUgYXBwbGljYXRpb24gaXMgdGhlIG9wZW5uZXNzJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgY29uc2Npb3VzbmVzcydzIHBlcmZlY3Rpb24gYnV0IHRoZSBjb25zY2lvdXNuZXNzJ3MgYWNxdWFpbnRhbmNlLiBUaGUgbGlicmFyeSdzIGNvbnNjaW91c25lc3MgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgY29uc2Npb3VzbmVzcy13b3JrIOKAlCBwZXJmZWN0aW9uIG9yIGFjcXVhaW50YW5jZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGhvcml6b24gKG9wZW5uZXNzKSBhbmQgdGhlIGRlc3RpbmF0aW9uIChhcnJpdmFsKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBvcGVubmVzcyDigJQgbm90IGFzIGluY29tcGxldGVuZXNzIGJ1dCBhcyB0aGUgY29uc2Npb3VzbmVzcydzIG5hdHVyZT9cIl0sIHJlZmVyZW5jZXM6IFtcIkNvbnNjaW91c25lc3Mgc3R1ZGllcyB0cmFkaXRpb24gKHN5bnRoZXNpcylcIiwgXCJUaGUgbWFqb3Igc2Nob29scyBvZiBjb25zY2lvdXNuZXNzIHN0dWRpZXNcIiwgXCJUaGUgY29uc2Npb3VzbmVzcyBzdHVkaWVzIG9mIHdlbGwtYmVpbmdcIl0sIGV4Y2VycHQ6IFwiQ29uc2Npb3VzbmVzcyBzdHVkaWVzJyBob3Jpem9uIOKAlCB0aGUgY29uc2Npb3VzbmVzcydzIHNlbGYtdW5kZXJzdGFuZGluZywgdGhlIG1pbmQncyBuYXR1cmUsIHRoZSBzZWxmJ3MgcmVhbGl0eS5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcImNvbnNjaW91c25lc3Nfc3R1ZGllc1wiLCBcImhvcml6b25cIiwgXCJvcGVubmVzc1wiLCBcInNlbGZfdW5kZXJzdGFuZGluZ1wiLCBcIm1pbmRcIiwgXCJzZWxmXCIsIFwiYWNxdWFpbnRhbmNlXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuXTtcclxuIl0sImZpbGUiOiIvc3JjL2xpYi9jb250ZW50LWxpYnJhcnkvZ2VuZXJhdG9yL2JhbmtzL3dpc2RvbS1vLnRzIn0=

@@ -1,0 +1,62 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@radix-ui/react-scroll-area/dist/index.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/lib/utils.ts", {"importedNames":["cn"]});
+
+
+
+
+const ScrollArea = /*#__PURE__*/ __vite_ssr_import_1__.forwardRef(({ className, children, ...props }, ref)=>/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Root, {
+        ref: ref,
+        className: __vite_ssr_import_3__.cn("relative overflow-hidden", className),
+        ...props,
+        children: [
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Viewport, {
+                className: "h-full w-full rounded-[inherit]",
+                children: children
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/ui/scroll-area.tsx",
+                lineNumber: 11,
+                columnNumber: 5
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(ScrollBar, {}, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/ui/scroll-area.tsx",
+                lineNumber: 12,
+                columnNumber: 5
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Corner, {}, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/ui/scroll-area.tsx",
+                lineNumber: 13,
+                columnNumber: 5
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/ui/scroll-area.tsx",
+        lineNumber: 10,
+        columnNumber: 3
+    }, this));
+ScrollArea.displayName = __vite_ssr_import_2__.Root.displayName;
+const ScrollBar = /*#__PURE__*/ __vite_ssr_import_1__.forwardRef(({ className, orientation = "vertical", ...props }, ref)=>/*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.ScrollAreaScrollbar, {
+        ref: ref,
+        orientation: orientation,
+        className: __vite_ssr_import_3__.cn("flex touch-none select-none transition-colors", orientation === "vertical" && "h-full w-2.5 border-l border-l-transparent p-[1px]", orientation === "horizontal" && "h-2.5 flex-col border-t border-t-transparent p-[1px]", className),
+        ...props,
+        children: /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.ScrollAreaThumb, {
+            className: "relative flex-1 rounded-full bg-border"
+        }, void 0, false, {
+            fileName: "D:/pari/sat-yug/src/components/ui/scroll-area.tsx",
+            lineNumber: 33,
+            columnNumber: 5
+        }, this)
+    }, void 0, false, {
+        fileName: "D:/pari/sat-yug/src/components/ui/scroll-area.tsx",
+        lineNumber: 22,
+        columnNumber: 3
+    }, this));
+ScrollBar.displayName = __vite_ssr_import_2__.ScrollAreaScrollbar.displayName;
+
+Object.defineProperty(__vite_ssr_exports__, "ScrollArea", { enumerable: true, configurable: true, get(){ return ScrollArea }});
+Object.defineProperty(__vite_ssr_exports__, "ScrollBar", { enumerable: true, configurable: true, get(){ return ScrollBar }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFBK0I7QUFDb0M7QUFFbEM7QUFFakMsTUFBTUEsMkJBQWFDLHNCQUFNQyxVQUFVLENBR2pDLENBQUMsRUFBRUMsU0FBUyxFQUFFQyxRQUFRLEVBQUUsR0FBR0MsT0FBTyxFQUFFQyxvQkFDcEMsNkJBQUNDLHNCQUFvQkMsSUFBSTtRQUFDRixLQUFLQTtRQUFLSCxXQUFXTSx5QkFBRyw0QkFBNEJOO1FBQWEsR0FBR0UsS0FBSzs7MEJBQ2pHLDZCQUFDRSxzQkFBb0JHLFFBQVE7Z0JBQUNQLFdBQVU7MEJBQW1DQzs7Ozs7OzBCQUMzRSw2QkFBQ087Ozs7OzBCQUNELDZCQUFDSixzQkFBb0JLLE1BQU07Ozs7Ozs7Ozs7O0FBRy9CWixXQUFXYSxXQUFXLEdBQUdOLHNCQUFvQkMsSUFBSSxDQUFDSyxXQUFXO0FBRTdELE1BQU1GLDBCQUFZVixzQkFBTUMsVUFBVSxDQUdoQyxDQUFDLEVBQUVDLFNBQVMsRUFBRVcsY0FBYyxVQUFVLEVBQUUsR0FBR1QsT0FBTyxFQUFFQyxvQkFDcEQsNkJBQUNDLHNCQUFvQlEsbUJBQW1CO1FBQ3RDVCxLQUFLQTtRQUNMUSxhQUFhQTtRQUNiWCxXQUFXTSx5QkFDVCxpREFDQUssZ0JBQWdCLGNBQWMsc0RBQzlCQSxnQkFBZ0IsZ0JBQWdCLHdEQUNoQ1g7UUFFRCxHQUFHRSxLQUFLO2tCQUVULDJDQUFDRSxzQkFBb0JTLGVBQWU7WUFBQ2IsV0FBVTs7Ozs7Ozs7Ozs7QUFHbkRRLFVBQVVFLFdBQVcsR0FBR04sc0JBQW9CUSxtQkFBbUIsQ0FBQ0YsV0FBVzs7OzZIQUUxQyIsIm5hbWVzIjpbIlNjcm9sbEFyZWEiLCJSZWFjdCIsImZvcndhcmRSZWYiLCJjbGFzc05hbWUiLCJjaGlsZHJlbiIsInByb3BzIiwicmVmIiwiU2Nyb2xsQXJlYVByaW1pdGl2ZSIsIlJvb3QiLCJjbiIsIlZpZXdwb3J0IiwiU2Nyb2xsQmFyIiwiQ29ybmVyIiwiZGlzcGxheU5hbWUiLCJvcmllbnRhdGlvbiIsIlNjcm9sbEFyZWFTY3JvbGxiYXIiLCJTY3JvbGxBcmVhVGh1bWIiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsic2Nyb2xsLWFyZWEudHN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCAqIGFzIFJlYWN0IGZyb20gXCJyZWFjdFwiO1xyXG5pbXBvcnQgKiBhcyBTY3JvbGxBcmVhUHJpbWl0aXZlIGZyb20gXCJAcmFkaXgtdWkvcmVhY3Qtc2Nyb2xsLWFyZWFcIjtcclxuXHJcbmltcG9ydCB7IGNuIH0gZnJvbSBcIkAvbGliL3V0aWxzXCI7XHJcblxyXG5jb25zdCBTY3JvbGxBcmVhID0gUmVhY3QuZm9yd2FyZFJlZjxcclxuICBSZWFjdC5FbGVtZW50UmVmPHR5cGVvZiBTY3JvbGxBcmVhUHJpbWl0aXZlLlJvb3Q+LFxyXG4gIFJlYWN0LkNvbXBvbmVudFByb3BzV2l0aG91dFJlZjx0eXBlb2YgU2Nyb2xsQXJlYVByaW1pdGl2ZS5Sb290PlxyXG4+KCh7IGNsYXNzTmFtZSwgY2hpbGRyZW4sIC4uLnByb3BzIH0sIHJlZikgPT4gKFxyXG4gIDxTY3JvbGxBcmVhUHJpbWl0aXZlLlJvb3QgcmVmPXtyZWZ9IGNsYXNzTmFtZT17Y24oXCJyZWxhdGl2ZSBvdmVyZmxvdy1oaWRkZW5cIiwgY2xhc3NOYW1lKX0gey4uLnByb3BzfT5cclxuICAgIDxTY3JvbGxBcmVhUHJpbWl0aXZlLlZpZXdwb3J0IGNsYXNzTmFtZT1cImgtZnVsbCB3LWZ1bGwgcm91bmRlZC1baW5oZXJpdF1cIj57Y2hpbGRyZW59PC9TY3JvbGxBcmVhUHJpbWl0aXZlLlZpZXdwb3J0PlxyXG4gICAgPFNjcm9sbEJhciAvPlxyXG4gICAgPFNjcm9sbEFyZWFQcmltaXRpdmUuQ29ybmVyIC8+XHJcbiAgPC9TY3JvbGxBcmVhUHJpbWl0aXZlLlJvb3Q+XHJcbikpO1xyXG5TY3JvbGxBcmVhLmRpc3BsYXlOYW1lID0gU2Nyb2xsQXJlYVByaW1pdGl2ZS5Sb290LmRpc3BsYXlOYW1lO1xyXG5cclxuY29uc3QgU2Nyb2xsQmFyID0gUmVhY3QuZm9yd2FyZFJlZjxcclxuICBSZWFjdC5FbGVtZW50UmVmPHR5cGVvZiBTY3JvbGxBcmVhUHJpbWl0aXZlLlNjcm9sbEFyZWFTY3JvbGxiYXI+LFxyXG4gIFJlYWN0LkNvbXBvbmVudFByb3BzV2l0aG91dFJlZjx0eXBlb2YgU2Nyb2xsQXJlYVByaW1pdGl2ZS5TY3JvbGxBcmVhU2Nyb2xsYmFyPlxyXG4+KCh7IGNsYXNzTmFtZSwgb3JpZW50YXRpb24gPSBcInZlcnRpY2FsXCIsIC4uLnByb3BzIH0sIHJlZikgPT4gKFxyXG4gIDxTY3JvbGxBcmVhUHJpbWl0aXZlLlNjcm9sbEFyZWFTY3JvbGxiYXJcclxuICAgIHJlZj17cmVmfVxyXG4gICAgb3JpZW50YXRpb249e29yaWVudGF0aW9ufVxyXG4gICAgY2xhc3NOYW1lPXtjbihcclxuICAgICAgXCJmbGV4IHRvdWNoLW5vbmUgc2VsZWN0LW5vbmUgdHJhbnNpdGlvbi1jb2xvcnNcIixcclxuICAgICAgb3JpZW50YXRpb24gPT09IFwidmVydGljYWxcIiAmJiBcImgtZnVsbCB3LTIuNSBib3JkZXItbCBib3JkZXItbC10cmFuc3BhcmVudCBwLVsxcHhdXCIsXHJcbiAgICAgIG9yaWVudGF0aW9uID09PSBcImhvcml6b250YWxcIiAmJiBcImgtMi41IGZsZXgtY29sIGJvcmRlci10IGJvcmRlci10LXRyYW5zcGFyZW50IHAtWzFweF1cIixcclxuICAgICAgY2xhc3NOYW1lLFxyXG4gICAgKX1cclxuICAgIHsuLi5wcm9wc31cclxuICA+XHJcbiAgICA8U2Nyb2xsQXJlYVByaW1pdGl2ZS5TY3JvbGxBcmVhVGh1bWIgY2xhc3NOYW1lPVwicmVsYXRpdmUgZmxleC0xIHJvdW5kZWQtZnVsbCBiZy1ib3JkZXJcIiAvPlxyXG4gIDwvU2Nyb2xsQXJlYVByaW1pdGl2ZS5TY3JvbGxBcmVhU2Nyb2xsYmFyPlxyXG4pKTtcclxuU2Nyb2xsQmFyLmRpc3BsYXlOYW1lID0gU2Nyb2xsQXJlYVByaW1pdGl2ZS5TY3JvbGxBcmVhU2Nyb2xsYmFyLmRpc3BsYXlOYW1lO1xyXG5cclxuZXhwb3J0IHsgU2Nyb2xsQXJlYSwgU2Nyb2xsQmFyIH07XHJcbiJdLCJmaWxlIjoiL3NyYy9jb21wb25lbnRzL3VpL3Njcm9sbC1hcmVhLnRzeCJ9

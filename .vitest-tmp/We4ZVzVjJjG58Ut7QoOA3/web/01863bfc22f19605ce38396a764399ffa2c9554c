@@ -1,0 +1,83 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/ramakrishna.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/04-mantra.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/yogananda/07-return.jpg?import", {"importedNames":["default"]});
+
+
+
+
+/**
+ * Heart — Coherence Breath 5/5 (HRV-friendly resonance breathing).
+ * Six breaths per minute, one hand on the heart, gentle gratitude focus.
+ * Mic on so the engine can verify pacing. ~10 min.
+ */ const heartCoherence = {
+    key: "heart:coherence-5-5",
+    guruId: "heart",
+    practiceMatch: "coherence",
+    title: "Heart Coherence — 5/5",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 10,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit comfortably. Place one hand gently over the center of the chest, where the breastbone meets the heart. The other hand rests in the lap. Eyes closed, or gazing softly down. Tonight we breathe at exactly six breaths a minute — the rhythm at which the heart and breath naturally align.",
+            caption: "Hand on heart. 6 breaths per minute.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 22000
+        },
+        {
+            id: "find-pace",
+            modality: "breath",
+            narration: "Begin to lengthen the breath. Five slow counts in through the nose. Five slow counts out through the nose, or softly through the mouth. Do not force the volume — just the timing. Five in… five out.",
+            caption: "5 in. 5 out. Through the nose.",
+            prompt: "5 in… 5 out…",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "into-the-heart",
+            modality: "breath",
+            narration: "Now imagine the breath moving in and out through the area under your hand. Inhale, the heart fills with breath. Exhale, the heart releases breath. The breath has changed address from the nose to the chest.",
+            caption: "Breathe in and out through the heart.",
+            prompt: "Heart in… heart out…",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 150000
+        },
+        {
+            id: "add-feeling",
+            modality: "breath",
+            narration: "Now add a single feeling on the inhale — a quiet sense of gratitude, appreciation, or care for someone you love. On the exhale, let it radiate out from the chest. The feeling does not have to be large. Even a faint one shifts the whole rhythm.",
+            caption: "Inhale care. Exhale radiate.",
+            prompt: "Inhale care… exhale radiate…",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 240000
+        },
+        {
+            id: "rest-coherent",
+            modality: "silence",
+            narration: "Now drop the counting. The body has learned the rhythm. Sit silently and feel the chest rising and falling at its new, slower pace. The heart is now coherent — beating in steady waves, not jagged spikes.",
+            caption: "Drop the count. Rest in the rhythm.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "close",
+            modality: "narrate",
+            narration: "Slowly let the hand drop. Open the eyes. The vagus nerve has been gently massaged from the inside for ten minutes. The body chemistry is now different from when you sat down. Notice it before the mind covers it over with the next thought.",
+            caption: "Notice the chemistry shift.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 22000
+        }
+    ],
+    closing: "Six breaths per minute is not mystical — it is mechanical. But what the mechanism unlocks is mystical: a steadier heart, a quieter mind, and a measurable drop in the stress signal you broadcast to every cell. Five minutes a day is enough. Ten is luxury."
+};
+Object.defineProperty(__vite_ssr_exports__, "heartCoherence", { enumerable: true, configurable: true, get(){ return heartCoherence }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7OztBQUM4RDtBQUNFO0FBQ0Q7QUFDRDtBQUU5RDs7OztDQUlDLEdBQ00sTUFBTUEsaUJBQW9DO0lBQy9DQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsZUFBZUM7SUFDZkMsU0FBUztRQUFFQyxLQUFLO1FBQU1DLFFBQVE7SUFBTTtJQUNwQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFBRUMsSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBd0NDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUNuRjtZQUFFTixJQUFJO1lBQWFDLFVBQVU7WUFDM0JDLFdBQVc7WUFDWEMsU0FBUztZQUFrQ0ksUUFBUTtZQUFnQkgsVUFBVUk7WUFBT0YsUUFBUTtRQUFNO1FBQ3BHO1lBQUVOLElBQUk7WUFBa0JDLFVBQVU7WUFDaENDLFdBQVc7WUFDWEMsU0FBUztZQUF5Q0ksUUFBUTtZQUF3QkgsVUFBVUk7WUFBT0YsUUFBUTtRQUFPO1FBQ3BIO1lBQUVOLElBQUk7WUFBZUMsVUFBVTtZQUM3QkMsV0FBVztZQUNYQyxTQUFTO1lBQWdDSSxRQUFRO1lBQWdDSCxVQUFVSTtZQUFPRixRQUFRO1FBQU87UUFDbkg7WUFBRU4sSUFBSTtZQUFpQkMsVUFBVTtZQUMvQkMsV0FBVztZQUNYQyxTQUFTO1lBQXVDQyxVQUFVSTtZQUFPRixRQUFRO1FBQU07UUFDakY7WUFBRU4sSUFBSTtZQUFTQyxVQUFVO1lBQ3ZCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBK0JDLFVBQVVLO1lBQU1ILFFBQVE7UUFBTTtLQUN6RTtJQUNESSxTQUFTO0FBQ1g7dUlBQUUiLCJuYW1lcyI6WyJoZWFydENvaGVyZW5jZSIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJiYWNrZHJvcEltYWdlIiwicmFtYWtyaXNobmFJbWciLCJzZW5zb3JzIiwibWljIiwiY2FtZXJhIiwidG90YWxNaW51dGVzIiwic3RlcHMiLCJpZCIsIm1vZGFsaXR5IiwibmFycmF0aW9uIiwiY2FwdGlvbiIsImltYWdlVXJsIiwiYXJyaXZlIiwiaG9sZE1zIiwicHJvbXB0IiwiaGVhcnQiLCJyZXN0IiwiY2xvc2luZyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJoZWFydC1jb2hlcmVuY2UudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCByYW1ha3Jpc2huYUltZyBmcm9tIFwiQC9hc3NldHMvbWFzdGVycy9yYW1ha3Jpc2huYS5qcGdcIjtcclxuaW1wb3J0IGFycml2ZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3lvZ2FuYW5kYS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCBoZWFydCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3lvZ2FuYW5kYS8wNC1tYW50cmEuanBnXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwveW9nYW5hbmRhLzA3LXJldHVybi5qcGdcIjtcclxuXHJcbi8qKlxyXG4gKiBIZWFydCDigJQgQ29oZXJlbmNlIEJyZWF0aCA1LzUgKEhSVi1mcmllbmRseSByZXNvbmFuY2UgYnJlYXRoaW5nKS5cclxuICogU2l4IGJyZWF0aHMgcGVyIG1pbnV0ZSwgb25lIGhhbmQgb24gdGhlIGhlYXJ0LCBnZW50bGUgZ3JhdGl0dWRlIGZvY3VzLlxyXG4gKiBNaWMgb24gc28gdGhlIGVuZ2luZSBjYW4gdmVyaWZ5IHBhY2luZy4gfjEwIG1pbi5cclxuICovXHJcbmV4cG9ydCBjb25zdCBoZWFydENvaGVyZW5jZTogU2Vuc29yaWFsTWFuaWZlc3QgPSB7XHJcbiAga2V5OiBcImhlYXJ0OmNvaGVyZW5jZS01LTVcIixcclxuICBndXJ1SWQ6IFwiaGVhcnRcIixcclxuICBwcmFjdGljZU1hdGNoOiBcImNvaGVyZW5jZVwiLFxyXG4gIHRpdGxlOiBcIkhlYXJ0IENvaGVyZW5jZSDigJQgNS81XCIsXHJcbiAgdm9pY2VJZDogXCJvbndLNGU5Wkx1VEFLcVdXMDNGOVwiLFxyXG4gIGJhY2tkcm9wSW1hZ2U6IHJhbWFrcmlzaG5hSW1nLFxyXG4gIHNlbnNvcnM6IHsgbWljOiB0cnVlLCBjYW1lcmE6IGZhbHNlIH0sXHJcbiAgdG90YWxNaW51dGVzOiAxMCxcclxuICBzdGVwczogW1xyXG4gICAgeyBpZDogXCJhcnJpdmVcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2l0IGNvbWZvcnRhYmx5LiBQbGFjZSBvbmUgaGFuZCBnZW50bHkgb3ZlciB0aGUgY2VudGVyIG9mIHRoZSBjaGVzdCwgd2hlcmUgdGhlIGJyZWFzdGJvbmUgbWVldHMgdGhlIGhlYXJ0LiBUaGUgb3RoZXIgaGFuZCByZXN0cyBpbiB0aGUgbGFwLiBFeWVzIGNsb3NlZCwgb3IgZ2F6aW5nIHNvZnRseSBkb3duLiBUb25pZ2h0IHdlIGJyZWF0aGUgYXQgZXhhY3RseSBzaXggYnJlYXRocyBhIG1pbnV0ZSDigJQgdGhlIHJoeXRobSBhdCB3aGljaCB0aGUgaGVhcnQgYW5kIGJyZWF0aCBuYXR1cmFsbHkgYWxpZ24uXCIsXHJcbiAgICAgIGNhcHRpb246IFwiSGFuZCBvbiBoZWFydC4gNiBicmVhdGhzIHBlciBtaW51dGUuXCIsIGltYWdlVXJsOiBhcnJpdmUsIGhvbGRNczogMjIwMDAgfSxcclxuICAgIHsgaWQ6IFwiZmluZC1wYWNlXCIsIG1vZGFsaXR5OiBcImJyZWF0aFwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiQmVnaW4gdG8gbGVuZ3RoZW4gdGhlIGJyZWF0aC4gRml2ZSBzbG93IGNvdW50cyBpbiB0aHJvdWdoIHRoZSBub3NlLiBGaXZlIHNsb3cgY291bnRzIG91dCB0aHJvdWdoIHRoZSBub3NlLCBvciBzb2Z0bHkgdGhyb3VnaCB0aGUgbW91dGguIERvIG5vdCBmb3JjZSB0aGUgdm9sdW1lIOKAlCBqdXN0IHRoZSB0aW1pbmcuIEZpdmUgaW7igKYgZml2ZSBvdXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiNSBpbi4gNSBvdXQuIFRocm91Z2ggdGhlIG5vc2UuXCIsIHByb21wdDogXCI1IGlu4oCmIDUgb3V04oCmXCIsIGltYWdlVXJsOiBoZWFydCwgaG9sZE1zOiA5MDAwMCB9LFxyXG4gICAgeyBpZDogXCJpbnRvLXRoZS1oZWFydFwiLCBtb2RhbGl0eTogXCJicmVhdGhcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBpbWFnaW5lIHRoZSBicmVhdGggbW92aW5nIGluIGFuZCBvdXQgdGhyb3VnaCB0aGUgYXJlYSB1bmRlciB5b3VyIGhhbmQuIEluaGFsZSwgdGhlIGhlYXJ0IGZpbGxzIHdpdGggYnJlYXRoLiBFeGhhbGUsIHRoZSBoZWFydCByZWxlYXNlcyBicmVhdGguIFRoZSBicmVhdGggaGFzIGNoYW5nZWQgYWRkcmVzcyBmcm9tIHRoZSBub3NlIHRvIHRoZSBjaGVzdC5cIixcclxuICAgICAgY2FwdGlvbjogXCJCcmVhdGhlIGluIGFuZCBvdXQgdGhyb3VnaCB0aGUgaGVhcnQuXCIsIHByb21wdDogXCJIZWFydCBpbuKApiBoZWFydCBvdXTigKZcIiwgaW1hZ2VVcmw6IGhlYXJ0LCBob2xkTXM6IDE1MDAwMCB9LFxyXG4gICAgeyBpZDogXCJhZGQtZmVlbGluZ1wiLCBtb2RhbGl0eTogXCJicmVhdGhcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBhZGQgYSBzaW5nbGUgZmVlbGluZyBvbiB0aGUgaW5oYWxlIOKAlCBhIHF1aWV0IHNlbnNlIG9mIGdyYXRpdHVkZSwgYXBwcmVjaWF0aW9uLCBvciBjYXJlIGZvciBzb21lb25lIHlvdSBsb3ZlLiBPbiB0aGUgZXhoYWxlLCBsZXQgaXQgcmFkaWF0ZSBvdXQgZnJvbSB0aGUgY2hlc3QuIFRoZSBmZWVsaW5nIGRvZXMgbm90IGhhdmUgdG8gYmUgbGFyZ2UuIEV2ZW4gYSBmYWludCBvbmUgc2hpZnRzIHRoZSB3aG9sZSByaHl0aG0uXCIsXHJcbiAgICAgIGNhcHRpb246IFwiSW5oYWxlIGNhcmUuIEV4aGFsZSByYWRpYXRlLlwiLCBwcm9tcHQ6IFwiSW5oYWxlIGNhcmXigKYgZXhoYWxlIHJhZGlhdGXigKZcIiwgaW1hZ2VVcmw6IGhlYXJ0LCBob2xkTXM6IDI0MDAwMCB9LFxyXG4gICAgeyBpZDogXCJyZXN0LWNvaGVyZW50XCIsIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOiBcIk5vdyBkcm9wIHRoZSBjb3VudGluZy4gVGhlIGJvZHkgaGFzIGxlYXJuZWQgdGhlIHJoeXRobS4gU2l0IHNpbGVudGx5IGFuZCBmZWVsIHRoZSBjaGVzdCByaXNpbmcgYW5kIGZhbGxpbmcgYXQgaXRzIG5ldywgc2xvd2VyIHBhY2UuIFRoZSBoZWFydCBpcyBub3cgY29oZXJlbnQg4oCUIGJlYXRpbmcgaW4gc3RlYWR5IHdhdmVzLCBub3QgamFnZ2VkIHNwaWtlcy5cIixcclxuICAgICAgY2FwdGlvbjogXCJEcm9wIHRoZSBjb3VudC4gUmVzdCBpbiB0aGUgcmh5dGhtLlwiLCBpbWFnZVVybDogaGVhcnQsIGhvbGRNczogOTAwMDAgfSxcclxuICAgIHsgaWQ6IFwiY2xvc2VcIiwgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiU2xvd2x5IGxldCB0aGUgaGFuZCBkcm9wLiBPcGVuIHRoZSBleWVzLiBUaGUgdmFndXMgbmVydmUgaGFzIGJlZW4gZ2VudGx5IG1hc3NhZ2VkIGZyb20gdGhlIGluc2lkZSBmb3IgdGVuIG1pbnV0ZXMuIFRoZSBib2R5IGNoZW1pc3RyeSBpcyBub3cgZGlmZmVyZW50IGZyb20gd2hlbiB5b3Ugc2F0IGRvd24uIE5vdGljZSBpdCBiZWZvcmUgdGhlIG1pbmQgY292ZXJzIGl0IG92ZXIgd2l0aCB0aGUgbmV4dCB0aG91Z2h0LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk5vdGljZSB0aGUgY2hlbWlzdHJ5IHNoaWZ0LlwiLCBpbWFnZVVybDogcmVzdCwgaG9sZE1zOiAyMjAwMCB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzogXCJTaXggYnJlYXRocyBwZXIgbWludXRlIGlzIG5vdCBteXN0aWNhbCDigJQgaXQgaXMgbWVjaGFuaWNhbC4gQnV0IHdoYXQgdGhlIG1lY2hhbmlzbSB1bmxvY2tzIGlzIG15c3RpY2FsOiBhIHN0ZWFkaWVyIGhlYXJ0LCBhIHF1aWV0ZXIgbWluZCwgYW5kIGEgbWVhc3VyYWJsZSBkcm9wIGluIHRoZSBzdHJlc3Mgc2lnbmFsIHlvdSBicm9hZGNhc3QgdG8gZXZlcnkgY2VsbC4gRml2ZSBtaW51dGVzIGEgZGF5IGlzIGVub3VnaC4gVGVuIGlzIGx1eHVyeS5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL2hlYXJ0LWNvaGVyZW5jZS50cyJ9

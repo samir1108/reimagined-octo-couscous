@@ -1,0 +1,7 @@
+// Re-export of the canonical Deno shared engine so client code runs the
+// same implementation the edge functions use (no more no-op stubs).
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/supabase/functions/_shared/composer.ts");
+__vite_ssr_exportAll__(__vite_ssr_import_0__);
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsd0VBQXdFO0FBQ3hFLG9FQUFvRTs7O0FBQ3REIiwibmFtZXMiOltdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJjb21wb3Nlci50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvLyBSZS1leHBvcnQgb2YgdGhlIGNhbm9uaWNhbCBEZW5vIHNoYXJlZCBlbmdpbmUgc28gY2xpZW50IGNvZGUgcnVucyB0aGVcclxuLy8gc2FtZSBpbXBsZW1lbnRhdGlvbiB0aGUgZWRnZSBmdW5jdGlvbnMgdXNlIChubyBtb3JlIG5vLW9wIHN0dWJzKS5cclxuZXhwb3J0ICogZnJvbSBcIi4uLy4uLy4uL3N1cGFiYXNlL2Z1bmN0aW9ucy9fc2hhcmVkL2NvbXBvc2VyXCI7XHJcbiJdLCJmaWxlIjoiL3NyYy9zdXBhYmFzZS9fc2hhcmVkL2NvbXBvc2VyLnRzIn0=

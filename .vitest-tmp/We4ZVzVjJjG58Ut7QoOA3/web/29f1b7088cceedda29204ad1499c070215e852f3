@@ -1,0 +1,169 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js", {"importedNames":["useEffect","useRef","useState"]});
+/**
+ * HoldRing — press-and-hold a ring until it completes.
+ *
+ * The shared attention anchor for rich widgets (The Gap, Reaction Replay):
+ * holding IS the practice — the ring fills only while the finger stays down,
+ * and letting go early resets it. Progress is SVG stroke, updated via rAF;
+ * completion fires exactly once.
+ */ 
+
+function HoldRing({ seconds, onHeld, label, size = 180 }) {
+    const [progress, setProgress] = __vite_ssr_import_1__.useState(0);
+    const [holding, setHolding] = __vite_ssr_import_1__.useState(false);
+    const rafRef = __vite_ssr_import_1__.useRef(null);
+    const startRef = __vite_ssr_import_1__.useRef(null);
+    const doneRef = __vite_ssr_import_1__.useRef(false);
+    __vite_ssr_import_1__.useEffect(()=>()=>{
+            if (rafRef.current) cancelAnimationFrame(rafRef.current);
+        }, []);
+    const tick = (ts)=>{
+        if (startRef.current === null) startRef.current = ts;
+        const p = Math.min(1, (ts - startRef.current) / (seconds * 1000));
+        setProgress(p);
+        if (p >= 1) {
+            if (!doneRef.current) {
+                doneRef.current = true;
+                onHeld();
+            }
+            return;
+        }
+        rafRef.current = requestAnimationFrame(tick);
+    };
+    const begin = (e)=>{
+        if (doneRef.current) return;
+        e.target.setPointerCapture?.(e.pointerId);
+        setHolding(true);
+        startRef.current = null;
+        rafRef.current = requestAnimationFrame(tick);
+    };
+    const release = ()=>{
+        if (doneRef.current) return;
+        setHolding(false);
+        startRef.current = null;
+        setProgress(0);
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+    const R = 44;
+    const C = 2 * Math.PI * R;
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: "flex flex-col items-center gap-3",
+        children: [
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("button", {
+                type: "button",
+                "aria-label": label ?? "Press and hold",
+                onPointerDown: begin,
+                onPointerUp: release,
+                onPointerCancel: release,
+                onPointerLeave: release,
+                className: "relative touch-none select-none rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 cursor-pointer",
+                style: {
+                    width: size,
+                    height: size
+                },
+                children: [
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("svg", {
+                        viewBox: "0 0 100 100",
+                        className: "absolute inset-0 h-full w-full -rotate-90",
+                        "aria-hidden": "true",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("circle", {
+                                cx: "50",
+                                cy: "50",
+                                r: R,
+                                fill: "none",
+                                stroke: "hsl(var(--border))",
+                                strokeOpacity: 0.35,
+                                strokeWidth: "3"
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                                lineNumber: 80,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("circle", {
+                                cx: "50",
+                                cy: "50",
+                                r: R,
+                                fill: "none",
+                                stroke: "hsl(var(--primary))",
+                                strokeWidth: "3",
+                                strokeLinecap: "round",
+                                strokeDasharray: C,
+                                strokeDashoffset: C * (1 - progress)
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                                lineNumber: 81,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                        lineNumber: 79,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                        className: "absolute rounded-full bg-gradient-to-br from-primary/50 via-primary/25 to-accent/20 border border-primary/30 transition-transform duration-300",
+                        style: {
+                            inset: holding ? "22%" : "26%",
+                            transform: `scale(${1 + progress * 0.08})`
+                        },
+                        "aria-hidden": "true"
+                    }, void 0, false, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                        lineNumber: 94,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                        className: "absolute inset-0 flex flex-col items-center justify-center pointer-events-none",
+                        children: [
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                                className: "font-display tabular-nums text-2xl text-foreground",
+                                children: [
+                                    Math.floor(progress * 100),
+                                    "%"
+                                ]
+                            }, void 0, true, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                                lineNumber: 103,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                                className: "text-[9px] font-display tracking-[0.25em] uppercase text-primary/80 mt-0.5",
+                                children: doneRef.current ? "released" : holding ? "hold…" : "press & hold"
+                            }, void 0, false, {
+                                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                                lineNumber: 104,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                        lineNumber: 102,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                lineNumber: 68,
+                columnNumber: 7
+            }, this),
+            label && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                className: "text-xs text-muted-foreground font-body text-center max-w-xs",
+                children: label
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+                lineNumber: 109,
+                columnNumber: 17
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/rich/HoldRing.tsx",
+        lineNumber: 67,
+        columnNumber: 5
+    }, this);
+}
+Object.defineProperty(__vite_ssr_exports__, "HoldRing", { enumerable: true, configurable: true, get(){ return HoldRing }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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MENBQ2pHLDZCQUFDcUQ7Z0NBQUt6QixXQUFVOzBDQUNicEIsUUFBUUUsT0FBTyxHQUFHLGFBQWFQLFVBQVUsVUFBVTs7Ozs7Ozs7Ozs7Ozs7Ozs7O1lBSXpETCx1QkFBUyw2QkFBQ2dCO2dCQUFFYyxXQUFVOzBCQUFnRTlCOzs7Ozs7Ozs7Ozs7QUFHN0Y7MkhBQUEiLCJuYW1lcyI6WyJIb2xkUmluZyIsInNlY29uZHMiLCJvbkhlbGQiLCJsYWJlbCIsInNpemUiLCJwcm9ncmVzcyIsInNldFByb2dyZXNzIiwidXNlU3RhdGUiLCJob2xkaW5nIiwic2V0SG9sZGluZyIsInJhZlJlZiIsInVzZVJlZiIsInN0YXJ0UmVmIiwiZG9uZVJlZiIsInVzZUVmZmVjdCIsImN1cnJlbnQiLCJjYW5jZWxBbmltYXRpb25GcmFtZSIsInRpY2siLCJ0cyIsInAiLCJNYXRoIiwibWluIiwicmVxdWVzdEFuaW1hdGlvbkZyYW1lIiwiYmVnaW4iLCJlIiwidGFyZ2V0Iiwic2V0UG9pbnRlckNhcHR1cmUiLCJwb2ludGVySWQiLCJyZWxlYXNlIiwiUiIsIkMiLCJQSSIsImRpdiIsImNsYXNzTmFtZSIsImJ1dHRvbiIsInR5cGUiLCJhcmlhLWxhYmVsIiwib25Qb2ludGVyRG93biIsIm9uUG9pbnRlclVwIiwib25Qb2ludGVyQ2FuY2VsIiwib25Qb2ludGVyTGVhdmUiLCJzdHlsZSIsIndpZHRoIiwiaGVpZ2h0Iiwic3ZnIiwidmlld0JveCIsImFyaWEtaGlkZGVuIiwiY2lyY2xlIiwiY3giLCJjeSIsInIiLCJmaWxsIiwic3Ryb2tlIiwic3Ryb2tlT3BhY2l0eSIsInN0cm9rZVdpZHRoIiwic3Ryb2tlTGluZWNhcCIsInN0cm9rZURhc2hhcnJheSIsInN0cm9rZURhc2hvZmZzZXQiLCJzcGFuIiwiaW5zZXQiLCJ0cmFuc2Zvcm0iLCJmbG9vciJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJIb2xkUmluZy50c3giXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXG4gKiBIb2xkUmluZyDigJQgcHJlc3MtYW5kLWhvbGQgYSByaW5nIHVudGlsIGl0IGNvbXBsZXRlcy5cbiAqXG4gKiBUaGUgc2hhcmVkIGF0dGVudGlvbiBhbmNob3IgZm9yIHJpY2ggd2lkZ2V0cyAoVGhlIEdhcCwgUmVhY3Rpb24gUmVwbGF5KTpcbiAqIGhvbGRpbmcgSVMgdGhlIHByYWN0aWNlIOKAlCB0aGUgcmluZyBmaWxscyBvbmx5IHdoaWxlIHRoZSBmaW5nZXIgc3RheXMgZG93bixcbiAqIGFuZCBsZXR0aW5nIGdvIGVhcmx5IHJlc2V0cyBpdC4gUHJvZ3Jlc3MgaXMgU1ZHIHN0cm9rZSwgdXBkYXRlZCB2aWEgckFGO1xuICogY29tcGxldGlvbiBmaXJlcyBleGFjdGx5IG9uY2UuXG4gKi9cbmltcG9ydCB7IHVzZUVmZmVjdCwgdXNlUmVmLCB1c2VTdGF0ZSB9IGZyb20gXCJyZWFjdFwiO1xuXG5pbnRlcmZhY2UgUHJvcHMge1xuICAvKiogSG9sZCBkdXJhdGlvbiBpbiBzZWNvbmRzLiAqL1xuICBzZWNvbmRzOiBudW1iZXI7XG4gIG9uSGVsZDogKCkgPT4gdm9pZDtcbiAgbGFiZWw/OiBzdHJpbmc7XG4gIHNpemU/OiBudW1iZXI7XG59XG5cbmV4cG9ydCBmdW5jdGlvbiBIb2xkUmluZyh7IHNlY29uZHMsIG9uSGVsZCwgbGFiZWwsIHNpemUgPSAxODAgfTogUHJvcHMpIHtcbiAgY29uc3QgW3Byb2dyZXNzLCBzZXRQcm9ncmVzc10gPSB1c2VTdGF0ZSgwKTtcbiAgY29uc3QgW2hvbGRpbmcsIHNldEhvbGRpbmddID0gdXNlU3RhdGUoZmFsc2UpO1xuICBjb25zdCByYWZSZWYgPSB1c2VSZWY8bnVtYmVyIHwgbnVsbD4obnVsbCk7XG4gIGNvbnN0IHN0YXJ0UmVmID0gdXNlUmVmPG51bWJlciB8IG51bGw+KG51bGwpO1xuICBjb25zdCBkb25lUmVmID0gdXNlUmVmKGZhbHNlKTtcblxuICB1c2VFZmZlY3QoXG4gICAgKCkgPT4gKCkgPT4ge1xuICAgICAgaWYgKHJhZlJlZi5jdXJyZW50KSBjYW5jZWxBbmltYXRpb25GcmFtZShyYWZSZWYuY3VycmVudCk7XG4gICAgfSxcbiAgICBbXSxcbiAgKTtcblxuICBjb25zdCB0aWNrID0gKHRzOiBudW1iZXIpID0+IHtcbiAgICBpZiAoc3RhcnRSZWYuY3VycmVudCA9PT0gbnVsbCkgc3RhcnRSZWYuY3VycmVudCA9IHRzO1xuICAgIGNvbnN0IHAgPSBNYXRoLm1pbigxLCAodHMgLSBzdGFydFJlZi5jdXJyZW50KSAvIChzZWNvbmRzICogMTAwMCkpO1xuICAgIHNldFByb2dyZXNzKHApO1xuICAgIGlmIChwID49IDEpIHtcbiAgICAgIGlmICghZG9uZVJlZi5jdXJyZW50KSB7XG4gICAgICAgIGRvbmVSZWYuY3VycmVudCA9IHRydWU7XG4gICAgICAgIG9uSGVsZCgpO1xuICAgICAgfVxuICAgICAgcmV0dXJuO1xuICAgIH1cbiAgICByYWZSZWYuY3VycmVudCA9IHJlcXVlc3RBbmltYXRpb25GcmFtZSh0aWNrKTtcbiAgfTtcblxuICBjb25zdCBiZWdpbiA9IChlOiBSZWFjdC5Qb2ludGVyRXZlbnQpID0+IHtcbiAgICBpZiAoZG9uZVJlZi5jdXJyZW50KSByZXR1cm47XG4gICAgKGUudGFyZ2V0IGFzIEhUTUxFbGVtZW50KS5zZXRQb2ludGVyQ2FwdHVyZT8uKGUucG9pbnRlcklkKTtcbiAgICBzZXRIb2xkaW5nKHRydWUpO1xuICAgIHN0YXJ0UmVmLmN1cnJlbnQgPSBudWxsO1xuICAgIHJhZlJlZi5jdXJyZW50ID0gcmVxdWVzdEFuaW1hdGlvbkZyYW1lKHRpY2spO1xuICB9O1xuXG4gIGNvbnN0IHJlbGVhc2UgPSAoKSA9PiB7XG4gICAgaWYgKGRvbmVSZWYuY3VycmVudCkgcmV0dXJuO1xuICAgIHNldEhvbGRpbmcoZmFsc2UpO1xuICAgIHN0YXJ0UmVmLmN1cnJlbnQgPSBudWxsO1xuICAgIHNldFByb2dyZXNzKDApO1xuICAgIGlmIChyYWZSZWYuY3VycmVudCkgY2FuY2VsQW5pbWF0aW9uRnJhbWUocmFmUmVmLmN1cnJlbnQpO1xuICB9O1xuXG4gIGNvbnN0IFIgPSA0NDtcbiAgY29uc3QgQyA9IDIgKiBNYXRoLlBJICogUjtcblxuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBpdGVtcy1jZW50ZXIgZ2FwLTNcIj5cbiAgICAgIDxidXR0b25cbiAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgIGFyaWEtbGFiZWw9e2xhYmVsID8/IFwiUHJlc3MgYW5kIGhvbGRcIn1cbiAgICAgICAgb25Qb2ludGVyRG93bj17YmVnaW59XG4gICAgICAgIG9uUG9pbnRlclVwPXtyZWxlYXNlfVxuICAgICAgICBvblBvaW50ZXJDYW5jZWw9e3JlbGVhc2V9XG4gICAgICAgIG9uUG9pbnRlckxlYXZlPXtyZWxlYXNlfVxuICAgICAgICBjbGFzc05hbWU9XCJyZWxhdGl2ZSB0b3VjaC1ub25lIHNlbGVjdC1ub25lIHJvdW5kZWQtZnVsbCBmb2N1czpvdXRsaW5lLW5vbmUgZm9jdXMtdmlzaWJsZTpyaW5nLTIgZm9jdXMtdmlzaWJsZTpyaW5nLXByaW1hcnkvNTAgY3Vyc29yLXBvaW50ZXJcIlxuICAgICAgICBzdHlsZT17eyB3aWR0aDogc2l6ZSwgaGVpZ2h0OiBzaXplIH19XG4gICAgICA+XG4gICAgICAgIHsvKiB0cmFjayAqL31cbiAgICAgICAgPHN2ZyB2aWV3Qm94PVwiMCAwIDEwMCAxMDBcIiBjbGFzc05hbWU9XCJhYnNvbHV0ZSBpbnNldC0wIGgtZnVsbCB3LWZ1bGwgLXJvdGF0ZS05MFwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgICAgICAgIDxjaXJjbGUgY3g9XCI1MFwiIGN5PVwiNTBcIiByPXtSfSBmaWxsPVwibm9uZVwiIHN0cm9rZT1cImhzbCh2YXIoLS1ib3JkZXIpKVwiIHN0cm9rZU9wYWNpdHk9ezAuMzV9IHN0cm9rZVdpZHRoPVwiM1wiIC8+XG4gICAgICAgICAgPGNpcmNsZVxuICAgICAgICAgICAgY3g9XCI1MFwiXG4gICAgICAgICAgICBjeT1cIjUwXCJcbiAgICAgICAgICAgIHI9e1J9XG4gICAgICAgICAgICBmaWxsPVwibm9uZVwiXG4gICAgICAgICAgICBzdHJva2U9XCJoc2wodmFyKC0tcHJpbWFyeSkpXCJcbiAgICAgICAgICAgIHN0cm9rZVdpZHRoPVwiM1wiXG4gICAgICAgICAgICBzdHJva2VMaW5lY2FwPVwicm91bmRcIlxuICAgICAgICAgICAgc3Ryb2tlRGFzaGFycmF5PXtDfVxuICAgICAgICAgICAgc3Ryb2tlRGFzaG9mZnNldD17QyAqICgxIC0gcHJvZ3Jlc3MpfVxuICAgICAgICAgIC8+XG4gICAgICAgIDwvc3ZnPlxuICAgICAgICB7LyogY29yZSAqL31cbiAgICAgICAgPHNwYW5cbiAgICAgICAgICBjbGFzc05hbWU9XCJhYnNvbHV0ZSByb3VuZGVkLWZ1bGwgYmctZ3JhZGllbnQtdG8tYnIgZnJvbS1wcmltYXJ5LzUwIHZpYS1wcmltYXJ5LzI1IHRvLWFjY2VudC8yMCBib3JkZXIgYm9yZGVyLXByaW1hcnkvMzAgdHJhbnNpdGlvbi10cmFuc2Zvcm0gZHVyYXRpb24tMzAwXCJcbiAgICAgICAgICBzdHlsZT17e1xuICAgICAgICAgICAgaW5zZXQ6IGhvbGRpbmcgPyBcIjIyJVwiIDogXCIyNiVcIixcbiAgICAgICAgICAgIHRyYW5zZm9ybTogYHNjYWxlKCR7MSArIHByb2dyZXNzICogMC4wOH0pYCxcbiAgICAgICAgICB9fVxuICAgICAgICAgIGFyaWEtaGlkZGVuPVwidHJ1ZVwiXG4gICAgICAgIC8+XG4gICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImFic29sdXRlIGluc2V0LTAgZmxleCBmbGV4LWNvbCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgcG9pbnRlci1ldmVudHMtbm9uZVwiPlxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImZvbnQtZGlzcGxheSB0YWJ1bGFyLW51bXMgdGV4dC0yeGwgdGV4dC1mb3JlZ3JvdW5kXCI+e01hdGguZmxvb3IocHJvZ3Jlc3MgKiAxMDApfSU8L3NwYW4+XG4gICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC1bOXB4XSBmb250LWRpc3BsYXkgdHJhY2tpbmctWzAuMjVlbV0gdXBwZXJjYXNlIHRleHQtcHJpbWFyeS84MCBtdC0wLjVcIj5cbiAgICAgICAgICAgIHtkb25lUmVmLmN1cnJlbnQgPyBcInJlbGVhc2VkXCIgOiBob2xkaW5nID8gXCJob2xk4oCmXCIgOiBcInByZXNzICYgaG9sZFwifVxuICAgICAgICAgIDwvc3Bhbj5cbiAgICAgICAgPC9zcGFuPlxuICAgICAgPC9idXR0b24+XG4gICAgICB7bGFiZWwgJiYgPHAgY2xhc3NOYW1lPVwidGV4dC14cyB0ZXh0LW11dGVkLWZvcmVncm91bmQgZm9udC1ib2R5IHRleHQtY2VudGVyIG1heC13LXhzXCI+e2xhYmVsfTwvcD59XG4gICAgPC9kaXY+XG4gICk7XG59XG4iXSwiZmlsZSI6Ii9zcmMvY29tcG9uZW50cy9zZXNzaW9uLXNoZWxsL3dpZGdldHMvcmljaC9Ib2xkUmluZy50c3gifQ==

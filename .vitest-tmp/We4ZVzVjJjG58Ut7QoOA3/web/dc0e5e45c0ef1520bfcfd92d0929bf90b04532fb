@@ -1,0 +1,51 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/lib/media/cdn-public.json?import", {"importedNames":["default"]});
+/**
+ * publicAssetUrl — resolve a public/ path to its CDN URL.
+ *
+ * Files under public/ are referenced by literal path in source (e.g.
+ * "/orb.mp4", "/stitch_consciousos_cinematic_experience/1.png/screen.png").
+ * Those paths are resolved by the web server, so they cannot go through the
+ * bundler like an import can.
+ *
+ * scripts/push-public-to-cdn.mjs uploads the large public/ files to the
+ * Supabase `media` bucket and records the mapping in cdn-public.json. This
+ * module turns a public path into the matching CDN URL so the asset is
+ * served from the edge with immutable caching instead of the app origin.
+ *
+ * Images additionally go through the /render/image/ transform, which
+ * converts them to WebP (the landing panels drop from ~1.3 MB to ~350 kB
+ * with no change to their displayed size).
+ *
+ * Unknown paths are returned unchanged, so anything not uploaded keeps
+ * working from the app origin.
+ */ 
+const PUBLIC_ASSETS = __vite_ssr_import_0__.default.assets ?? {};
+/** Format-only WebP conversion. No resize, so displayed size is unchanged. */ const WEBP = "?format=webp&quality=85";
+/** Only raster images can go through the transform endpoint. */ const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
+/**
+ * Resolve a public/ path to a CDN URL.
+ *
+ * @param path public path, with or without a leading slash
+ * @param opts.image request a WebP-transformed variant (ignored for non-images)
+ */ function publicAssetUrl(path, opts = {}) {
+    if (!path) return path;
+    // Absolute URLs and data/blob URIs are already final.
+    if (/^(https?:|data:|blob:)/i.test(path)) return path;
+    const key = path.replace(/^\/+/, "").split("?")[0];
+    const entry = PUBLIC_ASSETS[key];
+    if (!entry) return path;
+    // The transform endpoint only handles raster images. Everything else
+    // (video, JSON, XML) uses the object URL as-is.
+    const wantsImage = opts.image && IMAGE_EXT.test(key) && entry.render_url;
+    return wantsImage ? `${entry.render_url}${WEBP}` : entry.url;
+}
+Object.defineProperty(__vite_ssr_exports__, "publicAssetUrl", { enumerable: true, configurable: true, get(){ return publicAssetUrl }});
+/** Resolve a public/ image path to a right-sized WebP on the CDN. */ function publicImageUrl(path) {
+    return publicAssetUrl(path, {
+        image: true
+    });
+}
+Object.defineProperty(__vite_ssr_exports__, "publicImageUrl", { enumerable: true, configurable: true, get(){ return publicImageUrl }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTtBQUFBOzs7Ozs7Ozs7Ozs7Ozs7Ozs7O0NBbUJDLEdBQ3lDO0FBVTFDLE1BQU1BLGdCQUFnQiw2QkFBQ0MsQ0FBNERDLE1BQU0sSUFBSSxDQUFDO0FBRTlGLDRFQUE0RSxHQUM1RSxNQUFNQyxPQUFPO0FBRWIsOERBQThELEdBQzlELE1BQU1DLFlBQVk7QUFFbEI7Ozs7O0NBS0MsR0FDTSxTQUFTQyxlQUNkQyxJQUFZLEVBQ1pDLE9BQTRCLENBQUMsQ0FBQztJQUU5QixJQUFJLENBQUNELE1BQU0sT0FBT0E7SUFDbEIsc0RBQXNEO0lBQ3RELElBQUksMEJBQTBCRSxJQUFJLENBQUNGLE9BQU8sT0FBT0E7SUFFakQsTUFBTUcsTUFBTUgsS0FBS0ksT0FBTyxDQUFDLFFBQVEsSUFBSUMsS0FBSyxDQUFDLElBQUksQ0FBQyxFQUFFO0lBQ2xELE1BQU1DLFFBQVFaLGFBQWEsQ0FBQ1MsSUFBSTtJQUNoQyxJQUFJLENBQUNHLE9BQU8sT0FBT047SUFFbkIscUVBQXFFO0lBQ3JFLGdEQUFnRDtJQUNoRCxNQUFNTyxhQUFhTixLQUFLTyxLQUFLLElBQUlWLFVBQVVJLElBQUksQ0FBQ0MsUUFBUUcsTUFBTUcsVUFBVTtJQUN4RSxPQUFPRixhQUFhLEdBQUdELE1BQU1HLFVBQVUsR0FBR1osTUFBTSxHQUFHUyxNQUFNSSxHQUFHO0FBQzlEO3VJQUFBO0FBRUEsbUVBQW1FLEdBQzVELFNBQVNDLGVBQWVYLElBQVk7SUFDekMsT0FBT0QsZUFBZUMsTUFBTTtRQUFFUSxPQUFPO0lBQUs7QUFDNUM7dUlBQUEiLCJuYW1lcyI6WyJQVUJMSUNfQVNTRVRTIiwiY2RuUHVibGljIiwiYXNzZXRzIiwiV0VCUCIsIklNQUdFX0VYVCIsInB1YmxpY0Fzc2V0VXJsIiwicGF0aCIsIm9wdHMiLCJ0ZXN0Iiwia2V5IiwicmVwbGFjZSIsInNwbGl0IiwiZW50cnkiLCJ3YW50c0ltYWdlIiwiaW1hZ2UiLCJyZW5kZXJfdXJsIiwidXJsIiwicHVibGljSW1hZ2VVcmwiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsicHVibGljQXNzZXRzLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBwdWJsaWNBc3NldFVybCDigJQgcmVzb2x2ZSBhIHB1YmxpYy8gcGF0aCB0byBpdHMgQ0ROIFVSTC5cclxuICpcclxuICogRmlsZXMgdW5kZXIgcHVibGljLyBhcmUgcmVmZXJlbmNlZCBieSBsaXRlcmFsIHBhdGggaW4gc291cmNlIChlLmcuXHJcbiAqIFwiL29yYi5tcDRcIiwgXCIvc3RpdGNoX2NvbnNjaW91c29zX2NpbmVtYXRpY19leHBlcmllbmNlLzEucG5nL3NjcmVlbi5wbmdcIikuXHJcbiAqIFRob3NlIHBhdGhzIGFyZSByZXNvbHZlZCBieSB0aGUgd2ViIHNlcnZlciwgc28gdGhleSBjYW5ub3QgZ28gdGhyb3VnaCB0aGVcclxuICogYnVuZGxlciBsaWtlIGFuIGltcG9ydCBjYW4uXHJcbiAqXHJcbiAqIHNjcmlwdHMvcHVzaC1wdWJsaWMtdG8tY2RuLm1qcyB1cGxvYWRzIHRoZSBsYXJnZSBwdWJsaWMvIGZpbGVzIHRvIHRoZVxyXG4gKiBTdXBhYmFzZSBgbWVkaWFgIGJ1Y2tldCBhbmQgcmVjb3JkcyB0aGUgbWFwcGluZyBpbiBjZG4tcHVibGljLmpzb24uIFRoaXNcclxuICogbW9kdWxlIHR1cm5zIGEgcHVibGljIHBhdGggaW50byB0aGUgbWF0Y2hpbmcgQ0ROIFVSTCBzbyB0aGUgYXNzZXQgaXNcclxuICogc2VydmVkIGZyb20gdGhlIGVkZ2Ugd2l0aCBpbW11dGFibGUgY2FjaGluZyBpbnN0ZWFkIG9mIHRoZSBhcHAgb3JpZ2luLlxyXG4gKlxyXG4gKiBJbWFnZXMgYWRkaXRpb25hbGx5IGdvIHRocm91Z2ggdGhlIC9yZW5kZXIvaW1hZ2UvIHRyYW5zZm9ybSwgd2hpY2hcclxuICogY29udmVydHMgdGhlbSB0byBXZWJQICh0aGUgbGFuZGluZyBwYW5lbHMgZHJvcCBmcm9tIH4xLjMgTUIgdG8gfjM1MCBrQlxyXG4gKiB3aXRoIG5vIGNoYW5nZSB0byB0aGVpciBkaXNwbGF5ZWQgc2l6ZSkuXHJcbiAqXHJcbiAqIFVua25vd24gcGF0aHMgYXJlIHJldHVybmVkIHVuY2hhbmdlZCwgc28gYW55dGhpbmcgbm90IHVwbG9hZGVkIGtlZXBzXHJcbiAqIHdvcmtpbmcgZnJvbSB0aGUgYXBwIG9yaWdpbi5cclxuICovXHJcbmltcG9ydCBjZG5QdWJsaWMgZnJvbSBcIi4vY2RuLXB1YmxpYy5qc29uXCI7XHJcblxyXG5pbnRlcmZhY2UgUHVibGljQXNzZXRFbnRyeSB7XHJcbiAgc3RvcmFnZV9wYXRoOiBzdHJpbmc7XHJcbiAgdXJsOiBzdHJpbmc7XHJcbiAgLyoqIEFic2VudCB3aGlsZSBpbWFnZSB0cmFuc2Zvcm1hdGlvbnMgYXJlIGRpc2FibGVkIG9uIHRoZSBwcm9qZWN0LiAqL1xyXG4gIHJlbmRlcl91cmw/OiBzdHJpbmc7XHJcbiAgc2l6ZTogbnVtYmVyO1xyXG59XHJcblxyXG5jb25zdCBQVUJMSUNfQVNTRVRTID0gKGNkblB1YmxpYyBhcyB7IGFzc2V0cz86IFJlY29yZDxzdHJpbmcsIFB1YmxpY0Fzc2V0RW50cnk+IH0pLmFzc2V0cyA/PyB7fTtcclxuXHJcbi8qKiBGb3JtYXQtb25seSBXZWJQIGNvbnZlcnNpb24uIE5vIHJlc2l6ZSwgc28gZGlzcGxheWVkIHNpemUgaXMgdW5jaGFuZ2VkLiAqL1xyXG5jb25zdCBXRUJQID0gXCI/Zm9ybWF0PXdlYnAmcXVhbGl0eT04NVwiO1xyXG5cclxuLyoqIE9ubHkgcmFzdGVyIGltYWdlcyBjYW4gZ28gdGhyb3VnaCB0aGUgdHJhbnNmb3JtIGVuZHBvaW50LiAqL1xyXG5jb25zdCBJTUFHRV9FWFQgPSAvXFwuKHBuZ3xqcGU/Z3x3ZWJwfGdpZnxzdmcpJC9pO1xyXG5cclxuLyoqXHJcbiAqIFJlc29sdmUgYSBwdWJsaWMvIHBhdGggdG8gYSBDRE4gVVJMLlxyXG4gKlxyXG4gKiBAcGFyYW0gcGF0aCBwdWJsaWMgcGF0aCwgd2l0aCBvciB3aXRob3V0IGEgbGVhZGluZyBzbGFzaFxyXG4gKiBAcGFyYW0gb3B0cy5pbWFnZSByZXF1ZXN0IGEgV2ViUC10cmFuc2Zvcm1lZCB2YXJpYW50IChpZ25vcmVkIGZvciBub24taW1hZ2VzKVxyXG4gKi9cclxuZXhwb3J0IGZ1bmN0aW9uIHB1YmxpY0Fzc2V0VXJsKFxyXG4gIHBhdGg6IHN0cmluZyxcclxuICBvcHRzOiB7IGltYWdlPzogYm9vbGVhbiB9ID0ge31cclxuKTogc3RyaW5nIHtcclxuICBpZiAoIXBhdGgpIHJldHVybiBwYXRoO1xyXG4gIC8vIEFic29sdXRlIFVSTHMgYW5kIGRhdGEvYmxvYiBVUklzIGFyZSBhbHJlYWR5IGZpbmFsLlxyXG4gIGlmICgvXihodHRwcz86fGRhdGE6fGJsb2I6KS9pLnRlc3QocGF0aCkpIHJldHVybiBwYXRoO1xyXG5cclxuICBjb25zdCBrZXkgPSBwYXRoLnJlcGxhY2UoL15cXC8rLywgXCJcIikuc3BsaXQoXCI/XCIpWzBdO1xyXG4gIGNvbnN0IGVudHJ5ID0gUFVCTElDX0FTU0VUU1trZXldO1xyXG4gIGlmICghZW50cnkpIHJldHVybiBwYXRoO1xyXG5cclxuICAvLyBUaGUgdHJhbnNmb3JtIGVuZHBvaW50IG9ubHkgaGFuZGxlcyByYXN0ZXIgaW1hZ2VzLiBFdmVyeXRoaW5nIGVsc2VcclxuICAvLyAodmlkZW8sIEpTT04sIFhNTCkgdXNlcyB0aGUgb2JqZWN0IFVSTCBhcy1pcy5cclxuICBjb25zdCB3YW50c0ltYWdlID0gb3B0cy5pbWFnZSAmJiBJTUFHRV9FWFQudGVzdChrZXkpICYmIGVudHJ5LnJlbmRlcl91cmw7XHJcbiAgcmV0dXJuIHdhbnRzSW1hZ2UgPyBgJHtlbnRyeS5yZW5kZXJfdXJsfSR7V0VCUH1gIDogZW50cnkudXJsO1xyXG59XHJcblxyXG4vKiogUmVzb2x2ZSBhIHB1YmxpYy8gaW1hZ2UgcGF0aCB0byBhIHJpZ2h0LXNpemVkIFdlYlAgb24gdGhlIENETi4gKi9cclxuZXhwb3J0IGZ1bmN0aW9uIHB1YmxpY0ltYWdlVXJsKHBhdGg6IHN0cmluZyk6IHN0cmluZyB7XHJcbiAgcmV0dXJuIHB1YmxpY0Fzc2V0VXJsKHBhdGgsIHsgaW1hZ2U6IHRydWUgfSk7XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2xpYi9tZWRpYS9wdWJsaWNBc3NldHMudHMifQ==

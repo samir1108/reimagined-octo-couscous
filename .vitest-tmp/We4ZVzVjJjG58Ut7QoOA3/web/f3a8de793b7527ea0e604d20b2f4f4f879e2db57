@@ -1,0 +1,1504 @@
+/**
+ * WISDOM EXTRA — additional authored entries for key traditions.
+ * Appended to the main banks at generation time.
+ */ const WISDOM_EXTRA_GITA = [
+    {
+        concept: "The Yoga of Meditation — Dhyana Yoga",
+        tradition: "Bhagavad Gita",
+        source: "Bhagavad Gita 6.1-6.15",
+        explanation: "Krishna's teaching on meditation: the yogi who has conquered the self is his own friend; the one who has not is his own enemy. The teaching's precision: meditation is not a technique but a relationship — the self's friendship or enmity with itself.",
+        application: "Use the teaching as a daily check: am I my own friend or enemy today? The practice is the friendship's cultivation — not the technique's perfection but the self's befriending.",
+        questions: [
+            "Am I my own friend or enemy today?",
+            "What is the difference between the self as friend and the self as enemy?",
+            "Can I befriend myself — not as achievement but as recognition?"
+        ],
+        references: [
+            "Bhagavad Gita 6.1-6.15",
+            "Bhagavad Gita 6.16-6.23"
+        ],
+        excerpt: "The yogi who has conquered the self is his own friend.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "gita",
+            "dhyana_yoga",
+            "meditation",
+            "self",
+            "friend",
+            "enemy"
+        ],
+        difficulty: "intermediate",
+        minutes: 6
+    },
+    {
+        concept: "The Vision of the Universal Form — Vishvarupa",
+        tradition: "Bhagavad Gita",
+        source: "Bhagavad Gita 11.1-11.55",
+        explanation: "Arjuna's request to see Krishna's universal form, and Krishna's grant. The teaching's precision: the universal form is not a vision of God's power but a vision of the whole — all beings, all times, all worlds, in one view. The vision's purpose is not spectacle but the dissolution of the viewer's separateness.",
+        application: "Use the universal form as the library's largest contemplation: the whole is not assembled from parts but recognized as one. The application is the recognition's practice — not the vision's pursuit but the whole's awareness.",
+        questions: [
+            "What is my practice's largest address — the whole?",
+            "Where is my attention trained on fragments when it could be trained on the whole?",
+            "Can I hold the whole's recognition — not as vision but as awareness?"
+        ],
+        references: [
+            "Bhagavad Gita 11.1-11.55",
+            "Bhagavad Gita 11.5-11.8"
+        ],
+        excerpt: "The universal form — all beings, all times, all worlds, in one view.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "bhakti",
+            "jnana"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "gita",
+            "vishvarupa",
+            "universal_form",
+            "whole",
+            "vision",
+            "dissolution",
+            "separateness"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Yoga of Devotion — Bhakti Yoga",
+        tradition: "Bhagavad Gita",
+        source: "Bhagavad Gita 12.1-12.12",
+        explanation: "Krishna's teaching on devotion: the devotee who worships with faith and love is dear to me. The teaching's precision: devotion is not emotion but orientation — the heart's direction toward the divine. The model's core: devotion is the path of the heart, and the heart's path is the most accessible.",
+        application: "Use bhakti yoga as the library's devotion teaching: in any practice, ask 'is this the heart's orientation?' The application is the orientation's recognition — not the emotion's production but the heart's direction.",
+        questions: [
+            "Where is my practice's orientation — head or heart?",
+            "What is the difference between emotion (feeling) and orientation (direction)?",
+            "Can I hold the heart's direction — not as feeling but as practice?"
+        ],
+        references: [
+            "Bhagavad Gita 12.1-12.12",
+            "Bhagavad Gita 12.13-12.20"
+        ],
+        excerpt: "The devotee who worships with faith and love is dear to me.",
+        evidence: "traditional",
+        dimensions: [
+            "emotion",
+            "spirit"
+        ],
+        paths: [
+            "bhakti"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "gita",
+            "bhakti_yoga",
+            "devotion",
+            "heart",
+            "orientation",
+            "faith",
+            "love"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Field and the Knower — Kshetra and Kshetrajna",
+        tradition: "Bhagavad Gita",
+        source: "Bhagavad Gita 13.1-13.3",
+        explanation: "The Gita's teaching: this body is the field (kshetra); the one who knows it is the knower of the field (kshetrajna). The teaching's precision: the field is the known (body, world, experience); the knower is the awareness. The distinction is the teaching's core — the confusion of the two is the root of suffering.",
+        application: "Use the field-knower distinction as the library's diagnostic: in any experience, ask 'what is the field and what is the knower?' The application is the distinction's recognition — not the field's rejection but the knower's awareness.",
+        questions: [
+            "In my current experience, what is the field and what is the knower?",
+            "Where do I mistake the known for the knower?",
+            "Can I hold the distinction — and let the knower be aware?"
+        ],
+        references: [
+            "Bhagavad Gita 13.1-13.3",
+            "Bhagavad Gita 13.20-13.25"
+        ],
+        excerpt: "This body is the field; the one who knows it is the knower of the field.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "gita",
+            "kshetra",
+            "kshetrajna",
+            "field",
+            "knower",
+            "distinction",
+            "suffering"
+        ],
+        difficulty: "advanced",
+        minutes: 7
+    },
+    {
+        concept: "The Three Gunas in Action",
+        tradition: "Bhagavad Gita",
+        source: "Bhagavad Gita 14.5-14.20",
+        explanation: "The Gita's teaching on the gunas: sattva binds through attachment to knowledge and pleasure; rajas through attachment to action and restlessness; tamas through attachment to inertia and delusion. The teaching's precision: the gunas are not eliminated but recognized — the recognition is the liberation.",
+        application: "Use the gunas as the library's daily diagnostic: in any state, name the guna. The application is the naming's practice — not the guna's elimination but the guna's recognition. The library's diagnostic entries inherit this.",
+        questions: [
+            "Which guna is binding me right now — and through what attachment?",
+            "What is the difference between the guna (quality) and its binding (attachment)?",
+            "Can I recognize the guna — and let the binding dissolve?"
+        ],
+        references: [
+            "Bhagavad Gita 14.5-14.20",
+            "Bhagavad Gita 14.21-14.27"
+        ],
+        excerpt: "Sattva binds through knowledge, rajas through action, tamas through inertia.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "emotion",
+            "body"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "growth",
+            "health"
+        ],
+        tags: [
+            "gita",
+            "gunas",
+            "sattva",
+            "rajas",
+            "tamas",
+            "binding",
+            "attachment",
+            "recognition"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_EXTRA_GITA", { enumerable: true, configurable: true, get(){ return WISDOM_EXTRA_GITA }});
+const WISDOM_EXTRA_UPANISHADS = [
+    {
+        concept: "The Isha Upanishad — The Golden Lid",
+        tradition: "Upanishads",
+        source: "Isha Upanishad 15",
+        explanation: "The Isha Upanishad's prayer: push back the golden lid, O Sun, that I may see your true form. The teaching's precision: the golden lid is the veil of maya — the brilliance that both reveals and conceals. The prayer asks not for more light but for the removal of the obstruction to light already present.",
+        application: "Use the golden lid as the library's seeking teaching: the obstacle is not absence but obstruction. The application is the obstruction's recognition — not the light's acquisition but the lid's removal.",
+        questions: [
+            "What is my golden lid — what obscures what is already present?",
+            "Am I trying to acquire what I need only to uncover?",
+            "What pushes the lid back for me — silence, inquiry, devotion?"
+        ],
+        references: [
+            "Isha Upanishad 15",
+            "Isha Upanishad 16-18"
+        ],
+        excerpt: "The golden lid covering the face of truth.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit"
+        ],
+        paths: [
+            "jnana",
+            "bhakti"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "upanishads",
+            "isha",
+            "golden_lid",
+            "veil",
+            "maya",
+            "obstruction",
+            "light"
+        ],
+        difficulty: "advanced",
+        minutes: 7
+    },
+    {
+        concept: "The Kena Upanishad — The Eye Cannot Reach It",
+        tradition: "Upanishads",
+        source: "Kena Upanishad 1.1-1.3",
+        explanation: "The Kena Upanishad's opening mystery: by whom does the mind think? By whom does the eye see? The teaching's precision: the eye cannot see the seer; the seer is that by which the eye sees. The teaching points to the precondition of every faculty.",
+        application: "Use the Kena question as the library's precondition teaching: for each faculty, ask 'what makes it possible?' The application is the precondition's recognition — not another faculty but the awareness that uses them all.",
+        questions: [
+            "By whom does my mind think, right now?",
+            "What is the difference between the eye and the one by which the eye sees?",
+            "Can I find the precondition of my own awareness?"
+        ],
+        references: [
+            "Kena Upanishad 1.1-1.3",
+            "Kena Upanishad 2.1-2.5"
+        ],
+        excerpt: "The eye cannot see it; it is that by which the eye sees.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "jnana"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "upanishads",
+            "kena",
+            "eye",
+            "precondition",
+            "mystery",
+            "faculty"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Mandukya Upanishad — The Four Quarters",
+        tradition: "Upanishads",
+        source: "Mandukya Upanishad 1-12",
+        explanation: "The Mandukya Upanishad's map: four quarters of consciousness — waking, dreaming, deep sleep, and the fourth (turiya). The teaching's precision: turiya is not a state among states but the awareness in which all three arise. The teaching's method: notice the three states you pass through daily, and inquire into the one that never changes.",
+        application: "Use the four quarters as the library's state teaching: in any state, ask 'what is aware of this state?' The application is the awareness's recognition — not the state's achievement but the awareness's noticing.",
+        questions: [
+            "Can I distinguish the three states I pass through from the one I never leave?",
+            "What was aware of my dreamless sleep?",
+            "Is turiya a state to enter or a recognition to make?"
+        ],
+        references: [
+            "Mandukya Upanishad 1-12",
+            "Mandukya Karika"
+        ],
+        excerpt: "The fourth — soundless, intangible, formless, indestructible, serene, non-dual.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "upanishads",
+            "mandukya",
+            "four_quarters",
+            "turiya",
+            "states",
+            "waking",
+            "dreaming",
+            "deep_sleep"
+        ],
+        difficulty: "advanced",
+        minutes: 10
+    },
+    {
+        concept: "The Chandogya Upanishad — Tat Tvam Asi",
+        tradition: "Upanishads",
+        source: "Chandogya Upanishad 6.8.7",
+        explanation: "The Chandogya Upanishad's Mahavakya: 'tat tvam asi' — thou art that. The teaching's precision: the individual self and the universal reality are not similar; they are identical. The teaching's method: the teacher's repeated instruction — 'that thou art' — until the student recognizes.",
+        application: "Use tat tvam asi as the library's identity teaching: in any smallness, ask 'am I that?' The application is the identity's recognition — not the identity's belief but the identity's testing.",
+        questions: [
+            "What would change if 'thou art that' were literally true?",
+            "Where do I experience separation most strongly?",
+            "What is the difference between being like the whole and being it?"
+        ],
+        references: [
+            "Chandogya Upanishad 6.8.7",
+            "Brihadaranyaka Upanishad",
+            "Advaita Vedanta"
+        ],
+        excerpt: "tat tvam asi — Thou art that.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "jnana"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "upanishads",
+            "chandogya",
+            "tat_tvam_asi",
+            "mahavakya",
+            "identity",
+            "non_dual",
+            "thou_art_that"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    },
+    {
+        concept: "The Brihadaranyaka Upanishad — Aham Brahmasmi",
+        tradition: "Upanishads",
+        source: "Brihadaranyaka Upanishad 1.4.10",
+        explanation: "The Brihadaranyaka Upanishad's Mahavakya: 'aham brahmasmi' — I am Brahman. The teaching's precision: in the beginning, this was only the Self, in the form of a person; it looked around and saw nothing but itself. The teaching's method: the first-person declaration of identity with the whole.",
+        application: "Use aham brahmasmi as the library's declaration teaching: in any smallness, declare 'I am Brahman.' The application is the declaration's testing — not the declaration's belief but the declaration's recognition.",
+        questions: [
+            "What do I take myself to be, when I take myself seriously?",
+            "What is the difference between 'I am Brahman' and 'I am important'?",
+            "Where in daily life would this declaration change a decision?"
+        ],
+        references: [
+            "Brihadaranyaka Upanishad 1.4.10",
+            "Mandukya Upanishad"
+        ],
+        excerpt: "aham brahmāsmi — I am Brahman.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit"
+        ],
+        paths: [
+            "jnana"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "upanishads",
+            "brihadaranyaka",
+            "aham_brahmasmi",
+            "mahavakya",
+            "brahman",
+            "identity",
+            "first_person"
+        ],
+        difficulty: "advanced",
+        minutes: 8
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_EXTRA_UPANISHADS", { enumerable: true, configurable: true, get(){ return WISDOM_EXTRA_UPANISHADS }});
+const WISDOM_EXTRA_YOGA_SUTRAS = [
+    {
+        concept: "Yoga Is the Cessation of Mental Fluctuations",
+        tradition: "Yoga Sutras",
+        source: "Yoga Sutras 1.2",
+        explanation: "Patanjali's definition: yogas chitta vritti nirodhah — yoga is the cessation of the mind's fluctuations. The teaching's precision: not the destruction of mind but the stilling of its turbulence, so that the seer can rest in its own nature.",
+        application: "Use the definition as the library's meditation teaching: every practice serves this one definition. When a practice feels ineffective, ask: is it stilling fluctuations or adding more?",
+        questions: [
+            "What are my mind's dominant fluctuations today?",
+            "Which practice stilled them most reliably?",
+            "What is the difference between stilling and suppressing?"
+        ],
+        references: [
+            "Yoga Sutras 1.1-1.2",
+            "Yoga Sutras 1.3-1.4"
+        ],
+        excerpt: "yogaś citta-vṛtti-nirodhaḥ — Yoga is the cessation of the fluctuations of the mind.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "yoga_sutras",
+            "patanjali",
+            "chitta",
+            "vritti",
+            "nirodha",
+            "definition",
+            "meditation"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Eight Limbs — Ashtanga",
+        tradition: "Yoga Sutras",
+        source: "Yoga Sutras 2.29",
+        explanation: "Patanjali's complete path: yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi. The teaching's precision: eight limbs, one tree — the most influential map of the path ever composed. The limbs are simultaneous, not sequential.",
+        application: "Use the eight limbs as the library's completeness check: which limbs do I practice, and which have I never touched? The limbs are a map, not a ladder.",
+        questions: [
+            "Which limbs do I practice — and which have I never touched?",
+            "What would one small act of yama or niyama look like this week?",
+            "Where does my practice sit on the eight-limb map?"
+        ],
+        references: [
+            "Yoga Sutras 2.29",
+            "Yoga Sutras 2.30-2.34",
+            "Yoga Sutras 2.46-2.53",
+            "Yoga Sutras 3.1-3.8"
+        ],
+        excerpt: "yama-niyamāsana-prāṇāyāma-pratyāhāra-dhāraṇā-dhyāna-samādhayo 'ṣṭāv aṅgāni — The eight limbs.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "action",
+            "spirit"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "yoga_sutras",
+            "ashtanga",
+            "eight_limbs",
+            "yama",
+            "niyama",
+            "asana",
+            "pranayama",
+            "pratyahara",
+            "dharana",
+            "dhyana",
+            "samadhi"
+        ],
+        difficulty: "beginner",
+        minutes: 9
+    },
+    {
+        concept: "The Kleshas — The Five Obstacles",
+        tradition: "Yoga Sutras",
+        source: "Yoga Sutras 2.3-2.9",
+        explanation: "The five kleshas: ignorance (avidya), egoism (asmita), attachment (raga), aversion (dvesha), and clinging to life (abhinivesha). The teaching's precision: ignorance is the field in which the others grow; the others are its shoots. The sutras map the entire structure of suffering.",
+        application: "Use the five kleshas as the library's diagnostic: when suffering is present, name the klesha. The application is the naming's practice — not the klesha's elimination but the klesha's recognition.",
+        questions: [
+            "Which klesha is active in my current difficulty?",
+            "Where is ignorance operating as the root?",
+            "What would 'lighting the root' look like today?"
+        ],
+        references: [
+            "Yoga Sutras 2.3-2.9",
+            "Yoga Sutras 2.10-2.11",
+            "Yoga Sutras 2.12-2.25"
+        ],
+        excerpt: "avidyāsmitā-rāga-dveṣābhiniveśāḥ kleśāḥ — The five obstacles.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "emotion",
+            "spirit"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "growth",
+            "learning"
+        ],
+        tags: [
+            "yoga_sutras",
+            "kleshas",
+            "avidya",
+            "asmita",
+            "raga",
+            "dvesha",
+            "abhinivesha",
+            "obstacles",
+            "suffering"
+        ],
+        difficulty: "intermediate",
+        minutes: 8
+    },
+    {
+        concept: "Kaivalya — Aloneness as Liberation",
+        tradition: "Yoga Sutras",
+        source: "Yoga Sutras 4.34",
+        explanation: "The final sutra: kaivalya — aloneness. The teaching's precision: the gunas return to their source, or consciousness rests in its own nature. The teaching's method: the final recognition — not a state to achieve but a fact to recognize.",
+        application: "Use kaivalya as the library's horizon: not a place but a recognition. The application is the recognition's practice — the gunas' play continues; the purusha's aloneness is not withdrawal but accuracy.",
+        questions: [
+            "What would 'the gunas returning to their source' feel like?",
+            "Is my goal a state or a recognition?",
+            "What is awareness's own nature, prior to every practice?"
+        ],
+        references: [
+            "Yoga Sutras 4.34",
+            "Yoga Sutras 4.26-4.33"
+        ],
+        excerpt: "puruṣārtha-śūnyānāṁ guṇānāṁ pratiprasavaḥ kaivalyaṁ — The gunas return to their source; that is kaivalya.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "spirituality"
+        ],
+        tags: [
+            "yoga_sutras",
+            "kaivalya",
+            "aloneness",
+            "liberation",
+            "gunas",
+            "recognition",
+            "final"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Yamas — The Five Restraints",
+        tradition: "Yoga Sutras",
+        source: "Yoga Sutras 2.30-2.34",
+        explanation: "The five yamas: non-violence (ahimsa), truthfulness (satya), non-stealing (asteya), continence (brahmacharya), non-possessiveness (aparigraha). The teaching's precision: the yamas are the practitioner's social ethics — the foundation without which the inner limbs are unstable.",
+        application: "Use the yamas as the library's ethics teaching: in any action, ask 'does this violate a yama?' The application is the yama's recognition — not the yama's suppression but the yama's awareness.",
+        questions: [
+            "Which yama is my weakest — and what is its cost?",
+            "What is the difference between the yama (restraint) and the niyama (observance)?",
+            "Can I hold the yama's recognition — and let the restraint be awareness?"
+        ],
+        references: [
+            "Yoga Sutras 2.30-2.34",
+            "Yoga Sutras 2.35-2.39"
+        ],
+        excerpt: "ahiṁsā-satya-asteya-brahmacarya-aparigrahāḥ yamāḥ — The five restraints.",
+        evidence: "traditional",
+        dimensions: [
+            "action",
+            "thought",
+            "connection"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "growth",
+            "relationships"
+        ],
+        tags: [
+            "yoga_sutras",
+            "yamas",
+            "ahimsa",
+            "satya",
+            "asteya",
+            "brahmacharya",
+            "aparigraha",
+            "restraints",
+            "ethics"
+        ],
+        difficulty: "beginner",
+        minutes: 7
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_EXTRA_YOGA_SUTRAS", { enumerable: true, configurable: true, get(){ return WISDOM_EXTRA_YOGA_SUTRAS }});
+const WISDOM_EXTRA_DHAMMAPADA = [
+    {
+        concept: "Mind Precedes All States",
+        tradition: "Dhammapada",
+        source: "Dhammapada 1.1-1.2",
+        explanation: "The Dhammapada's opening: mind precedes all mental states; mind is their chief; they are all mind-wrought. The teaching's precision: if one speaks or acts with impure mind, suffering follows; if with pure mind, happiness follows. The mind's state is the cause; the day is the result.",
+        application: "Use the opening as a daily diagnostic: before any action, check the mind's state — impure or pure. The wheel follows the foot; the shadow follows the person.",
+        questions: [
+            "What state is my mind in right now — impure or pure?",
+            "What is today's wheel following?",
+            "What would one degree of purity change in the next hour?"
+        ],
+        references: [
+            "Dhammapada 1.1-1.2",
+            "Dhammapada 1.3-1.5"
+        ],
+        excerpt: "Manopubbangamā dhammā, manoseṭṭhā manomayā — Mind precedes all states; mind is their chief.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "emotion"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "growth",
+            "learning"
+        ],
+        tags: [
+            "dhammapada",
+            "mind",
+            "precedes",
+            "chief",
+            "wheel",
+            "shadow",
+            "pure",
+            "impure"
+        ],
+        difficulty: "beginner",
+        minutes: 5
+    },
+    {
+        concept: "Hatred Never Ceases by Hatred",
+        tradition: "Dhammapada",
+        source: "Dhammapada 1.5-1.6",
+        explanation: "The Buddha's most quoted law: hatred never ceases by hatred in this world; by non-hatred alone does it cease. The teaching's precision: not idealism but mechanics — hatred feeding hatred is the machine; non-hatred is its only brake.",
+        application: "Apply the law to one current conflict: where is hatred being answered with hatred? The brake is not weakness but the only mechanism that works.",
+        questions: [
+            "Where am I answering hatred with hatred today?",
+            "What would non-hatred look like — not as feeling but as action?",
+            "Can I distinguish non-hatred from appeasement?"
+        ],
+        references: [
+            "Dhammapada 1.5-1.6",
+            "Dhammapada 17.1-17.3"
+        ],
+        excerpt: "Na hi verena verāni — Hatred never ceases by hatred; by non-hatred alone it ceases.",
+        evidence: "traditional",
+        dimensions: [
+            "emotion",
+            "connection"
+        ],
+        paths: [
+            "bhakti",
+            "raja"
+        ],
+        domains: [
+            "relationships",
+            "growth"
+        ],
+        tags: [
+            "dhammapada",
+            "hatred",
+            "non_hatred",
+            "eternal_law",
+            "brake",
+            "conflict"
+        ],
+        difficulty: "beginner",
+        minutes: 5
+    },
+    {
+        concept: "Heedfulness Is the Path to the Deathless",
+        tradition: "Dhammapada",
+        source: "Dhammapada 2.1-2.2",
+        explanation: "Appamada — heedfulness, diligence — is the path to the deathless; heedlessness is the path of death. The teaching's precision: the path is maintained by attention, not by inspiration. The heedful do not die; the heedless are as if already dead.",
+        application: "Schedule heedfulness — small, daily, unbroken — and let inspiration be its occasional visitor. The path is maintained by attention.",
+        questions: [
+            "Where is my heedlessness strongest — and what is its cost?",
+            "What would one act of appamada look like today?",
+            "Is my practice maintained by attention or by inspiration?"
+        ],
+        references: [
+            "Dhammapada 2.1-2.2",
+            "Dhammapada 2.3-2.6"
+        ],
+        excerpt: "Appamādo amatapadaṃ, pamādo macchuno padaṃ — Heedfulness is the path to the deathless.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "action"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "growth",
+            "discipline"
+        ],
+        tags: [
+            "dhammapada",
+            "heedfulness",
+            "appamada",
+            "diligence",
+            "deathless",
+            "attention",
+            "inspiration"
+        ],
+        difficulty: "beginner",
+        minutes: 5
+    },
+    {
+        concept: "The Mind Is Hard to Hold",
+        tradition: "Dhammapada",
+        source: "Dhammapada 3.1-3.5",
+        explanation: "The mind is fickle, unsteady, difficult to restrain — like a fish taken from water and thrown on land, it flaps anywhere. The teaching's precision: the difficulty is not your failure; it is the mind's nature. The practice is not to stop the flapping but to return to the water.",
+        application: "When practice feels like failure because the mind wanders, recall the fish: of course it flaps. The practice is not to stop the flapping but to return to the water — repeatedly, patiently.",
+        questions: [
+            "Where am I treating the mind's nature as my personal failure?",
+            "What is my 'water' — the practice I return to?",
+            "How many returns did I make today — and did I count them as failure or as practice?"
+        ],
+        references: [
+            "Dhammapada 3.1-3.5",
+            "Dhammapada 3.6-3.10"
+        ],
+        excerpt: "The mind is fickle, unsteady, difficult to restrain — like a fish thrown on land.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "emotion"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "dhammapada",
+            "mind",
+            "fickle",
+            "fish",
+            "restraint",
+            "patience",
+            "returns",
+            "wandering"
+        ],
+        difficulty: "beginner",
+        minutes: 5
+    },
+    {
+        concept: "The Fool and the Wise — Two Kinds of Companion",
+        tradition: "Dhammapada",
+        source: "Dhammapada 5.1-5.10",
+        explanation: "The fool is tormented by his own mind, as the bamboo is by its own leaves. The wise one, like the ocean, is unmoved. The teaching's precision: the text's social teaching — choose companions by their effect on your mind, not their charm.",
+        application: "Audit your inner companions: which voices in your head are foolish (tormenting) and which are wise (oceanic)? The same audit applies to outer companions.",
+        questions: [
+            "Which inner voices are bamboo leaves — tormenting by their own motion?",
+            "Which are oceanic — unmoved?",
+            "What is one companion (inner or outer) to spend less time with this week?"
+        ],
+        references: [
+            "Dhammapada 5.1-5.10",
+            "Dhammapada 6.1-6.5"
+        ],
+        excerpt: "The fool is tormented by his own mind, as the bamboo by its own leaves.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "emotion",
+            "connection"
+        ],
+        paths: [
+            "raja"
+        ],
+        domains: [
+            "growth",
+            "relationships"
+        ],
+        tags: [
+            "dhammapada",
+            "fool",
+            "wise",
+            "companion",
+            "bamboo",
+            "ocean",
+            "torment",
+            "unmoved"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_EXTRA_DHAMMAPADA", { enumerable: true, configurable: true, get(){ return WISDOM_EXTRA_DHAMMAPADA }});
+const WISDOM_EXTRA_BUDDHISM = [
+    {
+        concept: "The Four Noble Truths",
+        tradition: "Buddhism",
+        source: "Dhammacakkappavattana Sutta (SN 56.11)",
+        explanation: "The Buddha's foundational teaching: the truth of suffering (dukkha), the truth of suffering's origin (craving), the truth of suffering's cessation (nibbana), and the truth of the path (the eightfold path). The teaching's precision: the truths are medical — diagnosis, cause, prognosis, treatment.",
+        application: "Use the four truths as a diagnostic, not a doctrine: where is suffering, what is its craving, is cessation conceivable, what is the next step of the path?",
+        questions: [
+            "What is today's dukkha — and what is its craving?",
+            "Is cessation conceivable in this case?",
+            "What is the next step of the path — not the whole path, the next step?"
+        ],
+        references: [
+            "Dhammacakkappavattana Sutta (SN 56.11)",
+            "Samyutta Nikaya 56",
+            "The Middle Length Discourses"
+        ],
+        excerpt: "Suffering, its origin, its cessation, and the path — the four noble truths.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "emotion",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "buddhism",
+            "four_noble_truths",
+            "dukkha",
+            "craving",
+            "nibbana",
+            "path",
+            "diagnosis",
+            "treatment"
+        ],
+        difficulty: "beginner",
+        minutes: 8
+    },
+    {
+        concept: "The Eightfold Path",
+        tradition: "Buddhism",
+        source: "SN 45.8; Dhammacakkappavattana Sutta",
+        explanation: "The path's eight factors: right view, right intention, right speech, right action, right livelihood, right effort, right mindfulness, right concentration. The teaching's precision: the path is not sequential but simultaneous — all eight trained together, each supporting the others.",
+        application: "Use the eightfold path as the library's life audit: which factor is strongest, which weakest? The path is walked, not climbed.",
+        questions: [
+            "Which of the eight factors is strongest in my life?",
+            "Which is weakest — and what is its cost?",
+            "What is one act of right speech, right effort, or right mindfulness available today?"
+        ],
+        references: [
+            "Samyutta Nikaya 45.8",
+            "Dhammacakkappavattana Sutta (SN 56.11)",
+            "The Middle Length Discourses"
+        ],
+        excerpt: "Right view, intention, speech, action, livelihood, effort, mindfulness, concentration.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "action",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "learning",
+            "growth",
+            "ethics"
+        ],
+        tags: [
+            "buddhism",
+            "eightfold_path",
+            "right",
+            "factors",
+            "audit",
+            "simultaneous",
+            "wisdom",
+            "ethics",
+            "meditation"
+        ],
+        difficulty: "beginner",
+        minutes: 8
+    },
+    {
+        concept: "Dependent Origination — Pratityasamutpada",
+        tradition: "Buddhism",
+        source: "SN 12.1-12.2",
+        explanation: "The Buddha's central law: dependent origination — this being, that becomes; this not being, that does not become. The teaching's precision: nothing arises independently; everything arises in dependence. The twelve links are the law's detailed application.",
+        application: "Use dependent origination as the library's systems view: any state can be traced to its conditions. The application is the condition's change — not the state's force.",
+        questions: [
+            "What are the conditions of my current state?",
+            "Which link in the chain is workable?",
+            "What is the difference between changing the state and changing its conditions?"
+        ],
+        references: [
+            "Samyutta Nikaya 12.1-12.2",
+            "Dhammacakkappavattana Sutta",
+            "The Middle Length Discourses"
+        ],
+        excerpt: "This being, that becomes. This not being, that does not become.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "buddhism",
+            "dependent_origination",
+            "pratityasamutpada",
+            "twelve_links",
+            "conditions",
+            "systems",
+            "cause",
+            "effect"
+        ],
+        difficulty: "advanced",
+        minutes: 9
+    },
+    {
+        concept: "The Three Marks — Anicca, Dukkha, Anatta",
+        tradition: "Buddhism",
+        source: "Dhammapada; Anatta-lakkhana Sutta (SN 22.59)",
+        explanation: "The three characteristics of all conditioned things: anicca (impermanence), dukkha (unsatisfactoriness), anatta (non-self). The teaching's precision: dukkha is not 'everything is pain' but 'clinging to the impermanent is pain'. The clinging is the variable; the impermanence is the constant.",
+        application: "Apply the three marks to one current attachment: is it permanent? is it satisfiable? is it self? The marks are not pessimism — they are the release mechanism.",
+        questions: [
+            "What am I gripping today — and what are its three marks?",
+            "Where is impermanence most visible and least accepted?",
+            "What would releasing the grip look like — not as loss but as accuracy?"
+        ],
+        references: [
+            "Dhammapada 1.1-1.5",
+            "Anatta-lakkhana Sutta (SN 22.59)",
+            "Samyutta Nikaya 22.45"
+        ],
+        excerpt: "Impermanent, unsatisfactory, non-self — the three marks of all conditioned things.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "buddhism",
+            "three_marks",
+            "anicca",
+            "dukkha",
+            "anatta",
+            "impermanence",
+            "unsatisfactoriness",
+            "non_self"
+        ],
+        difficulty: "intermediate",
+        minutes: 8
+    },
+    {
+        concept: "The Five Aggregates — Khandhas",
+        tradition: "Buddhism",
+        source: "SN 22.48; Anatta-lakkhana Sutta",
+        explanation: "The Buddha's anatomy of the person: five aggregates — form (rupa), feeling (vedana), perception (sanna), mental formations (sankhara), consciousness (vinnana). The teaching's precision: the person is the aggregates' process, not a thing behind them. The aggregates are real; the 'one behind them' is not found.",
+        application: "Use the five aggregates as the library's daily map: in any experience, locate the aggregate speaking. The map's purpose is not fragmentation but accuracy.",
+        questions: [
+            "Which aggregate is speaking in my current state?",
+            "Where am I positing a 'one behind them'?",
+            "What is the difference between the process and the posited one?"
+        ],
+        references: [
+            "Samyutta Nikaya 22.48",
+            "Anatta-lakkhana Sutta (SN 22.59)",
+            "The Middle Length Discourses"
+        ],
+        excerpt: "Form, feeling, perception, formations, consciousness — the five aggregates.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "jnana",
+            "raja"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "buddhism",
+            "five_aggregates",
+            "khandhas",
+            "form",
+            "feeling",
+            "perception",
+            "formations",
+            "consciousness",
+            "process"
+        ],
+        difficulty: "intermediate",
+        minutes: 8
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_EXTRA_BUDDHISM", { enumerable: true, configurable: true, get(){ return WISDOM_EXTRA_BUDDHISM }});
+const WISDOM_EXTRA_TAOISM = [
+    {
+        concept: "The Tao That Can Be Told Is Not the Eternal Tao",
+        tradition: "Taoism",
+        source: "Tao Te Ching 1",
+        explanation: "The Tao Te Ching's opening: the Tao that can be told is not the eternal Tao. The teaching's precision: the absolute is not a concept but the ground of concepts — naming is the beginning of the limitation.",
+        application: "Use the opening as the library's epistemology: every entry names, and naming limits. The application is the naming's awareness — the concept is the finger, the Tao is the moon.",
+        questions: [
+            "What is the Tao — and why can't it be told?",
+            "Where is my naming limiting my seeing?",
+            "Can I read an entry and look past it?"
+        ],
+        references: [
+            "Tao Te Ching 1",
+            "Tao Te Ching 2",
+            "Zhuangzi"
+        ],
+        excerpt: "The Tao that can be told is not the eternal Tao. The name that can be named is not the eternal name.",
+        evidence: "traditional",
+        dimensions: [
+            "spirit",
+            "thought"
+        ],
+        paths: [
+            "tao",
+            "jnana"
+        ],
+        domains: [
+            "spirituality",
+            "learning"
+        ],
+        tags: [
+            "taoism",
+            "tao_te_ching",
+            "tao",
+            "name",
+            "eternal",
+            "limit",
+            "epistemology",
+            "finger",
+            "moon"
+        ],
+        difficulty: "advanced",
+        minutes: 6
+    },
+    {
+        concept: "Wu Wei — Non-Action",
+        tradition: "Taoism",
+        source: "Tao Te Ching 2, 3, 37, 43",
+        explanation: "Wu wei — non-action, or action without forcing. The Tao Te Ching's central teaching: the sage acts without acting, accomplishes without doing, teaches without words. The precision: wu wei is not passivity but alignment — action that follows the Tao's current rather than opposing it.",
+        application: "Use wu wei as the library's action teaching: in the next task, act without forcing. The application is the forcing's recognition — where am I pushing against the current?",
+        questions: [
+            "Where am I forcing — and what is the current I am opposing?",
+            "What is the difference between wu wei and passivity?",
+            "Can I act fully while forcing nothing?"
+        ],
+        references: [
+            "Tao Te Ching 2",
+            "Tao Te Ching 3",
+            "Tao Te Ching 37",
+            "Tao Te Ching 43"
+        ],
+        excerpt: "The sage acts without acting; accomplishes without doing; teaches without words.",
+        evidence: "traditional",
+        dimensions: [
+            "action",
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "tao",
+            "karma"
+        ],
+        domains: [
+            "work",
+            "growth"
+        ],
+        tags: [
+            "taoism",
+            "wu_wei",
+            "non_action",
+            "forcing",
+            "alignment",
+            "current",
+            "sage",
+            "action"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Uncarved Block — Pu",
+        tradition: "Taoism",
+        source: "Tao Te Ching 15, 19, 28, 32, 37, 57",
+        explanation: "Pu — the uncarved block — the Taoist image of original simplicity, before naming, before carving, before the mind's divisions. The teaching's precision: the block is not ignorant but uncarved — the potential is present, the form is not yet imposed.",
+        application: "Use the uncarved block as the library's simplicity teaching: the practice's goal is not the mind's carving but its return to the uncarved. The application is the carving's recognition.",
+        questions: [
+            "Where is my mind carving what was already whole?",
+            "What is the difference between the uncarved (potential) and the ignorant (blank)?",
+            "Can I value the uncarved — not as primitive but as complete?"
+        ],
+        references: [
+            "Tao Te Ching 15",
+            "Tao Te Ching 19",
+            "Tao Te Ching 28",
+            "Tao Te Ching 37"
+        ],
+        excerpt: "The sage values the uncarved block — simplicity before naming.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "tao",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "taoism",
+            "uncarved_block",
+            "pu",
+            "simplicity",
+            "original",
+            "carving",
+            "potential"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Water's Way — The Lowest and the Highest",
+        tradition: "Taoism",
+        source: "Tao Te Ching 8, 78",
+        explanation: "The highest good is like water — it benefits all things and does not compete; it dwells in the low places that all disdain. The teaching's precision: water's power is its lowness — the low is the high, the receiving is the giving, the yielding is the enduring.",
+        application: "Use the water teaching as the library's humility practice: in the next interaction, dwell in the low place. The application is the lowness's recognition.",
+        questions: [
+            "Where am I competing — and what would yielding look like?",
+            "What is the difference between the low (strong) and the weak (collapsing)?",
+            "Can I dwell in the low place — the place all disdain — and find its power?"
+        ],
+        references: [
+            "Tao Te Ching 8",
+            "Tao Te Ching 78",
+            "Zhuangzi 18"
+        ],
+        excerpt: "The highest good is like water — it benefits all things and does not compete; it dwells in the low places.",
+        evidence: "traditional",
+        dimensions: [
+            "action",
+            "emotion",
+            "spirit"
+        ],
+        paths: [
+            "tao",
+            "karma"
+        ],
+        domains: [
+            "growth",
+            "relationships",
+            "work"
+        ],
+        tags: [
+            "taoism",
+            "water",
+            "lowest",
+            "highest",
+            "humility",
+            "yielding",
+            "enduring",
+            "compete"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Butterfly Dream — Zhuangzi's Paradox",
+        tradition: "Taoism",
+        source: "Zhuangzi 2 (Discussion on Making All Things Equal)",
+        explanation: "Zhuangzi dreamed he was a butterfly, and on waking, did not know whether he was Zhuangzi dreaming he was a butterfly, or a butterfly dreaming he was Zhuangzi. The teaching's precision: the distinction between self and other, between dream and waking, is not fixed.",
+        application: "Use the butterfly dream as the library's identity teaching: the self's boundaries are not fixed. The application is the boundary's recognition — where is the self's 'Zhuangzi' and where is its 'butterfly'?",
+        questions: [
+            "Where is my identity fixed — and what would softening it look like?",
+            "What is the difference between the dreamer and the dreamed?",
+            "Can I hold the not-knowing — not as confusion but as accuracy?"
+        ],
+        references: [
+            "Zhuangzi 2",
+            "Zhuangzi 17",
+            "Tao Te Ching 1"
+        ],
+        excerpt: "Zhuangzi dreamed he was a butterfly. On waking, he did not know which was which.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "tao",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality",
+            "growth"
+        ],
+        tags: [
+            "taoism",
+            "butterfly",
+            "dream",
+            "zhuangzi",
+            "identity",
+            "boundary",
+            "not_knowing"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_EXTRA_TAOISM", { enumerable: true, configurable: true, get(){ return WISDOM_EXTRA_TAOISM }});
+const WISDOM_EXTRA_STOICISM = [
+    {
+        concept: "The Dichotomy of Control",
+        tradition: "Stoicism",
+        source: "Epictetus, Enchiridion 1",
+        explanation: "Epictetus's foundational teaching: some things are in our control (judgments, impulses, desires, aversions) and some are not (body, property, reputation, office). The teaching's precision: the distinction is not advice but ontology — what is yours and what is not. Suffering arises from confusing the two.",
+        application: "Use the dichotomy as the library's daily filter: in any situation, ask 'is this in my control?' If yes, act; if no, accept. The application is the confusion's recognition.",
+        questions: [
+            "What am I treating as controllable that is not?",
+            "What am I treating as uncontrollable that is?",
+            "Can I act on the controllable and accept the rest?"
+        ],
+        references: [
+            "Epictetus, Enchiridion 1",
+            "Epictetus, Discourses 2.5",
+            "Marcus Aurelius, Meditations 2.1"
+        ],
+        excerpt: "Some things are in our control; some are not. The distinction is the whole teaching.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "action",
+            "emotion"
+        ],
+        paths: [
+            "stoic",
+            "karma"
+        ],
+        domains: [
+            "growth",
+            "work",
+            "relationships"
+        ],
+        tags: [
+            "stoicism",
+            "dichotomy_of_control",
+            "epictetus",
+            "control",
+            "acceptance",
+            "filter",
+            "ontology"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The View from Above",
+        tradition: "Stoicism",
+        source: "Marcus Aurelius, Meditations 7.48, 9.30, 12.24",
+        explanation: "Marcus Aurelius's practice: view things from above — the earth as a point, the cities as ant-hills. The teaching's precision: the perspective is not contempt but scale — the cosmic view dissolves the personal's inflation. The practice is the view's regular taking.",
+        application: "Use the view from above as the library's perspective practice: in any crisis, take the cosmic view. The application is the inflation's release.",
+        questions: [
+            "Where is my perspective inflated — and what would the cosmic view change?",
+            "What is the difference between the view from above and contempt?",
+            "Can I take the view regularly — not just in crisis?"
+        ],
+        references: [
+            "Marcus Aurelius, Meditations 7.48",
+            "Marcus Aurelius, Meditations 9.30",
+            "Marcus Aurelius, Meditations 12.24"
+        ],
+        excerpt: "View things from above: the earth is a point, the cities are ant-hills.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "stoic",
+            "jnana"
+        ],
+        domains: [
+            "growth",
+            "work"
+        ],
+        tags: [
+            "stoicism",
+            "view_from_above",
+            "marcus_aurelius",
+            "cosmic",
+            "perspective",
+            "scale",
+            "inflation"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "Amor Fati — Love of Fate",
+        tradition: "Stoicism",
+        source: "Marcus Aurelius, Meditations 7.57",
+        explanation: "The Stoic root of amor fati: the acceptance — no, the love — of what happens. Marcus Aurelius: accept what happens, because it was meant to happen. The teaching's precision: not resignation (enduring) but love (embracing). The distinction is the whole teaching.",
+        application: "Use amor fati as the library's acceptance teaching: in the next adverse event, do not endure — love. The application is the love's recognition.",
+        questions: [
+            "Where am I enduring instead of loving?",
+            "What is the difference between amor fati (love) and resignation (endurance)?",
+            "Can I love what has happened — and what is happening?"
+        ],
+        references: [
+            "Marcus Aurelius, Meditations 7.57",
+            "Marcus Aurelius, Meditations 8.15",
+            "Epictetus, Enchiridion 5"
+        ],
+        excerpt: "Accept what happens, because it was meant to happen. Not endurance — love.",
+        evidence: "traditional",
+        dimensions: [
+            "emotion",
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "stoic",
+            "bhakti"
+        ],
+        domains: [
+            "growth",
+            "spirituality"
+        ],
+        tags: [
+            "stoicism",
+            "amor_fati",
+            "love_of_fate",
+            "acceptance",
+            "marcus_aurelius",
+            "resignation",
+            "love"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "Memento Mori — Remember You Must Die",
+        tradition: "Stoicism",
+        source: "Marcus Aurelius, Meditations 4.48, 7.56, 12.36",
+        explanation: "The Stoic practice of memento mori: remember you must die. Marcus Aurelius's daily contemplation of mortality — not morbid but clarifying. The teaching's precision: mortality is not a future event but a present fact; the contemplation's purpose is not fear but proportion.",
+        application: "Use memento mori as the library's mortality practice: in the next planning, remember the mortality. The application is the proportion's restoration.",
+        questions: [
+            "Where is my planning urgent about the trivial and trivial about the important?",
+            "What is the difference between memento mori (clarifying) and morbidity (paralyzing)?",
+            "Can I remember mortality without fear — and with proportion?"
+        ],
+        references: [
+            "Marcus Aurelius, Meditations 4.48",
+            "Marcus Aurelius, Meditations 7.56",
+            "Marcus Aurelius, Meditations 12.36"
+        ],
+        excerpt: "Remember you must die — not to fear, but to proportion.",
+        evidence: "traditional",
+        dimensions: [
+            "thought",
+            "spirit",
+            "emotion"
+        ],
+        paths: [
+            "stoic",
+            "jnana"
+        ],
+        domains: [
+            "growth",
+            "purpose"
+        ],
+        tags: [
+            "stoicism",
+            "memento_mori",
+            "mortality",
+            "marcus_aurelius",
+            "proportion",
+            "urgency",
+            "clarifying"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Obstacle Is the Way",
+        tradition: "Stoicism",
+        source: "Marcus Aurelius, Meditations 5.20",
+        explanation: "The Stoic teaching: the obstacle is not the obstacle — the obstacle is the way. Marcus Aurelius: what stands in the way becomes the way. The teaching's precision: the obstacle is not removed but transformed — the impediment becomes the path. Not optimism but accuracy.",
+        application: "Use the obstacle-as-way as the library's adversity teaching: in the next obstacle, do not remove — transform. The application is the transformation's recognition.",
+        questions: [
+            "What is my current obstacle — and what is its material?",
+            "What is the difference between removing the obstacle and transforming it?",
+            "Can I hold the obstacle as the way — not as optimism but as accuracy?"
+        ],
+        references: [
+            "Marcus Aurelius, Meditations 5.20",
+            "Seneca, Letters 85",
+            "Epictetus, Discourses 1.6"
+        ],
+        excerpt: "What stands in the way becomes the way. The obstacle is the material.",
+        evidence: "traditional",
+        dimensions: [
+            "action",
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "stoic",
+            "karma"
+        ],
+        domains: [
+            "growth",
+            "work"
+        ],
+        tags: [
+            "stoicism",
+            "obstacle_is_the_way",
+            "marcus_aurelius",
+            "transformation",
+            "material",
+            "adversity",
+            "accuracy"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_EXTRA_STOICISM", { enumerable: true, configurable: true, get(){ return WISDOM_EXTRA_STOICISM }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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QUFXO1lBQVU7U0FBVTtRQUFFQyxPQUFPO1lBQUM7WUFBUztTQUFRO1FBQUVDLFNBQVM7WUFBQztZQUFVO1NBQVU7UUFBRUMsTUFBTTtZQUFDO1lBQVk7WUFBZ0I7WUFBYTtZQUFtQjtZQUFjO1lBQVc7U0FBYTtRQUFFQyxZQUFZO1FBQVlDLFNBQVM7SUFBRTtJQUNueEM7UUFBRWQsU0FBUztRQUEyQkMsV0FBVztRQUFZQyxRQUFRO1FBQXFDQyxhQUFhO1FBQWdSQyxhQUFhO1FBQXNLQyxXQUFXO1lBQUM7WUFBMkQ7WUFBNkU7U0FBd0U7UUFBRUMsWUFBWTtZQUFDO1lBQXFDO1lBQXNCO1NBQTRCO1FBQUVDLFNBQVM7UUFBeUVDLFVBQVU7UUFBZUMsWUFBWTtZQUFDO1lBQVU7WUFBVztTQUFTO1FBQUVDLE9BQU87WUFBQztZQUFTO1NBQVE7UUFBRUMsU0FBUztZQUFDO1lBQVU7U0FBTztRQUFFQyxNQUFNO1lBQUM7WUFBWTtZQUF1QjtZQUFtQjtZQUFrQjtZQUFZO1lBQWE7U0FBVztRQUFFQyxZQUFZO1FBQVlDLFNBQVM7SUFBRTtDQUN2dUM7cUpBQUMiLCJuYW1lcyI6WyJXSVNET01fRVhUUkFfR0lUQSIsImNvbmNlcHQiLCJ0cmFkaXRpb24iLCJzb3VyY2UiLCJleHBsYW5hdGlvbiIsImFwcGxpY2F0aW9uIiwicXVlc3Rpb25zIiwicmVmZXJlbmNlcyIsImV4Y2VycHQiLCJldmlkZW5jZSIsImRpbWVuc2lvbnMiLCJwYXRocyIsImRvbWFpbnMiLCJ0YWdzIiwiZGlmZmljdWx0eSIsIm1pbnV0ZXMiLCJXSVNET01fRVhUUkFfVVBBTklTSEFEUyIsIldJU0RPTV9FWFRSQV9ZT0dBX1NVVFJBUyIsIldJU0RPTV9FWFRSQV9ESEFNTUFQQURBIiwiV0lTRE9NX0VYVFJBX0JVRERISVNNIiwiV0lTRE9NX0VYVFJBX1RBT0lTTSIsIldJU0RPTV9FWFRSQV9TVE9JQ0lTTSJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJ3aXNkb20tZXh0cmEudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXHJcbiAqIFdJU0RPTSBFWFRSQSDigJQgYWRkaXRpb25hbCBhdXRob3JlZCBlbnRyaWVzIGZvciBrZXkgdHJhZGl0aW9ucy5cclxuICogQXBwZW5kZWQgdG8gdGhlIG1haW4gYmFua3MgYXQgZ2VuZXJhdGlvbiB0aW1lLlxyXG4gKi9cclxuXHJcbmltcG9ydCB0eXBlIHsgV2lzZG9tQXJjaGV0eXBlIH0gZnJvbSBcIi4vdHlwZXNcIjtcclxuXHJcbmV4cG9ydCBjb25zdCBXSVNET01fRVhUUkFfR0lUQTogV2lzZG9tQXJjaGV0eXBlW10gPSBbXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBZb2dhIG9mIE1lZGl0YXRpb24g4oCUIERoeWFuYSBZb2dhXCIsIHRyYWRpdGlvbjogXCJCaGFnYXZhZCBHaXRhXCIsIHNvdXJjZTogXCJCaGFnYXZhZCBHaXRhIDYuMS02LjE1XCIsIGV4cGxhbmF0aW9uOiBcIktyaXNobmEncyB0ZWFjaGluZyBvbiBtZWRpdGF0aW9uOiB0aGUgeW9naSB3aG8gaGFzIGNvbnF1ZXJlZCB0aGUgc2VsZiBpcyBoaXMgb3duIGZyaWVuZDsgdGhlIG9uZSB3aG8gaGFzIG5vdCBpcyBoaXMgb3duIGVuZW15LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IG1lZGl0YXRpb24gaXMgbm90IGEgdGVjaG5pcXVlIGJ1dCBhIHJlbGF0aW9uc2hpcCDigJQgdGhlIHNlbGYncyBmcmllbmRzaGlwIG9yIGVubWl0eSB3aXRoIGl0c2VsZi5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSB0ZWFjaGluZyBhcyBhIGRhaWx5IGNoZWNrOiBhbSBJIG15IG93biBmcmllbmQgb3IgZW5lbXkgdG9kYXk/IFRoZSBwcmFjdGljZSBpcyB0aGUgZnJpZW5kc2hpcCdzIGN1bHRpdmF0aW9uIOKAlCBub3QgdGhlIHRlY2huaXF1ZSdzIHBlcmZlY3Rpb24gYnV0IHRoZSBzZWxmJ3MgYmVmcmllbmRpbmcuXCIsIHF1ZXN0aW9uczogW1wiQW0gSSBteSBvd24gZnJpZW5kIG9yIGVuZW15IHRvZGF5P1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgc2VsZiBhcyBmcmllbmQgYW5kIHRoZSBzZWxmIGFzIGVuZW15P1wiLCBcIkNhbiBJIGJlZnJpZW5kIG15c2VsZiDigJQgbm90IGFzIGFjaGlldmVtZW50IGJ1dCBhcyByZWNvZ25pdGlvbj9cIl0sIHJlZmVyZW5jZXM6IFtcIkJoYWdhdmFkIEdpdGEgNi4xLTYuMTVcIiwgXCJCaGFnYXZhZCBHaXRhIDYuMTYtNi4yM1wiXSwgZXhjZXJwdDogXCJUaGUgeW9naSB3aG8gaGFzIGNvbnF1ZXJlZCB0aGUgc2VsZiBpcyBoaXMgb3duIGZyaWVuZC5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJnaXRhXCIsIFwiZGh5YW5hX3lvZ2FcIiwgXCJtZWRpdGF0aW9uXCIsIFwic2VsZlwiLCBcImZyaWVuZFwiLCBcImVuZW15XCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBWaXNpb24gb2YgdGhlIFVuaXZlcnNhbCBGb3JtIOKAlCBWaXNodmFydXBhXCIsIHRyYWRpdGlvbjogXCJCaGFnYXZhZCBHaXRhXCIsIHNvdXJjZTogXCJCaGFnYXZhZCBHaXRhIDExLjEtMTEuNTVcIiwgZXhwbGFuYXRpb246IFwiQXJqdW5hJ3MgcmVxdWVzdCB0byBzZWUgS3Jpc2huYSdzIHVuaXZlcnNhbCBmb3JtLCBhbmQgS3Jpc2huYSdzIGdyYW50LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSB1bml2ZXJzYWwgZm9ybSBpcyBub3QgYSB2aXNpb24gb2YgR29kJ3MgcG93ZXIgYnV0IGEgdmlzaW9uIG9mIHRoZSB3aG9sZSDigJQgYWxsIGJlaW5ncywgYWxsIHRpbWVzLCBhbGwgd29ybGRzLCBpbiBvbmUgdmlldy4gVGhlIHZpc2lvbidzIHB1cnBvc2UgaXMgbm90IHNwZWN0YWNsZSBidXQgdGhlIGRpc3NvbHV0aW9uIG9mIHRoZSB2aWV3ZXIncyBzZXBhcmF0ZW5lc3MuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgdW5pdmVyc2FsIGZvcm0gYXMgdGhlIGxpYnJhcnkncyBsYXJnZXN0IGNvbnRlbXBsYXRpb246IHRoZSB3aG9sZSBpcyBub3QgYXNzZW1ibGVkIGZyb20gcGFydHMgYnV0IHJlY29nbml6ZWQgYXMgb25lLiBUaGUgYXBwbGljYXRpb24gaXMgdGhlIHJlY29nbml0aW9uJ3MgcHJhY3RpY2Ug4oCUIG5vdCB0aGUgdmlzaW9uJ3MgcHVyc3VpdCBidXQgdGhlIHdob2xlJ3MgYXdhcmVuZXNzLlwiLCBxdWVzdGlvbnM6IFtcIldoYXQgaXMgbXkgcHJhY3RpY2UncyBsYXJnZXN0IGFkZHJlc3Mg4oCUIHRoZSB3aG9sZT9cIiwgXCJXaGVyZSBpcyBteSBhdHRlbnRpb24gdHJhaW5lZCBvbiBmcmFnbWVudHMgd2hlbiBpdCBjb3VsZCBiZSB0cmFpbmVkIG9uIHRoZSB3aG9sZT9cIiwgXCJDYW4gSSBob2xkIHRoZSB3aG9sZSdzIHJlY29nbml0aW9uIOKAlCBub3QgYXMgdmlzaW9uIGJ1dCBhcyBhd2FyZW5lc3M/XCJdLCByZWZlcmVuY2VzOiBbXCJCaGFnYXZhZCBHaXRhIDExLjEtMTEuNTVcIiwgXCJCaGFnYXZhZCBHaXRhIDExLjUtMTEuOFwiXSwgZXhjZXJwdDogXCJUaGUgdW5pdmVyc2FsIGZvcm0g4oCUIGFsbCBiZWluZ3MsIGFsbCB0aW1lcywgYWxsIHdvcmxkcywgaW4gb25lIHZpZXcuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJiaGFrdGlcIiwgXCJqbmFuYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJnaXRhXCIsIFwidmlzaHZhcnVwYVwiLCBcInVuaXZlcnNhbF9mb3JtXCIsIFwid2hvbGVcIiwgXCJ2aXNpb25cIiwgXCJkaXNzb2x1dGlvblwiLCBcInNlcGFyYXRlbmVzc1wiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA4IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBZb2dhIG9mIERldm90aW9uIOKAlCBCaGFrdGkgWW9nYVwiLCB0cmFkaXRpb246IFwiQmhhZ2F2YWQgR2l0YVwiLCBzb3VyY2U6IFwiQmhhZ2F2YWQgR2l0YSAxMi4xLTEyLjEyXCIsIGV4cGxhbmF0aW9uOiBcIktyaXNobmEncyB0ZWFjaGluZyBvbiBkZXZvdGlvbjogdGhlIGRldm90ZWUgd2hvIHdvcnNoaXBzIHdpdGggZmFpdGggYW5kIGxvdmUgaXMgZGVhciB0byBtZS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBkZXZvdGlvbiBpcyBub3QgZW1vdGlvbiBidXQgb3JpZW50YXRpb24g4oCUIHRoZSBoZWFydCdzIGRpcmVjdGlvbiB0b3dhcmQgdGhlIGRpdmluZS4gVGhlIG1vZGVsJ3MgY29yZTogZGV2b3Rpb24gaXMgdGhlIHBhdGggb2YgdGhlIGhlYXJ0LCBhbmQgdGhlIGhlYXJ0J3MgcGF0aCBpcyB0aGUgbW9zdCBhY2Nlc3NpYmxlLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgYmhha3RpIHlvZ2EgYXMgdGhlIGxpYnJhcnkncyBkZXZvdGlvbiB0ZWFjaGluZzogaW4gYW55IHByYWN0aWNlLCBhc2sgJ2lzIHRoaXMgdGhlIGhlYXJ0J3Mgb3JpZW50YXRpb24/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIG9yaWVudGF0aW9uJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgZW1vdGlvbidzIHByb2R1Y3Rpb24gYnV0IHRoZSBoZWFydCdzIGRpcmVjdGlvbi5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBwcmFjdGljZSdzIG9yaWVudGF0aW9uIOKAlCBoZWFkIG9yIGhlYXJ0P1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiBlbW90aW9uIChmZWVsaW5nKSBhbmQgb3JpZW50YXRpb24gKGRpcmVjdGlvbik/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgaGVhcnQncyBkaXJlY3Rpb24g4oCUIG5vdCBhcyBmZWVsaW5nIGJ1dCBhcyBwcmFjdGljZT9cIl0sIHJlZmVyZW5jZXM6IFtcIkJoYWdhdmFkIEdpdGEgMTIuMS0xMi4xMlwiLCBcIkJoYWdhdmFkIEdpdGEgMTIuMTMtMTIuMjBcIl0sIGV4Y2VycHQ6IFwiVGhlIGRldm90ZWUgd2hvIHdvcnNoaXBzIHdpdGggZmFpdGggYW5kIGxvdmUgaXMgZGVhciB0byBtZS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wiZW1vdGlvblwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcImJoYWt0aVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJnaXRhXCIsIFwiYmhha3RpX3lvZ2FcIiwgXCJkZXZvdGlvblwiLCBcImhlYXJ0XCIsIFwib3JpZW50YXRpb25cIiwgXCJmYWl0aFwiLCBcImxvdmVcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNiB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgRmllbGQgYW5kIHRoZSBLbm93ZXIg4oCUIEtzaGV0cmEgYW5kIEtzaGV0cmFqbmFcIiwgdHJhZGl0aW9uOiBcIkJoYWdhdmFkIEdpdGFcIiwgc291cmNlOiBcIkJoYWdhdmFkIEdpdGEgMTMuMS0xMy4zXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBHaXRhJ3MgdGVhY2hpbmc6IHRoaXMgYm9keSBpcyB0aGUgZmllbGQgKGtzaGV0cmEpOyB0aGUgb25lIHdobyBrbm93cyBpdCBpcyB0aGUga25vd2VyIG9mIHRoZSBmaWVsZCAoa3NoZXRyYWpuYSkuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGZpZWxkIGlzIHRoZSBrbm93biAoYm9keSwgd29ybGQsIGV4cGVyaWVuY2UpOyB0aGUga25vd2VyIGlzIHRoZSBhd2FyZW5lc3MuIFRoZSBkaXN0aW5jdGlvbiBpcyB0aGUgdGVhY2hpbmcncyBjb3JlIOKAlCB0aGUgY29uZnVzaW9uIG9mIHRoZSB0d28gaXMgdGhlIHJvb3Qgb2Ygc3VmZmVyaW5nLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGZpZWxkLWtub3dlciBkaXN0aW5jdGlvbiBhcyB0aGUgbGlicmFyeSdzIGRpYWdub3N0aWM6IGluIGFueSBleHBlcmllbmNlLCBhc2sgJ3doYXQgaXMgdGhlIGZpZWxkIGFuZCB3aGF0IGlzIHRoZSBrbm93ZXI/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGRpc3RpbmN0aW9uJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgZmllbGQncyByZWplY3Rpb24gYnV0IHRoZSBrbm93ZXIncyBhd2FyZW5lc3MuXCIsIHF1ZXN0aW9uczogW1wiSW4gbXkgY3VycmVudCBleHBlcmllbmNlLCB3aGF0IGlzIHRoZSBmaWVsZCBhbmQgd2hhdCBpcyB0aGUga25vd2VyP1wiLCBcIldoZXJlIGRvIEkgbWlzdGFrZSB0aGUga25vd24gZm9yIHRoZSBrbm93ZXI/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgZGlzdGluY3Rpb24g4oCUIGFuZCBsZXQgdGhlIGtub3dlciBiZSBhd2FyZT9cIl0sIHJlZmVyZW5jZXM6IFtcIkJoYWdhdmFkIEdpdGEgMTMuMS0xMy4zXCIsIFwiQmhhZ2F2YWQgR2l0YSAxMy4yMC0xMy4yNVwiXSwgZXhjZXJwdDogXCJUaGlzIGJvZHkgaXMgdGhlIGZpZWxkOyB0aGUgb25lIHdobyBrbm93cyBpdCBpcyB0aGUga25vd2VyIG9mIHRoZSBmaWVsZC5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcImpuYW5hXCIsIFwicmFqYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJnaXRhXCIsIFwia3NoZXRyYVwiLCBcImtzaGV0cmFqbmFcIiwgXCJmaWVsZFwiLCBcImtub3dlclwiLCBcImRpc3RpbmN0aW9uXCIsIFwic3VmZmVyaW5nXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIFRocmVlIEd1bmFzIGluIEFjdGlvblwiLCB0cmFkaXRpb246IFwiQmhhZ2F2YWQgR2l0YVwiLCBzb3VyY2U6IFwiQmhhZ2F2YWQgR2l0YSAxNC41LTE0LjIwXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBHaXRhJ3MgdGVhY2hpbmcgb24gdGhlIGd1bmFzOiBzYXR0dmEgYmluZHMgdGhyb3VnaCBhdHRhY2htZW50IHRvIGtub3dsZWRnZSBhbmQgcGxlYXN1cmU7IHJhamFzIHRocm91Z2ggYXR0YWNobWVudCB0byBhY3Rpb24gYW5kIHJlc3RsZXNzbmVzczsgdGFtYXMgdGhyb3VnaCBhdHRhY2htZW50IHRvIGluZXJ0aWEgYW5kIGRlbHVzaW9uLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBndW5hcyBhcmUgbm90IGVsaW1pbmF0ZWQgYnV0IHJlY29nbml6ZWQg4oCUIHRoZSByZWNvZ25pdGlvbiBpcyB0aGUgbGliZXJhdGlvbi5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBndW5hcyBhcyB0aGUgbGlicmFyeSdzIGRhaWx5IGRpYWdub3N0aWM6IGluIGFueSBzdGF0ZSwgbmFtZSB0aGUgZ3VuYS4gVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBuYW1pbmcncyBwcmFjdGljZSDigJQgbm90IHRoZSBndW5hJ3MgZWxpbWluYXRpb24gYnV0IHRoZSBndW5hJ3MgcmVjb2duaXRpb24uIFRoZSBsaWJyYXJ5J3MgZGlhZ25vc3RpYyBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGljaCBndW5hIGlzIGJpbmRpbmcgbWUgcmlnaHQgbm93IOKAlCBhbmQgdGhyb3VnaCB3aGF0IGF0dGFjaG1lbnQ/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBndW5hIChxdWFsaXR5KSBhbmQgaXRzIGJpbmRpbmcgKGF0dGFjaG1lbnQpP1wiLCBcIkNhbiBJIHJlY29nbml6ZSB0aGUgZ3VuYSDigJQgYW5kIGxldCB0aGUgYmluZGluZyBkaXNzb2x2ZT9cIl0sIHJlZmVyZW5jZXM6IFtcIkJoYWdhdmFkIEdpdGEgMTQuNS0xNC4yMFwiLCBcIkJoYWdhdmFkIEdpdGEgMTQuMjEtMTQuMjdcIl0sIGV4Y2VycHQ6IFwiU2F0dHZhIGJpbmRzIHRocm91Z2gga25vd2xlZGdlLCByYWphcyB0aHJvdWdoIGFjdGlvbiwgdGFtYXMgdGhyb3VnaCBpbmVydGlhLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiZW1vdGlvblwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJqbmFuYVwiLCBcInJhamFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcImhlYWx0aFwiXSwgdGFnczogW1wiZ2l0YVwiLCBcImd1bmFzXCIsIFwic2F0dHZhXCIsIFwicmFqYXNcIiwgXCJ0YW1hc1wiLCBcImJpbmRpbmdcIiwgXCJhdHRhY2htZW50XCIsIFwicmVjb2duaXRpb25cIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuXTtcclxuXHJcbmV4cG9ydCBjb25zdCBXSVNET01fRVhUUkFfVVBBTklTSEFEUzogV2lzZG9tQXJjaGV0eXBlW10gPSBbXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBJc2hhIFVwYW5pc2hhZCDigJQgVGhlIEdvbGRlbiBMaWRcIiwgdHJhZGl0aW9uOiBcIlVwYW5pc2hhZHNcIiwgc291cmNlOiBcIklzaGEgVXBhbmlzaGFkIDE1XCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBJc2hhIFVwYW5pc2hhZCdzIHByYXllcjogcHVzaCBiYWNrIHRoZSBnb2xkZW4gbGlkLCBPIFN1biwgdGhhdCBJIG1heSBzZWUgeW91ciB0cnVlIGZvcm0uIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGdvbGRlbiBsaWQgaXMgdGhlIHZlaWwgb2YgbWF5YSDigJQgdGhlIGJyaWxsaWFuY2UgdGhhdCBib3RoIHJldmVhbHMgYW5kIGNvbmNlYWxzLiBUaGUgcHJheWVyIGFza3Mgbm90IGZvciBtb3JlIGxpZ2h0IGJ1dCBmb3IgdGhlIHJlbW92YWwgb2YgdGhlIG9ic3RydWN0aW9uIHRvIGxpZ2h0IGFscmVhZHkgcHJlc2VudC5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBnb2xkZW4gbGlkIGFzIHRoZSBsaWJyYXJ5J3Mgc2Vla2luZyB0ZWFjaGluZzogdGhlIG9ic3RhY2xlIGlzIG5vdCBhYnNlbmNlIGJ1dCBvYnN0cnVjdGlvbi4gVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBvYnN0cnVjdGlvbidzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGxpZ2h0J3MgYWNxdWlzaXRpb24gYnV0IHRoZSBsaWQncyByZW1vdmFsLlwiLCBxdWVzdGlvbnM6IFtcIldoYXQgaXMgbXkgZ29sZGVuIGxpZCDigJQgd2hhdCBvYnNjdXJlcyB3aGF0IGlzIGFscmVhZHkgcHJlc2VudD9cIiwgXCJBbSBJIHRyeWluZyB0byBhY3F1aXJlIHdoYXQgSSBuZWVkIG9ubHkgdG8gdW5jb3Zlcj9cIiwgXCJXaGF0IHB1c2hlcyB0aGUgbGlkIGJhY2sgZm9yIG1lIOKAlCBzaWxlbmNlLCBpbnF1aXJ5LCBkZXZvdGlvbj9cIl0sIHJlZmVyZW5jZXM6IFtcIklzaGEgVXBhbmlzaGFkIDE1XCIsIFwiSXNoYSBVcGFuaXNoYWQgMTYtMThcIl0sIGV4Y2VycHQ6IFwiVGhlIGdvbGRlbiBsaWQgY292ZXJpbmcgdGhlIGZhY2Ugb2YgdHJ1dGguXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiXSwgcGF0aHM6IFtcImpuYW5hXCIsIFwiYmhha3RpXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcInVwYW5pc2hhZHNcIiwgXCJpc2hhXCIsIFwiZ29sZGVuX2xpZFwiLCBcInZlaWxcIiwgXCJtYXlhXCIsIFwib2JzdHJ1Y3Rpb25cIiwgXCJsaWdodFwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBLZW5hIFVwYW5pc2hhZCDigJQgVGhlIEV5ZSBDYW5ub3QgUmVhY2ggSXRcIiwgdHJhZGl0aW9uOiBcIlVwYW5pc2hhZHNcIiwgc291cmNlOiBcIktlbmEgVXBhbmlzaGFkIDEuMS0xLjNcIiwgZXhwbGFuYXRpb246IFwiVGhlIEtlbmEgVXBhbmlzaGFkJ3Mgb3BlbmluZyBteXN0ZXJ5OiBieSB3aG9tIGRvZXMgdGhlIG1pbmQgdGhpbms/IEJ5IHdob20gZG9lcyB0aGUgZXllIHNlZT8gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgZXllIGNhbm5vdCBzZWUgdGhlIHNlZXI7IHRoZSBzZWVyIGlzIHRoYXQgYnkgd2hpY2ggdGhlIGV5ZSBzZWVzLiBUaGUgdGVhY2hpbmcgcG9pbnRzIHRvIHRoZSBwcmVjb25kaXRpb24gb2YgZXZlcnkgZmFjdWx0eS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBLZW5hIHF1ZXN0aW9uIGFzIHRoZSBsaWJyYXJ5J3MgcHJlY29uZGl0aW9uIHRlYWNoaW5nOiBmb3IgZWFjaCBmYWN1bHR5LCBhc2sgJ3doYXQgbWFrZXMgaXQgcG9zc2libGU/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIHByZWNvbmRpdGlvbidzIHJlY29nbml0aW9uIOKAlCBub3QgYW5vdGhlciBmYWN1bHR5IGJ1dCB0aGUgYXdhcmVuZXNzIHRoYXQgdXNlcyB0aGVtIGFsbC5cIiwgcXVlc3Rpb25zOiBbXCJCeSB3aG9tIGRvZXMgbXkgbWluZCB0aGluaywgcmlnaHQgbm93P1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgZXllIGFuZCB0aGUgb25lIGJ5IHdoaWNoIHRoZSBleWUgc2Vlcz9cIiwgXCJDYW4gSSBmaW5kIHRoZSBwcmVjb25kaXRpb24gb2YgbXkgb3duIGF3YXJlbmVzcz9cIl0sIHJlZmVyZW5jZXM6IFtcIktlbmEgVXBhbmlzaGFkIDEuMS0xLjNcIiwgXCJLZW5hIFVwYW5pc2hhZCAyLjEtMi41XCJdLCBleGNlcnB0OiBcIlRoZSBleWUgY2Fubm90IHNlZSBpdDsgaXQgaXMgdGhhdCBieSB3aGljaCB0aGUgZXllIHNlZXMuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJqbmFuYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJ1cGFuaXNoYWRzXCIsIFwia2VuYVwiLCBcImV5ZVwiLCBcInByZWNvbmRpdGlvblwiLCBcIm15c3RlcnlcIiwgXCJmYWN1bHR5XCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE1hbmR1a3lhIFVwYW5pc2hhZCDigJQgVGhlIEZvdXIgUXVhcnRlcnNcIiwgdHJhZGl0aW9uOiBcIlVwYW5pc2hhZHNcIiwgc291cmNlOiBcIk1hbmR1a3lhIFVwYW5pc2hhZCAxLTEyXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBNYW5kdWt5YSBVcGFuaXNoYWQncyBtYXA6IGZvdXIgcXVhcnRlcnMgb2YgY29uc2Npb3VzbmVzcyDigJQgd2FraW5nLCBkcmVhbWluZywgZGVlcCBzbGVlcCwgYW5kIHRoZSBmb3VydGggKHR1cml5YSkuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdHVyaXlhIGlzIG5vdCBhIHN0YXRlIGFtb25nIHN0YXRlcyBidXQgdGhlIGF3YXJlbmVzcyBpbiB3aGljaCBhbGwgdGhyZWUgYXJpc2UuIFRoZSB0ZWFjaGluZydzIG1ldGhvZDogbm90aWNlIHRoZSB0aHJlZSBzdGF0ZXMgeW91IHBhc3MgdGhyb3VnaCBkYWlseSwgYW5kIGlucXVpcmUgaW50byB0aGUgb25lIHRoYXQgbmV2ZXIgY2hhbmdlcy5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBmb3VyIHF1YXJ0ZXJzIGFzIHRoZSBsaWJyYXJ5J3Mgc3RhdGUgdGVhY2hpbmc6IGluIGFueSBzdGF0ZSwgYXNrICd3aGF0IGlzIGF3YXJlIG9mIHRoaXMgc3RhdGU/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGF3YXJlbmVzcydzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIHN0YXRlJ3MgYWNoaWV2ZW1lbnQgYnV0IHRoZSBhd2FyZW5lc3MncyBub3RpY2luZy5cIiwgcXVlc3Rpb25zOiBbXCJDYW4gSSBkaXN0aW5ndWlzaCB0aGUgdGhyZWUgc3RhdGVzIEkgcGFzcyB0aHJvdWdoIGZyb20gdGhlIG9uZSBJIG5ldmVyIGxlYXZlP1wiLCBcIldoYXQgd2FzIGF3YXJlIG9mIG15IGRyZWFtbGVzcyBzbGVlcD9cIiwgXCJJcyB0dXJpeWEgYSBzdGF0ZSB0byBlbnRlciBvciBhIHJlY29nbml0aW9uIHRvIG1ha2U/XCJdLCByZWZlcmVuY2VzOiBbXCJNYW5kdWt5YSBVcGFuaXNoYWQgMS0xMlwiLCBcIk1hbmR1a3lhIEthcmlrYVwiXSwgZXhjZXJwdDogXCJUaGUgZm91cnRoIOKAlCBzb3VuZGxlc3MsIGludGFuZ2libGUsIGZvcm1sZXNzLCBpbmRlc3RydWN0aWJsZSwgc2VyZW5lLCBub24tZHVhbC5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCIsIFwidGhvdWdodFwiXSwgcGF0aHM6IFtcImpuYW5hXCIsIFwicmFqYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJ1cGFuaXNoYWRzXCIsIFwibWFuZHVreWFcIiwgXCJmb3VyX3F1YXJ0ZXJzXCIsIFwidHVyaXlhXCIsIFwic3RhdGVzXCIsIFwid2FraW5nXCIsIFwiZHJlYW1pbmdcIiwgXCJkZWVwX3NsZWVwXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDEwIH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBDaGFuZG9neWEgVXBhbmlzaGFkIOKAlCBUYXQgVHZhbSBBc2lcIiwgdHJhZGl0aW9uOiBcIlVwYW5pc2hhZHNcIiwgc291cmNlOiBcIkNoYW5kb2d5YSBVcGFuaXNoYWQgNi44LjdcIiwgZXhwbGFuYXRpb246IFwiVGhlIENoYW5kb2d5YSBVcGFuaXNoYWQncyBNYWhhdmFreWE6ICd0YXQgdHZhbSBhc2knIOKAlCB0aG91IGFydCB0aGF0LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBpbmRpdmlkdWFsIHNlbGYgYW5kIHRoZSB1bml2ZXJzYWwgcmVhbGl0eSBhcmUgbm90IHNpbWlsYXI7IHRoZXkgYXJlIGlkZW50aWNhbC4gVGhlIHRlYWNoaW5nJ3MgbWV0aG9kOiB0aGUgdGVhY2hlcidzIHJlcGVhdGVkIGluc3RydWN0aW9uIOKAlCAndGhhdCB0aG91IGFydCcg4oCUIHVudGlsIHRoZSBzdHVkZW50IHJlY29nbml6ZXMuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0YXQgdHZhbSBhc2kgYXMgdGhlIGxpYnJhcnkncyBpZGVudGl0eSB0ZWFjaGluZzogaW4gYW55IHNtYWxsbmVzcywgYXNrICdhbSBJIHRoYXQ/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGlkZW50aXR5J3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgaWRlbnRpdHkncyBiZWxpZWYgYnV0IHRoZSBpZGVudGl0eSdzIHRlc3RpbmcuXCIsIHF1ZXN0aW9uczogW1wiV2hhdCB3b3VsZCBjaGFuZ2UgaWYgJ3Rob3UgYXJ0IHRoYXQnIHdlcmUgbGl0ZXJhbGx5IHRydWU/XCIsIFwiV2hlcmUgZG8gSSBleHBlcmllbmNlIHNlcGFyYXRpb24gbW9zdCBzdHJvbmdseT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gYmVpbmcgbGlrZSB0aGUgd2hvbGUgYW5kIGJlaW5nIGl0P1wiXSwgcmVmZXJlbmNlczogW1wiQ2hhbmRvZ3lhIFVwYW5pc2hhZCA2LjguN1wiLCBcIkJyaWhhZGFyYW55YWthIFVwYW5pc2hhZFwiLCBcIkFkdmFpdGEgVmVkYW50YVwiXSwgZXhjZXJwdDogXCJ0YXQgdHZhbSBhc2kg4oCUIFRob3UgYXJ0IHRoYXQuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJqbmFuYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJ1cGFuaXNoYWRzXCIsIFwiY2hhbmRvZ3lhXCIsIFwidGF0X3R2YW1fYXNpXCIsIFwibWFoYXZha3lhXCIsIFwiaWRlbnRpdHlcIiwgXCJub25fZHVhbFwiLCBcInRob3VfYXJ0X3RoYXRcIl0sIGRpZmZpY3VsdHk6IFwiYWR2YW5jZWRcIiwgbWludXRlczogOCB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQnJpaGFkYXJhbnlha2EgVXBhbmlzaGFkIOKAlCBBaGFtIEJyYWhtYXNtaVwiLCB0cmFkaXRpb246IFwiVXBhbmlzaGFkc1wiLCBzb3VyY2U6IFwiQnJpaGFkYXJhbnlha2EgVXBhbmlzaGFkIDEuNC4xMFwiLCBleHBsYW5hdGlvbjogXCJUaGUgQnJpaGFkYXJhbnlha2EgVXBhbmlzaGFkJ3MgTWFoYXZha3lhOiAnYWhhbSBicmFobWFzbWknIOKAlCBJIGFtIEJyYWhtYW4uIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogaW4gdGhlIGJlZ2lubmluZywgdGhpcyB3YXMgb25seSB0aGUgU2VsZiwgaW4gdGhlIGZvcm0gb2YgYSBwZXJzb247IGl0IGxvb2tlZCBhcm91bmQgYW5kIHNhdyBub3RoaW5nIGJ1dCBpdHNlbGYuIFRoZSB0ZWFjaGluZydzIG1ldGhvZDogdGhlIGZpcnN0LXBlcnNvbiBkZWNsYXJhdGlvbiBvZiBpZGVudGl0eSB3aXRoIHRoZSB3aG9sZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIGFoYW0gYnJhaG1hc21pIGFzIHRoZSBsaWJyYXJ5J3MgZGVjbGFyYXRpb24gdGVhY2hpbmc6IGluIGFueSBzbWFsbG5lc3MsIGRlY2xhcmUgJ0kgYW0gQnJhaG1hbi4nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgZGVjbGFyYXRpb24ncyB0ZXN0aW5nIOKAlCBub3QgdGhlIGRlY2xhcmF0aW9uJ3MgYmVsaWVmIGJ1dCB0aGUgZGVjbGFyYXRpb24ncyByZWNvZ25pdGlvbi5cIiwgcXVlc3Rpb25zOiBbXCJXaGF0IGRvIEkgdGFrZSBteXNlbGYgdG8gYmUsIHdoZW4gSSB0YWtlIG15c2VsZiBzZXJpb3VzbHk/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuICdJIGFtIEJyYWhtYW4nIGFuZCAnSSBhbSBpbXBvcnRhbnQnP1wiLCBcIldoZXJlIGluIGRhaWx5IGxpZmUgd291bGQgdGhpcyBkZWNsYXJhdGlvbiBjaGFuZ2UgYSBkZWNpc2lvbj9cIl0sIHJlZmVyZW5jZXM6IFtcIkJyaWhhZGFyYW55YWthIFVwYW5pc2hhZCAxLjQuMTBcIiwgXCJNYW5kdWt5YSBVcGFuaXNoYWRcIl0sIGV4Y2VycHQ6IFwiYWhhbSBicmFobcSBc21pIOKAlCBJIGFtIEJyYWhtYW4uXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInNwaXJpdFwiXSwgcGF0aHM6IFtcImpuYW5hXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcInVwYW5pc2hhZHNcIiwgXCJicmloYWRhcmFueWFrYVwiLCBcImFoYW1fYnJhaG1hc21pXCIsIFwibWFoYXZha3lhXCIsIFwiYnJhaG1hblwiLCBcImlkZW50aXR5XCIsIFwiZmlyc3RfcGVyc29uXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDggfSxcclxuXTtcclxuXHJcbmV4cG9ydCBjb25zdCBXSVNET01fRVhUUkFfWU9HQV9TVVRSQVM6IFdpc2RvbUFyY2hldHlwZVtdID0gW1xyXG4gIHsgY29uY2VwdDogXCJZb2dhIElzIHRoZSBDZXNzYXRpb24gb2YgTWVudGFsIEZsdWN0dWF0aW9uc1wiLCB0cmFkaXRpb246IFwiWW9nYSBTdXRyYXNcIiwgc291cmNlOiBcIllvZ2EgU3V0cmFzIDEuMlwiLCBleHBsYW5hdGlvbjogXCJQYXRhbmphbGkncyBkZWZpbml0aW9uOiB5b2dhcyBjaGl0dGEgdnJpdHRpIG5pcm9kaGFoIOKAlCB5b2dhIGlzIHRoZSBjZXNzYXRpb24gb2YgdGhlIG1pbmQncyBmbHVjdHVhdGlvbnMuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogbm90IHRoZSBkZXN0cnVjdGlvbiBvZiBtaW5kIGJ1dCB0aGUgc3RpbGxpbmcgb2YgaXRzIHR1cmJ1bGVuY2UsIHNvIHRoYXQgdGhlIHNlZXIgY2FuIHJlc3QgaW4gaXRzIG93biBuYXR1cmUuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgZGVmaW5pdGlvbiBhcyB0aGUgbGlicmFyeSdzIG1lZGl0YXRpb24gdGVhY2hpbmc6IGV2ZXJ5IHByYWN0aWNlIHNlcnZlcyB0aGlzIG9uZSBkZWZpbml0aW9uLiBXaGVuIGEgcHJhY3RpY2UgZmVlbHMgaW5lZmZlY3RpdmUsIGFzazogaXMgaXQgc3RpbGxpbmcgZmx1Y3R1YXRpb25zIG9yIGFkZGluZyBtb3JlP1wiLCBxdWVzdGlvbnM6IFtcIldoYXQgYXJlIG15IG1pbmQncyBkb21pbmFudCBmbHVjdHVhdGlvbnMgdG9kYXk/XCIsIFwiV2hpY2ggcHJhY3RpY2Ugc3RpbGxlZCB0aGVtIG1vc3QgcmVsaWFibHk/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHN0aWxsaW5nIGFuZCBzdXBwcmVzc2luZz9cIl0sIHJlZmVyZW5jZXM6IFtcIllvZ2EgU3V0cmFzIDEuMS0xLjJcIiwgXCJZb2dhIFN1dHJhcyAxLjMtMS40XCJdLCBleGNlcnB0OiBcInlvZ2HFmyBjaXR0YS124bmbdHRpLW5pcm9kaGHhuKUg4oCUIFlvZ2EgaXMgdGhlIGNlc3NhdGlvbiBvZiB0aGUgZmx1Y3R1YXRpb25zIG9mIHRoZSBtaW5kLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwic3Bpcml0XCJdLCBwYXRoczogW1wicmFqYVwiXSwgZG9tYWluczogW1wic3Bpcml0dWFsaXR5XCIsIFwibGVhcm5pbmdcIl0sIHRhZ3M6IFtcInlvZ2Ffc3V0cmFzXCIsIFwicGF0YW5qYWxpXCIsIFwiY2hpdHRhXCIsIFwidnJpdHRpXCIsIFwibmlyb2RoYVwiLCBcImRlZmluaXRpb25cIiwgXCJtZWRpdGF0aW9uXCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDYgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEVpZ2h0IExpbWJzIOKAlCBBc2h0YW5nYVwiLCB0cmFkaXRpb246IFwiWW9nYSBTdXRyYXNcIiwgc291cmNlOiBcIllvZ2EgU3V0cmFzIDIuMjlcIiwgZXhwbGFuYXRpb246IFwiUGF0YW5qYWxpJ3MgY29tcGxldGUgcGF0aDogeWFtYSwgbml5YW1hLCBhc2FuYSwgcHJhbmF5YW1hLCBwcmF0eWFoYXJhLCBkaGFyYW5hLCBkaHlhbmEsIHNhbWFkaGkuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogZWlnaHQgbGltYnMsIG9uZSB0cmVlIOKAlCB0aGUgbW9zdCBpbmZsdWVudGlhbCBtYXAgb2YgdGhlIHBhdGggZXZlciBjb21wb3NlZC4gVGhlIGxpbWJzIGFyZSBzaW11bHRhbmVvdXMsIG5vdCBzZXF1ZW50aWFsLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGVpZ2h0IGxpbWJzIGFzIHRoZSBsaWJyYXJ5J3MgY29tcGxldGVuZXNzIGNoZWNrOiB3aGljaCBsaW1icyBkbyBJIHByYWN0aWNlLCBhbmQgd2hpY2ggaGF2ZSBJIG5ldmVyIHRvdWNoZWQ/IFRoZSBsaW1icyBhcmUgYSBtYXAsIG5vdCBhIGxhZGRlci5cIiwgcXVlc3Rpb25zOiBbXCJXaGljaCBsaW1icyBkbyBJIHByYWN0aWNlIOKAlCBhbmQgd2hpY2ggaGF2ZSBJIG5ldmVyIHRvdWNoZWQ/XCIsIFwiV2hhdCB3b3VsZCBvbmUgc21hbGwgYWN0IG9mIHlhbWEgb3Igbml5YW1hIGxvb2sgbGlrZSB0aGlzIHdlZWs/XCIsIFwiV2hlcmUgZG9lcyBteSBwcmFjdGljZSBzaXQgb24gdGhlIGVpZ2h0LWxpbWIgbWFwP1wiXSwgcmVmZXJlbmNlczogW1wiWW9nYSBTdXRyYXMgMi4yOVwiLCBcIllvZ2EgU3V0cmFzIDIuMzAtMi4zNFwiLCBcIllvZ2EgU3V0cmFzIDIuNDYtMi41M1wiLCBcIllvZ2EgU3V0cmFzIDMuMS0zLjhcIl0sIGV4Y2VycHQ6IFwieWFtYS1uaXlhbcSBc2FuYS1wcsSB4bmHxIF5xIFtYS1wcmF0ecSBaMSBcmEtZGjEgXJh4bmHxIEtZGh5xIFuYS1zYW3EgWRoYXlvICfhuaPhua3EgXYgYeG5hWfEgW5pIOKAlCBUaGUgZWlnaHQgbGltYnMuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJhY3Rpb25cIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcInNwaXJpdHVhbGl0eVwiLCBcImdyb3d0aFwiXSwgdGFnczogW1wieW9nYV9zdXRyYXNcIiwgXCJhc2h0YW5nYVwiLCBcImVpZ2h0X2xpbWJzXCIsIFwieWFtYVwiLCBcIm5peWFtYVwiLCBcImFzYW5hXCIsIFwicHJhbmF5YW1hXCIsIFwicHJhdHlhaGFyYVwiLCBcImRoYXJhbmFcIiwgXCJkaHlhbmFcIiwgXCJzYW1hZGhpXCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDkgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEtsZXNoYXMg4oCUIFRoZSBGaXZlIE9ic3RhY2xlc1wiLCB0cmFkaXRpb246IFwiWW9nYSBTdXRyYXNcIiwgc291cmNlOiBcIllvZ2EgU3V0cmFzIDIuMy0yLjlcIiwgZXhwbGFuYXRpb246IFwiVGhlIGZpdmUga2xlc2hhczogaWdub3JhbmNlIChhdmlkeWEpLCBlZ29pc20gKGFzbWl0YSksIGF0dGFjaG1lbnQgKHJhZ2EpLCBhdmVyc2lvbiAoZHZlc2hhKSwgYW5kIGNsaW5naW5nIHRvIGxpZmUgKGFiaGluaXZlc2hhKS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBpZ25vcmFuY2UgaXMgdGhlIGZpZWxkIGluIHdoaWNoIHRoZSBvdGhlcnMgZ3JvdzsgdGhlIG90aGVycyBhcmUgaXRzIHNob290cy4gVGhlIHN1dHJhcyBtYXAgdGhlIGVudGlyZSBzdHJ1Y3R1cmUgb2Ygc3VmZmVyaW5nLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGZpdmUga2xlc2hhcyBhcyB0aGUgbGlicmFyeSdzIGRpYWdub3N0aWM6IHdoZW4gc3VmZmVyaW5nIGlzIHByZXNlbnQsIG5hbWUgdGhlIGtsZXNoYS4gVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBuYW1pbmcncyBwcmFjdGljZSDigJQgbm90IHRoZSBrbGVzaGEncyBlbGltaW5hdGlvbiBidXQgdGhlIGtsZXNoYSdzIHJlY29nbml0aW9uLlwiLCBxdWVzdGlvbnM6IFtcIldoaWNoIGtsZXNoYSBpcyBhY3RpdmUgaW4gbXkgY3VycmVudCBkaWZmaWN1bHR5P1wiLCBcIldoZXJlIGlzIGlnbm9yYW5jZSBvcGVyYXRpbmcgYXMgdGhlIHJvb3Q/XCIsIFwiV2hhdCB3b3VsZCAnbGlnaHRpbmcgdGhlIHJvb3QnIGxvb2sgbGlrZSB0b2RheT9cIl0sIHJlZmVyZW5jZXM6IFtcIllvZ2EgU3V0cmFzIDIuMy0yLjlcIiwgXCJZb2dhIFN1dHJhcyAyLjEwLTIuMTFcIiwgXCJZb2dhIFN1dHJhcyAyLjEyLTIuMjVcIl0sIGV4Y2VycHQ6IFwiYXZpZHnEgXNtaXTEgS1yxIFnYS1kdmXhuaPEgWJoaW5pdmXFm8SB4bilIGtsZcWbxIHhuKUg4oCUIFRoZSBmaXZlIG9ic3RhY2xlcy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImVtb3Rpb25cIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJqbmFuYVwiLCBcInJhamFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcImxlYXJuaW5nXCJdLCB0YWdzOiBbXCJ5b2dhX3N1dHJhc1wiLCBcImtsZXNoYXNcIiwgXCJhdmlkeWFcIiwgXCJhc21pdGFcIiwgXCJyYWdhXCIsIFwiZHZlc2hhXCIsIFwiYWJoaW5pdmVzaGFcIiwgXCJvYnN0YWNsZXNcIiwgXCJzdWZmZXJpbmdcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiS2FpdmFseWEg4oCUIEFsb25lbmVzcyBhcyBMaWJlcmF0aW9uXCIsIHRyYWRpdGlvbjogXCJZb2dhIFN1dHJhc1wiLCBzb3VyY2U6IFwiWW9nYSBTdXRyYXMgNC4zNFwiLCBleHBsYW5hdGlvbjogXCJUaGUgZmluYWwgc3V0cmE6IGthaXZhbHlhIOKAlCBhbG9uZW5lc3MuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGd1bmFzIHJldHVybiB0byB0aGVpciBzb3VyY2UsIG9yIGNvbnNjaW91c25lc3MgcmVzdHMgaW4gaXRzIG93biBuYXR1cmUuIFRoZSB0ZWFjaGluZydzIG1ldGhvZDogdGhlIGZpbmFsIHJlY29nbml0aW9uIOKAlCBub3QgYSBzdGF0ZSB0byBhY2hpZXZlIGJ1dCBhIGZhY3QgdG8gcmVjb2duaXplLlwiLCBhcHBsaWNhdGlvbjogXCJVc2Uga2FpdmFseWEgYXMgdGhlIGxpYnJhcnkncyBob3Jpem9uOiBub3QgYSBwbGFjZSBidXQgYSByZWNvZ25pdGlvbi4gVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSByZWNvZ25pdGlvbidzIHByYWN0aWNlIOKAlCB0aGUgZ3VuYXMnIHBsYXkgY29udGludWVzOyB0aGUgcHVydXNoYSdzIGFsb25lbmVzcyBpcyBub3Qgd2l0aGRyYXdhbCBidXQgYWNjdXJhY3kuXCIsIHF1ZXN0aW9uczogW1wiV2hhdCB3b3VsZCAndGhlIGd1bmFzIHJldHVybmluZyB0byB0aGVpciBzb3VyY2UnIGZlZWwgbGlrZT9cIiwgXCJJcyBteSBnb2FsIGEgc3RhdGUgb3IgYSByZWNvZ25pdGlvbj9cIiwgXCJXaGF0IGlzIGF3YXJlbmVzcydzIG93biBuYXR1cmUsIHByaW9yIHRvIGV2ZXJ5IHByYWN0aWNlP1wiXSwgcmVmZXJlbmNlczogW1wiWW9nYSBTdXRyYXMgNC4zNFwiLCBcIllvZ2EgU3V0cmFzIDQuMjYtNC4zM1wiXSwgZXhjZXJwdDogXCJwdXJ14bmjxIFydGhhLcWbxatuecSBbsSB4bmBIGd14bmHxIFuxIHhuYEgcHJhdGlwcmFzYXZh4bilIGthaXZhbHlh4bmBIOKAlCBUaGUgZ3VuYXMgcmV0dXJuIHRvIHRoZWlyIHNvdXJjZTsgdGhhdCBpcyBrYWl2YWx5YS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wic3Bpcml0XCJdLCBwYXRoczogW1wicmFqYVwiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJzcGlyaXR1YWxpdHlcIl0sIHRhZ3M6IFtcInlvZ2Ffc3V0cmFzXCIsIFwia2FpdmFseWFcIiwgXCJhbG9uZW5lc3NcIiwgXCJsaWJlcmF0aW9uXCIsIFwiZ3VuYXNcIiwgXCJyZWNvZ25pdGlvblwiLCBcImZpbmFsXCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDkgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIFlhbWFzIOKAlCBUaGUgRml2ZSBSZXN0cmFpbnRzXCIsIHRyYWRpdGlvbjogXCJZb2dhIFN1dHJhc1wiLCBzb3VyY2U6IFwiWW9nYSBTdXRyYXMgMi4zMC0yLjM0XCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBmaXZlIHlhbWFzOiBub24tdmlvbGVuY2UgKGFoaW1zYSksIHRydXRoZnVsbmVzcyAoc2F0eWEpLCBub24tc3RlYWxpbmcgKGFzdGV5YSksIGNvbnRpbmVuY2UgKGJyYWhtYWNoYXJ5YSksIG5vbi1wb3NzZXNzaXZlbmVzcyAoYXBhcmlncmFoYSkuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIHlhbWFzIGFyZSB0aGUgcHJhY3RpdGlvbmVyJ3Mgc29jaWFsIGV0aGljcyDigJQgdGhlIGZvdW5kYXRpb24gd2l0aG91dCB3aGljaCB0aGUgaW5uZXIgbGltYnMgYXJlIHVuc3RhYmxlLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIHlhbWFzIGFzIHRoZSBsaWJyYXJ5J3MgZXRoaWNzIHRlYWNoaW5nOiBpbiBhbnkgYWN0aW9uLCBhc2sgJ2RvZXMgdGhpcyB2aW9sYXRlIGEgeWFtYT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgeWFtYSdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIHlhbWEncyBzdXBwcmVzc2lvbiBidXQgdGhlIHlhbWEncyBhd2FyZW5lc3MuXCIsIHF1ZXN0aW9uczogW1wiV2hpY2ggeWFtYSBpcyBteSB3ZWFrZXN0IOKAlCBhbmQgd2hhdCBpcyBpdHMgY29zdD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHlhbWEgKHJlc3RyYWludCkgYW5kIHRoZSBuaXlhbWEgKG9ic2VydmFuY2UpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIHlhbWEncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgcmVzdHJhaW50IGJlIGF3YXJlbmVzcz9cIl0sIHJlZmVyZW5jZXM6IFtcIllvZ2EgU3V0cmFzIDIuMzAtMi4zNFwiLCBcIllvZ2EgU3V0cmFzIDIuMzUtMi4zOVwiXSwgZXhjZXJwdDogXCJhaGnhuYFzxIEtc2F0eWEtYXN0ZXlhLWJyYWhtYWNhcnlhLWFwYXJpZ3JhaMSB4bilIHlhbcSB4bilIOKAlCBUaGUgZml2ZSByZXN0cmFpbnRzLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJhY3Rpb25cIiwgXCJ0aG91Z2h0XCIsIFwiY29ubmVjdGlvblwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJrYXJtYVwiXSwgZG9tYWluczogW1wiZ3Jvd3RoXCIsIFwicmVsYXRpb25zaGlwc1wiXSwgdGFnczogW1wieW9nYV9zdXRyYXNcIiwgXCJ5YW1hc1wiLCBcImFoaW1zYVwiLCBcInNhdHlhXCIsIFwiYXN0ZXlhXCIsIFwiYnJhaG1hY2hhcnlhXCIsIFwiYXBhcmlncmFoYVwiLCBcInJlc3RyYWludHNcIiwgXCJldGhpY3NcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNyB9LFxyXG5dO1xyXG5cclxuZXhwb3J0IGNvbnN0IFdJU0RPTV9FWFRSQV9ESEFNTUFQQURBOiBXaXNkb21BcmNoZXR5cGVbXSA9IFtcclxuICB7IGNvbmNlcHQ6IFwiTWluZCBQcmVjZWRlcyBBbGwgU3RhdGVzXCIsIHRyYWRpdGlvbjogXCJEaGFtbWFwYWRhXCIsIHNvdXJjZTogXCJEaGFtbWFwYWRhIDEuMS0xLjJcIiwgZXhwbGFuYXRpb246IFwiVGhlIERoYW1tYXBhZGEncyBvcGVuaW5nOiBtaW5kIHByZWNlZGVzIGFsbCBtZW50YWwgc3RhdGVzOyBtaW5kIGlzIHRoZWlyIGNoaWVmOyB0aGV5IGFyZSBhbGwgbWluZC13cm91Z2h0LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IGlmIG9uZSBzcGVha3Mgb3IgYWN0cyB3aXRoIGltcHVyZSBtaW5kLCBzdWZmZXJpbmcgZm9sbG93czsgaWYgd2l0aCBwdXJlIG1pbmQsIGhhcHBpbmVzcyBmb2xsb3dzLiBUaGUgbWluZCdzIHN0YXRlIGlzIHRoZSBjYXVzZTsgdGhlIGRheSBpcyB0aGUgcmVzdWx0LlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIG9wZW5pbmcgYXMgYSBkYWlseSBkaWFnbm9zdGljOiBiZWZvcmUgYW55IGFjdGlvbiwgY2hlY2sgdGhlIG1pbmQncyBzdGF0ZSDigJQgaW1wdXJlIG9yIHB1cmUuIFRoZSB3aGVlbCBmb2xsb3dzIHRoZSBmb290OyB0aGUgc2hhZG93IGZvbGxvd3MgdGhlIHBlcnNvbi5cIiwgcXVlc3Rpb25zOiBbXCJXaGF0IHN0YXRlIGlzIG15IG1pbmQgaW4gcmlnaHQgbm93IOKAlCBpbXB1cmUgb3IgcHVyZT9cIiwgXCJXaGF0IGlzIHRvZGF5J3Mgd2hlZWwgZm9sbG93aW5nP1wiLCBcIldoYXQgd291bGQgb25lIGRlZ3JlZSBvZiBwdXJpdHkgY2hhbmdlIGluIHRoZSBuZXh0IGhvdXI/XCJdLCByZWZlcmVuY2VzOiBbXCJEaGFtbWFwYWRhIDEuMS0xLjJcIiwgXCJEaGFtbWFwYWRhIDEuMy0xLjVcIl0sIGV4Y2VycHQ6IFwiTWFub3B1YmJhbmdhbcSBIGRoYW1txIEsIG1hbm9zZeG5reG5rWjEgSBtYW5vbWF5xIEg4oCUIE1pbmQgcHJlY2VkZXMgYWxsIHN0YXRlczsgbWluZCBpcyB0aGVpciBjaGllZi5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJyYWphXCJdLCBkb21haW5zOiBbXCJncm93dGhcIiwgXCJsZWFybmluZ1wiXSwgdGFnczogW1wiZGhhbW1hcGFkYVwiLCBcIm1pbmRcIiwgXCJwcmVjZWRlc1wiLCBcImNoaWVmXCIsIFwid2hlZWxcIiwgXCJzaGFkb3dcIiwgXCJwdXJlXCIsIFwiaW1wdXJlXCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDUgfSxcclxuICB7IGNvbmNlcHQ6IFwiSGF0cmVkIE5ldmVyIENlYXNlcyBieSBIYXRyZWRcIiwgdHJhZGl0aW9uOiBcIkRoYW1tYXBhZGFcIiwgc291cmNlOiBcIkRoYW1tYXBhZGEgMS41LTEuNlwiLCBleHBsYW5hdGlvbjogXCJUaGUgQnVkZGhhJ3MgbW9zdCBxdW90ZWQgbGF3OiBoYXRyZWQgbmV2ZXIgY2Vhc2VzIGJ5IGhhdHJlZCBpbiB0aGlzIHdvcmxkOyBieSBub24taGF0cmVkIGFsb25lIGRvZXMgaXQgY2Vhc2UuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogbm90IGlkZWFsaXNtIGJ1dCBtZWNoYW5pY3Mg4oCUIGhhdHJlZCBmZWVkaW5nIGhhdHJlZCBpcyB0aGUgbWFjaGluZTsgbm9uLWhhdHJlZCBpcyBpdHMgb25seSBicmFrZS5cIiwgYXBwbGljYXRpb246IFwiQXBwbHkgdGhlIGxhdyB0byBvbmUgY3VycmVudCBjb25mbGljdDogd2hlcmUgaXMgaGF0cmVkIGJlaW5nIGFuc3dlcmVkIHdpdGggaGF0cmVkPyBUaGUgYnJha2UgaXMgbm90IHdlYWtuZXNzIGJ1dCB0aGUgb25seSBtZWNoYW5pc20gdGhhdCB3b3Jrcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBhbSBJIGFuc3dlcmluZyBoYXRyZWQgd2l0aCBoYXRyZWQgdG9kYXk/XCIsIFwiV2hhdCB3b3VsZCBub24taGF0cmVkIGxvb2sgbGlrZSDigJQgbm90IGFzIGZlZWxpbmcgYnV0IGFzIGFjdGlvbj9cIiwgXCJDYW4gSSBkaXN0aW5ndWlzaCBub24taGF0cmVkIGZyb20gYXBwZWFzZW1lbnQ/XCJdLCByZWZlcmVuY2VzOiBbXCJEaGFtbWFwYWRhIDEuNS0xLjZcIiwgXCJEaGFtbWFwYWRhIDE3LjEtMTcuM1wiXSwgZXhjZXJwdDogXCJOYSBoaSB2ZXJlbmEgdmVyxIFuaSDigJQgSGF0cmVkIG5ldmVyIGNlYXNlcyBieSBoYXRyZWQ7IGJ5IG5vbi1oYXRyZWQgYWxvbmUgaXQgY2Vhc2VzLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJlbW90aW9uXCIsIFwiY29ubmVjdGlvblwiXSwgcGF0aHM6IFtcImJoYWt0aVwiLCBcInJhamFcIl0sIGRvbWFpbnM6IFtcInJlbGF0aW9uc2hpcHNcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcImRoYW1tYXBhZGFcIiwgXCJoYXRyZWRcIiwgXCJub25faGF0cmVkXCIsIFwiZXRlcm5hbF9sYXdcIiwgXCJicmFrZVwiLCBcImNvbmZsaWN0XCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDUgfSxcclxuICB7IGNvbmNlcHQ6IFwiSGVlZGZ1bG5lc3MgSXMgdGhlIFBhdGggdG8gdGhlIERlYXRobGVzc1wiLCB0cmFkaXRpb246IFwiRGhhbW1hcGFkYVwiLCBzb3VyY2U6IFwiRGhhbW1hcGFkYSAyLjEtMi4yXCIsIGV4cGxhbmF0aW9uOiBcIkFwcGFtYWRhIOKAlCBoZWVkZnVsbmVzcywgZGlsaWdlbmNlIOKAlCBpcyB0aGUgcGF0aCB0byB0aGUgZGVhdGhsZXNzOyBoZWVkbGVzc25lc3MgaXMgdGhlIHBhdGggb2YgZGVhdGguIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIHBhdGggaXMgbWFpbnRhaW5lZCBieSBhdHRlbnRpb24sIG5vdCBieSBpbnNwaXJhdGlvbi4gVGhlIGhlZWRmdWwgZG8gbm90IGRpZTsgdGhlIGhlZWRsZXNzIGFyZSBhcyBpZiBhbHJlYWR5IGRlYWQuXCIsIGFwcGxpY2F0aW9uOiBcIlNjaGVkdWxlIGhlZWRmdWxuZXNzIOKAlCBzbWFsbCwgZGFpbHksIHVuYnJva2VuIOKAlCBhbmQgbGV0IGluc3BpcmF0aW9uIGJlIGl0cyBvY2Nhc2lvbmFsIHZpc2l0b3IuIFRoZSBwYXRoIGlzIG1haW50YWluZWQgYnkgYXR0ZW50aW9uLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGhlZWRsZXNzbmVzcyBzdHJvbmdlc3Qg4oCUIGFuZCB3aGF0IGlzIGl0cyBjb3N0P1wiLCBcIldoYXQgd291bGQgb25lIGFjdCBvZiBhcHBhbWFkYSBsb29rIGxpa2UgdG9kYXk/XCIsIFwiSXMgbXkgcHJhY3RpY2UgbWFpbnRhaW5lZCBieSBhdHRlbnRpb24gb3IgYnkgaW5zcGlyYXRpb24/XCJdLCByZWZlcmVuY2VzOiBbXCJEaGFtbWFwYWRhIDIuMS0yLjJcIiwgXCJEaGFtbWFwYWRhIDIuMy0yLjZcIl0sIGV4Y2VycHQ6IFwiQXBwYW3EgWRvIGFtYXRhcGFkYeG5gywgcGFtxIFkbyBtYWNjaHVubyBwYWRh4bmDIOKAlCBIZWVkZnVsbmVzcyBpcyB0aGUgcGF0aCB0byB0aGUgZGVhdGhsZXNzLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYWN0aW9uXCJdLCBwYXRoczogW1wicmFqYVwiLCBcImthcm1hXCJdLCBkb21haW5zOiBbXCJncm93dGhcIiwgXCJkaXNjaXBsaW5lXCJdLCB0YWdzOiBbXCJkaGFtbWFwYWRhXCIsIFwiaGVlZGZ1bG5lc3NcIiwgXCJhcHBhbWFkYVwiLCBcImRpbGlnZW5jZVwiLCBcImRlYXRobGVzc1wiLCBcImF0dGVudGlvblwiLCBcImluc3BpcmF0aW9uXCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDUgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIE1pbmQgSXMgSGFyZCB0byBIb2xkXCIsIHRyYWRpdGlvbjogXCJEaGFtbWFwYWRhXCIsIHNvdXJjZTogXCJEaGFtbWFwYWRhIDMuMS0zLjVcIiwgZXhwbGFuYXRpb246IFwiVGhlIG1pbmQgaXMgZmlja2xlLCB1bnN0ZWFkeSwgZGlmZmljdWx0IHRvIHJlc3RyYWluIOKAlCBsaWtlIGEgZmlzaCB0YWtlbiBmcm9tIHdhdGVyIGFuZCB0aHJvd24gb24gbGFuZCwgaXQgZmxhcHMgYW55d2hlcmUuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGRpZmZpY3VsdHkgaXMgbm90IHlvdXIgZmFpbHVyZTsgaXQgaXMgdGhlIG1pbmQncyBuYXR1cmUuIFRoZSBwcmFjdGljZSBpcyBub3QgdG8gc3RvcCB0aGUgZmxhcHBpbmcgYnV0IHRvIHJldHVybiB0byB0aGUgd2F0ZXIuXCIsIGFwcGxpY2F0aW9uOiBcIldoZW4gcHJhY3RpY2UgZmVlbHMgbGlrZSBmYWlsdXJlIGJlY2F1c2UgdGhlIG1pbmQgd2FuZGVycywgcmVjYWxsIHRoZSBmaXNoOiBvZiBjb3Vyc2UgaXQgZmxhcHMuIFRoZSBwcmFjdGljZSBpcyBub3QgdG8gc3RvcCB0aGUgZmxhcHBpbmcgYnV0IHRvIHJldHVybiB0byB0aGUgd2F0ZXIg4oCUIHJlcGVhdGVkbHksIHBhdGllbnRseS5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBhbSBJIHRyZWF0aW5nIHRoZSBtaW5kJ3MgbmF0dXJlIGFzIG15IHBlcnNvbmFsIGZhaWx1cmU/XCIsIFwiV2hhdCBpcyBteSAnd2F0ZXInIOKAlCB0aGUgcHJhY3RpY2UgSSByZXR1cm4gdG8/XCIsIFwiSG93IG1hbnkgcmV0dXJucyBkaWQgSSBtYWtlIHRvZGF5IOKAlCBhbmQgZGlkIEkgY291bnQgdGhlbSBhcyBmYWlsdXJlIG9yIGFzIHByYWN0aWNlP1wiXSwgcmVmZXJlbmNlczogW1wiRGhhbW1hcGFkYSAzLjEtMy41XCIsIFwiRGhhbW1hcGFkYSAzLjYtMy4xMFwiXSwgZXhjZXJwdDogXCJUaGUgbWluZCBpcyBmaWNrbGUsIHVuc3RlYWR5LCBkaWZmaWN1bHQgdG8gcmVzdHJhaW4g4oCUIGxpa2UgYSBmaXNoIHRocm93biBvbiBsYW5kLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcInJhamFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJkaGFtbWFwYWRhXCIsIFwibWluZFwiLCBcImZpY2tsZVwiLCBcImZpc2hcIiwgXCJyZXN0cmFpbnRcIiwgXCJwYXRpZW5jZVwiLCBcInJldHVybnNcIiwgXCJ3YW5kZXJpbmdcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNSB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgRm9vbCBhbmQgdGhlIFdpc2Ug4oCUIFR3byBLaW5kcyBvZiBDb21wYW5pb25cIiwgdHJhZGl0aW9uOiBcIkRoYW1tYXBhZGFcIiwgc291cmNlOiBcIkRoYW1tYXBhZGEgNS4xLTUuMTBcIiwgZXhwbGFuYXRpb246IFwiVGhlIGZvb2wgaXMgdG9ybWVudGVkIGJ5IGhpcyBvd24gbWluZCwgYXMgdGhlIGJhbWJvbyBpcyBieSBpdHMgb3duIGxlYXZlcy4gVGhlIHdpc2Ugb25lLCBsaWtlIHRoZSBvY2VhbiwgaXMgdW5tb3ZlZC4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgdGV4dCdzIHNvY2lhbCB0ZWFjaGluZyDigJQgY2hvb3NlIGNvbXBhbmlvbnMgYnkgdGhlaXIgZWZmZWN0IG9uIHlvdXIgbWluZCwgbm90IHRoZWlyIGNoYXJtLlwiLCBhcHBsaWNhdGlvbjogXCJBdWRpdCB5b3VyIGlubmVyIGNvbXBhbmlvbnM6IHdoaWNoIHZvaWNlcyBpbiB5b3VyIGhlYWQgYXJlIGZvb2xpc2ggKHRvcm1lbnRpbmcpIGFuZCB3aGljaCBhcmUgd2lzZSAob2NlYW5pYyk/IFRoZSBzYW1lIGF1ZGl0IGFwcGxpZXMgdG8gb3V0ZXIgY29tcGFuaW9ucy5cIiwgcXVlc3Rpb25zOiBbXCJXaGljaCBpbm5lciB2b2ljZXMgYXJlIGJhbWJvbyBsZWF2ZXMg4oCUIHRvcm1lbnRpbmcgYnkgdGhlaXIgb3duIG1vdGlvbj9cIiwgXCJXaGljaCBhcmUgb2NlYW5pYyDigJQgdW5tb3ZlZD9cIiwgXCJXaGF0IGlzIG9uZSBjb21wYW5pb24gKGlubmVyIG9yIG91dGVyKSB0byBzcGVuZCBsZXNzIHRpbWUgd2l0aCB0aGlzIHdlZWs/XCJdLCByZWZlcmVuY2VzOiBbXCJEaGFtbWFwYWRhIDUuMS01LjEwXCIsIFwiRGhhbW1hcGFkYSA2LjEtNi41XCJdLCBleGNlcnB0OiBcIlRoZSBmb29sIGlzIHRvcm1lbnRlZCBieSBoaXMgb3duIG1pbmQsIGFzIHRoZSBiYW1ib28gYnkgaXRzIG93biBsZWF2ZXMuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJlbW90aW9uXCIsIFwiY29ubmVjdGlvblwiXSwgcGF0aHM6IFtcInJhamFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcInJlbGF0aW9uc2hpcHNcIl0sIHRhZ3M6IFtcImRoYW1tYXBhZGFcIiwgXCJmb29sXCIsIFwid2lzZVwiLCBcImNvbXBhbmlvblwiLCBcImJhbWJvb1wiLCBcIm9jZWFuXCIsIFwidG9ybWVudFwiLCBcInVubW92ZWRcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNiB9LFxyXG5dO1xyXG5cclxuZXhwb3J0IGNvbnN0IFdJU0RPTV9FWFRSQV9CVURESElTTTogV2lzZG9tQXJjaGV0eXBlW10gPSBbXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBGb3VyIE5vYmxlIFRydXRoc1wiLCB0cmFkaXRpb246IFwiQnVkZGhpc21cIiwgc291cmNlOiBcIkRoYW1tYWNha2thcHBhdmF0dGFuYSBTdXR0YSAoU04gNTYuMTEpXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBCdWRkaGEncyBmb3VuZGF0aW9uYWwgdGVhY2hpbmc6IHRoZSB0cnV0aCBvZiBzdWZmZXJpbmcgKGR1a2toYSksIHRoZSB0cnV0aCBvZiBzdWZmZXJpbmcncyBvcmlnaW4gKGNyYXZpbmcpLCB0aGUgdHJ1dGggb2Ygc3VmZmVyaW5nJ3MgY2Vzc2F0aW9uIChuaWJiYW5hKSwgYW5kIHRoZSB0cnV0aCBvZiB0aGUgcGF0aCAodGhlIGVpZ2h0Zm9sZCBwYXRoKS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgdHJ1dGhzIGFyZSBtZWRpY2FsIOKAlCBkaWFnbm9zaXMsIGNhdXNlLCBwcm9nbm9zaXMsIHRyZWF0bWVudC5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBmb3VyIHRydXRocyBhcyBhIGRpYWdub3N0aWMsIG5vdCBhIGRvY3RyaW5lOiB3aGVyZSBpcyBzdWZmZXJpbmcsIHdoYXQgaXMgaXRzIGNyYXZpbmcsIGlzIGNlc3NhdGlvbiBjb25jZWl2YWJsZSwgd2hhdCBpcyB0aGUgbmV4dCBzdGVwIG9mIHRoZSBwYXRoP1wiLCBxdWVzdGlvbnM6IFtcIldoYXQgaXMgdG9kYXkncyBkdWtraGEg4oCUIGFuZCB3aGF0IGlzIGl0cyBjcmF2aW5nP1wiLCBcIklzIGNlc3NhdGlvbiBjb25jZWl2YWJsZSBpbiB0aGlzIGNhc2U/XCIsIFwiV2hhdCBpcyB0aGUgbmV4dCBzdGVwIG9mIHRoZSBwYXRoIOKAlCBub3QgdGhlIHdob2xlIHBhdGgsIHRoZSBuZXh0IHN0ZXA/XCJdLCByZWZlcmVuY2VzOiBbXCJEaGFtbWFjYWtrYXBwYXZhdHRhbmEgU3V0dGEgKFNOIDU2LjExKVwiLCBcIlNhbXl1dHRhIE5pa2F5YSA1NlwiLCBcIlRoZSBNaWRkbGUgTGVuZ3RoIERpc2NvdXJzZXNcIl0sIGV4Y2VycHQ6IFwiU3VmZmVyaW5nLCBpdHMgb3JpZ2luLCBpdHMgY2Vzc2F0aW9uLCBhbmQgdGhlIHBhdGgg4oCUIHRoZSBmb3VyIG5vYmxlIHRydXRocy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImVtb3Rpb25cIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJidWRkaGlzbVwiLCBcImZvdXJfbm9ibGVfdHJ1dGhzXCIsIFwiZHVra2hhXCIsIFwiY3JhdmluZ1wiLCBcIm5pYmJhbmFcIiwgXCJwYXRoXCIsIFwiZGlhZ25vc2lzXCIsIFwidHJlYXRtZW50XCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEVpZ2h0Zm9sZCBQYXRoXCIsIHRyYWRpdGlvbjogXCJCdWRkaGlzbVwiLCBzb3VyY2U6IFwiU04gNDUuODsgRGhhbW1hY2Fra2FwcGF2YXR0YW5hIFN1dHRhXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBwYXRoJ3MgZWlnaHQgZmFjdG9yczogcmlnaHQgdmlldywgcmlnaHQgaW50ZW50aW9uLCByaWdodCBzcGVlY2gsIHJpZ2h0IGFjdGlvbiwgcmlnaHQgbGl2ZWxpaG9vZCwgcmlnaHQgZWZmb3J0LCByaWdodCBtaW5kZnVsbmVzcywgcmlnaHQgY29uY2VudHJhdGlvbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgcGF0aCBpcyBub3Qgc2VxdWVudGlhbCBidXQgc2ltdWx0YW5lb3VzIOKAlCBhbGwgZWlnaHQgdHJhaW5lZCB0b2dldGhlciwgZWFjaCBzdXBwb3J0aW5nIHRoZSBvdGhlcnMuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgZWlnaHRmb2xkIHBhdGggYXMgdGhlIGxpYnJhcnkncyBsaWZlIGF1ZGl0OiB3aGljaCBmYWN0b3IgaXMgc3Ryb25nZXN0LCB3aGljaCB3ZWFrZXN0PyBUaGUgcGF0aCBpcyB3YWxrZWQsIG5vdCBjbGltYmVkLlwiLCBxdWVzdGlvbnM6IFtcIldoaWNoIG9mIHRoZSBlaWdodCBmYWN0b3JzIGlzIHN0cm9uZ2VzdCBpbiBteSBsaWZlP1wiLCBcIldoaWNoIGlzIHdlYWtlc3Qg4oCUIGFuZCB3aGF0IGlzIGl0cyBjb3N0P1wiLCBcIldoYXQgaXMgb25lIGFjdCBvZiByaWdodCBzcGVlY2gsIHJpZ2h0IGVmZm9ydCwgb3IgcmlnaHQgbWluZGZ1bG5lc3MgYXZhaWxhYmxlIHRvZGF5P1wiXSwgcmVmZXJlbmNlczogW1wiU2FteXV0dGEgTmlrYXlhIDQ1LjhcIiwgXCJEaGFtbWFjYWtrYXBwYXZhdHRhbmEgU3V0dGEgKFNOIDU2LjExKVwiLCBcIlRoZSBNaWRkbGUgTGVuZ3RoIERpc2NvdXJzZXNcIl0sIGV4Y2VycHQ6IFwiUmlnaHQgdmlldywgaW50ZW50aW9uLCBzcGVlY2gsIGFjdGlvbiwgbGl2ZWxpaG9vZCwgZWZmb3J0LCBtaW5kZnVsbmVzcywgY29uY2VudHJhdGlvbi5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImFjdGlvblwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJrYXJtYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJncm93dGhcIiwgXCJldGhpY3NcIl0sIHRhZ3M6IFtcImJ1ZGRoaXNtXCIsIFwiZWlnaHRmb2xkX3BhdGhcIiwgXCJyaWdodFwiLCBcImZhY3RvcnNcIiwgXCJhdWRpdFwiLCBcInNpbXVsdGFuZW91c1wiLCBcIndpc2RvbVwiLCBcImV0aGljc1wiLCBcIm1lZGl0YXRpb25cIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogOCB9LFxyXG4gIHsgY29uY2VwdDogXCJEZXBlbmRlbnQgT3JpZ2luYXRpb24g4oCUIFByYXRpdHlhc2FtdXRwYWRhXCIsIHRyYWRpdGlvbjogXCJCdWRkaGlzbVwiLCBzb3VyY2U6IFwiU04gMTIuMS0xMi4yXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBCdWRkaGEncyBjZW50cmFsIGxhdzogZGVwZW5kZW50IG9yaWdpbmF0aW9uIOKAlCB0aGlzIGJlaW5nLCB0aGF0IGJlY29tZXM7IHRoaXMgbm90IGJlaW5nLCB0aGF0IGRvZXMgbm90IGJlY29tZS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBub3RoaW5nIGFyaXNlcyBpbmRlcGVuZGVudGx5OyBldmVyeXRoaW5nIGFyaXNlcyBpbiBkZXBlbmRlbmNlLiBUaGUgdHdlbHZlIGxpbmtzIGFyZSB0aGUgbGF3J3MgZGV0YWlsZWQgYXBwbGljYXRpb24uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBkZXBlbmRlbnQgb3JpZ2luYXRpb24gYXMgdGhlIGxpYnJhcnkncyBzeXN0ZW1zIHZpZXc6IGFueSBzdGF0ZSBjYW4gYmUgdHJhY2VkIHRvIGl0cyBjb25kaXRpb25zLiBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGNvbmRpdGlvbidzIGNoYW5nZSDigJQgbm90IHRoZSBzdGF0ZSdzIGZvcmNlLlwiLCBxdWVzdGlvbnM6IFtcIldoYXQgYXJlIHRoZSBjb25kaXRpb25zIG9mIG15IGN1cnJlbnQgc3RhdGU/XCIsIFwiV2hpY2ggbGluayBpbiB0aGUgY2hhaW4gaXMgd29ya2FibGU/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIGNoYW5naW5nIHRoZSBzdGF0ZSBhbmQgY2hhbmdpbmcgaXRzIGNvbmRpdGlvbnM/XCJdLCByZWZlcmVuY2VzOiBbXCJTYW15dXR0YSBOaWtheWEgMTIuMS0xMi4yXCIsIFwiRGhhbW1hY2Fra2FwcGF2YXR0YW5hIFN1dHRhXCIsIFwiVGhlIE1pZGRsZSBMZW5ndGggRGlzY291cnNlc1wiXSwgZXhjZXJwdDogXCJUaGlzIGJlaW5nLCB0aGF0IGJlY29tZXMuIFRoaXMgbm90IGJlaW5nLCB0aGF0IGRvZXMgbm90IGJlY29tZS5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcImpuYW5hXCIsIFwicmFqYVwiXSwgZG9tYWluczogW1wibGVhcm5pbmdcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcImJ1ZGRoaXNtXCIsIFwiZGVwZW5kZW50X29yaWdpbmF0aW9uXCIsIFwicHJhdGl0eWFzYW11dHBhZGFcIiwgXCJ0d2VsdmVfbGlua3NcIiwgXCJjb25kaXRpb25zXCIsIFwic3lzdGVtc1wiLCBcImNhdXNlXCIsIFwiZWZmZWN0XCJdLCBkaWZmaWN1bHR5OiBcImFkdmFuY2VkXCIsIG1pbnV0ZXM6IDkgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIFRocmVlIE1hcmtzIOKAlCBBbmljY2EsIER1a2toYSwgQW5hdHRhXCIsIHRyYWRpdGlvbjogXCJCdWRkaGlzbVwiLCBzb3VyY2U6IFwiRGhhbW1hcGFkYTsgQW5hdHRhLWxha2toYW5hIFN1dHRhIChTTiAyMi41OSlcIiwgZXhwbGFuYXRpb246IFwiVGhlIHRocmVlIGNoYXJhY3RlcmlzdGljcyBvZiBhbGwgY29uZGl0aW9uZWQgdGhpbmdzOiBhbmljY2EgKGltcGVybWFuZW5jZSksIGR1a2toYSAodW5zYXRpc2ZhY3RvcmluZXNzKSwgYW5hdHRhIChub24tc2VsZikuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogZHVra2hhIGlzIG5vdCAnZXZlcnl0aGluZyBpcyBwYWluJyBidXQgJ2NsaW5naW5nIHRvIHRoZSBpbXBlcm1hbmVudCBpcyBwYWluJy4gVGhlIGNsaW5naW5nIGlzIHRoZSB2YXJpYWJsZTsgdGhlIGltcGVybWFuZW5jZSBpcyB0aGUgY29uc3RhbnQuXCIsIGFwcGxpY2F0aW9uOiBcIkFwcGx5IHRoZSB0aHJlZSBtYXJrcyB0byBvbmUgY3VycmVudCBhdHRhY2htZW50OiBpcyBpdCBwZXJtYW5lbnQ/IGlzIGl0IHNhdGlzZmlhYmxlPyBpcyBpdCBzZWxmPyBUaGUgbWFya3MgYXJlIG5vdCBwZXNzaW1pc20g4oCUIHRoZXkgYXJlIHRoZSByZWxlYXNlIG1lY2hhbmlzbS5cIiwgcXVlc3Rpb25zOiBbXCJXaGF0IGFtIEkgZ3JpcHBpbmcgdG9kYXkg4oCUIGFuZCB3aGF0IGFyZSBpdHMgdGhyZWUgbWFya3M/XCIsIFwiV2hlcmUgaXMgaW1wZXJtYW5lbmNlIG1vc3QgdmlzaWJsZSBhbmQgbGVhc3QgYWNjZXB0ZWQ/XCIsIFwiV2hhdCB3b3VsZCByZWxlYXNpbmcgdGhlIGdyaXAgbG9vayBsaWtlIOKAlCBub3QgYXMgbG9zcyBidXQgYXMgYWNjdXJhY3k/XCJdLCByZWZlcmVuY2VzOiBbXCJEaGFtbWFwYWRhIDEuMS0xLjVcIiwgXCJBbmF0dGEtbGFra2hhbmEgU3V0dGEgKFNOIDIyLjU5KVwiLCBcIlNhbXl1dHRhIE5pa2F5YSAyMi40NVwiXSwgZXhjZXJwdDogXCJJbXBlcm1hbmVudCwgdW5zYXRpc2ZhY3RvcnksIG5vbi1zZWxmIOKAlCB0aGUgdGhyZWUgbWFya3Mgb2YgYWxsIGNvbmRpdGlvbmVkIHRoaW5ncy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJqbmFuYVwiLCBcInJhamFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJidWRkaGlzbVwiLCBcInRocmVlX21hcmtzXCIsIFwiYW5pY2NhXCIsIFwiZHVra2hhXCIsIFwiYW5hdHRhXCIsIFwiaW1wZXJtYW5lbmNlXCIsIFwidW5zYXRpc2ZhY3RvcmluZXNzXCIsIFwibm9uX3NlbGZcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDggfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEZpdmUgQWdncmVnYXRlcyDigJQgS2hhbmRoYXNcIiwgdHJhZGl0aW9uOiBcIkJ1ZGRoaXNtXCIsIHNvdXJjZTogXCJTTiAyMi40ODsgQW5hdHRhLWxha2toYW5hIFN1dHRhXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBCdWRkaGEncyBhbmF0b215IG9mIHRoZSBwZXJzb246IGZpdmUgYWdncmVnYXRlcyDigJQgZm9ybSAocnVwYSksIGZlZWxpbmcgKHZlZGFuYSksIHBlcmNlcHRpb24gKHNhbm5hKSwgbWVudGFsIGZvcm1hdGlvbnMgKHNhbmtoYXJhKSwgY29uc2Npb3VzbmVzcyAodmlubmFuYSkuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIHBlcnNvbiBpcyB0aGUgYWdncmVnYXRlcycgcHJvY2Vzcywgbm90IGEgdGhpbmcgYmVoaW5kIHRoZW0uIFRoZSBhZ2dyZWdhdGVzIGFyZSByZWFsOyB0aGUgJ29uZSBiZWhpbmQgdGhlbScgaXMgbm90IGZvdW5kLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIGZpdmUgYWdncmVnYXRlcyBhcyB0aGUgbGlicmFyeSdzIGRhaWx5IG1hcDogaW4gYW55IGV4cGVyaWVuY2UsIGxvY2F0ZSB0aGUgYWdncmVnYXRlIHNwZWFraW5nLiBUaGUgbWFwJ3MgcHVycG9zZSBpcyBub3QgZnJhZ21lbnRhdGlvbiBidXQgYWNjdXJhY3kuXCIsIHF1ZXN0aW9uczogW1wiV2hpY2ggYWdncmVnYXRlIGlzIHNwZWFraW5nIGluIG15IGN1cnJlbnQgc3RhdGU/XCIsIFwiV2hlcmUgYW0gSSBwb3NpdGluZyBhICdvbmUgYmVoaW5kIHRoZW0nP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgcHJvY2VzcyBhbmQgdGhlIHBvc2l0ZWQgb25lP1wiXSwgcmVmZXJlbmNlczogW1wiU2FteXV0dGEgTmlrYXlhIDIyLjQ4XCIsIFwiQW5hdHRhLWxha2toYW5hIFN1dHRhIChTTiAyMi41OSlcIiwgXCJUaGUgTWlkZGxlIExlbmd0aCBEaXNjb3Vyc2VzXCJdLCBleGNlcnB0OiBcIkZvcm0sIGZlZWxpbmcsIHBlcmNlcHRpb24sIGZvcm1hdGlvbnMsIGNvbnNjaW91c25lc3Mg4oCUIHRoZSBmaXZlIGFnZ3JlZ2F0ZXMuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJib2R5XCJdLCBwYXRoczogW1wiam5hbmFcIiwgXCJyYWphXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcImdyb3d0aFwiXSwgdGFnczogW1wiYnVkZGhpc21cIiwgXCJmaXZlX2FnZ3JlZ2F0ZXNcIiwgXCJraGFuZGhhc1wiLCBcImZvcm1cIiwgXCJmZWVsaW5nXCIsIFwicGVyY2VwdGlvblwiLCBcImZvcm1hdGlvbnNcIiwgXCJjb25zY2lvdXNuZXNzXCIsIFwicHJvY2Vzc1wiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogOCB9LFxyXG5dO1xyXG5cclxuZXhwb3J0IGNvbnN0IFdJU0RPTV9FWFRSQV9UQU9JU006IFdpc2RvbUFyY2hldHlwZVtdID0gW1xyXG4gIHsgY29uY2VwdDogXCJUaGUgVGFvIFRoYXQgQ2FuIEJlIFRvbGQgSXMgTm90IHRoZSBFdGVybmFsIFRhb1wiLCB0cmFkaXRpb246IFwiVGFvaXNtXCIsIHNvdXJjZTogXCJUYW8gVGUgQ2hpbmcgMVwiLCBleHBsYW5hdGlvbjogXCJUaGUgVGFvIFRlIENoaW5nJ3Mgb3BlbmluZzogdGhlIFRhbyB0aGF0IGNhbiBiZSB0b2xkIGlzIG5vdCB0aGUgZXRlcm5hbCBUYW8uIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGFic29sdXRlIGlzIG5vdCBhIGNvbmNlcHQgYnV0IHRoZSBncm91bmQgb2YgY29uY2VwdHMg4oCUIG5hbWluZyBpcyB0aGUgYmVnaW5uaW5nIG9mIHRoZSBsaW1pdGF0aW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIG9wZW5pbmcgYXMgdGhlIGxpYnJhcnkncyBlcGlzdGVtb2xvZ3k6IGV2ZXJ5IGVudHJ5IG5hbWVzLCBhbmQgbmFtaW5nIGxpbWl0cy4gVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBuYW1pbmcncyBhd2FyZW5lc3Mg4oCUIHRoZSBjb25jZXB0IGlzIHRoZSBmaW5nZXIsIHRoZSBUYW8gaXMgdGhlIG1vb24uXCIsIHF1ZXN0aW9uczogW1wiV2hhdCBpcyB0aGUgVGFvIOKAlCBhbmQgd2h5IGNhbid0IGl0IGJlIHRvbGQ/XCIsIFwiV2hlcmUgaXMgbXkgbmFtaW5nIGxpbWl0aW5nIG15IHNlZWluZz9cIiwgXCJDYW4gSSByZWFkIGFuIGVudHJ5IGFuZCBsb29rIHBhc3QgaXQ/XCJdLCByZWZlcmVuY2VzOiBbXCJUYW8gVGUgQ2hpbmcgMVwiLCBcIlRhbyBUZSBDaGluZyAyXCIsIFwiWmh1YW5nemlcIl0sIGV4Y2VycHQ6IFwiVGhlIFRhbyB0aGF0IGNhbiBiZSB0b2xkIGlzIG5vdCB0aGUgZXRlcm5hbCBUYW8uIFRoZSBuYW1lIHRoYXQgY2FuIGJlIG5hbWVkIGlzIG5vdCB0aGUgZXRlcm5hbCBuYW1lLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJzcGlyaXRcIiwgXCJ0aG91Z2h0XCJdLCBwYXRoczogW1widGFvXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcInNwaXJpdHVhbGl0eVwiLCBcImxlYXJuaW5nXCJdLCB0YWdzOiBbXCJ0YW9pc21cIiwgXCJ0YW9fdGVfY2hpbmdcIiwgXCJ0YW9cIiwgXCJuYW1lXCIsIFwiZXRlcm5hbFwiLCBcImxpbWl0XCIsIFwiZXBpc3RlbW9sb2d5XCIsIFwiZmluZ2VyXCIsIFwibW9vblwiXSwgZGlmZmljdWx0eTogXCJhZHZhbmNlZFwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIld1IFdlaSDigJQgTm9uLUFjdGlvblwiLCB0cmFkaXRpb246IFwiVGFvaXNtXCIsIHNvdXJjZTogXCJUYW8gVGUgQ2hpbmcgMiwgMywgMzcsIDQzXCIsIGV4cGxhbmF0aW9uOiBcIld1IHdlaSDigJQgbm9uLWFjdGlvbiwgb3IgYWN0aW9uIHdpdGhvdXQgZm9yY2luZy4gVGhlIFRhbyBUZSBDaGluZydzIGNlbnRyYWwgdGVhY2hpbmc6IHRoZSBzYWdlIGFjdHMgd2l0aG91dCBhY3RpbmcsIGFjY29tcGxpc2hlcyB3aXRob3V0IGRvaW5nLCB0ZWFjaGVzIHdpdGhvdXQgd29yZHMuIFRoZSBwcmVjaXNpb246IHd1IHdlaSBpcyBub3QgcGFzc2l2aXR5IGJ1dCBhbGlnbm1lbnQg4oCUIGFjdGlvbiB0aGF0IGZvbGxvd3MgdGhlIFRhbydzIGN1cnJlbnQgcmF0aGVyIHRoYW4gb3Bwb3NpbmcgaXQuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB3dSB3ZWkgYXMgdGhlIGxpYnJhcnkncyBhY3Rpb24gdGVhY2hpbmc6IGluIHRoZSBuZXh0IHRhc2ssIGFjdCB3aXRob3V0IGZvcmNpbmcuIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgZm9yY2luZydzIHJlY29nbml0aW9uIOKAlCB3aGVyZSBhbSBJIHB1c2hpbmcgYWdhaW5zdCB0aGUgY3VycmVudD9cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBhbSBJIGZvcmNpbmcg4oCUIGFuZCB3aGF0IGlzIHRoZSBjdXJyZW50IEkgYW0gb3Bwb3Npbmc/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHd1IHdlaSBhbmQgcGFzc2l2aXR5P1wiLCBcIkNhbiBJIGFjdCBmdWxseSB3aGlsZSBmb3JjaW5nIG5vdGhpbmc/XCJdLCByZWZlcmVuY2VzOiBbXCJUYW8gVGUgQ2hpbmcgMlwiLCBcIlRhbyBUZSBDaGluZyAzXCIsIFwiVGFvIFRlIENoaW5nIDM3XCIsIFwiVGFvIFRlIENoaW5nIDQzXCJdLCBleGNlcnB0OiBcIlRoZSBzYWdlIGFjdHMgd2l0aG91dCBhY3Rpbmc7IGFjY29tcGxpc2hlcyB3aXRob3V0IGRvaW5nOyB0ZWFjaGVzIHdpdGhvdXQgd29yZHMuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcImFjdGlvblwiLCBcInRob3VnaHRcIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJ0YW9cIiwgXCJrYXJtYVwiXSwgZG9tYWluczogW1wid29ya1wiLCBcImdyb3d0aFwiXSwgdGFnczogW1widGFvaXNtXCIsIFwid3Vfd2VpXCIsIFwibm9uX2FjdGlvblwiLCBcImZvcmNpbmdcIiwgXCJhbGlnbm1lbnRcIiwgXCJjdXJyZW50XCIsIFwic2FnZVwiLCBcImFjdGlvblwiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogNyB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgVW5jYXJ2ZWQgQmxvY2sg4oCUIFB1XCIsIHRyYWRpdGlvbjogXCJUYW9pc21cIiwgc291cmNlOiBcIlRhbyBUZSBDaGluZyAxNSwgMTksIDI4LCAzMiwgMzcsIDU3XCIsIGV4cGxhbmF0aW9uOiBcIlB1IOKAlCB0aGUgdW5jYXJ2ZWQgYmxvY2sg4oCUIHRoZSBUYW9pc3QgaW1hZ2Ugb2Ygb3JpZ2luYWwgc2ltcGxpY2l0eSwgYmVmb3JlIG5hbWluZywgYmVmb3JlIGNhcnZpbmcsIGJlZm9yZSB0aGUgbWluZCdzIGRpdmlzaW9ucy4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgYmxvY2sgaXMgbm90IGlnbm9yYW50IGJ1dCB1bmNhcnZlZCDigJQgdGhlIHBvdGVudGlhbCBpcyBwcmVzZW50LCB0aGUgZm9ybSBpcyBub3QgeWV0IGltcG9zZWQuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgdW5jYXJ2ZWQgYmxvY2sgYXMgdGhlIGxpYnJhcnkncyBzaW1wbGljaXR5IHRlYWNoaW5nOiB0aGUgcHJhY3RpY2UncyBnb2FsIGlzIG5vdCB0aGUgbWluZCdzIGNhcnZpbmcgYnV0IGl0cyByZXR1cm4gdG8gdGhlIHVuY2FydmVkLiBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGNhcnZpbmcncyByZWNvZ25pdGlvbi5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBtaW5kIGNhcnZpbmcgd2hhdCB3YXMgYWxyZWFkeSB3aG9sZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHVuY2FydmVkIChwb3RlbnRpYWwpIGFuZCB0aGUgaWdub3JhbnQgKGJsYW5rKT9cIiwgXCJDYW4gSSB2YWx1ZSB0aGUgdW5jYXJ2ZWQg4oCUIG5vdCBhcyBwcmltaXRpdmUgYnV0IGFzIGNvbXBsZXRlP1wiXSwgcmVmZXJlbmNlczogW1wiVGFvIFRlIENoaW5nIDE1XCIsIFwiVGFvIFRlIENoaW5nIDE5XCIsIFwiVGFvIFRlIENoaW5nIDI4XCIsIFwiVGFvIFRlIENoaW5nIDM3XCJdLCBleGNlcnB0OiBcIlRoZSBzYWdlIHZhbHVlcyB0aGUgdW5jYXJ2ZWQgYmxvY2sg4oCUIHNpbXBsaWNpdHkgYmVmb3JlIG5hbWluZy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInRhb1wiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcImdyb3d0aFwiXSwgdGFnczogW1widGFvaXNtXCIsIFwidW5jYXJ2ZWRfYmxvY2tcIiwgXCJwdVwiLCBcInNpbXBsaWNpdHlcIiwgXCJvcmlnaW5hbFwiLCBcImNhcnZpbmdcIiwgXCJwb3RlbnRpYWxcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNiB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgV2F0ZXIncyBXYXkg4oCUIFRoZSBMb3dlc3QgYW5kIHRoZSBIaWdoZXN0XCIsIHRyYWRpdGlvbjogXCJUYW9pc21cIiwgc291cmNlOiBcIlRhbyBUZSBDaGluZyA4LCA3OFwiLCBleHBsYW5hdGlvbjogXCJUaGUgaGlnaGVzdCBnb29kIGlzIGxpa2Ugd2F0ZXIg4oCUIGl0IGJlbmVmaXRzIGFsbCB0aGluZ3MgYW5kIGRvZXMgbm90IGNvbXBldGU7IGl0IGR3ZWxscyBpbiB0aGUgbG93IHBsYWNlcyB0aGF0IGFsbCBkaXNkYWluLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHdhdGVyJ3MgcG93ZXIgaXMgaXRzIGxvd25lc3Mg4oCUIHRoZSBsb3cgaXMgdGhlIGhpZ2gsIHRoZSByZWNlaXZpbmcgaXMgdGhlIGdpdmluZywgdGhlIHlpZWxkaW5nIGlzIHRoZSBlbmR1cmluZy5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSB3YXRlciB0ZWFjaGluZyBhcyB0aGUgbGlicmFyeSdzIGh1bWlsaXR5IHByYWN0aWNlOiBpbiB0aGUgbmV4dCBpbnRlcmFjdGlvbiwgZHdlbGwgaW4gdGhlIGxvdyBwbGFjZS4gVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBsb3duZXNzJ3MgcmVjb2duaXRpb24uXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgYW0gSSBjb21wZXRpbmcg4oCUIGFuZCB3aGF0IHdvdWxkIHlpZWxkaW5nIGxvb2sgbGlrZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGxvdyAoc3Ryb25nKSBhbmQgdGhlIHdlYWsgKGNvbGxhcHNpbmcpP1wiLCBcIkNhbiBJIGR3ZWxsIGluIHRoZSBsb3cgcGxhY2Ug4oCUIHRoZSBwbGFjZSBhbGwgZGlzZGFpbiDigJQgYW5kIGZpbmQgaXRzIHBvd2VyP1wiXSwgcmVmZXJlbmNlczogW1wiVGFvIFRlIENoaW5nIDhcIiwgXCJUYW8gVGUgQ2hpbmcgNzhcIiwgXCJaaHVhbmd6aSAxOFwiXSwgZXhjZXJwdDogXCJUaGUgaGlnaGVzdCBnb29kIGlzIGxpa2Ugd2F0ZXIg4oCUIGl0IGJlbmVmaXRzIGFsbCB0aGluZ3MgYW5kIGRvZXMgbm90IGNvbXBldGU7IGl0IGR3ZWxscyBpbiB0aGUgbG93IHBsYWNlcy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1wiYWN0aW9uXCIsIFwiZW1vdGlvblwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInRhb1wiLCBcImthcm1hXCJdLCBkb21haW5zOiBbXCJncm93dGhcIiwgXCJyZWxhdGlvbnNoaXBzXCIsIFwid29ya1wiXSwgdGFnczogW1widGFvaXNtXCIsIFwid2F0ZXJcIiwgXCJsb3dlc3RcIiwgXCJoaWdoZXN0XCIsIFwiaHVtaWxpdHlcIiwgXCJ5aWVsZGluZ1wiLCBcImVuZHVyaW5nXCIsIFwiY29tcGV0ZVwiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBCdXR0ZXJmbHkgRHJlYW0g4oCUIFpodWFuZ3ppJ3MgUGFyYWRveFwiLCB0cmFkaXRpb246IFwiVGFvaXNtXCIsIHNvdXJjZTogXCJaaHVhbmd6aSAyIChEaXNjdXNzaW9uIG9uIE1ha2luZyBBbGwgVGhpbmdzIEVxdWFsKVwiLCBleHBsYW5hdGlvbjogXCJaaHVhbmd6aSBkcmVhbWVkIGhlIHdhcyBhIGJ1dHRlcmZseSwgYW5kIG9uIHdha2luZywgZGlkIG5vdCBrbm93IHdoZXRoZXIgaGUgd2FzIFpodWFuZ3ppIGRyZWFtaW5nIGhlIHdhcyBhIGJ1dHRlcmZseSwgb3IgYSBidXR0ZXJmbHkgZHJlYW1pbmcgaGUgd2FzIFpodWFuZ3ppLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBkaXN0aW5jdGlvbiBiZXR3ZWVuIHNlbGYgYW5kIG90aGVyLCBiZXR3ZWVuIGRyZWFtIGFuZCB3YWtpbmcsIGlzIG5vdCBmaXhlZC5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBidXR0ZXJmbHkgZHJlYW0gYXMgdGhlIGxpYnJhcnkncyBpZGVudGl0eSB0ZWFjaGluZzogdGhlIHNlbGYncyBib3VuZGFyaWVzIGFyZSBub3QgZml4ZWQuIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgYm91bmRhcnkncyByZWNvZ25pdGlvbiDigJQgd2hlcmUgaXMgdGhlIHNlbGYncyAnWmh1YW5nemknIGFuZCB3aGVyZSBpcyBpdHMgJ2J1dHRlcmZseSc/XCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgaWRlbnRpdHkgZml4ZWQg4oCUIGFuZCB3aGF0IHdvdWxkIHNvZnRlbmluZyBpdCBsb29rIGxpa2U/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBkcmVhbWVyIGFuZCB0aGUgZHJlYW1lZD9cIiwgXCJDYW4gSSBob2xkIHRoZSBub3Qta25vd2luZyDigJQgbm90IGFzIGNvbmZ1c2lvbiBidXQgYXMgYWNjdXJhY3k/XCJdLCByZWZlcmVuY2VzOiBbXCJaaHVhbmd6aSAyXCIsIFwiWmh1YW5nemkgMTdcIiwgXCJUYW8gVGUgQ2hpbmcgMVwiXSwgZXhjZXJwdDogXCJaaHVhbmd6aSBkcmVhbWVkIGhlIHdhcyBhIGJ1dHRlcmZseS4gT24gd2FraW5nLCBoZSBkaWQgbm90IGtub3cgd2hpY2ggd2FzIHdoaWNoLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwic3Bpcml0XCJdLCBwYXRoczogW1widGFvXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwic3Bpcml0dWFsaXR5XCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJ0YW9pc21cIiwgXCJidXR0ZXJmbHlcIiwgXCJkcmVhbVwiLCBcInpodWFuZ3ppXCIsIFwiaWRlbnRpdHlcIiwgXCJib3VuZGFyeVwiLCBcIm5vdF9rbm93aW5nXCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA3IH0sXHJcbl07XHJcblxyXG5leHBvcnQgY29uc3QgV0lTRE9NX0VYVFJBX1NUT0lDSVNNOiBXaXNkb21BcmNoZXR5cGVbXSA9IFtcclxuICB7IGNvbmNlcHQ6IFwiVGhlIERpY2hvdG9teSBvZiBDb250cm9sXCIsIHRyYWRpdGlvbjogXCJTdG9pY2lzbVwiLCBzb3VyY2U6IFwiRXBpY3RldHVzLCBFbmNoaXJpZGlvbiAxXCIsIGV4cGxhbmF0aW9uOiBcIkVwaWN0ZXR1cydzIGZvdW5kYXRpb25hbCB0ZWFjaGluZzogc29tZSB0aGluZ3MgYXJlIGluIG91ciBjb250cm9sIChqdWRnbWVudHMsIGltcHVsc2VzLCBkZXNpcmVzLCBhdmVyc2lvbnMpIGFuZCBzb21lIGFyZSBub3QgKGJvZHksIHByb3BlcnR5LCByZXB1dGF0aW9uLCBvZmZpY2UpLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBkaXN0aW5jdGlvbiBpcyBub3QgYWR2aWNlIGJ1dCBvbnRvbG9neSDigJQgd2hhdCBpcyB5b3VycyBhbmQgd2hhdCBpcyBub3QuIFN1ZmZlcmluZyBhcmlzZXMgZnJvbSBjb25mdXNpbmcgdGhlIHR3by5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBkaWNob3RvbXkgYXMgdGhlIGxpYnJhcnkncyBkYWlseSBmaWx0ZXI6IGluIGFueSBzaXR1YXRpb24sIGFzayAnaXMgdGhpcyBpbiBteSBjb250cm9sPycgSWYgeWVzLCBhY3Q7IGlmIG5vLCBhY2NlcHQuIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgY29uZnVzaW9uJ3MgcmVjb2duaXRpb24uXCIsIHF1ZXN0aW9uczogW1wiV2hhdCBhbSBJIHRyZWF0aW5nIGFzIGNvbnRyb2xsYWJsZSB0aGF0IGlzIG5vdD9cIiwgXCJXaGF0IGFtIEkgdHJlYXRpbmcgYXMgdW5jb250cm9sbGFibGUgdGhhdCBpcz9cIiwgXCJDYW4gSSBhY3Qgb24gdGhlIGNvbnRyb2xsYWJsZSBhbmQgYWNjZXB0IHRoZSByZXN0P1wiXSwgcmVmZXJlbmNlczogW1wiRXBpY3RldHVzLCBFbmNoaXJpZGlvbiAxXCIsIFwiRXBpY3RldHVzLCBEaXNjb3Vyc2VzIDIuNVwiLCBcIk1hcmN1cyBBdXJlbGl1cywgTWVkaXRhdGlvbnMgMi4xXCJdLCBleGNlcnB0OiBcIlNvbWUgdGhpbmdzIGFyZSBpbiBvdXIgY29udHJvbDsgc29tZSBhcmUgbm90LiBUaGUgZGlzdGluY3Rpb24gaXMgdGhlIHdob2xlIHRlYWNoaW5nLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYWN0aW9uXCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcInN0b2ljXCIsIFwia2FybWFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcIndvcmtcIiwgXCJyZWxhdGlvbnNoaXBzXCJdLCB0YWdzOiBbXCJzdG9pY2lzbVwiLCBcImRpY2hvdG9teV9vZl9jb250cm9sXCIsIFwiZXBpY3RldHVzXCIsIFwiY29udHJvbFwiLCBcImFjY2VwdGFuY2VcIiwgXCJmaWx0ZXJcIiwgXCJvbnRvbG9neVwiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBWaWV3IGZyb20gQWJvdmVcIiwgdHJhZGl0aW9uOiBcIlN0b2ljaXNtXCIsIHNvdXJjZTogXCJNYXJjdXMgQXVyZWxpdXMsIE1lZGl0YXRpb25zIDcuNDgsIDkuMzAsIDEyLjI0XCIsIGV4cGxhbmF0aW9uOiBcIk1hcmN1cyBBdXJlbGl1cydzIHByYWN0aWNlOiB2aWV3IHRoaW5ncyBmcm9tIGFib3ZlIOKAlCB0aGUgZWFydGggYXMgYSBwb2ludCwgdGhlIGNpdGllcyBhcyBhbnQtaGlsbHMuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIHBlcnNwZWN0aXZlIGlzIG5vdCBjb250ZW1wdCBidXQgc2NhbGUg4oCUIHRoZSBjb3NtaWMgdmlldyBkaXNzb2x2ZXMgdGhlIHBlcnNvbmFsJ3MgaW5mbGF0aW9uLiBUaGUgcHJhY3RpY2UgaXMgdGhlIHZpZXcncyByZWd1bGFyIHRha2luZy5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSB2aWV3IGZyb20gYWJvdmUgYXMgdGhlIGxpYnJhcnkncyBwZXJzcGVjdGl2ZSBwcmFjdGljZTogaW4gYW55IGNyaXNpcywgdGFrZSB0aGUgY29zbWljIHZpZXcuIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgaW5mbGF0aW9uJ3MgcmVsZWFzZS5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBwZXJzcGVjdGl2ZSBpbmZsYXRlZCDigJQgYW5kIHdoYXQgd291bGQgdGhlIGNvc21pYyB2aWV3IGNoYW5nZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHZpZXcgZnJvbSBhYm92ZSBhbmQgY29udGVtcHQ/XCIsIFwiQ2FuIEkgdGFrZSB0aGUgdmlldyByZWd1bGFybHkg4oCUIG5vdCBqdXN0IGluIGNyaXNpcz9cIl0sIHJlZmVyZW5jZXM6IFtcIk1hcmN1cyBBdXJlbGl1cywgTWVkaXRhdGlvbnMgNy40OFwiLCBcIk1hcmN1cyBBdXJlbGl1cywgTWVkaXRhdGlvbnMgOS4zMFwiLCBcIk1hcmN1cyBBdXJlbGl1cywgTWVkaXRhdGlvbnMgMTIuMjRcIl0sIGV4Y2VycHQ6IFwiVmlldyB0aGluZ3MgZnJvbSBhYm92ZTogdGhlIGVhcnRoIGlzIGEgcG9pbnQsIHRoZSBjaXRpZXMgYXJlIGFudC1oaWxscy5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiXSwgcGF0aHM6IFtcInN0b2ljXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcIndvcmtcIl0sIHRhZ3M6IFtcInN0b2ljaXNtXCIsIFwidmlld19mcm9tX2Fib3ZlXCIsIFwibWFyY3VzX2F1cmVsaXVzXCIsIFwiY29zbWljXCIsIFwicGVyc3BlY3RpdmVcIiwgXCJzY2FsZVwiLCBcImluZmxhdGlvblwiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIkFtb3IgRmF0aSDigJQgTG92ZSBvZiBGYXRlXCIsIHRyYWRpdGlvbjogXCJTdG9pY2lzbVwiLCBzb3VyY2U6IFwiTWFyY3VzIEF1cmVsaXVzLCBNZWRpdGF0aW9ucyA3LjU3XCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBTdG9pYyByb290IG9mIGFtb3IgZmF0aTogdGhlIGFjY2VwdGFuY2Ug4oCUIG5vLCB0aGUgbG92ZSDigJQgb2Ygd2hhdCBoYXBwZW5zLiBNYXJjdXMgQXVyZWxpdXM6IGFjY2VwdCB3aGF0IGhhcHBlbnMsIGJlY2F1c2UgaXQgd2FzIG1lYW50IHRvIGhhcHBlbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBub3QgcmVzaWduYXRpb24gKGVuZHVyaW5nKSBidXQgbG92ZSAoZW1icmFjaW5nKS4gVGhlIGRpc3RpbmN0aW9uIGlzIHRoZSB3aG9sZSB0ZWFjaGluZy5cIiwgYXBwbGljYXRpb246IFwiVXNlIGFtb3IgZmF0aSBhcyB0aGUgbGlicmFyeSdzIGFjY2VwdGFuY2UgdGVhY2hpbmc6IGluIHRoZSBuZXh0IGFkdmVyc2UgZXZlbnQsIGRvIG5vdCBlbmR1cmUg4oCUIGxvdmUuIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgbG92ZSdzIHJlY29nbml0aW9uLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGFtIEkgZW5kdXJpbmcgaW5zdGVhZCBvZiBsb3Zpbmc/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIGFtb3IgZmF0aSAobG92ZSkgYW5kIHJlc2lnbmF0aW9uIChlbmR1cmFuY2UpP1wiLCBcIkNhbiBJIGxvdmUgd2hhdCBoYXMgaGFwcGVuZWQg4oCUIGFuZCB3aGF0IGlzIGhhcHBlbmluZz9cIl0sIHJlZmVyZW5jZXM6IFtcIk1hcmN1cyBBdXJlbGl1cywgTWVkaXRhdGlvbnMgNy41N1wiLCBcIk1hcmN1cyBBdXJlbGl1cywgTWVkaXRhdGlvbnMgOC4xNVwiLCBcIkVwaWN0ZXR1cywgRW5jaGlyaWRpb24gNVwiXSwgZXhjZXJwdDogXCJBY2NlcHQgd2hhdCBoYXBwZW5zLCBiZWNhdXNlIGl0IHdhcyBtZWFudCB0byBoYXBwZW4uIE5vdCBlbmR1cmFuY2Ug4oCUIGxvdmUuXCIsIGV2aWRlbmNlOiBcInRyYWRpdGlvbmFsXCIsIGRpbWVuc2lvbnM6IFtcImVtb3Rpb25cIiwgXCJ0aG91Z2h0XCIsIFwic3Bpcml0XCJdLCBwYXRoczogW1wic3RvaWNcIiwgXCJiaGFrdGlcIl0sIGRvbWFpbnM6IFtcImdyb3d0aFwiLCBcInNwaXJpdHVhbGl0eVwiXSwgdGFnczogW1wic3RvaWNpc21cIiwgXCJhbW9yX2ZhdGlcIiwgXCJsb3ZlX29mX2ZhdGVcIiwgXCJhY2NlcHRhbmNlXCIsIFwibWFyY3VzX2F1cmVsaXVzXCIsIFwicmVzaWduYXRpb25cIiwgXCJsb3ZlXCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIk1lbWVudG8gTW9yaSDigJQgUmVtZW1iZXIgWW91IE11c3QgRGllXCIsIHRyYWRpdGlvbjogXCJTdG9pY2lzbVwiLCBzb3VyY2U6IFwiTWFyY3VzIEF1cmVsaXVzLCBNZWRpdGF0aW9ucyA0LjQ4LCA3LjU2LCAxMi4zNlwiLCBleHBsYW5hdGlvbjogXCJUaGUgU3RvaWMgcHJhY3RpY2Ugb2YgbWVtZW50byBtb3JpOiByZW1lbWJlciB5b3UgbXVzdCBkaWUuIE1hcmN1cyBBdXJlbGl1cydzIGRhaWx5IGNvbnRlbXBsYXRpb24gb2YgbW9ydGFsaXR5IOKAlCBub3QgbW9yYmlkIGJ1dCBjbGFyaWZ5aW5nLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IG1vcnRhbGl0eSBpcyBub3QgYSBmdXR1cmUgZXZlbnQgYnV0IGEgcHJlc2VudCBmYWN0OyB0aGUgY29udGVtcGxhdGlvbidzIHB1cnBvc2UgaXMgbm90IGZlYXIgYnV0IHByb3BvcnRpb24uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBtZW1lbnRvIG1vcmkgYXMgdGhlIGxpYnJhcnkncyBtb3J0YWxpdHkgcHJhY3RpY2U6IGluIHRoZSBuZXh0IHBsYW5uaW5nLCByZW1lbWJlciB0aGUgbW9ydGFsaXR5LiBUaGUgYXBwbGljYXRpb24gaXMgdGhlIHByb3BvcnRpb24ncyByZXN0b3JhdGlvbi5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBwbGFubmluZyB1cmdlbnQgYWJvdXQgdGhlIHRyaXZpYWwgYW5kIHRyaXZpYWwgYWJvdXQgdGhlIGltcG9ydGFudD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gbWVtZW50byBtb3JpIChjbGFyaWZ5aW5nKSBhbmQgbW9yYmlkaXR5IChwYXJhbHl6aW5nKT9cIiwgXCJDYW4gSSByZW1lbWJlciBtb3J0YWxpdHkgd2l0aG91dCBmZWFyIOKAlCBhbmQgd2l0aCBwcm9wb3J0aW9uP1wiXSwgcmVmZXJlbmNlczogW1wiTWFyY3VzIEF1cmVsaXVzLCBNZWRpdGF0aW9ucyA0LjQ4XCIsIFwiTWFyY3VzIEF1cmVsaXVzLCBNZWRpdGF0aW9ucyA3LjU2XCIsIFwiTWFyY3VzIEF1cmVsaXVzLCBNZWRpdGF0aW9ucyAxMi4zNlwiXSwgZXhjZXJwdDogXCJSZW1lbWJlciB5b3UgbXVzdCBkaWUg4oCUIG5vdCB0byBmZWFyLCBidXQgdG8gcHJvcG9ydGlvbi5cIiwgZXZpZGVuY2U6IFwidHJhZGl0aW9uYWxcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcInNwaXJpdFwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJzdG9pY1wiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJncm93dGhcIiwgXCJwdXJwb3NlXCJdLCB0YWdzOiBbXCJzdG9pY2lzbVwiLCBcIm1lbWVudG9fbW9yaVwiLCBcIm1vcnRhbGl0eVwiLCBcIm1hcmN1c19hdXJlbGl1c1wiLCBcInByb3BvcnRpb25cIiwgXCJ1cmdlbmN5XCIsIFwiY2xhcmlmeWluZ1wiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBPYnN0YWNsZSBJcyB0aGUgV2F5XCIsIHRyYWRpdGlvbjogXCJTdG9pY2lzbVwiLCBzb3VyY2U6IFwiTWFyY3VzIEF1cmVsaXVzLCBNZWRpdGF0aW9ucyA1LjIwXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBTdG9pYyB0ZWFjaGluZzogdGhlIG9ic3RhY2xlIGlzIG5vdCB0aGUgb2JzdGFjbGUg4oCUIHRoZSBvYnN0YWNsZSBpcyB0aGUgd2F5LiBNYXJjdXMgQXVyZWxpdXM6IHdoYXQgc3RhbmRzIGluIHRoZSB3YXkgYmVjb21lcyB0aGUgd2F5LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBvYnN0YWNsZSBpcyBub3QgcmVtb3ZlZCBidXQgdHJhbnNmb3JtZWQg4oCUIHRoZSBpbXBlZGltZW50IGJlY29tZXMgdGhlIHBhdGguIE5vdCBvcHRpbWlzbSBidXQgYWNjdXJhY3kuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgb2JzdGFjbGUtYXMtd2F5IGFzIHRoZSBsaWJyYXJ5J3MgYWR2ZXJzaXR5IHRlYWNoaW5nOiBpbiB0aGUgbmV4dCBvYnN0YWNsZSwgZG8gbm90IHJlbW92ZSDigJQgdHJhbnNmb3JtLiBUaGUgYXBwbGljYXRpb24gaXMgdGhlIHRyYW5zZm9ybWF0aW9uJ3MgcmVjb2duaXRpb24uXCIsIHF1ZXN0aW9uczogW1wiV2hhdCBpcyBteSBjdXJyZW50IG9ic3RhY2xlIOKAlCBhbmQgd2hhdCBpcyBpdHMgbWF0ZXJpYWw/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHJlbW92aW5nIHRoZSBvYnN0YWNsZSBhbmQgdHJhbnNmb3JtaW5nIGl0P1wiLCBcIkNhbiBJIGhvbGQgdGhlIG9ic3RhY2xlIGFzIHRoZSB3YXkg4oCUIG5vdCBhcyBvcHRpbWlzbSBidXQgYXMgYWNjdXJhY3k/XCJdLCByZWZlcmVuY2VzOiBbXCJNYXJjdXMgQXVyZWxpdXMsIE1lZGl0YXRpb25zIDUuMjBcIiwgXCJTZW5lY2EsIExldHRlcnMgODVcIiwgXCJFcGljdGV0dXMsIERpc2NvdXJzZXMgMS42XCJdLCBleGNlcnB0OiBcIldoYXQgc3RhbmRzIGluIHRoZSB3YXkgYmVjb21lcyB0aGUgd2F5LiBUaGUgb2JzdGFjbGUgaXMgdGhlIG1hdGVyaWFsLlwiLCBldmlkZW5jZTogXCJ0cmFkaXRpb25hbFwiLCBkaW1lbnNpb25zOiBbXCJhY3Rpb25cIiwgXCJ0aG91Z2h0XCIsIFwic3Bpcml0XCJdLCBwYXRoczogW1wic3RvaWNcIiwgXCJrYXJtYVwiXSwgZG9tYWluczogW1wiZ3Jvd3RoXCIsIFwid29ya1wiXSwgdGFnczogW1wic3RvaWNpc21cIiwgXCJvYnN0YWNsZV9pc190aGVfd2F5XCIsIFwibWFyY3VzX2F1cmVsaXVzXCIsIFwidHJhbnNmb3JtYXRpb25cIiwgXCJtYXRlcmlhbFwiLCBcImFkdmVyc2l0eVwiLCBcImFjY3VyYWN5XCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDYgfSxcclxuXTsiXSwiZmlsZSI6Ii9zcmMvbGliL2NvbnRlbnQtbGlicmFyeS9nZW5lcmF0b3IvYmFua3Mvd2lzZG9tLWV4dHJhLnRzIn0=

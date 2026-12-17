@@ -1,0 +1,121 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/react/jsx-dev-runtime.js", {"importedNames":["jsxDEV"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/react/index.js", {"importedNames":["useEffect","useRef","useState"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/design-system/index.ts", {"importedNames":["Button"]});
+
+
+
+function BreathHoldTimer({ rounds = 4, inhaleSeconds = 4, holdSeconds = 4, exhaleSeconds = 4, restSeconds = 2, onComplete, bare = false }) {
+    const [phase, setPhase] = __vite_ssr_import_1__.useState("inhale");
+    const [remaining, setRemaining] = __vite_ssr_import_1__.useState(inhaleSeconds);
+    const [round, setRound] = __vite_ssr_import_1__.useState(1);
+    const [done, setDone] = __vite_ssr_import_1__.useState(false);
+    const completedRef = __vite_ssr_import_1__.useRef(0);
+    __vite_ssr_import_1__.useEffect(()=>{
+        if (done) return;
+        const t = window.setInterval(()=>{
+            setRemaining((r)=>{
+                if (r > 1) return r - 1;
+                // advance phase
+                if (phase === "inhale") {
+                    setPhase("hold");
+                    return holdSeconds;
+                }
+                if (phase === "hold") {
+                    setPhase("exhale");
+                    return exhaleSeconds;
+                }
+                if (phase === "exhale") {
+                    if (round >= rounds) {
+                        setDone(true);
+                        completedRef.current = rounds;
+                        return 0;
+                    }
+                    setPhase("rest");
+                    return restSeconds;
+                }
+                if (phase === "rest") {
+                    setRound((x)=>x + 1);
+                    setPhase("inhale");
+                    return inhaleSeconds;
+                }
+                return r;
+            });
+        }, 1000);
+        return ()=>window.clearInterval(t);
+    }, [
+        phase,
+        round,
+        done,
+        rounds,
+        inhaleSeconds,
+        holdSeconds,
+        exhaleSeconds,
+        restSeconds
+    ]);
+    const labels = {
+        inhale: "Inhale",
+        hold: "Hold",
+        exhale: "Exhale",
+        rest: "Rest"
+    };
+    return /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+        className: bare ? "contents" : "flex flex-col items-center gap-6 py-4",
+        children: [
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                className: "text-xs uppercase tracking-[0.28em] text-muted-foreground",
+                children: [
+                    "Round ",
+                    Math.min(round, rounds),
+                    " / ",
+                    rounds
+                ]
+            }, void 0, true, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/BreathHoldTimer.tsx",
+                lineNumber: 61,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("div", {
+                className: "flex h-32 w-32 items-center justify-center rounded-full border border-border/40 bg-background/40",
+                children: /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("span", {
+                    className: "text-4xl font-light tabular-nums",
+                    children: done ? "✓" : remaining
+                }, void 0, false, {
+                    fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/BreathHoldTimer.tsx",
+                    lineNumber: 65,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/BreathHoldTimer.tsx",
+                lineNumber: 64,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV("p", {
+                className: "font-serif text-xl text-primary/80",
+                children: done ? "Complete" : labels[phase]
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/BreathHoldTimer.tsx",
+                lineNumber: 67,
+                columnNumber: 7
+            }, this),
+            done && /*#__PURE__*/ __vite_ssr_import_0__.jsxDEV(__vite_ssr_import_2__.Button, {
+                onClick: ()=>onComplete?.({
+                        completedRounds: completedRef.current
+                    }),
+                className: "rounded-full px-6",
+                children: "Continue"
+            }, void 0, false, {
+                fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/BreathHoldTimer.tsx",
+                lineNumber: 69,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "D:/pari/sat-yug/src/components/session-shell/widgets/BreathHoldTimer.tsx",
+        lineNumber: 60,
+        columnNumber: 5
+    }, this);
+}
+Object.defineProperty(__vite_ssr_exports__, "BreathHoldTimer", { enumerable: true, configurable: true, get(){ return BreathHoldTimer }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7OztBQUFvRDtBQUNYO0FBZ0JsQyxTQUFTQSxnQkFBZ0IsRUFDOUJDLFNBQVMsQ0FBQyxFQUNWQyxnQkFBZ0IsQ0FBQyxFQUNqQkMsY0FBYyxDQUFDLEVBQ2ZDLGdCQUFnQixDQUFDLEVBQ2pCQyxjQUFjLENBQUMsRUFDZkMsVUFBVSxFQUNWQyxPQUFPLEtBQUssRUFDUztJQUNyQixNQUFNLENBQUNDLE9BQU9DLFNBQVMsR0FBR0MsK0JBQWdCO0lBQzFDLE1BQU0sQ0FBQ0MsV0FBV0MsYUFBYSxHQUFHRiwrQkFBU1I7SUFDM0MsTUFBTSxDQUFDVyxPQUFPQyxTQUFTLEdBQUdKLCtCQUFTO0lBQ25DLE1BQU0sQ0FBQ0ssTUFBTUMsUUFBUSxHQUFHTiwrQkFBUztJQUNqQyxNQUFNTyxlQUFlQyw2QkFBTztJQUU1QkMsZ0NBQVU7UUFDUixJQUFJSixNQUFNO1FBQ1YsTUFBTUssSUFBSUMsT0FBT0MsV0FBVyxDQUFDO1lBQzNCVixhQUFhLENBQUNXO2dCQUNaLElBQUlBLElBQUksR0FBRyxPQUFPQSxJQUFJO2dCQUN0QixnQkFBZ0I7Z0JBQ2hCLElBQUlmLFVBQVUsVUFBVTtvQkFBRUMsU0FBUztvQkFBUyxPQUFPTjtnQkFBYTtnQkFDaEUsSUFBSUssVUFBVSxRQUFRO29CQUFFQyxTQUFTO29CQUFXLE9BQU9MO2dCQUFlO2dCQUNsRSxJQUFJSSxVQUFVLFVBQVU7b0JBQ3RCLElBQUlLLFNBQVNaLFFBQVE7d0JBQUVlLFFBQVE7d0JBQU9DLGFBQWFPLE9BQU8sR0FBR3ZCO3dCQUFRLE9BQU87b0JBQUc7b0JBQy9FUSxTQUFTO29CQUFTLE9BQU9KO2dCQUMzQjtnQkFDQSxJQUFJRyxVQUFVLFFBQVE7b0JBQUVNLFNBQVMsQ0FBQ1csSUFBTUEsSUFBSTtvQkFBSWhCLFNBQVM7b0JBQVcsT0FBT1A7Z0JBQWU7Z0JBQzFGLE9BQU9xQjtZQUNUO1FBQ0YsR0FBRztRQUNILE9BQU8sSUFBTUYsT0FBT0ssYUFBYSxDQUFDTjtJQUNwQyxHQUFHO1FBQUNaO1FBQU9LO1FBQU9FO1FBQU1kO1FBQVFDO1FBQWVDO1FBQWFDO1FBQWVDO0tBQVk7SUFFdkYsTUFBTXNCLFNBQWdDO1FBQ3BDQyxRQUFRO1FBQ1JDLE1BQU07UUFDTkMsUUFBUTtRQUNSQyxNQUFNO0lBQ1I7SUFFQSxxQkFDRSw2QkFBQ0M7UUFBSUMsV0FBVzFCLE9BQU8sYUFBYTs7MEJBQ2xDLDZCQUFDMkI7Z0JBQUVELFdBQVU7O29CQUE0RDtvQkFDaEVFLEtBQUtDLEdBQUcsQ0FBQ3ZCLE9BQU9aO29CQUFRO29CQUFJQTs7Ozs7OzswQkFFckMsNkJBQUMrQjtnQkFBSUMsV0FBVTswQkFDYiwyQ0FBQ0k7b0JBQUtKLFdBQVU7OEJBQW9DbEIsT0FBTyxNQUFNSjs7Ozs7Ozs7Ozs7MEJBRW5FLDZCQUFDdUI7Z0JBQUVELFdBQVU7MEJBQXNDbEIsT0FBTyxhQUFhWSxNQUFNLENBQUNuQixNQUFNOzs7Ozs7WUFDbkZPLHNCQUNDLDZCQUFDdUI7Z0JBQU9DLFNBQVMsSUFBTWpDLGFBQWE7d0JBQUVrQyxpQkFBaUJ2QixhQUFhTyxPQUFPO29CQUFDO2dCQUFJUyxXQUFVOzBCQUFvQjs7Ozs7Ozs7Ozs7O0FBTXRIO3lJQUFBIiwibmFtZXMiOlsiQnJlYXRoSG9sZFRpbWVyIiwicm91bmRzIiwiaW5oYWxlU2Vjb25kcyIsImhvbGRTZWNvbmRzIiwiZXhoYWxlU2Vjb25kcyIsInJlc3RTZWNvbmRzIiwib25Db21wbGV0ZSIsImJhcmUiLCJwaGFzZSIsInNldFBoYXNlIiwidXNlU3RhdGUiLCJyZW1haW5pbmciLCJzZXRSZW1haW5pbmciLCJyb3VuZCIsInNldFJvdW5kIiwiZG9uZSIsInNldERvbmUiLCJjb21wbGV0ZWRSZWYiLCJ1c2VSZWYiLCJ1c2VFZmZlY3QiLCJ0Iiwid2luZG93Iiwic2V0SW50ZXJ2YWwiLCJyIiwiY3VycmVudCIsIngiLCJjbGVhckludGVydmFsIiwibGFiZWxzIiwiaW5oYWxlIiwiaG9sZCIsImV4aGFsZSIsInJlc3QiLCJkaXYiLCJjbGFzc05hbWUiLCJwIiwiTWF0aCIsIm1pbiIsInNwYW4iLCJCdXR0b24iLCJvbkNsaWNrIiwiY29tcGxldGVkUm91bmRzIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIkJyZWF0aEhvbGRUaW1lci50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VSZWYsIHVzZVN0YXRlIH0gZnJvbSBcInJlYWN0XCI7XHJcbmltcG9ydCB7IEJ1dHRvbiB9IGZyb20gXCJAL2Rlc2lnbi1zeXN0ZW1cIjtcclxuXHJcbmludGVyZmFjZSBCcmVhdGhIb2xkVGltZXJQcm9wcyB7XG4gIC8qKiBSZW5kZXIgb25seSB0aGUgZW5naW5lIGJvZHk7IHRoZSBraXQgbW9sZWN1bGUgb3ducyB0aGUgZnJhbWUuICovXG4gIGJhcmU/OiBib29sZWFuO1xyXG4gIHJvdW5kcz86IG51bWJlcjtcclxuICBpbmhhbGVTZWNvbmRzPzogbnVtYmVyO1xyXG4gIGhvbGRTZWNvbmRzPzogbnVtYmVyO1xyXG4gIGV4aGFsZVNlY29uZHM/OiBudW1iZXI7XHJcbiAgcmVzdFNlY29uZHM/OiBudW1iZXI7XHJcbiAgc2hvd09yYj86IGJvb2xlYW47XHJcbiAgb25Db21wbGV0ZT86IChwYXlsb2FkOiB7IGNvbXBsZXRlZFJvdW5kczogbnVtYmVyIH0pID0+IHZvaWQ7XHJcbn1cclxuXHJcbnR5cGUgUGhhc2UgPSBcImluaGFsZVwiIHwgXCJob2xkXCIgfCBcImV4aGFsZVwiIHwgXCJyZXN0XCI7XHJcblxyXG5leHBvcnQgZnVuY3Rpb24gQnJlYXRoSG9sZFRpbWVyKHtcclxuICByb3VuZHMgPSA0LFxyXG4gIGluaGFsZVNlY29uZHMgPSA0LFxyXG4gIGhvbGRTZWNvbmRzID0gNCxcclxuICBleGhhbGVTZWNvbmRzID0gNCxcclxuICByZXN0U2Vjb25kcyA9IDIsXHJcbiAgb25Db21wbGV0ZSxcclxuICBiYXJlID0gZmFsc2UsXG59OiBCcmVhdGhIb2xkVGltZXJQcm9wcykge1xyXG4gIGNvbnN0IFtwaGFzZSwgc2V0UGhhc2VdID0gdXNlU3RhdGU8UGhhc2U+KFwiaW5oYWxlXCIpO1xyXG4gIGNvbnN0IFtyZW1haW5pbmcsIHNldFJlbWFpbmluZ10gPSB1c2VTdGF0ZShpbmhhbGVTZWNvbmRzKTtcclxuICBjb25zdCBbcm91bmQsIHNldFJvdW5kXSA9IHVzZVN0YXRlKDEpO1xyXG4gIGNvbnN0IFtkb25lLCBzZXREb25lXSA9IHVzZVN0YXRlKGZhbHNlKTtcclxuICBjb25zdCBjb21wbGV0ZWRSZWYgPSB1c2VSZWYoMCk7XHJcblxyXG4gIHVzZUVmZmVjdCgoKSA9PiB7XHJcbiAgICBpZiAoZG9uZSkgcmV0dXJuO1xyXG4gICAgY29uc3QgdCA9IHdpbmRvdy5zZXRJbnRlcnZhbCgoKSA9PiB7XHJcbiAgICAgIHNldFJlbWFpbmluZygocikgPT4ge1xyXG4gICAgICAgIGlmIChyID4gMSkgcmV0dXJuIHIgLSAxO1xyXG4gICAgICAgIC8vIGFkdmFuY2UgcGhhc2VcclxuICAgICAgICBpZiAocGhhc2UgPT09IFwiaW5oYWxlXCIpIHsgc2V0UGhhc2UoXCJob2xkXCIpOyByZXR1cm4gaG9sZFNlY29uZHM7IH1cclxuICAgICAgICBpZiAocGhhc2UgPT09IFwiaG9sZFwiKSB7IHNldFBoYXNlKFwiZXhoYWxlXCIpOyByZXR1cm4gZXhoYWxlU2Vjb25kczsgfVxyXG4gICAgICAgIGlmIChwaGFzZSA9PT0gXCJleGhhbGVcIikge1xyXG4gICAgICAgICAgaWYgKHJvdW5kID49IHJvdW5kcykgeyBzZXREb25lKHRydWUpOyBjb21wbGV0ZWRSZWYuY3VycmVudCA9IHJvdW5kczsgcmV0dXJuIDA7IH1cclxuICAgICAgICAgIHNldFBoYXNlKFwicmVzdFwiKTsgcmV0dXJuIHJlc3RTZWNvbmRzO1xyXG4gICAgICAgIH1cclxuICAgICAgICBpZiAocGhhc2UgPT09IFwicmVzdFwiKSB7IHNldFJvdW5kKCh4KSA9PiB4ICsgMSk7IHNldFBoYXNlKFwiaW5oYWxlXCIpOyByZXR1cm4gaW5oYWxlU2Vjb25kczsgfVxyXG4gICAgICAgIHJldHVybiByO1xyXG4gICAgICB9KTtcclxuICAgIH0sIDEwMDApO1xyXG4gICAgcmV0dXJuICgpID0+IHdpbmRvdy5jbGVhckludGVydmFsKHQpO1xyXG4gIH0sIFtwaGFzZSwgcm91bmQsIGRvbmUsIHJvdW5kcywgaW5oYWxlU2Vjb25kcywgaG9sZFNlY29uZHMsIGV4aGFsZVNlY29uZHMsIHJlc3RTZWNvbmRzXSk7XHJcblxyXG4gIGNvbnN0IGxhYmVsczogUmVjb3JkPFBoYXNlLCBzdHJpbmc+ID0ge1xyXG4gICAgaW5oYWxlOiBcIkluaGFsZVwiLFxyXG4gICAgaG9sZDogXCJIb2xkXCIsXHJcbiAgICBleGhhbGU6IFwiRXhoYWxlXCIsXHJcbiAgICByZXN0OiBcIlJlc3RcIixcclxuICB9O1xyXG5cclxuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPXtiYXJlID8gXCJjb250ZW50c1wiIDogXCJmbGV4IGZsZXgtY29sIGl0ZW1zLWNlbnRlciBnYXAtNiBweS00XCJ9PlxyXG4gICAgICA8cCBjbGFzc05hbWU9XCJ0ZXh0LXhzIHVwcGVyY2FzZSB0cmFja2luZy1bMC4yOGVtXSB0ZXh0LW11dGVkLWZvcmVncm91bmRcIj5cclxuICAgICAgICBSb3VuZCB7TWF0aC5taW4ocm91bmQsIHJvdW5kcyl9IC8ge3JvdW5kc31cclxuICAgICAgPC9wPlxyXG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggaC0zMiB3LTMyIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciByb3VuZGVkLWZ1bGwgYm9yZGVyIGJvcmRlci1ib3JkZXIvNDAgYmctYmFja2dyb3VuZC80MFwiPlxyXG4gICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtNHhsIGZvbnQtbGlnaHQgdGFidWxhci1udW1zXCI+e2RvbmUgPyBcIuKck1wiIDogcmVtYWluaW5nfTwvc3Bhbj5cclxuICAgICAgPC9kaXY+XHJcbiAgICAgIDxwIGNsYXNzTmFtZT1cImZvbnQtc2VyaWYgdGV4dC14bCB0ZXh0LXByaW1hcnkvODBcIj57ZG9uZSA/IFwiQ29tcGxldGVcIiA6IGxhYmVsc1twaGFzZV19PC9wPlxyXG4gICAgICB7ZG9uZSAmJiAoXHJcbiAgICAgICAgPEJ1dHRvbiBvbkNsaWNrPXsoKSA9PiBvbkNvbXBsZXRlPy4oeyBjb21wbGV0ZWRSb3VuZHM6IGNvbXBsZXRlZFJlZi5jdXJyZW50IH0pfSBjbGFzc05hbWU9XCJyb3VuZGVkLWZ1bGwgcHgtNlwiPlxyXG4gICAgICAgICAgQ29udGludWVcclxuICAgICAgICA8L0J1dHRvbj5cclxuICAgICAgKX1cclxuICAgIDwvZGl2PlxyXG4gICk7XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2NvbXBvbmVudHMvc2Vzc2lvbi1zaGVsbC93aWRnZXRzL0JyZWF0aEhvbGRUaW1lci50c3gifQ==

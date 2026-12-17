@@ -1,0 +1,124 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/buddha.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/02-notice-breath.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/03-long-breath.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/04-whole-body.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/05-calm.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/06-joy.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/07-impermanence.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/08-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/src/assets/sensorial/buddha/ambient-bodhi.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+
+
+
+
+/**
+ * Gautama Buddha — Anapanasati (Mindfulness of Breathing)
+ * Full sensorial: TTS narration + mic breath meter + breathing orb.
+ * Camera optional for posture presence. ~12 minutes.
+ */ const buddhaAnapanasati = {
+    key: "buddha:anapanasati",
+    guruId: "buddha",
+    practiceMatch: "anapanasati",
+    title: "Anapanasati — Mindfulness of Breathing",
+    // ElevenLabs "George" — calm, grounded, masculine.
+    voiceId: "JBFqnCBsd6RMkjVDRZzb",
+    backdropImage: __vite_ssr_import_0__.default,
+    videoUrl: __vite_ssr_import_9__.default.url,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 12,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit comfortably. Spine upright but not rigid, like a tree growing toward the sky. Let the hands rest. Let the eyes close softly, or lower the gaze. We are simply going to watch the breath. Nothing more.",
+            caption: "Sit. Spine soft and upright.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 8000
+        },
+        {
+            id: "first-noticing",
+            modality: "narrate",
+            narration: "Do not try to change the breath. Just notice — is it long, or is it short? Coarse, or fine? Whatever it is, that is what we work with.",
+            caption: "Notice the breath as it is.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 10000
+        },
+        {
+            id: "long-breath",
+            modality: "breath",
+            narration: "Now, breathing in long, know: I am breathing in long. Breathing out long, know: I am breathing out long. Stay with three full long breaths.",
+            caption: "Long in. Long out.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 30000
+        },
+        {
+            id: "short-breath",
+            modality: "breath",
+            narration: "Now let the breath become short and natural. Breathing in short, know: I am breathing in short. Breathing out short, know: I am breathing out short.",
+            caption: "Short in. Short out.",
+            holdMs: 30000
+        },
+        {
+            id: "whole-body",
+            modality: "breath",
+            narration: "Breathe in, sensitive to the whole body. Breathe out, sensitive to the whole body. The breath is not only at the nose — it ripples through every cell.",
+            caption: "Whole body breathing.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 45000
+        },
+        {
+            id: "calm-body",
+            modality: "breath",
+            narration: "Breathe in, calming the bodily formation. Breathe out, calming the bodily formation. With each out-breath, soften one layer.",
+            caption: "Calming the body.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 60000
+        },
+        {
+            id: "joy",
+            modality: "narrate",
+            narration: "Breathe in, sensitive to joy. Breathe out, sensitive to joy. Even a small smile at the edge of the mouth — let it arise. Joy is not an achievement; it is what surfaces when the mind stops fighting.",
+            caption: "Sensitive to joy.",
+            imageUrl: __vite_ssr_import_6__.default,
+            holdMs: 30000
+        },
+        {
+            id: "rest-mind",
+            modality: "silence",
+            narration: "Now stop directing. Simply sit with the breath as your friend. If the mind wanders, gently — without blame — return. The breath is always here, waiting.",
+            caption: "Rest with the breath.",
+            holdMs: 90000
+        },
+        {
+            id: "impermanence",
+            modality: "narrate",
+            narration: "Notice: this breath, the one happening right now, will never come again. Each breath arises and passes. Watching this is watching the truth of all things.",
+            caption: "Each breath arises and passes.",
+            imageUrl: __vite_ssr_import_7__.default,
+            holdMs: 20000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly widen your awareness. Hear the sounds around you. Feel the body sitting. When you are ready, open the eyes. Carry this gentle attention with you. The breath will be there whenever you wish to return.",
+            caption: "Return softly.",
+            imageUrl: __vite_ssr_import_8__.default,
+            holdMs: 10000
+        }
+    ],
+    closing: "You watched the breath. You watched the watcher. That is the whole path, in miniature. Walk in mindfulness."
+};
+Object.defineProperty(__vite_ssr_exports__, "buddhaAnapanasati", { enumerable: true, configurable: true, get(){ return buddhaAnapanasati }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7Ozs7OztBQUNvRDtBQUNTO0FBQ2E7QUFDSjtBQUNGO0FBQ1g7QUFDRjtBQUNrQjtBQUNUO0FBQ2tCO0FBRWxGOzs7O0NBSUMsR0FDTSxNQUFNQSxvQkFBdUM7SUFDbERDLEtBQUs7SUFDTEMsUUFBUTtJQUNSQyxlQUFlO0lBQ2ZDLE9BQU87SUFDUCxtREFBbUQ7SUFDbkRDLFNBQVM7SUFDVEMsZUFBZUM7SUFDZkMsVUFBVSw2QkFBQ0MsQ0FBaUNDLEdBQUc7SUFDL0NDLFNBQVM7UUFBRUMsS0FBSztRQUFNQyxRQUFRO0lBQU07SUFDcENDLGNBQWM7SUFDZEMsT0FBTztRQUNMO1lBQ0VDLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUM7WUFDVkMsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVRztZQUNWRCxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVJO1lBQ1ZGLFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEcsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVSztZQUNWSCxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVNO1lBQ1ZKLFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVU87WUFDVkwsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNURyxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVRO1lBQ1ZOLFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVVM7WUFDVlAsUUFBUTtRQUNWO0tBQ0Q7SUFDRFEsU0FDRTtBQUNKOzZJQUFFIiwibmFtZXMiOlsiYnVkZGhhQW5hcGFuYXNhdGkiLCJrZXkiLCJndXJ1SWQiLCJwcmFjdGljZU1hdGNoIiwidGl0bGUiLCJ2b2ljZUlkIiwiYmFja2Ryb3BJbWFnZSIsImJ1ZGRoYUltZyIsInZpZGVvVXJsIiwiYW1iaWVudEJvZGhpIiwidXJsIiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImFycml2ZSIsImhvbGRNcyIsIm5vdGljZUJyZWF0aCIsImxvbmdCcmVhdGgiLCJ3aG9sZUJvZHkiLCJjYWxtIiwiam95IiwiaW1wZXJtYW5lbmNlIiwicmV0dXJuSW1nIiwiY2xvc2luZyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJidWRkaGEtYW5hcGFuYXNhdGkudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCBidWRkaGFJbWcgZnJvbSBcIkAvYXNzZXRzL21hc3RlcnMvYnVkZGhhLmpwZ1wiO1xyXG5pbXBvcnQgYXJyaXZlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhLzAxLWFycml2ZS5qcGdcIjtcclxuaW1wb3J0IG5vdGljZUJyZWF0aCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS8wMi1ub3RpY2UtYnJlYXRoLmpwZ1wiO1xyXG5pbXBvcnQgbG9uZ0JyZWF0aCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS8wMy1sb25nLWJyZWF0aC5qcGdcIjtcclxuaW1wb3J0IHdob2xlQm9keSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS8wNC13aG9sZS1ib2R5LmpwZ1wiO1xyXG5pbXBvcnQgY2FsbSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS8wNS1jYWxtLmpwZ1wiO1xyXG5pbXBvcnQgam95IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhLzA2LWpveS5qcGdcIjtcclxuaW1wb3J0IGltcGVybWFuZW5jZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS8wNy1pbXBlcm1hbmVuY2UuanBnXCI7XHJcbmltcG9ydCByZXR1cm5JbWcgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9idWRkaGEvMDgtcmV0dXJuLmpwZ1wiO1xyXG5pbXBvcnQgYW1iaWVudEJvZGhpIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhL2FtYmllbnQtYm9kaGkubXA0LmFzc2V0Lmpzb25cIjtcclxuXHJcbi8qKlxyXG4gKiBHYXV0YW1hIEJ1ZGRoYSDigJQgQW5hcGFuYXNhdGkgKE1pbmRmdWxuZXNzIG9mIEJyZWF0aGluZylcclxuICogRnVsbCBzZW5zb3JpYWw6IFRUUyBuYXJyYXRpb24gKyBtaWMgYnJlYXRoIG1ldGVyICsgYnJlYXRoaW5nIG9yYi5cclxuICogQ2FtZXJhIG9wdGlvbmFsIGZvciBwb3N0dXJlIHByZXNlbmNlLiB+MTIgbWludXRlcy5cclxuICovXHJcbmV4cG9ydCBjb25zdCBidWRkaGFBbmFwYW5hc2F0aTogU2Vuc29yaWFsTWFuaWZlc3QgPSB7XHJcbiAga2V5OiBcImJ1ZGRoYTphbmFwYW5hc2F0aVwiLFxyXG4gIGd1cnVJZDogXCJidWRkaGFcIixcclxuICBwcmFjdGljZU1hdGNoOiBcImFuYXBhbmFzYXRpXCIsXHJcbiAgdGl0bGU6IFwiQW5hcGFuYXNhdGkg4oCUIE1pbmRmdWxuZXNzIG9mIEJyZWF0aGluZ1wiLFxyXG4gIC8vIEVsZXZlbkxhYnMgXCJHZW9yZ2VcIiDigJQgY2FsbSwgZ3JvdW5kZWQsIG1hc2N1bGluZS5cclxuICB2b2ljZUlkOiBcIkpCRnFuQ0JzZDZSTWtqVkRSWnpiXCIsXHJcbiAgYmFja2Ryb3BJbWFnZTogYnVkZGhhSW1nLFxyXG4gIHZpZGVvVXJsOiAoYW1iaWVudEJvZGhpIGFzIHsgdXJsOiBzdHJpbmcgfSkudXJsLFxyXG4gIHNlbnNvcnM6IHsgbWljOiB0cnVlLCBjYW1lcmE6IGZhbHNlIH0sXHJcbiAgdG90YWxNaW51dGVzOiAxMixcclxuICBzdGVwczogW1xyXG4gICAge1xyXG4gICAgICBpZDogXCJhcnJpdmVcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTaXQgY29tZm9ydGFibHkuIFNwaW5lIHVwcmlnaHQgYnV0IG5vdCByaWdpZCwgbGlrZSBhIHRyZWUgZ3Jvd2luZyB0b3dhcmQgdGhlIHNreS4gTGV0IHRoZSBoYW5kcyByZXN0LiBMZXQgdGhlIGV5ZXMgY2xvc2Ugc29mdGx5LCBvciBsb3dlciB0aGUgZ2F6ZS4gV2UgYXJlIHNpbXBseSBnb2luZyB0byB3YXRjaCB0aGUgYnJlYXRoLiBOb3RoaW5nIG1vcmUuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU2l0LiBTcGluZSBzb2Z0IGFuZCB1cHJpZ2h0LlwiLFxyXG4gICAgICBpbWFnZVVybDogYXJyaXZlLFxyXG4gICAgICBob2xkTXM6IDgwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJmaXJzdC1ub3RpY2luZ1wiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIkRvIG5vdCB0cnkgdG8gY2hhbmdlIHRoZSBicmVhdGguIEp1c3Qgbm90aWNlIOKAlCBpcyBpdCBsb25nLCBvciBpcyBpdCBzaG9ydD8gQ29hcnNlLCBvciBmaW5lPyBXaGF0ZXZlciBpdCBpcywgdGhhdCBpcyB3aGF0IHdlIHdvcmsgd2l0aC5cIixcclxuICAgICAgY2FwdGlvbjogXCJOb3RpY2UgdGhlIGJyZWF0aCBhcyBpdCBpcy5cIixcclxuICAgICAgaW1hZ2VVcmw6IG5vdGljZUJyZWF0aCxcclxuICAgICAgaG9sZE1zOiAxMDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImxvbmctYnJlYXRoXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcImJyZWF0aFwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJOb3csIGJyZWF0aGluZyBpbiBsb25nLCBrbm93OiBJIGFtIGJyZWF0aGluZyBpbiBsb25nLiBCcmVhdGhpbmcgb3V0IGxvbmcsIGtub3c6IEkgYW0gYnJlYXRoaW5nIG91dCBsb25nLiBTdGF5IHdpdGggdGhyZWUgZnVsbCBsb25nIGJyZWF0aHMuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTG9uZyBpbi4gTG9uZyBvdXQuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBsb25nQnJlYXRoLFxyXG4gICAgICBob2xkTXM6IDMwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwic2hvcnQtYnJlYXRoXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcImJyZWF0aFwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJOb3cgbGV0IHRoZSBicmVhdGggYmVjb21lIHNob3J0IGFuZCBuYXR1cmFsLiBCcmVhdGhpbmcgaW4gc2hvcnQsIGtub3c6IEkgYW0gYnJlYXRoaW5nIGluIHNob3J0LiBCcmVhdGhpbmcgb3V0IHNob3J0LCBrbm93OiBJIGFtIGJyZWF0aGluZyBvdXQgc2hvcnQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU2hvcnQgaW4uIFNob3J0IG91dC5cIixcclxuICAgICAgaG9sZE1zOiAzMDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcIndob2xlLWJvZHlcIixcclxuICAgICAgbW9kYWxpdHk6IFwiYnJlYXRoXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIkJyZWF0aGUgaW4sIHNlbnNpdGl2ZSB0byB0aGUgd2hvbGUgYm9keS4gQnJlYXRoZSBvdXQsIHNlbnNpdGl2ZSB0byB0aGUgd2hvbGUgYm9keS4gVGhlIGJyZWF0aCBpcyBub3Qgb25seSBhdCB0aGUgbm9zZSDigJQgaXQgcmlwcGxlcyB0aHJvdWdoIGV2ZXJ5IGNlbGwuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiV2hvbGUgYm9keSBicmVhdGhpbmcuXCIsXHJcbiAgICAgIGltYWdlVXJsOiB3aG9sZUJvZHksXHJcbiAgICAgIGhvbGRNczogNDUwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJjYWxtLWJvZHlcIixcclxuICAgICAgbW9kYWxpdHk6IFwiYnJlYXRoXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIkJyZWF0aGUgaW4sIGNhbG1pbmcgdGhlIGJvZGlseSBmb3JtYXRpb24uIEJyZWF0aGUgb3V0LCBjYWxtaW5nIHRoZSBib2RpbHkgZm9ybWF0aW9uLiBXaXRoIGVhY2ggb3V0LWJyZWF0aCwgc29mdGVuIG9uZSBsYXllci5cIixcclxuICAgICAgY2FwdGlvbjogXCJDYWxtaW5nIHRoZSBib2R5LlwiLFxyXG4gICAgICBpbWFnZVVybDogY2FsbSxcclxuICAgICAgaG9sZE1zOiA2MDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImpveVwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIkJyZWF0aGUgaW4sIHNlbnNpdGl2ZSB0byBqb3kuIEJyZWF0aGUgb3V0LCBzZW5zaXRpdmUgdG8gam95LiBFdmVuIGEgc21hbGwgc21pbGUgYXQgdGhlIGVkZ2Ugb2YgdGhlIG1vdXRoIOKAlCBsZXQgaXQgYXJpc2UuIEpveSBpcyBub3QgYW4gYWNoaWV2ZW1lbnQ7IGl0IGlzIHdoYXQgc3VyZmFjZXMgd2hlbiB0aGUgbWluZCBzdG9wcyBmaWdodGluZy5cIixcclxuICAgICAgY2FwdGlvbjogXCJTZW5zaXRpdmUgdG8gam95LlwiLFxyXG4gICAgICBpbWFnZVVybDogam95LFxyXG4gICAgICBob2xkTXM6IDMwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwicmVzdC1taW5kXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiTm93IHN0b3AgZGlyZWN0aW5nLiBTaW1wbHkgc2l0IHdpdGggdGhlIGJyZWF0aCBhcyB5b3VyIGZyaWVuZC4gSWYgdGhlIG1pbmQgd2FuZGVycywgZ2VudGx5IOKAlCB3aXRob3V0IGJsYW1lIOKAlCByZXR1cm4uIFRoZSBicmVhdGggaXMgYWx3YXlzIGhlcmUsIHdhaXRpbmcuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiUmVzdCB3aXRoIHRoZSBicmVhdGguXCIsXHJcbiAgICAgIGhvbGRNczogOTAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJpbXBlcm1hbmVuY2VcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJOb3RpY2U6IHRoaXMgYnJlYXRoLCB0aGUgb25lIGhhcHBlbmluZyByaWdodCBub3csIHdpbGwgbmV2ZXIgY29tZSBhZ2Fpbi4gRWFjaCBicmVhdGggYXJpc2VzIGFuZCBwYXNzZXMuIFdhdGNoaW5nIHRoaXMgaXMgd2F0Y2hpbmcgdGhlIHRydXRoIG9mIGFsbCB0aGluZ3MuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiRWFjaCBicmVhdGggYXJpc2VzIGFuZCBwYXNzZXMuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBpbXBlcm1hbmVuY2UsXHJcbiAgICAgIGhvbGRNczogMjAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJyZXR1cm5cIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTbG93bHkgd2lkZW4geW91ciBhd2FyZW5lc3MuIEhlYXIgdGhlIHNvdW5kcyBhcm91bmQgeW91LiBGZWVsIHRoZSBib2R5IHNpdHRpbmcuIFdoZW4geW91IGFyZSByZWFkeSwgb3BlbiB0aGUgZXllcy4gQ2FycnkgdGhpcyBnZW50bGUgYXR0ZW50aW9uIHdpdGggeW91LiBUaGUgYnJlYXRoIHdpbGwgYmUgdGhlcmUgd2hlbmV2ZXIgeW91IHdpc2ggdG8gcmV0dXJuLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJldHVybiBzb2Z0bHkuXCIsXHJcbiAgICAgIGltYWdlVXJsOiByZXR1cm5JbWcsXHJcbiAgICAgIGhvbGRNczogMTAwMDAsXHJcbiAgICB9LFxyXG4gIF0sXHJcbiAgY2xvc2luZzpcclxuICAgIFwiWW91IHdhdGNoZWQgdGhlIGJyZWF0aC4gWW91IHdhdGNoZWQgdGhlIHdhdGNoZXIuIFRoYXQgaXMgdGhlIHdob2xlIHBhdGgsIGluIG1pbmlhdHVyZS4gV2FsayBpbiBtaW5kZnVsbmVzcy5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL2J1ZGRoYS1hbmFwYW5hc2F0aS50cyJ9

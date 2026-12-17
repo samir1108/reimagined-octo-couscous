@@ -1,0 +1,107 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/masters/shankaracharya.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/03-trace-i.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/04-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/ramana/05-arunachala-dawn.jpg?import", {"importedNames":["default"]});
+
+
+
+
+
+/**
+ * Adi Shankaracharya — Neti Neti (not this, not this).
+ * Classical Vedantic via negativa. Strip away every false identification
+ * until what cannot be stripped remains. ~16 min.
+ */ const shankaraNetiNeti = {
+    key: "shankara:neti-neti",
+    guruId: "shankara",
+    practiceMatch: "neti",
+    title: "Neti Neti — Not This, Not This",
+    voiceId: "onwK4e9ZLuTAKqWW03F9",
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 16,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit upright. Eyes closed. Tonight we use the sword of discrimination — viveka — that Shankara placed in the seeker's hand. We will say to each false self: neti — not this. Not to deny it, but to see clearly what it is not. What cannot be denied is what we are.",
+            caption: "Neti neti — the sword of viveka.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 22000
+        },
+        {
+            id: "settle",
+            modality: "breath",
+            narration: "Three slow breaths, just to gather. The mind likes to wander — give it a sword to hold and it sharpens.",
+            caption: "Three gathering breaths.",
+            prompt: "Inhale… exhale…",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 36000
+        },
+        {
+            id: "not-the-body",
+            modality: "silence",
+            narration: "Begin. Notice the body — its weight on the seat, its temperature, its slight movements with the breath. The body is changing every moment. Cells die, cells are born. You witness all of this. Therefore — neti. I am not this body. The body is in me; I am not in it.",
+            caption: "Neti — I am not this body.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "not-the-breath",
+            modality: "silence",
+            narration: "Notice the breath. It comes, it goes, in waves. Sometimes deep, sometimes shallow. You witness the breathing, you do not produce it. Neti. I am not this breath. Breath is in me; I am not in it.",
+            caption: "Neti — I am not this breath.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 75000
+        },
+        {
+            id: "not-the-emotions",
+            modality: "silence",
+            narration: "Notice the feeling tone present right now — calm, restless, heavy, light. Whatever it is, it has a shape, an edge, a duration. You witness the feeling. Neti. I am not this feeling. Feelings pass through me; they are not me.",
+            caption: "Neti — I am not these feelings.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "not-the-thoughts",
+            modality: "silence",
+            narration: "Notice the thoughts that arise. Each one is a small object in the field of awareness — it appears, lingers, dissolves. You witness them. Neti. I am not these thoughts. Thoughts are guests; I am the room.",
+            caption: "Neti — I am not these thoughts.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "not-the-witness",
+            modality: "silence",
+            narration: "Now the most subtle stroke. Even the sense of being a witness — a someone who is watching all this — that too is an idea, a slight tightening. Neti, even to that. What is left, when even the witness-idea is laid down? Not nothing. Pure, undivided knowing. That you cannot deny.",
+            caption: "Even the witness — neti. What remains?",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "rest-in-that",
+            modality: "silence",
+            narration: "Rest now in what cannot be denied. Shankara called it sat-chit-ananda — being, awareness, fullness. You do not have to produce it. It has been here, behind every neti, the whole time. This — and only this — is what you are.",
+            caption: "Rest in what cannot be denied.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 180000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly let the body sounds return. The breath, the seat, the room. But now you know: all of this is in you. Not the other way around. Open the eyes when ready, but keep the inner ledger straight.",
+            caption: "Open the eyes. Keep the ledger straight.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 22000
+        }
+    ],
+    closing: "Brahma satyam, jagan mithya, jivo brahmaiva na'parah — Shankara's seal. Reality is one; the world is appearance; you are not other than that One. Neti neti was the negation. The affirmation lives in the silence after every word."
+};
+Object.defineProperty(__vite_ssr_exports__, "shankaraNetiNeti", { enumerable: true, configurable: true, get(){ return shankaraNetiNeti }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFDOEQ7QUFDRDtBQUNFO0FBQ0g7QUFDUTtBQUVwRTs7OztDQUlDLEdBQ00sTUFBTUEsbUJBQXNDO0lBQ2pEQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsZUFBZUM7SUFDZkMsU0FBUztRQUFFQyxLQUFLO1FBQU9DLFFBQVE7SUFBTTtJQUNyQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFBRUMsSUFBSTtZQUFVQyxVQUFVO1lBQ3hCQyxXQUFXO1lBQ1hDLFNBQVM7WUFBb0NDLFVBQVVDO1lBQVFDLFFBQVE7UUFBTTtRQUMvRTtZQUFFTixJQUFJO1lBQVVDLFVBQVU7WUFDeEJDLFdBQVc7WUFDWEMsU0FBUztZQUE0QkksUUFBUTtZQUFtQkgsVUFBVUM7WUFBUUMsUUFBUTtRQUFNO1FBQ2xHO1lBQUVOLElBQUk7WUFBZ0JDLFVBQVU7WUFDOUJDLFdBQVc7WUFDWEMsU0FBUztZQUE4QkMsVUFBVUk7WUFBU0YsUUFBUTtRQUFNO1FBQzFFO1lBQUVOLElBQUk7WUFBa0JDLFVBQVU7WUFDaENDLFdBQVc7WUFDWEMsU0FBUztZQUFnQ0MsVUFBVUk7WUFBU0YsUUFBUTtRQUFNO1FBQzVFO1lBQUVOLElBQUk7WUFBb0JDLFVBQVU7WUFDbENDLFdBQVc7WUFDWEMsU0FBUztZQUFtQ0MsVUFBVUk7WUFBU0YsUUFBUTtRQUFNO1FBQy9FO1lBQUVOLElBQUk7WUFBb0JDLFVBQVU7WUFDbENDLFdBQVc7WUFDWEMsU0FBUztZQUFtQ0MsVUFBVUk7WUFBU0YsUUFBUTtRQUFNO1FBQy9FO1lBQUVOLElBQUk7WUFBbUJDLFVBQVU7WUFDakNDLFdBQVc7WUFDWEMsU0FBUztZQUEwQ0MsVUFBVUs7WUFBU0gsUUFBUTtRQUFPO1FBQ3ZGO1lBQUVOLElBQUk7WUFBZ0JDLFVBQVU7WUFDOUJDLFdBQVc7WUFDWEMsU0FBUztZQUFrQ0MsVUFBVUs7WUFBU0gsUUFBUTtRQUFPO1FBQy9FO1lBQUVOLElBQUk7WUFBVUMsVUFBVTtZQUN4QkMsV0FBVztZQUNYQyxTQUFTO1lBQTRDQyxVQUFVTTtZQUFNSixRQUFRO1FBQU07S0FDdEY7SUFDREssU0FBUztBQUNYOzJJQUFFIiwibmFtZXMiOlsic2hhbmthcmFOZXRpTmV0aSIsImtleSIsImd1cnVJZCIsInByYWN0aWNlTWF0Y2giLCJ0aXRsZSIsInZvaWNlSWQiLCJiYWNrZHJvcEltYWdlIiwic2hhbmthcmFJbWciLCJzZW5zb3JzIiwibWljIiwiY2FtZXJhIiwidG90YWxNaW51dGVzIiwic3RlcHMiLCJpZCIsIm1vZGFsaXR5IiwibmFycmF0aW9uIiwiY2FwdGlvbiIsImltYWdlVXJsIiwiYXJyaXZlIiwiaG9sZE1zIiwicHJvbXB0IiwiaW5xdWlyZSIsIndpdG5lc3MiLCJyZXN0IiwiY2xvc2luZyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJzaGFua2FyYS1uZXRpLW5ldGkudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCBzaGFua2FyYUltZyBmcm9tIFwiQC9hc3NldHMvbWFzdGVycy9zaGFua2FyYWNoYXJ5YS5qcGdcIjtcclxuaW1wb3J0IGFycml2ZSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3JhbWFuYS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCBpbnF1aXJlIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzAzLXRyYWNlLWkuanBnXCI7XHJcbmltcG9ydCB3aXRuZXNzIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA0LXJlc3QuanBnXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvcmFtYW5hLzA1LWFydW5hY2hhbGEtZGF3bi5qcGdcIjtcclxuXHJcbi8qKlxyXG4gKiBBZGkgU2hhbmthcmFjaGFyeWEg4oCUIE5ldGkgTmV0aSAobm90IHRoaXMsIG5vdCB0aGlzKS5cclxuICogQ2xhc3NpY2FsIFZlZGFudGljIHZpYSBuZWdhdGl2YS4gU3RyaXAgYXdheSBldmVyeSBmYWxzZSBpZGVudGlmaWNhdGlvblxyXG4gKiB1bnRpbCB3aGF0IGNhbm5vdCBiZSBzdHJpcHBlZCByZW1haW5zLiB+MTYgbWluLlxyXG4gKi9cclxuZXhwb3J0IGNvbnN0IHNoYW5rYXJhTmV0aU5ldGk6IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJzaGFua2FyYTpuZXRpLW5ldGlcIixcclxuICBndXJ1SWQ6IFwic2hhbmthcmFcIixcclxuICBwcmFjdGljZU1hdGNoOiBcIm5ldGlcIixcclxuICB0aXRsZTogXCJOZXRpIE5ldGkg4oCUIE5vdCBUaGlzLCBOb3QgVGhpc1wiLFxyXG4gIHZvaWNlSWQ6IFwib253SzRlOVpMdVRBS3FXVzAzRjlcIixcclxuICBiYWNrZHJvcEltYWdlOiBzaGFua2FyYUltZyxcclxuICBzZW5zb3JzOiB7IG1pYzogZmFsc2UsIGNhbWVyYTogZmFsc2UgfSxcclxuICB0b3RhbE1pbnV0ZXM6IDE2LFxyXG4gIHN0ZXBzOiBbXHJcbiAgICB7IGlkOiBcImFycml2ZVwiLCBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJTaXQgdXByaWdodC4gRXllcyBjbG9zZWQuIFRvbmlnaHQgd2UgdXNlIHRoZSBzd29yZCBvZiBkaXNjcmltaW5hdGlvbiDigJQgdml2ZWthIOKAlCB0aGF0IFNoYW5rYXJhIHBsYWNlZCBpbiB0aGUgc2Vla2VyJ3MgaGFuZC4gV2Ugd2lsbCBzYXkgdG8gZWFjaCBmYWxzZSBzZWxmOiBuZXRpIOKAlCBub3QgdGhpcy4gTm90IHRvIGRlbnkgaXQsIGJ1dCB0byBzZWUgY2xlYXJseSB3aGF0IGl0IGlzIG5vdC4gV2hhdCBjYW5ub3QgYmUgZGVuaWVkIGlzIHdoYXQgd2UgYXJlLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk5ldGkgbmV0aSDigJQgdGhlIHN3b3JkIG9mIHZpdmVrYS5cIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAyMjAwMCB9LFxyXG4gICAgeyBpZDogXCJzZXR0bGVcIiwgbW9kYWxpdHk6IFwiYnJlYXRoXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJUaHJlZSBzbG93IGJyZWF0aHMsIGp1c3QgdG8gZ2F0aGVyLiBUaGUgbWluZCBsaWtlcyB0byB3YW5kZXIg4oCUIGdpdmUgaXQgYSBzd29yZCB0byBob2xkIGFuZCBpdCBzaGFycGVucy5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaHJlZSBnYXRoZXJpbmcgYnJlYXRocy5cIiwgcHJvbXB0OiBcIkluaGFsZeKApiBleGhhbGXigKZcIiwgaW1hZ2VVcmw6IGFycml2ZSwgaG9sZE1zOiAzNjAwMCB9LFxyXG4gICAgeyBpZDogXCJub3QtdGhlLWJvZHlcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiQmVnaW4uIE5vdGljZSB0aGUgYm9keSDigJQgaXRzIHdlaWdodCBvbiB0aGUgc2VhdCwgaXRzIHRlbXBlcmF0dXJlLCBpdHMgc2xpZ2h0IG1vdmVtZW50cyB3aXRoIHRoZSBicmVhdGguIFRoZSBib2R5IGlzIGNoYW5naW5nIGV2ZXJ5IG1vbWVudC4gQ2VsbHMgZGllLCBjZWxscyBhcmUgYm9ybi4gWW91IHdpdG5lc3MgYWxsIG9mIHRoaXMuIFRoZXJlZm9yZSDigJQgbmV0aS4gSSBhbSBub3QgdGhpcyBib2R5LiBUaGUgYm9keSBpcyBpbiBtZTsgSSBhbSBub3QgaW4gaXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmV0aSDigJQgSSBhbSBub3QgdGhpcyBib2R5LlwiLCBpbWFnZVVybDogaW5xdWlyZSwgaG9sZE1zOiA5MDAwMCB9LFxyXG4gICAgeyBpZDogXCJub3QtdGhlLWJyZWF0aFwiLCBtb2RhbGl0eTogXCJzaWxlbmNlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjogXCJOb3RpY2UgdGhlIGJyZWF0aC4gSXQgY29tZXMsIGl0IGdvZXMsIGluIHdhdmVzLiBTb21ldGltZXMgZGVlcCwgc29tZXRpbWVzIHNoYWxsb3cuIFlvdSB3aXRuZXNzIHRoZSBicmVhdGhpbmcsIHlvdSBkbyBub3QgcHJvZHVjZSBpdC4gTmV0aS4gSSBhbSBub3QgdGhpcyBicmVhdGguIEJyZWF0aCBpcyBpbiBtZTsgSSBhbSBub3QgaW4gaXQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmV0aSDigJQgSSBhbSBub3QgdGhpcyBicmVhdGguXCIsIGltYWdlVXJsOiBpbnF1aXJlLCBob2xkTXM6IDc1MDAwIH0sXHJcbiAgICB7IGlkOiBcIm5vdC10aGUtZW1vdGlvbnNcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm90aWNlIHRoZSBmZWVsaW5nIHRvbmUgcHJlc2VudCByaWdodCBub3cg4oCUIGNhbG0sIHJlc3RsZXNzLCBoZWF2eSwgbGlnaHQuIFdoYXRldmVyIGl0IGlzLCBpdCBoYXMgYSBzaGFwZSwgYW4gZWRnZSwgYSBkdXJhdGlvbi4gWW91IHdpdG5lc3MgdGhlIGZlZWxpbmcuIE5ldGkuIEkgYW0gbm90IHRoaXMgZmVlbGluZy4gRmVlbGluZ3MgcGFzcyB0aHJvdWdoIG1lOyB0aGV5IGFyZSBub3QgbWUuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiTmV0aSDigJQgSSBhbSBub3QgdGhlc2UgZmVlbGluZ3MuXCIsIGltYWdlVXJsOiBpbnF1aXJlLCBob2xkTXM6IDkwMDAwIH0sXHJcbiAgICB7IGlkOiBcIm5vdC10aGUtdGhvdWdodHNcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm90aWNlIHRoZSB0aG91Z2h0cyB0aGF0IGFyaXNlLiBFYWNoIG9uZSBpcyBhIHNtYWxsIG9iamVjdCBpbiB0aGUgZmllbGQgb2YgYXdhcmVuZXNzIOKAlCBpdCBhcHBlYXJzLCBsaW5nZXJzLCBkaXNzb2x2ZXMuIFlvdSB3aXRuZXNzIHRoZW0uIE5ldGkuIEkgYW0gbm90IHRoZXNlIHRob3VnaHRzLiBUaG91Z2h0cyBhcmUgZ3Vlc3RzOyBJIGFtIHRoZSByb29tLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk5ldGkg4oCUIEkgYW0gbm90IHRoZXNlIHRob3VnaHRzLlwiLCBpbWFnZVVybDogaW5xdWlyZSwgaG9sZE1zOiA5MDAwMCB9LFxyXG4gICAgeyBpZDogXCJub3QtdGhlLXdpdG5lc3NcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiTm93IHRoZSBtb3N0IHN1YnRsZSBzdHJva2UuIEV2ZW4gdGhlIHNlbnNlIG9mIGJlaW5nIGEgd2l0bmVzcyDigJQgYSBzb21lb25lIHdobyBpcyB3YXRjaGluZyBhbGwgdGhpcyDigJQgdGhhdCB0b28gaXMgYW4gaWRlYSwgYSBzbGlnaHQgdGlnaHRlbmluZy4gTmV0aSwgZXZlbiB0byB0aGF0LiBXaGF0IGlzIGxlZnQsIHdoZW4gZXZlbiB0aGUgd2l0bmVzcy1pZGVhIGlzIGxhaWQgZG93bj8gTm90IG5vdGhpbmcuIFB1cmUsIHVuZGl2aWRlZCBrbm93aW5nLiBUaGF0IHlvdSBjYW5ub3QgZGVueS5cIixcclxuICAgICAgY2FwdGlvbjogXCJFdmVuIHRoZSB3aXRuZXNzIOKAlCBuZXRpLiBXaGF0IHJlbWFpbnM/XCIsIGltYWdlVXJsOiB3aXRuZXNzLCBob2xkTXM6IDE4MDAwMCB9LFxyXG4gICAgeyBpZDogXCJyZXN0LWluLXRoYXRcIiwgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246IFwiUmVzdCBub3cgaW4gd2hhdCBjYW5ub3QgYmUgZGVuaWVkLiBTaGFua2FyYSBjYWxsZWQgaXQgc2F0LWNoaXQtYW5hbmRhIOKAlCBiZWluZywgYXdhcmVuZXNzLCBmdWxsbmVzcy4gWW91IGRvIG5vdCBoYXZlIHRvIHByb2R1Y2UgaXQuIEl0IGhhcyBiZWVuIGhlcmUsIGJlaGluZCBldmVyeSBuZXRpLCB0aGUgd2hvbGUgdGltZS4gVGhpcyDigJQgYW5kIG9ubHkgdGhpcyDigJQgaXMgd2hhdCB5b3UgYXJlLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlJlc3QgaW4gd2hhdCBjYW5ub3QgYmUgZGVuaWVkLlwiLCBpbWFnZVVybDogd2l0bmVzcywgaG9sZE1zOiAxODAwMDAgfSxcclxuICAgIHsgaWQ6IFwicmV0dXJuXCIsIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOiBcIlNsb3dseSBsZXQgdGhlIGJvZHkgc291bmRzIHJldHVybi4gVGhlIGJyZWF0aCwgdGhlIHNlYXQsIHRoZSByb29tLiBCdXQgbm93IHlvdSBrbm93OiBhbGwgb2YgdGhpcyBpcyBpbiB5b3UuIE5vdCB0aGUgb3RoZXIgd2F5IGFyb3VuZC4gT3BlbiB0aGUgZXllcyB3aGVuIHJlYWR5LCBidXQga2VlcCB0aGUgaW5uZXIgbGVkZ2VyIHN0cmFpZ2h0LlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIk9wZW4gdGhlIGV5ZXMuIEtlZXAgdGhlIGxlZGdlciBzdHJhaWdodC5cIiwgaW1hZ2VVcmw6IHJlc3QsIGhvbGRNczogMjIwMDAgfSxcclxuICBdLFxyXG4gIGNsb3Npbmc6IFwiQnJhaG1hIHNhdHlhbSwgamFnYW4gbWl0aHlhLCBqaXZvIGJyYWhtYWl2YSBuYSdwYXJhaCDigJQgU2hhbmthcmEncyBzZWFsLiBSZWFsaXR5IGlzIG9uZTsgdGhlIHdvcmxkIGlzIGFwcGVhcmFuY2U7IHlvdSBhcmUgbm90IG90aGVyIHRoYW4gdGhhdCBPbmUuIE5ldGkgbmV0aSB3YXMgdGhlIG5lZ2F0aW9uLiBUaGUgYWZmaXJtYXRpb24gbGl2ZXMgaW4gdGhlIHNpbGVuY2UgYWZ0ZXIgZXZlcnkgd29yZC5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL3NoYW5rYXJhLW5ldGktbmV0aS50cyJ9

@@ -1,0 +1,88 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru/01-arrive.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru/02-mudra.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru/03-aaa-sound.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru/04-not-body-not-mind.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru/05-stillness.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru/06-return.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/src/assets/sensorial/sadhguru/ambient-cosmic.mp4.asset.json?import", {"importedNames":["default"]});
+
+
+
+
+
+
+
+/**
+ * Sadhguru — Isha Kriya
+ * 12-minute simple kriya: chin mudra + 3 inhale/exhale "I am not the body /
+ * not even the mind" + 7 "AAA" exhales + stillness. TTS narration over a
+ * cosmic ambient backdrop, with optional mic for the AAA sound stage.
+ */ const sadhguruIshaKriya = {
+    key: "sadhguru:isha-kriya",
+    guruId: "sadhguru",
+    practiceMatch: "isha kriya",
+    title: "Isha Kriya — A Simple Way",
+    voiceId: "guru_male",
+    backdropImage: __vite_ssr_import_0__.default,
+    videoUrl: __vite_ssr_import_6__.default.url,
+    sensors: {
+        mic: true,
+        camera: false
+    },
+    totalMinutes: 12,
+    steps: [
+        {
+            id: "arrive",
+            modality: "narrate",
+            narration: "Sit with your spine erect, head and neck in line. Close your eyes gently. A small smile on your face. Place your hands one on top of the other, or rest them upturned on your knees in chin mudra — thumb meeting index finger, the other three fingers extended.",
+            caption: "Spine erect. Soft smile.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 12000
+        },
+        {
+            id: "mudra-set",
+            modality: "narrate",
+            narration: "Face turned slightly upward, about thirty degrees from the horizon. Eyes closed, but the awareness is gently focused at the space between the eyebrows.",
+            caption: "Awareness between the eyebrows.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 10000
+        },
+        {
+            id: "stage-1-not-body",
+            modality: "narrate",
+            narration: "Stage one. As you inhale, in your mind, gently say: I am not the body. As you exhale, say: I am not even the mind. Continue this for the next few minutes. Inhale: I am not the body. Exhale: I am not even the mind.",
+            caption: "Inhale: not the body. Exhale: not even the mind.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 240000
+        },
+        {
+            id: "stage-2-aaa",
+            modality: "mantra",
+            narration: "Stage two. Now, take a deep breath in. As you exhale, make the sound A — a soft, sustained AAAAA — felt at the navel center. Do this seven times. Each exhale: AAAAA. Begin when ready.",
+            caption: "Seven long AAAAA exhales.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "stage-3-stillness",
+            modality: "silence",
+            narration: "Stage three. Now simply sit. Do nothing. No mantra, no breath instruction. Just be — for the next five to seven minutes. If thoughts come, let them come. If they go, let them go. You are not the thoughts. You are the space in which they appear.",
+            caption: "Sit. Do nothing. Just be.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 360000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Slowly, gently, bring your awareness back. Cup your palms, place them over your closed eyes. Feel the warmth. Open your eyes into your palms first. Then into the world.",
+            caption: "Palms over eyes. Return softly.",
+            imageUrl: __vite_ssr_import_5__.default,
+            holdMs: 12000
+        }
+    ],
+    closing: "Isha means 'that which is the source of creation.' Kriya means 'inner action.' You have just performed a simple inner action that, repeated daily, dissolves the false identification with body and mind. Twice a day for forty-eight days transforms the system."
+};
+Object.defineProperty(__vite_ssr_exports__, "sadhguruIshaKriya", { enumerable: true, configurable: true, get(){ return sadhguruIshaKriya }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7OztBQUMrRDtBQUNGO0FBQ087QUFDYztBQUNiO0FBQ0g7QUFDb0I7QUFFdEY7Ozs7O0NBS0MsR0FDTSxNQUFNQSxvQkFBdUM7SUFDbERDLEtBQUs7SUFDTEMsUUFBUTtJQUNSQyxlQUFlO0lBQ2ZDLE9BQU87SUFDUEMsU0FBUztJQUNUQyxlQUFlQztJQUNmQyxVQUFVLDZCQUFDQyxDQUFrQ0MsR0FBRztJQUNoREMsU0FBUztRQUFFQyxLQUFLO1FBQU1DLFFBQVE7SUFBTTtJQUNwQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFDRUMsSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVQztZQUNWQyxRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVHO1lBQ1ZELFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUc7WUFDVkQsUUFBUTtRQUNWO1FBQ0E7WUFDRU4sSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVSTtZQUNWRixRQUFRO1FBQ1Y7UUFDQTtZQUNFTixJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVLO1lBQ1ZILFFBQVE7UUFDVjtRQUNBO1lBQ0VOLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVU07WUFDVkosUUFBUTtRQUNWO0tBQ0Q7SUFDREssU0FDRTtBQUNKOzZJQUFFIiwibmFtZXMiOlsic2FkaGd1cnVJc2hhS3JpeWEiLCJrZXkiLCJndXJ1SWQiLCJwcmFjdGljZU1hdGNoIiwidGl0bGUiLCJ2b2ljZUlkIiwiYmFja2Ryb3BJbWFnZSIsImFycml2ZSIsInZpZGVvVXJsIiwiYW1iaWVudENvc21pYyIsInVybCIsInNlbnNvcnMiLCJtaWMiLCJjYW1lcmEiLCJ0b3RhbE1pbnV0ZXMiLCJzdGVwcyIsImlkIiwibW9kYWxpdHkiLCJuYXJyYXRpb24iLCJjYXB0aW9uIiwiaW1hZ2VVcmwiLCJtdWRyYSIsImhvbGRNcyIsIm5vdEJvZHlOb3RNaW5kIiwiYWFhU291bmQiLCJzdGlsbG5lc3MiLCJyZXR1cm5JbWciLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbInNhZGhndXJ1LWlzaGEta3JpeWEudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCBhcnJpdmUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9zYWRoZ3VydS8wMS1hcnJpdmUuanBnXCI7XHJcbmltcG9ydCBtdWRyYSBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3NhZGhndXJ1LzAyLW11ZHJhLmpwZ1wiO1xyXG5pbXBvcnQgYWFhU291bmQgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9zYWRoZ3VydS8wMy1hYWEtc291bmQuanBnXCI7XHJcbmltcG9ydCBub3RCb2R5Tm90TWluZCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3NhZGhndXJ1LzA0LW5vdC1ib2R5LW5vdC1taW5kLmpwZ1wiO1xyXG5pbXBvcnQgc3RpbGxuZXNzIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvc2FkaGd1cnUvMDUtc3RpbGxuZXNzLmpwZ1wiO1xyXG5pbXBvcnQgcmV0dXJuSW1nIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvc2FkaGd1cnUvMDYtcmV0dXJuLmpwZ1wiO1xyXG5pbXBvcnQgYW1iaWVudENvc21pYyBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL3NhZGhndXJ1L2FtYmllbnQtY29zbWljLm1wNC5hc3NldC5qc29uXCI7XHJcblxyXG4vKipcclxuICogU2FkaGd1cnUg4oCUIElzaGEgS3JpeWFcclxuICogMTItbWludXRlIHNpbXBsZSBrcml5YTogY2hpbiBtdWRyYSArIDMgaW5oYWxlL2V4aGFsZSBcIkkgYW0gbm90IHRoZSBib2R5IC9cclxuICogbm90IGV2ZW4gdGhlIG1pbmRcIiArIDcgXCJBQUFcIiBleGhhbGVzICsgc3RpbGxuZXNzLiBUVFMgbmFycmF0aW9uIG92ZXIgYVxyXG4gKiBjb3NtaWMgYW1iaWVudCBiYWNrZHJvcCwgd2l0aCBvcHRpb25hbCBtaWMgZm9yIHRoZSBBQUEgc291bmQgc3RhZ2UuXHJcbiAqL1xyXG5leHBvcnQgY29uc3Qgc2FkaGd1cnVJc2hhS3JpeWE6IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJzYWRoZ3VydTppc2hhLWtyaXlhXCIsXHJcbiAgZ3VydUlkOiBcInNhZGhndXJ1XCIsXHJcbiAgcHJhY3RpY2VNYXRjaDogXCJpc2hhIGtyaXlhXCIsXHJcbiAgdGl0bGU6IFwiSXNoYSBLcml5YSDigJQgQSBTaW1wbGUgV2F5XCIsXHJcbiAgdm9pY2VJZDogXCJndXJ1X21hbGVcIixcclxuICBiYWNrZHJvcEltYWdlOiBhcnJpdmUsXHJcbiAgdmlkZW9Vcmw6IChhbWJpZW50Q29zbWljIGFzIHsgdXJsOiBzdHJpbmcgfSkudXJsLFxyXG4gIHNlbnNvcnM6IHsgbWljOiB0cnVlLCBjYW1lcmE6IGZhbHNlIH0sXHJcbiAgdG90YWxNaW51dGVzOiAxMixcclxuICBzdGVwczogW1xyXG4gICAge1xyXG4gICAgICBpZDogXCJhcnJpdmVcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTaXQgd2l0aCB5b3VyIHNwaW5lIGVyZWN0LCBoZWFkIGFuZCBuZWNrIGluIGxpbmUuIENsb3NlIHlvdXIgZXllcyBnZW50bHkuIEEgc21hbGwgc21pbGUgb24geW91ciBmYWNlLiBQbGFjZSB5b3VyIGhhbmRzIG9uZSBvbiB0b3Agb2YgdGhlIG90aGVyLCBvciByZXN0IHRoZW0gdXB0dXJuZWQgb24geW91ciBrbmVlcyBpbiBjaGluIG11ZHJhIOKAlCB0aHVtYiBtZWV0aW5nIGluZGV4IGZpbmdlciwgdGhlIG90aGVyIHRocmVlIGZpbmdlcnMgZXh0ZW5kZWQuXCIsXHJcbiAgICAgIGNhcHRpb246IFwiU3BpbmUgZXJlY3QuIFNvZnQgc21pbGUuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBtdWRyYSxcclxuICAgICAgaG9sZE1zOiAxMjAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcIm11ZHJhLXNldFwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIkZhY2UgdHVybmVkIHNsaWdodGx5IHVwd2FyZCwgYWJvdXQgdGhpcnR5IGRlZ3JlZXMgZnJvbSB0aGUgaG9yaXpvbi4gRXllcyBjbG9zZWQsIGJ1dCB0aGUgYXdhcmVuZXNzIGlzIGdlbnRseSBmb2N1c2VkIGF0IHRoZSBzcGFjZSBiZXR3ZWVuIHRoZSBleWVicm93cy5cIixcclxuICAgICAgY2FwdGlvbjogXCJBd2FyZW5lc3MgYmV0d2VlbiB0aGUgZXllYnJvd3MuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBub3RCb2R5Tm90TWluZCxcclxuICAgICAgaG9sZE1zOiAxMDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcInN0YWdlLTEtbm90LWJvZHlcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTdGFnZSBvbmUuIEFzIHlvdSBpbmhhbGUsIGluIHlvdXIgbWluZCwgZ2VudGx5IHNheTogSSBhbSBub3QgdGhlIGJvZHkuIEFzIHlvdSBleGhhbGUsIHNheTogSSBhbSBub3QgZXZlbiB0aGUgbWluZC4gQ29udGludWUgdGhpcyBmb3IgdGhlIG5leHQgZmV3IG1pbnV0ZXMuIEluaGFsZTogSSBhbSBub3QgdGhlIGJvZHkuIEV4aGFsZTogSSBhbSBub3QgZXZlbiB0aGUgbWluZC5cIixcclxuICAgICAgY2FwdGlvbjogXCJJbmhhbGU6IG5vdCB0aGUgYm9keS4gRXhoYWxlOiBub3QgZXZlbiB0aGUgbWluZC5cIixcclxuICAgICAgaW1hZ2VVcmw6IG5vdEJvZHlOb3RNaW5kLFxyXG4gICAgICBob2xkTXM6IDI0MDAwMCwgLy8gfjQgbWludXRlc1xyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwic3RhZ2UtMi1hYWFcIixcclxuICAgICAgbW9kYWxpdHk6IFwibWFudHJhXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIlN0YWdlIHR3by4gTm93LCB0YWtlIGEgZGVlcCBicmVhdGggaW4uIEFzIHlvdSBleGhhbGUsIG1ha2UgdGhlIHNvdW5kIEEg4oCUIGEgc29mdCwgc3VzdGFpbmVkIEFBQUFBIOKAlCBmZWx0IGF0IHRoZSBuYXZlbCBjZW50ZXIuIERvIHRoaXMgc2V2ZW4gdGltZXMuIEVhY2ggZXhoYWxlOiBBQUFBQS4gQmVnaW4gd2hlbiByZWFkeS5cIixcclxuICAgICAgY2FwdGlvbjogXCJTZXZlbiBsb25nIEFBQUFBIGV4aGFsZXMuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBhYWFTb3VuZCxcclxuICAgICAgaG9sZE1zOiA5MDAwMCwgLy8gfjEuNSBtaW51dGVzIGZvciA3IGxvbmcgZXhoYWxlc1xyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwic3RhZ2UtMy1zdGlsbG5lc3NcIixcclxuICAgICAgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTdGFnZSB0aHJlZS4gTm93IHNpbXBseSBzaXQuIERvIG5vdGhpbmcuIE5vIG1hbnRyYSwgbm8gYnJlYXRoIGluc3RydWN0aW9uLiBKdXN0IGJlIOKAlCBmb3IgdGhlIG5leHQgZml2ZSB0byBzZXZlbiBtaW51dGVzLiBJZiB0aG91Z2h0cyBjb21lLCBsZXQgdGhlbSBjb21lLiBJZiB0aGV5IGdvLCBsZXQgdGhlbSBnby4gWW91IGFyZSBub3QgdGhlIHRob3VnaHRzLiBZb3UgYXJlIHRoZSBzcGFjZSBpbiB3aGljaCB0aGV5IGFwcGVhci5cIixcclxuICAgICAgY2FwdGlvbjogXCJTaXQuIERvIG5vdGhpbmcuIEp1c3QgYmUuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBzdGlsbG5lc3MsXHJcbiAgICAgIGhvbGRNczogMzYwMDAwLCAvLyA2IG1pbnV0ZXNcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcInJldHVyblwiLFxyXG4gICAgICBtb2RhbGl0eTogXCJuYXJyYXRlXCIsXHJcbiAgICAgIG5hcnJhdGlvbjpcclxuICAgICAgICBcIlNsb3dseSwgZ2VudGx5LCBicmluZyB5b3VyIGF3YXJlbmVzcyBiYWNrLiBDdXAgeW91ciBwYWxtcywgcGxhY2UgdGhlbSBvdmVyIHlvdXIgY2xvc2VkIGV5ZXMuIEZlZWwgdGhlIHdhcm10aC4gT3BlbiB5b3VyIGV5ZXMgaW50byB5b3VyIHBhbG1zIGZpcnN0LiBUaGVuIGludG8gdGhlIHdvcmxkLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIlBhbG1zIG92ZXIgZXllcy4gUmV0dXJuIHNvZnRseS5cIixcclxuICAgICAgaW1hZ2VVcmw6IHJldHVybkltZyxcclxuICAgICAgaG9sZE1zOiAxMjAwMCxcclxuICAgIH0sXHJcbiAgXSxcclxuICBjbG9zaW5nOlxyXG4gICAgXCJJc2hhIG1lYW5zICd0aGF0IHdoaWNoIGlzIHRoZSBzb3VyY2Ugb2YgY3JlYXRpb24uJyBLcml5YSBtZWFucyAnaW5uZXIgYWN0aW9uLicgWW91IGhhdmUganVzdCBwZXJmb3JtZWQgYSBzaW1wbGUgaW5uZXIgYWN0aW9uIHRoYXQsIHJlcGVhdGVkIGRhaWx5LCBkaXNzb2x2ZXMgdGhlIGZhbHNlIGlkZW50aWZpY2F0aW9uIHdpdGggYm9keSBhbmQgbWluZC4gVHdpY2UgYSBkYXkgZm9yIGZvcnR5LWVpZ2h0IGRheXMgdHJhbnNmb3JtcyB0aGUgc3lzdGVtLlwiLFxyXG59O1xyXG4iXSwiZmlsZSI6Ii9zcmMvZGF0YS9zZW5zb3JpYWxQcmFjdGljZXMvc2FkaGd1cnUtaXNoYS1rcml5YS50cyJ9

@@ -1,0 +1,1011 @@
+/**
+ * WISDOM BANK L — neuroscience (24 compact entries).
+ */ const WISDOM_NEUROSCIENCE = [
+    {
+        concept: "Neuroplasticity — The Brain's Ability to Change",
+        tradition: "Neuroscience",
+        source: "Norman Doidge, The Brain That Changes Itself (2007)",
+        explanation: "Neuroplasticity: the brain's ability to change its structure and function in response to experience. The teaching's precision: the brain is not fixed but malleable — 'neurons that fire together, wire together' (Hebb's law). The model's core: every practice changes the brain; the question is which practice.",
+        application: "Use neuroplasticity as the library's practice-foundation: in any practice, ask 'what is this practice wiring?' The application is the wiring's recognition — not the practice's repetition but the practice's brain-change. The library's practice entries inherit this.",
+        questions: [
+            "What is my practice wiring — and is it what I intend?",
+            "What is the difference between the brain's malleability (capacity) and the practice's direction (choice)?",
+            "Can I hold the brain-change — not as automatic but as intentional?"
+        ],
+        references: [
+            "Norman Doidge, The Brain That Changes Itself",
+            "Donald Hebb, The Organization of Behavior",
+            "Michael Merzenich, Soft-Wired"
+        ],
+        excerpt: "Neuroplasticity — the brain changes with experience. Neurons that fire together, wire together.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "learning",
+            "growth",
+            "health"
+        ],
+        tags: [
+            "neuroscience",
+            "neuroplasticity",
+            "doidge",
+            "hebb",
+            "wiring",
+            "change",
+            "experience",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 7
+    },
+    {
+        concept: "The Stress Response — Fight, Flight, Freeze",
+        tradition: "Neuroscience",
+        source: "Walter Cannon, The Wisdom of the Body (1932); Hans Selye",
+        explanation: "The stress response: fight, flight, freeze — the sympathetic nervous system's mobilization. The teaching's precision: the response is adaptive (for acute threat) but maladaptive (for chronic stress). The model's core: the response is triggered by the amygdala's appraisal, not by the event itself.",
+        application: "Use the stress response as the library's stress teaching: in any stress, ask 'is this acute or chronic?' The application is the response's recognition — not the stress's elimination but the stress's management. The library's stress entries inherit this.",
+        questions: [
+            "Where is my stress acute — and where is it chronic?",
+            "What is the difference between the amygdala's appraisal and the event itself?",
+            "Can I hold the response's recognition — and work with it, not against it?"
+        ],
+        references: [
+            "Walter Cannon, The Wisdom of the Body",
+            "Hans Selye, The Stress of Life",
+            "Robert Sapolsky, Why Zebras Don't Get Ulcers"
+        ],
+        excerpt: "Stress response — fight, flight, freeze. Adaptive for acute threat, maladaptive for chronic stress.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "stress",
+            "fight_flight_freeze",
+            "sympathetic",
+            "amygdala",
+            "acute",
+            "chronic",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 7
+    },
+    {
+        concept: "The Default Mode Network — The Brain's Resting State",
+        tradition: "Neuroscience",
+        source: "Marcus Raichle, The Brain's Default Mode Network (2001)",
+        explanation: "The default mode network (DMN): the brain's resting-state network, active when not engaged in a task. The teaching's precision: the DMN is not 'resting' but 'self-referential' — it is the brain's self-narrative network. The model's core: the DMN is downregulated during meditation and flow, and upregulated during rumination and self-referential thought.",
+        application: "Use the DMN as the library's meditation teaching: in any meditation, ask 'is the DMN downregulated?' The application is the DMN's recognition — not the DMN's suppression but the DMN's awareness. The library's meditation entries inherit this.",
+        questions: [
+            "Where is my DMN active — and is it self-referential or ruminative?",
+            "What is the difference between the DMN (resting) and the DMN (ruminating)?",
+            "Can I hold the DMN's recognition — and let meditation downregulate it?"
+        ],
+        references: [
+            "Marcus Raichle, The Brain's Default Mode Network",
+            "DMN research literature",
+            "Meditation and DMN research"
+        ],
+        excerpt: "Default mode network — the brain's resting state, self-referential. Downregulated in meditation.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "spirituality"
+        ],
+        tags: [
+            "neuroscience",
+            "default_mode_network",
+            "dmn",
+            "raichle",
+            "resting_state",
+            "self_referential",
+            "rumination",
+            "meditation",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Prefrontal Cortex — The Executive Brain",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; executive function literature",
+        explanation: "The prefrontal cortex (PFC): the brain's executive center — planning, decision-making, impulse control, working memory. The teaching's precision: the PFC is the brain's 'CEO' — the slow, deliberate, analytical system (System 2). The model's core: the PFC is impaired by stress, sleep deprivation, and cognitive load — and strengthened by practice.",
+        application: "Use the PFC as the library's executive teaching: in any executive task, ask 'is my PFC online?' The application is the PFC's recognition — not the PFC's force but the PFC's condition. The library's executive entries inherit this.",
+        questions: [
+            "Where is my PFC — online or impaired?",
+            "What is the difference between the PFC (executive) and the amygdala (reactive)?",
+            "Can I hold the PFC's condition — and optimize it (sleep, rest, practice)?"
+        ],
+        references: [
+            "Neuroscience research on prefrontal cortex",
+            "Executive function literature",
+            "Stress and PFC research"
+        ],
+        excerpt: "Prefrontal cortex — the executive brain. Planning, decision-making, impulse control. Impaired by stress.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "action"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "learning",
+            "growth",
+            "work"
+        ],
+        tags: [
+            "neuroscience",
+            "prefrontal_cortex",
+            "pfc",
+            "executive",
+            "planning",
+            "decision_making",
+            "impulse_control",
+            "stress",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Amygdala — The Threat Detector",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; amygdala literature",
+        explanation: "The amygdala: the brain's threat detector — the almond-shaped structure that processes fear and emotional memory. The teaching's precision: the amygdala is the brain's 'smoke alarm' — fast, automatic, and prone to false positives. The model's core: the amygdala's reactivity is modulated by the PFC's regulation — the two are in a dynamic balance.",
+        application: "Use the amygdala as the library's threat teaching: in any fear, ask 'is this the amygdala's smoke alarm?' The application is the alarm's recognition — not the alarm's suppression but the alarm's examination. The library's fear entries inherit this.",
+        questions: [
+            "Where is my amygdala — and is it a true alarm or a false positive?",
+            "What is the difference between the amygdala (fast) and the PFC (slow)?",
+            "Can I hold the alarm's recognition — and let the PFC examine it?"
+        ],
+        references: [
+            "Neuroscience research on amygdala",
+            "Fear conditioning research",
+            "Amygdala-PFC research"
+        ],
+        excerpt: "Amygdala — the threat detector, the smoke alarm. Fast, automatic, prone to false positives.",
+        evidence: "research",
+        dimensions: [
+            "emotion",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "amygdala",
+            "threat",
+            "fear",
+            "smoke_alarm",
+            "false_positive",
+            "pfc",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Hippocampus — The Memory's Seat",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; memory literature",
+        explanation: "The hippocampus: the brain's memory center — the structure that consolidates short-term into long-term memory and supports spatial navigation. The teaching's precision: the hippocampus is the brain's 'librarian' — it indexes and stores, but does not hold (the storage is distributed). The model's core: the hippocampus is impaired by stress and enhanced by exercise.",
+        application: "Use the hippocampus as the library's memory teaching: in any memory, ask 'is the hippocampus online?' The application is the hippocampus's recognition — not the memory's force but the hippocampus's condition. The library's memory entries inherit this.",
+        questions: [
+            "Where is my hippocampus — online or impaired?",
+            "What is the difference between the hippocampus (indexing) and the cortex (storage)?",
+            "Can I hold the hippocampus's condition — and optimize it (sleep, exercise, stress reduction)?"
+        ],
+        references: [
+            "Neuroscience research on hippocampus",
+            "Memory consolidation research",
+            "Stress and hippocampus research"
+        ],
+        excerpt: "Hippocampus — the memory's seat. Indexes and stores, impaired by stress, enhanced by exercise.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "learning",
+            "health"
+        ],
+        tags: [
+            "neuroscience",
+            "hippocampus",
+            "memory",
+            "indexing",
+            "storage",
+            "stress",
+            "exercise",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Insula — The Interoception's Seat",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; interoception literature",
+        explanation: "The insula: the brain's interoception center — the structure that senses the body's internal state (heartbeat, breath, gut). The teaching's precision: the insula is the brain's 'body monitor' — the structure that makes the body's signals conscious. The model's core: the insula's activity is enhanced by body-awareness practices and mindfulness.",
+        application: "Use the insula as the library's interoception teaching: in any body-awareness, ask 'is the insula active?' The application is the insula's recognition — not the body's force but the insula's awareness. The library's somatic entries inherit this.",
+        questions: [
+            "Where is my interoception — and is the insula active?",
+            "What is the difference between the body's signal (sensation) and the insula's awareness (consciousness)?",
+            "Can I hold the insula's recognition — and cultivate body-awareness?"
+        ],
+        references: [
+            "Neuroscience research on insula",
+            "Interoception research (Craig)",
+            "Mindfulness and insula research"
+        ],
+        excerpt: "Insula — the interoception's seat. Senses the body's internal state, enhanced by body-awareness.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "insula",
+            "interoception",
+            "body_awareness",
+            "heartbeat",
+            "breath",
+            "gut",
+            "mindfulness",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Anterior Cingulate Cortex — The Conflict Monitor",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; ACC literature",
+        explanation: "The anterior cingulate cortex (ACC): the brain's conflict monitor — the structure that detects errors, conflicts, and discrepancies. The teaching's precision: the ACC is the brain's 'error detector' — it signals when the expected and the actual diverge. The model's core: the ACC's activity is enhanced by mindfulness and attention training.",
+        application: "Use the ACC as the library's error-teaching: in any error, ask 'is the ACC active?' The application is the ACC's recognition — not the error's suppression but the error's detection. The library's error-awareness entries inherit this.",
+        questions: [
+            "Where is my error — and is the ACC detecting it?",
+            "What is the difference between the error (event) and the ACC's detection (awareness)?",
+            "Can I hold the ACC's recognition — and let the error be detected, not suppressed?"
+        ],
+        references: [
+            "Neuroscience research on ACC",
+            "Conflict monitoring research (Botvinick)",
+            "Mindfulness and ACC research"
+        ],
+        excerpt: "Anterior cingulate cortex — the conflict monitor, the error detector. Enhanced by mindfulness.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "attention"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "anterior_cingulate_cortex",
+            "acc",
+            "conflict",
+            "error",
+            "detection",
+            "mindfulness",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Hemispheres — Lateralization",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; split-brain research (Sperry, Gazzaniga)",
+        explanation: "The brain's hemispheres: the left (analytical, verbal, sequential) and the right (holistic, spatial, parallel). The teaching's precision: the hemispheres are not 'left-brain/right-brain personality types' (a myth) but specialized processors — the two hemispheres collaborate, and the differences are of degree, not of kind.",
+        application: "Use lateralization as the library's brain-teaching: in any cognitive task, ask 'which hemisphere is dominant?' The application is the hemisphere's recognition — not the hemisphere's dominance but the hemisphere's collaboration. The library's brain entries inherit this.",
+        questions: [
+            "Where is my task's hemisphere — left or right?",
+            "What is the difference between the hemisphere's specialization (real) and the personality type (myth)?",
+            "Can I hold the collaboration — not the dominance?"
+        ],
+        references: [
+            "Roger Sperry, Split-Brain Research",
+            "Michael Gazzaniga, The Ethical Brain",
+            "Lateralization research literature"
+        ],
+        excerpt: "Brain hemispheres — left (analytical) and right (holistic). Specialized, not personality types.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "hemispheres",
+            "lateralization",
+            "left_brain",
+            "right_brain",
+            "specialization",
+            "collaboration",
+            "myth",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Brain's Plasticity — Critical Periods",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; critical period literature",
+        explanation: "The brain's critical periods: windows of heightened plasticity, during which the brain is especially receptive to certain inputs (language, vision, attachment). The teaching's precision: critical periods are not the brain's only plasticity but its heightened plasticity — the brain remains plastic throughout life, but the critical periods are the windows of maximum change.",
+        application: "Use critical periods as the library's development teaching: in any learning, ask 'is this a critical period?' The application is the period's recognition — not the period's limitation but the period's opportunity. The library's development entries inherit this.",
+        questions: [
+            "Where is my learning — in a critical period or outside?",
+            "What is the difference between critical periods (heightened plasticity) and lifelong plasticity?",
+            "Can I hold the opportunity — not as limitation but as window?"
+        ],
+        references: [
+            "Critical period research literature",
+            "Eric Knudsen, Sensitive Periods",
+            "Neuroplasticity research"
+        ],
+        excerpt: "Critical periods — windows of heightened plasticity. The brain remains plastic throughout life.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "critical_periods",
+            "plasticity",
+            "windows",
+            "heightened",
+            "lifelong",
+            "development",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Reward System — Dopamine",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; reward system literature",
+        explanation: "The brain's reward system: dopamine — the neurotransmitter of reward, motivation, and learning. The teaching's precision: dopamine is not 'pleasure' (a common misconception) but 'prediction error' — the signal that something is better (or worse) than expected. The model's core: dopamine drives learning, not pleasure.",
+        application: "Use dopamine as the library's motivation teaching: in any motivation, ask 'is this dopamine-driven learning or dopamine-driven craving?' The application is the dopamine's recognition — not the dopamine's suppression but the dopamine's awareness. The library's motivation entries inherit this.",
+        questions: [
+            "Where is my motivation — learning or craving?",
+            "What is the difference between dopamine (prediction error) and pleasure (hedonic)?",
+            "Can I hold the dopamine's recognition — and work with it, not against it?"
+        ],
+        references: [
+            "Neuroscience research on dopamine",
+            "Wolfram Schultz, Dopamine Signals",
+            "Reward system literature"
+        ],
+        excerpt: "Dopamine — not pleasure but prediction error. Drives learning, not hedonic experience.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "emotion",
+            "action"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "learning",
+            "growth",
+            "health"
+        ],
+        tags: [
+            "neuroscience",
+            "dopamine",
+            "reward",
+            "prediction_error",
+            "motivation",
+            "learning",
+            "craving",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Stress Hormones — Cortisol",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; stress hormone literature",
+        explanation: "Cortisol: the body's primary stress hormone — the HPA axis's output. The teaching's precision: cortisol is adaptive (acute stress response) but maladaptive (chronic stress). The model's core: cortisol's chronic elevation impairs the hippocampus, PFC, and immune system — and is reduced by sleep, exercise, and mindfulness.",
+        application: "Use cortisol as the library's stress teaching: in any stress, ask 'is this acute or chronic cortisol?' The application is the cortisol's recognition — not the cortisol's elimination but the cortisol's management. The library's stress entries inherit this.",
+        questions: [
+            "Where is my cortisol — acute or chronic?",
+            "What is the difference between acute cortisol (adaptive) and chronic cortisol (maladaptive)?",
+            "Can I hold the cortisol's recognition — and manage it (sleep, exercise, mindfulness)?"
+        ],
+        references: [
+            "Neuroscience research on cortisol",
+            "HPA axis research",
+            "Stress and health literature"
+        ],
+        excerpt: "Cortisol — the stress hormone. Adaptive acutely, maladaptive chronically.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "cortisol",
+            "stress",
+            "hpa_axis",
+            "acute",
+            "chronic",
+            "sleep",
+            "exercise",
+            "mindfulness",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Brain's Calming System — GABA",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; GABA literature",
+        explanation: "GABA (gamma-aminobutyric acid): the brain's primary inhibitory neurotransmitter — the calming system. The teaching's precision: GABA is the brain's 'brake' — it inhibits neuronal firing, reducing anxiety and promoting calm. The model's core: GABA is enhanced by breathwork, meditation, and exercise — and depleted by stress and anxiety.",
+        application: "Use GABA as the library's calming teaching: in any calm, ask 'is GABA active?' The application is the GABA's recognition — not the GABA's force but the GABA's cultivation. The library's calming entries inherit this.",
+        questions: [
+            "Where is my GABA — active or depleted?",
+            "What is the difference between GABA (inhibitory) and glutamate (excitatory)?",
+            "Can I hold the GABA's recognition — and cultivate it (breathwork, meditation, exercise)?"
+        ],
+        references: [
+            "Neuroscience research on GABA",
+            "GABA and anxiety research",
+            "Breathwork and GABA research"
+        ],
+        excerpt: "GABA — the calming neurotransmitter. The brain's brake, enhanced by breathwork and meditation.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "gaba",
+            "calming",
+            "inhibitory",
+            "neurotransmitter",
+            "brake",
+            "breathwork",
+            "meditation",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Brain's Focus Chemical — Acetylcholine",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; acetylcholine literature",
+        explanation: "Acetylcholine: the neurotransmitter of attention and learning — the brain's 'focus chemical'. The teaching's precision: acetylcholine is the brain's 'spotlight' — it enhances the signal-to-noise ratio, making relevant information more salient. The model's core: acetylcholine is enhanced by novelty, attention, and learning — and depleted by distraction.",
+        application: "Use acetylcholine as the library's focus teaching: in any focus, ask 'is acetylcholine active?' The application is the acetylcholine's recognition — not the focus's force but the acetylcholine's cultivation. The library's focus entries inherit this.",
+        questions: [
+            "Where is my focus — and is acetylcholine active?",
+            "What is the difference between acetylcholine (focus) and dopamine (motivation)?",
+            "Can I hold the acetylcholine's recognition — and cultivate it (novelty, attention, learning)?"
+        ],
+        references: [
+            "Neuroscience research on acetylcholine",
+            "Attention and acetylcholine research",
+            "Learning and acetylcholine research"
+        ],
+        excerpt: "Acetylcholine — the focus neurotransmitter. The brain's spotlight, enhanced by novelty and attention.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "attention"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "acetylcholine",
+            "focus",
+            "attention",
+            "spotlight",
+            "novelty",
+            "learning",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Brain's Mood Chemical — Serotonin",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; serotonin literature",
+        explanation: "Serotonin: the neurotransmitter of mood, sleep, and appetite — the brain's 'mood stabilizer'. The teaching's precision: serotonin is not 'happiness' (a common misconception) but 'mood stability' — the regulation of emotional tone. The model's core: serotonin is enhanced by sunlight, exercise, sleep, and social connection — and depleted by stress and isolation.",
+        application: "Use serotonin as the library's mood teaching: in any mood, ask 'is serotonin active?' The application is the serotonin's recognition — not the mood's force but the serotonin's cultivation. The library's mood entries inherit this.",
+        questions: [
+            "Where is my mood — and is serotonin active?",
+            "What is the difference between serotonin (stability) and dopamine (motivation)?",
+            "Can I hold the serotonin's recognition — and cultivate it (sunlight, exercise, sleep, connection)?"
+        ],
+        references: [
+            "Neuroscience research on serotonin",
+            "Mood and serotonin research",
+            "Lifestyle and serotonin research"
+        ],
+        excerpt: "Serotonin — the mood stabilizer. Not happiness but stability, enhanced by sunlight, exercise, sleep, connection.",
+        evidence: "research",
+        dimensions: [
+            "emotion",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "serotonin",
+            "mood",
+            "stability",
+            "sunlight",
+            "exercise",
+            "sleep",
+            "connection",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Brain's Bonding Chemical — Oxytocin",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; oxytocin literature",
+        explanation: "Oxytocin: the neurotransmitter of bonding, trust, and social connection — the brain's 'bonding chemical'. The teaching's precision: oxytocin is not 'love' (a common misconception) but 'bonding' — the neurochemical of attachment and trust. The model's core: oxytocin is enhanced by touch, eye contact, and social connection — and depleted by isolation.",
+        application: "Use oxytocin as the library's bonding teaching: in any connection, ask 'is oxytocin active?' The application is the oxytocin's recognition — not the connection's force but the oxytocin's cultivation. The library's connection entries inherit this.",
+        questions: [
+            "Where is my connection — and is oxytocin active?",
+            "What is the difference between oxytocin (bonding) and dopamine (motivation)?",
+            "Can I hold the oxytocin's recognition — and cultivate it (touch, eye contact, connection)?"
+        ],
+        references: [
+            "Neuroscience research on oxytocin",
+            "Bonding and oxytocin research",
+            "Social connection and oxytocin research"
+        ],
+        excerpt: "Oxytocin — the bonding chemical. Not love but bonding, enhanced by touch, eye contact, connection.",
+        evidence: "research",
+        dimensions: [
+            "connection",
+            "emotion"
+        ],
+        paths: [
+            "bhakti",
+            "raja"
+        ],
+        domains: [
+            "relationships",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "oxytocin",
+            "bonding",
+            "trust",
+            "social_connection",
+            "touch",
+            "eye_contact",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Brain's Sleep — The Glymphatic System",
+        tradition: "Neuroscience",
+        source: "Maiken Nedergaard, The Glymphatic System (2013)",
+        explanation: "The glymphatic system: the brain's waste-clearance system, active during sleep — the brain's 'washing machine'. The teaching's precision: the glymphatic system clears beta-amyloid and other toxins from the brain, and is most active during deep sleep. The model's core: sleep is not rest but maintenance — the brain's cleaning is the sleep's purpose.",
+        application: "Use the glymphatic system as the library's sleep teaching: in any sleep, ask 'is the brain being cleaned?' The application is the cleaning's recognition — not the sleep's duration but the sleep's quality. The library's sleep entries inherit this.",
+        questions: [
+            "Where is my sleep — and is the brain being cleaned?",
+            "What is the difference between sleep (rest) and sleep (maintenance)?",
+            "Can I hold the sleep's recognition — and optimize it (deep sleep, position, timing)?"
+        ],
+        references: [
+            "Maiken Nedergaard, The Glymphatic System",
+            "Glymphatic system research",
+            "Sleep and brain health research"
+        ],
+        excerpt: "Glymphatic system — the brain's waste-clearance, active during sleep. Sleep is maintenance, not just rest.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "rest"
+        ],
+        tags: [
+            "neuroscience",
+            "glymphatic",
+            "sleep",
+            "waste_clearance",
+            "beta_amyloid",
+            "deep_sleep",
+            "maintenance",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Exercise Effect — BDNF",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; BDNF literature",
+        explanation: "BDNF (brain-derived neurotrophic factor): the brain's 'fertilizer' — the protein that promotes neuronal growth and survival. The teaching's precision: BDNF is enhanced by exercise, learning, and novelty — and depleted by stress, inactivity, and aging. The model's core: exercise is the brain's most potent BDNF enhancer.",
+        application: "Use BDNF as the library's exercise teaching: in any exercise, ask 'is BDNF being produced?' The application is the BDNF's recognition — not the exercise's calories but the exercise's brain-change. The library's exercise entries inherit this.",
+        questions: [
+            "Where is my exercise — and is BDNF being produced?",
+            "What is the difference between exercise (calories) and exercise (brain-change)?",
+            "Can I hold the BDNF's recognition — and cultivate it (exercise, learning, novelty)?"
+        ],
+        references: [
+            "Neuroscience research on BDNF",
+            "Exercise and BDNF research",
+            "Learning and BDNF research"
+        ],
+        excerpt: "BDNF — the brain's fertilizer. Enhanced by exercise, learning, novelty.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "thought"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "learning"
+        ],
+        tags: [
+            "neuroscience",
+            "bdnf",
+            "brain_derived_neurotrophic_factor",
+            "fertilizer",
+            "exercise",
+            "learning",
+            "novelty",
+            "research"
+        ],
+        difficulty: "beginner",
+        minutes: 6
+    },
+    {
+        concept: "The Brain's Meditation Effect — Gray Matter",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; meditation and brain literature",
+        explanation: "Meditation's brain effects: increased gray matter density in the prefrontal cortex, insula, and hippocampus; decreased amygdala reactivity. The teaching's precision: meditation is not just a mental practice but a brain practice — the brain's structure changes with the practice. The model's core: the brain's changes are measurable and correlate with the practice's duration.",
+        application: "Use meditation's brain effects as the library's practice-teaching: in any meditation, ask 'what is changing in my brain?' The application is the brain-change's recognition — not the meditation's experience but the meditation's structure. The library's meditation entries inherit this.",
+        questions: [
+            "Where is my meditation — and what is changing in my brain?",
+            "What is the difference between the meditation's experience and the meditation's structure?",
+            "Can I hold the brain-change's recognition — and let the structure follow the practice?"
+        ],
+        references: [
+            "Meditation and brain research (Lazar, Holzel)",
+            "Gray matter and meditation research",
+            "Amygdala and meditation research"
+        ],
+        excerpt: "Meditation's brain effects — increased gray matter, decreased amygdala reactivity.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "spirituality"
+        ],
+        tags: [
+            "neuroscience",
+            "meditation",
+            "gray_matter",
+            "prefrontal_cortex",
+            "insula",
+            "hippocampus",
+            "amygdala",
+            "brain_change",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Breath Effect — Respiratory Sinus Arrhythmia",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; RSA literature",
+        explanation: "Respiratory sinus arrhythmia (RSA): the heart rate's variation with the breath — faster on inhale, slower on exhale. The teaching's precision: RSA is the body's vagal tone indicator — high RSA means high vagal tone (calm, social engagement), low RSA means low vagal tone (stress, threat). The model's core: breath practices increase RSA, and increased RSA correlates with emotional regulation.",
+        application: "Use RSA as the library's breath-teaching: in any breath practice, ask 'is RSA increasing?' The application is the RSA's recognition — not the breath's force but the RSA's cultivation. The library's breathwork entries inherit this.",
+        questions: [
+            "Where is my RSA — high or low?",
+            "What is the difference between RSA (vagal tone) and heart rate (arousal)?",
+            "Can I hold the RSA's recognition — and cultivate it (breathwork, meditation)?"
+        ],
+        references: [
+            "RSA research literature",
+            "Vagal tone and breathwork research",
+            "Polyvagal theory (Porges)"
+        ],
+        excerpt: "Respiratory sinus arrhythmia — the heart rate's variation with breath. Vagal tone indicator.",
+        evidence: "research",
+        dimensions: [
+            "body",
+            "emotion"
+        ],
+        paths: [
+            "raja",
+            "hatha"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "rsa",
+            "respiratory_sinus_arrhythmia",
+            "vagal_tone",
+            "heart_rate",
+            "breath",
+            "emotional_regulation",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Social Effect — Mirror Neurons",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; mirror neuron literature",
+        explanation: "Mirror neurons: neurons that fire both when performing an action and when observing the same action. The teaching's precision: mirror neurons are the brain's 'empathy neurons' — they provide the neural basis for understanding others' actions and intentions. The model's core: mirror neuron dysfunction is implicated in autism and social cognition disorders.",
+        application: "Use mirror neurons as the library's empathy teaching: in any empathy, ask 'are mirror neurons active?' The application is the mirror neuron's recognition — not the empathy's force but the mirror neuron's cultivation. The library's empathy entries inherit this.",
+        questions: [
+            "Where is my empathy — and are mirror neurons active?",
+            "What is the difference between mirror neurons (action understanding) and empathy (feeling)?",
+            "Can I hold the mirror neuron's recognition — and cultivate it (observation, connection)?"
+        ],
+        references: [
+            "Mirror neuron research (Rizzolatti, Gallese)",
+            "Empathy and mirror neuron research",
+            "Social cognition literature"
+        ],
+        excerpt: "Mirror neurons — the brain's empathy neurons. Fire both when acting and when observing.",
+        evidence: "research",
+        dimensions: [
+            "connection",
+            "body"
+        ],
+        paths: [
+            "raja",
+            "karma"
+        ],
+        domains: [
+            "relationships",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "mirror_neurons",
+            "empathy",
+            "social_cognition",
+            "action",
+            "observation",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Stress Buffer — The Prefrontal-Amygdala Balance",
+        tradition: "Neuroscience",
+        source: "Neuroscience research; stress regulation literature",
+        explanation: "The prefrontal-amygdala balance: the PFC's regulation of the amygdala's reactivity. The teaching's precision: the balance is not the amygdala's suppression but the PFC's modulation — the PFC does not eliminate the amygdala's signal but contextualizes it. The model's core: the balance is strengthened by mindfulness, meditation, and emotional regulation practice.",
+        application: "Use the balance as the library's regulation teaching: in any regulation, ask 'is the PFC modulating the amygdala?' The application is the modulation's recognition — not the amygdala's suppression but the PFC's modulation. The library's regulation entries inherit this.",
+        questions: [
+            "Where is my regulation — and is the PFC modulating the amygdala?",
+            "What is the difference between suppression (eliminating) and modulation (contextualizing)?",
+            "Can I hold the modulation's recognition — and cultivate it (mindfulness, meditation)?"
+        ],
+        references: [
+            "PFC-amygdala research",
+            "Stress regulation literature",
+            "Mindfulness and brain research"
+        ],
+        excerpt: "Prefrontal-amygdala balance — the PFC modulates the amygdala. Modulation, not suppression.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "emotion"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "health",
+            "growth"
+        ],
+        tags: [
+            "neuroscience",
+            "prefrontal_amygdala",
+            "balance",
+            "modulation",
+            "suppression",
+            "regulation",
+            "mindfulness",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    },
+    {
+        concept: "The Brain's Closing — The Neuroscience Horizon",
+        tradition: "Neuroscience",
+        source: "Neuroscience tradition (synthesis)",
+        explanation: "Neuroscience's closing: the horizon — the brain's understanding of itself, the mind's neural basis, the consciousness's emergence. The teaching's precision: the horizon is not a destination but the openness — the brain's self-understanding is not a conclusion but a continuing. The neuroscience's promise is not the brain's perfection but the brain's acquaintance.",
+        application: "Use the horizon as the library's neuroscience teaching: in any brain-work, hold the openness. The application is the openness's recognition — not the brain's perfection but the brain's acquaintance. The library's neuroscience entries inherit this.",
+        questions: [
+            "Where is my brain-work — perfection or acquaintance?",
+            "What is the difference between the horizon (openness) and the destination (arrival)?",
+            "Can I hold the openness — not as incompleteness but as the brain's nature?"
+        ],
+        references: [
+            "Neuroscience tradition (synthesis)",
+            "The major schools of neuroscience",
+            "The neuroscience of well-being"
+        ],
+        excerpt: "Neuroscience's horizon — the brain's self-understanding, the mind's neural basis, the consciousness's emergence.",
+        evidence: "research",
+        dimensions: [
+            "thought",
+            "body",
+            "spirit"
+        ],
+        paths: [
+            "raja",
+            "jnana"
+        ],
+        domains: [
+            "learning",
+            "growth",
+            "health"
+        ],
+        tags: [
+            "neuroscience",
+            "horizon",
+            "openness",
+            "self_understanding",
+            "neural_basis",
+            "consciousness",
+            "emergence",
+            "research"
+        ],
+        difficulty: "intermediate",
+        minutes: 7
+    }
+];
+Object.defineProperty(__vite_ssr_exports__, "WISDOM_NEUROSCIENCE", { enumerable: true, configurable: true, get(){ return WISDOM_NEUROSCIENCE }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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L2lEO1FBQUVkLFNBQVM7UUFBa0RDLFdBQVc7UUFBZ0JDLFFBQVE7UUFBc0NDLGFBQWE7UUFBZ1hDLGFBQWE7UUFBMlBDLFdBQVc7WUFBQztZQUF3RDtZQUF3RjtTQUE2RTtRQUFFQyxZQUFZO1lBQUM7WUFBc0M7WUFBcUM7U0FBaUM7UUFBRUMsU0FBUztRQUFvSEMsVUFBVTtRQUFZQyxZQUFZO1lBQUM7WUFBVztZQUFRO1NBQVM7UUFBRUMsT0FBTztZQUFDO1lBQVE7U0FBUTtRQUFFQyxTQUFTO1lBQUM7WUFBWTtZQUFVO1NBQVM7UUFBRUMsTUFBTTtZQUFDO1lBQWdCO1lBQVc7WUFBWTtZQUFzQjtZQUFnQjtZQUFpQjtZQUFhO1NBQVc7UUFBRUMsWUFBWTtRQUFnQkMsU0FBUztJQUFFO0NBQzNoRDtpSkFBQyIsIm5hbWVzIjpbIldJU0RPTV9ORVVST1NDSUVOQ0UiLCJjb25jZXB0IiwidHJhZGl0aW9uIiwic291cmNlIiwiZXhwbGFuYXRpb24iLCJhcHBsaWNhdGlvbiIsInF1ZXN0aW9ucyIsInJlZmVyZW5jZXMiLCJleGNlcnB0IiwiZXZpZGVuY2UiLCJkaW1lbnNpb25zIiwicGF0aHMiLCJkb21haW5zIiwidGFncyIsImRpZmZpY3VsdHkiLCJtaW51dGVzIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIndpc2RvbS1sLnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBXSVNET00gQkFOSyBMIOKAlCBuZXVyb3NjaWVuY2UgKDI0IGNvbXBhY3QgZW50cmllcykuXHJcbiAqL1xyXG5cclxuaW1wb3J0IHR5cGUgeyBXaXNkb21BcmNoZXR5cGUgfSBmcm9tIFwiLi90eXBlc1wiO1xyXG5cclxuZXhwb3J0IGNvbnN0IFdJU0RPTV9ORVVST1NDSUVOQ0U6IFdpc2RvbUFyY2hldHlwZVtdID0gW1xyXG4gIHsgY29uY2VwdDogXCJOZXVyb3BsYXN0aWNpdHkg4oCUIFRoZSBCcmFpbidzIEFiaWxpdHkgdG8gQ2hhbmdlXCIsIHRyYWRpdGlvbjogXCJOZXVyb3NjaWVuY2VcIiwgc291cmNlOiBcIk5vcm1hbiBEb2lkZ2UsIFRoZSBCcmFpbiBUaGF0IENoYW5nZXMgSXRzZWxmICgyMDA3KVwiLCBleHBsYW5hdGlvbjogXCJOZXVyb3BsYXN0aWNpdHk6IHRoZSBicmFpbidzIGFiaWxpdHkgdG8gY2hhbmdlIGl0cyBzdHJ1Y3R1cmUgYW5kIGZ1bmN0aW9uIGluIHJlc3BvbnNlIHRvIGV4cGVyaWVuY2UuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGJyYWluIGlzIG5vdCBmaXhlZCBidXQgbWFsbGVhYmxlIOKAlCAnbmV1cm9ucyB0aGF0IGZpcmUgdG9nZXRoZXIsIHdpcmUgdG9nZXRoZXInIChIZWJiJ3MgbGF3KS4gVGhlIG1vZGVsJ3MgY29yZTogZXZlcnkgcHJhY3RpY2UgY2hhbmdlcyB0aGUgYnJhaW47IHRoZSBxdWVzdGlvbiBpcyB3aGljaCBwcmFjdGljZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIG5ldXJvcGxhc3RpY2l0eSBhcyB0aGUgbGlicmFyeSdzIHByYWN0aWNlLWZvdW5kYXRpb246IGluIGFueSBwcmFjdGljZSwgYXNrICd3aGF0IGlzIHRoaXMgcHJhY3RpY2Ugd2lyaW5nPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSB3aXJpbmcncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBwcmFjdGljZSdzIHJlcGV0aXRpb24gYnV0IHRoZSBwcmFjdGljZSdzIGJyYWluLWNoYW5nZS4gVGhlIGxpYnJhcnkncyBwcmFjdGljZSBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGF0IGlzIG15IHByYWN0aWNlIHdpcmluZyDigJQgYW5kIGlzIGl0IHdoYXQgSSBpbnRlbmQ/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBicmFpbidzIG1hbGxlYWJpbGl0eSAoY2FwYWNpdHkpIGFuZCB0aGUgcHJhY3RpY2UncyBkaXJlY3Rpb24gKGNob2ljZSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgYnJhaW4tY2hhbmdlIOKAlCBub3QgYXMgYXV0b21hdGljIGJ1dCBhcyBpbnRlbnRpb25hbD9cIl0sIHJlZmVyZW5jZXM6IFtcIk5vcm1hbiBEb2lkZ2UsIFRoZSBCcmFpbiBUaGF0IENoYW5nZXMgSXRzZWxmXCIsIFwiRG9uYWxkIEhlYmIsIFRoZSBPcmdhbml6YXRpb24gb2YgQmVoYXZpb3JcIiwgXCJNaWNoYWVsIE1lcnplbmljaCwgU29mdC1XaXJlZFwiXSwgZXhjZXJwdDogXCJOZXVyb3BsYXN0aWNpdHkg4oCUIHRoZSBicmFpbiBjaGFuZ2VzIHdpdGggZXhwZXJpZW5jZS4gTmV1cm9ucyB0aGF0IGZpcmUgdG9nZXRoZXIsIHdpcmUgdG9nZXRoZXIuXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcImJvZHlcIiwgXCJ0aG91Z2h0XCJdLCBwYXRoczogW1wicmFqYVwiLCBcImhhdGhhXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcImdyb3d0aFwiLCBcImhlYWx0aFwiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwibmV1cm9wbGFzdGljaXR5XCIsIFwiZG9pZGdlXCIsIFwiaGViYlwiLCBcIndpcmluZ1wiLCBcImNoYW5nZVwiLCBcImV4cGVyaWVuY2VcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBTdHJlc3MgUmVzcG9uc2Ug4oCUIEZpZ2h0LCBGbGlnaHQsIEZyZWV6ZVwiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJXYWx0ZXIgQ2Fubm9uLCBUaGUgV2lzZG9tIG9mIHRoZSBCb2R5ICgxOTMyKTsgSGFucyBTZWx5ZVwiLCBleHBsYW5hdGlvbjogXCJUaGUgc3RyZXNzIHJlc3BvbnNlOiBmaWdodCwgZmxpZ2h0LCBmcmVlemUg4oCUIHRoZSBzeW1wYXRoZXRpYyBuZXJ2b3VzIHN5c3RlbSdzIG1vYmlsaXphdGlvbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgcmVzcG9uc2UgaXMgYWRhcHRpdmUgKGZvciBhY3V0ZSB0aHJlYXQpIGJ1dCBtYWxhZGFwdGl2ZSAoZm9yIGNocm9uaWMgc3RyZXNzKS4gVGhlIG1vZGVsJ3MgY29yZTogdGhlIHJlc3BvbnNlIGlzIHRyaWdnZXJlZCBieSB0aGUgYW15Z2RhbGEncyBhcHByYWlzYWwsIG5vdCBieSB0aGUgZXZlbnQgaXRzZWxmLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgdGhlIHN0cmVzcyByZXNwb25zZSBhcyB0aGUgbGlicmFyeSdzIHN0cmVzcyB0ZWFjaGluZzogaW4gYW55IHN0cmVzcywgYXNrICdpcyB0aGlzIGFjdXRlIG9yIGNocm9uaWM/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIHJlc3BvbnNlJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgc3RyZXNzJ3MgZWxpbWluYXRpb24gYnV0IHRoZSBzdHJlc3MncyBtYW5hZ2VtZW50LiBUaGUgbGlicmFyeSdzIHN0cmVzcyBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBzdHJlc3MgYWN1dGUg4oCUIGFuZCB3aGVyZSBpcyBpdCBjaHJvbmljP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgYW15Z2RhbGEncyBhcHByYWlzYWwgYW5kIHRoZSBldmVudCBpdHNlbGY/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgcmVzcG9uc2UncyByZWNvZ25pdGlvbiDigJQgYW5kIHdvcmsgd2l0aCBpdCwgbm90IGFnYWluc3QgaXQ/XCJdLCByZWZlcmVuY2VzOiBbXCJXYWx0ZXIgQ2Fubm9uLCBUaGUgV2lzZG9tIG9mIHRoZSBCb2R5XCIsIFwiSGFucyBTZWx5ZSwgVGhlIFN0cmVzcyBvZiBMaWZlXCIsIFwiUm9iZXJ0IFNhcG9sc2t5LCBXaHkgWmVicmFzIERvbid0IEdldCBVbGNlcnNcIl0sIGV4Y2VycHQ6IFwiU3RyZXNzIHJlc3BvbnNlIOKAlCBmaWdodCwgZmxpZ2h0LCBmcmVlemUuIEFkYXB0aXZlIGZvciBhY3V0ZSB0aHJlYXQsIG1hbGFkYXB0aXZlIGZvciBjaHJvbmljIHN0cmVzcy5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcImVtb3Rpb25cIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiaGF0aGFcIl0sIGRvbWFpbnM6IFtcImhlYWx0aFwiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwic3RyZXNzXCIsIFwiZmlnaHRfZmxpZ2h0X2ZyZWV6ZVwiLCBcInN5bXBhdGhldGljXCIsIFwiYW15Z2RhbGFcIiwgXCJhY3V0ZVwiLCBcImNocm9uaWNcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBEZWZhdWx0IE1vZGUgTmV0d29yayDigJQgVGhlIEJyYWluJ3MgUmVzdGluZyBTdGF0ZVwiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJNYXJjdXMgUmFpY2hsZSwgVGhlIEJyYWluJ3MgRGVmYXVsdCBNb2RlIE5ldHdvcmsgKDIwMDEpXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBkZWZhdWx0IG1vZGUgbmV0d29yayAoRE1OKTogdGhlIGJyYWluJ3MgcmVzdGluZy1zdGF0ZSBuZXR3b3JrLCBhY3RpdmUgd2hlbiBub3QgZW5nYWdlZCBpbiBhIHRhc2suIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIERNTiBpcyBub3QgJ3Jlc3RpbmcnIGJ1dCAnc2VsZi1yZWZlcmVudGlhbCcg4oCUIGl0IGlzIHRoZSBicmFpbidzIHNlbGYtbmFycmF0aXZlIG5ldHdvcmsuIFRoZSBtb2RlbCdzIGNvcmU6IHRoZSBETU4gaXMgZG93bnJlZ3VsYXRlZCBkdXJpbmcgbWVkaXRhdGlvbiBhbmQgZmxvdywgYW5kIHVwcmVndWxhdGVkIGR1cmluZyBydW1pbmF0aW9uIGFuZCBzZWxmLXJlZmVyZW50aWFsIHRob3VnaHQuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgRE1OIGFzIHRoZSBsaWJyYXJ5J3MgbWVkaXRhdGlvbiB0ZWFjaGluZzogaW4gYW55IG1lZGl0YXRpb24sIGFzayAnaXMgdGhlIERNTiBkb3ducmVndWxhdGVkPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBETU4ncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBETU4ncyBzdXBwcmVzc2lvbiBidXQgdGhlIERNTidzIGF3YXJlbmVzcy4gVGhlIGxpYnJhcnkncyBtZWRpdGF0aW9uIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IERNTiBhY3RpdmUg4oCUIGFuZCBpcyBpdCBzZWxmLXJlZmVyZW50aWFsIG9yIHJ1bWluYXRpdmU/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBETU4gKHJlc3RpbmcpIGFuZCB0aGUgRE1OIChydW1pbmF0aW5nKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBETU4ncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCBtZWRpdGF0aW9uIGRvd25yZWd1bGF0ZSBpdD9cIl0sIHJlZmVyZW5jZXM6IFtcIk1hcmN1cyBSYWljaGxlLCBUaGUgQnJhaW4ncyBEZWZhdWx0IE1vZGUgTmV0d29ya1wiLCBcIkRNTiByZXNlYXJjaCBsaXRlcmF0dXJlXCIsIFwiTWVkaXRhdGlvbiBhbmQgRE1OIHJlc2VhcmNoXCJdLCBleGNlcnB0OiBcIkRlZmF1bHQgbW9kZSBuZXR3b3JrIOKAlCB0aGUgYnJhaW4ncyByZXN0aW5nIHN0YXRlLCBzZWxmLXJlZmVyZW50aWFsLiBEb3ducmVndWxhdGVkIGluIG1lZGl0YXRpb24uXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJkZWZhdWx0X21vZGVfbmV0d29ya1wiLCBcImRtblwiLCBcInJhaWNobGVcIiwgXCJyZXN0aW5nX3N0YXRlXCIsIFwic2VsZl9yZWZlcmVudGlhbFwiLCBcInJ1bWluYXRpb25cIiwgXCJtZWRpdGF0aW9uXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIFByZWZyb250YWwgQ29ydGV4IOKAlCBUaGUgRXhlY3V0aXZlIEJyYWluXCIsIHRyYWRpdGlvbjogXCJOZXVyb3NjaWVuY2VcIiwgc291cmNlOiBcIk5ldXJvc2NpZW5jZSByZXNlYXJjaDsgZXhlY3V0aXZlIGZ1bmN0aW9uIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiVGhlIHByZWZyb250YWwgY29ydGV4IChQRkMpOiB0aGUgYnJhaW4ncyBleGVjdXRpdmUgY2VudGVyIOKAlCBwbGFubmluZywgZGVjaXNpb24tbWFraW5nLCBpbXB1bHNlIGNvbnRyb2wsIHdvcmtpbmcgbWVtb3J5LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBQRkMgaXMgdGhlIGJyYWluJ3MgJ0NFTycg4oCUIHRoZSBzbG93LCBkZWxpYmVyYXRlLCBhbmFseXRpY2FsIHN5c3RlbSAoU3lzdGVtIDIpLiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgUEZDIGlzIGltcGFpcmVkIGJ5IHN0cmVzcywgc2xlZXAgZGVwcml2YXRpb24sIGFuZCBjb2duaXRpdmUgbG9hZCDigJQgYW5kIHN0cmVuZ3RoZW5lZCBieSBwcmFjdGljZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBQRkMgYXMgdGhlIGxpYnJhcnkncyBleGVjdXRpdmUgdGVhY2hpbmc6IGluIGFueSBleGVjdXRpdmUgdGFzaywgYXNrICdpcyBteSBQRkMgb25saW5lPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBQRkMncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBQRkMncyBmb3JjZSBidXQgdGhlIFBGQydzIGNvbmRpdGlvbi4gVGhlIGxpYnJhcnkncyBleGVjdXRpdmUgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgUEZDIOKAlCBvbmxpbmUgb3IgaW1wYWlyZWQ/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBQRkMgKGV4ZWN1dGl2ZSkgYW5kIHRoZSBhbXlnZGFsYSAocmVhY3RpdmUpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIFBGQydzIGNvbmRpdGlvbiDigJQgYW5kIG9wdGltaXplIGl0IChzbGVlcCwgcmVzdCwgcHJhY3RpY2UpP1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHJlc2VhcmNoIG9uIHByZWZyb250YWwgY29ydGV4XCIsIFwiRXhlY3V0aXZlIGZ1bmN0aW9uIGxpdGVyYXR1cmVcIiwgXCJTdHJlc3MgYW5kIFBGQyByZXNlYXJjaFwiXSwgZXhjZXJwdDogXCJQcmVmcm9udGFsIGNvcnRleCDigJQgdGhlIGV4ZWN1dGl2ZSBicmFpbi4gUGxhbm5pbmcsIGRlY2lzaW9uLW1ha2luZywgaW1wdWxzZSBjb250cm9sLiBJbXBhaXJlZCBieSBzdHJlc3MuXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJhY3Rpb25cIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwia2FybWFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCIsIFwid29ya1wiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwicHJlZnJvbnRhbF9jb3J0ZXhcIiwgXCJwZmNcIiwgXCJleGVjdXRpdmVcIiwgXCJwbGFubmluZ1wiLCBcImRlY2lzaW9uX21ha2luZ1wiLCBcImltcHVsc2VfY29udHJvbFwiLCBcInN0cmVzc1wiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImludGVybWVkaWF0ZVwiLCBtaW51dGVzOiA3IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBBbXlnZGFsYSDigJQgVGhlIFRocmVhdCBEZXRlY3RvclwiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2g7IGFteWdkYWxhIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiVGhlIGFteWdkYWxhOiB0aGUgYnJhaW4ncyB0aHJlYXQgZGV0ZWN0b3Ig4oCUIHRoZSBhbG1vbmQtc2hhcGVkIHN0cnVjdHVyZSB0aGF0IHByb2Nlc3NlcyBmZWFyIGFuZCBlbW90aW9uYWwgbWVtb3J5LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBhbXlnZGFsYSBpcyB0aGUgYnJhaW4ncyAnc21va2UgYWxhcm0nIOKAlCBmYXN0LCBhdXRvbWF0aWMsIGFuZCBwcm9uZSB0byBmYWxzZSBwb3NpdGl2ZXMuIFRoZSBtb2RlbCdzIGNvcmU6IHRoZSBhbXlnZGFsYSdzIHJlYWN0aXZpdHkgaXMgbW9kdWxhdGVkIGJ5IHRoZSBQRkMncyByZWd1bGF0aW9uIOKAlCB0aGUgdHdvIGFyZSBpbiBhIGR5bmFtaWMgYmFsYW5jZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBhbXlnZGFsYSBhcyB0aGUgbGlicmFyeSdzIHRocmVhdCB0ZWFjaGluZzogaW4gYW55IGZlYXIsIGFzayAnaXMgdGhpcyB0aGUgYW15Z2RhbGEncyBzbW9rZSBhbGFybT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgYWxhcm0ncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBhbGFybSdzIHN1cHByZXNzaW9uIGJ1dCB0aGUgYWxhcm0ncyBleGFtaW5hdGlvbi4gVGhlIGxpYnJhcnkncyBmZWFyIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGFteWdkYWxhIOKAlCBhbmQgaXMgaXQgYSB0cnVlIGFsYXJtIG9yIGEgZmFsc2UgcG9zaXRpdmU/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBhbXlnZGFsYSAoZmFzdCkgYW5kIHRoZSBQRkMgKHNsb3cpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGFsYXJtJ3MgcmVjb2duaXRpb24g4oCUIGFuZCBsZXQgdGhlIFBGQyBleGFtaW5lIGl0P1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHJlc2VhcmNoIG9uIGFteWdkYWxhXCIsIFwiRmVhciBjb25kaXRpb25pbmcgcmVzZWFyY2hcIiwgXCJBbXlnZGFsYS1QRkMgcmVzZWFyY2hcIl0sIGV4Y2VycHQ6IFwiQW15Z2RhbGEg4oCUIHRoZSB0aHJlYXQgZGV0ZWN0b3IsIHRoZSBzbW9rZSBhbGFybS4gRmFzdCwgYXV0b21hdGljLCBwcm9uZSB0byBmYWxzZSBwb3NpdGl2ZXMuXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcImVtb3Rpb25cIiwgXCJib2R5XCJdLCBwYXRoczogW1wicmFqYVwiLCBcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcIm5ldXJvc2NpZW5jZVwiLCBcImFteWdkYWxhXCIsIFwidGhyZWF0XCIsIFwiZmVhclwiLCBcInNtb2tlX2FsYXJtXCIsIFwiZmFsc2VfcG9zaXRpdmVcIiwgXCJwZmNcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBIaXBwb2NhbXB1cyDigJQgVGhlIE1lbW9yeSdzIFNlYXRcIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBtZW1vcnkgbGl0ZXJhdHVyZVwiLCBleHBsYW5hdGlvbjogXCJUaGUgaGlwcG9jYW1wdXM6IHRoZSBicmFpbidzIG1lbW9yeSBjZW50ZXIg4oCUIHRoZSBzdHJ1Y3R1cmUgdGhhdCBjb25zb2xpZGF0ZXMgc2hvcnQtdGVybSBpbnRvIGxvbmctdGVybSBtZW1vcnkgYW5kIHN1cHBvcnRzIHNwYXRpYWwgbmF2aWdhdGlvbi4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgaGlwcG9jYW1wdXMgaXMgdGhlIGJyYWluJ3MgJ2xpYnJhcmlhbicg4oCUIGl0IGluZGV4ZXMgYW5kIHN0b3JlcywgYnV0IGRvZXMgbm90IGhvbGQgKHRoZSBzdG9yYWdlIGlzIGRpc3RyaWJ1dGVkKS4gVGhlIG1vZGVsJ3MgY29yZTogdGhlIGhpcHBvY2FtcHVzIGlzIGltcGFpcmVkIGJ5IHN0cmVzcyBhbmQgZW5oYW5jZWQgYnkgZXhlcmNpc2UuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSB0aGUgaGlwcG9jYW1wdXMgYXMgdGhlIGxpYnJhcnkncyBtZW1vcnkgdGVhY2hpbmc6IGluIGFueSBtZW1vcnksIGFzayAnaXMgdGhlIGhpcHBvY2FtcHVzIG9ubGluZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgaGlwcG9jYW1wdXMncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBtZW1vcnkncyBmb3JjZSBidXQgdGhlIGhpcHBvY2FtcHVzJ3MgY29uZGl0aW9uLiBUaGUgbGlicmFyeSdzIG1lbW9yeSBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBoaXBwb2NhbXB1cyDigJQgb25saW5lIG9yIGltcGFpcmVkP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgaGlwcG9jYW1wdXMgKGluZGV4aW5nKSBhbmQgdGhlIGNvcnRleCAoc3RvcmFnZSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgaGlwcG9jYW1wdXMncyBjb25kaXRpb24g4oCUIGFuZCBvcHRpbWl6ZSBpdCAoc2xlZXAsIGV4ZXJjaXNlLCBzdHJlc3MgcmVkdWN0aW9uKT9cIl0sIHJlZmVyZW5jZXM6IFtcIk5ldXJvc2NpZW5jZSByZXNlYXJjaCBvbiBoaXBwb2NhbXB1c1wiLCBcIk1lbW9yeSBjb25zb2xpZGF0aW9uIHJlc2VhcmNoXCIsIFwiU3RyZXNzIGFuZCBoaXBwb2NhbXB1cyByZXNlYXJjaFwiXSwgZXhjZXJwdDogXCJIaXBwb2NhbXB1cyDigJQgdGhlIG1lbW9yeSdzIHNlYXQuIEluZGV4ZXMgYW5kIHN0b3JlcywgaW1wYWlyZWQgYnkgc3RyZXNzLCBlbmhhbmNlZCBieSBleGVyY2lzZS5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiaGF0aGFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiaGVhbHRoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJoaXBwb2NhbXB1c1wiLCBcIm1lbW9yeVwiLCBcImluZGV4aW5nXCIsIFwic3RvcmFnZVwiLCBcInN0cmVzc1wiLCBcImV4ZXJjaXNlXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEluc3VsYSDigJQgVGhlIEludGVyb2NlcHRpb24ncyBTZWF0XCIsIHRyYWRpdGlvbjogXCJOZXVyb3NjaWVuY2VcIiwgc291cmNlOiBcIk5ldXJvc2NpZW5jZSByZXNlYXJjaDsgaW50ZXJvY2VwdGlvbiBsaXRlcmF0dXJlXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBpbnN1bGE6IHRoZSBicmFpbidzIGludGVyb2NlcHRpb24gY2VudGVyIOKAlCB0aGUgc3RydWN0dXJlIHRoYXQgc2Vuc2VzIHRoZSBib2R5J3MgaW50ZXJuYWwgc3RhdGUgKGhlYXJ0YmVhdCwgYnJlYXRoLCBndXQpLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBpbnN1bGEgaXMgdGhlIGJyYWluJ3MgJ2JvZHkgbW9uaXRvcicg4oCUIHRoZSBzdHJ1Y3R1cmUgdGhhdCBtYWtlcyB0aGUgYm9keSdzIHNpZ25hbHMgY29uc2Npb3VzLiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgaW5zdWxhJ3MgYWN0aXZpdHkgaXMgZW5oYW5jZWQgYnkgYm9keS1hd2FyZW5lc3MgcHJhY3RpY2VzIGFuZCBtaW5kZnVsbmVzcy5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBpbnN1bGEgYXMgdGhlIGxpYnJhcnkncyBpbnRlcm9jZXB0aW9uIHRlYWNoaW5nOiBpbiBhbnkgYm9keS1hd2FyZW5lc3MsIGFzayAnaXMgdGhlIGluc3VsYSBhY3RpdmU/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGluc3VsYSdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGJvZHkncyBmb3JjZSBidXQgdGhlIGluc3VsYSdzIGF3YXJlbmVzcy4gVGhlIGxpYnJhcnkncyBzb21hdGljIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGludGVyb2NlcHRpb24g4oCUIGFuZCBpcyB0aGUgaW5zdWxhIGFjdGl2ZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGJvZHkncyBzaWduYWwgKHNlbnNhdGlvbikgYW5kIHRoZSBpbnN1bGEncyBhd2FyZW5lc3MgKGNvbnNjaW91c25lc3MpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGluc3VsYSdzIHJlY29nbml0aW9uIOKAlCBhbmQgY3VsdGl2YXRlIGJvZHktYXdhcmVuZXNzP1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHJlc2VhcmNoIG9uIGluc3VsYVwiLCBcIkludGVyb2NlcHRpb24gcmVzZWFyY2ggKENyYWlnKVwiLCBcIk1pbmRmdWxuZXNzIGFuZCBpbnN1bGEgcmVzZWFyY2hcIl0sIGV4Y2VycHQ6IFwiSW5zdWxhIOKAlCB0aGUgaW50ZXJvY2VwdGlvbidzIHNlYXQuIFNlbnNlcyB0aGUgYm9keSdzIGludGVybmFsIHN0YXRlLCBlbmhhbmNlZCBieSBib2R5LWF3YXJlbmVzcy5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiaGF0aGFcIl0sIGRvbWFpbnM6IFtcImhlYWx0aFwiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwiaW5zdWxhXCIsIFwiaW50ZXJvY2VwdGlvblwiLCBcImJvZHlfYXdhcmVuZXNzXCIsIFwiaGVhcnRiZWF0XCIsIFwiYnJlYXRoXCIsIFwiZ3V0XCIsIFwibWluZGZ1bG5lc3NcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogNyB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQW50ZXJpb3IgQ2luZ3VsYXRlIENvcnRleCDigJQgVGhlIENvbmZsaWN0IE1vbml0b3JcIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBBQ0MgbGl0ZXJhdHVyZVwiLCBleHBsYW5hdGlvbjogXCJUaGUgYW50ZXJpb3IgY2luZ3VsYXRlIGNvcnRleCAoQUNDKTogdGhlIGJyYWluJ3MgY29uZmxpY3QgbW9uaXRvciDigJQgdGhlIHN0cnVjdHVyZSB0aGF0IGRldGVjdHMgZXJyb3JzLCBjb25mbGljdHMsIGFuZCBkaXNjcmVwYW5jaWVzLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHRoZSBBQ0MgaXMgdGhlIGJyYWluJ3MgJ2Vycm9yIGRldGVjdG9yJyDigJQgaXQgc2lnbmFscyB3aGVuIHRoZSBleHBlY3RlZCBhbmQgdGhlIGFjdHVhbCBkaXZlcmdlLiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgQUNDJ3MgYWN0aXZpdHkgaXMgZW5oYW5jZWQgYnkgbWluZGZ1bG5lc3MgYW5kIGF0dGVudGlvbiB0cmFpbmluZy5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBBQ0MgYXMgdGhlIGxpYnJhcnkncyBlcnJvci10ZWFjaGluZzogaW4gYW55IGVycm9yLCBhc2sgJ2lzIHRoZSBBQ0MgYWN0aXZlPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBBQ0MncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBlcnJvcidzIHN1cHByZXNzaW9uIGJ1dCB0aGUgZXJyb3IncyBkZXRlY3Rpb24uIFRoZSBsaWJyYXJ5J3MgZXJyb3ItYXdhcmVuZXNzIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGVycm9yIOKAlCBhbmQgaXMgdGhlIEFDQyBkZXRlY3RpbmcgaXQ/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBlcnJvciAoZXZlbnQpIGFuZCB0aGUgQUNDJ3MgZGV0ZWN0aW9uIChhd2FyZW5lc3MpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIEFDQydzIHJlY29nbml0aW9uIOKAlCBhbmQgbGV0IHRoZSBlcnJvciBiZSBkZXRlY3RlZCwgbm90IHN1cHByZXNzZWQ/XCJdLCByZWZlcmVuY2VzOiBbXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2ggb24gQUNDXCIsIFwiQ29uZmxpY3QgbW9uaXRvcmluZyByZXNlYXJjaCAoQm90dmluaWNrKVwiLCBcIk1pbmRmdWxuZXNzIGFuZCBBQ0MgcmVzZWFyY2hcIl0sIGV4Y2VycHQ6IFwiQW50ZXJpb3IgY2luZ3VsYXRlIGNvcnRleCDigJQgdGhlIGNvbmZsaWN0IG1vbml0b3IsIHRoZSBlcnJvciBkZXRlY3Rvci4gRW5oYW5jZWQgYnkgbWluZGZ1bG5lc3MuXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJhdHRlbnRpb25cIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJhbnRlcmlvcl9jaW5ndWxhdGVfY29ydGV4XCIsIFwiYWNjXCIsIFwiY29uZmxpY3RcIiwgXCJlcnJvclwiLCBcImRldGVjdGlvblwiLCBcIm1pbmRmdWxuZXNzXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgSGVtaXNwaGVyZXMg4oCUIExhdGVyYWxpemF0aW9uXCIsIHRyYWRpdGlvbjogXCJOZXVyb3NjaWVuY2VcIiwgc291cmNlOiBcIk5ldXJvc2NpZW5jZSByZXNlYXJjaDsgc3BsaXQtYnJhaW4gcmVzZWFyY2ggKFNwZXJyeSwgR2F6emFuaWdhKVwiLCBleHBsYW5hdGlvbjogXCJUaGUgYnJhaW4ncyBoZW1pc3BoZXJlczogdGhlIGxlZnQgKGFuYWx5dGljYWwsIHZlcmJhbCwgc2VxdWVudGlhbCkgYW5kIHRoZSByaWdodCAoaG9saXN0aWMsIHNwYXRpYWwsIHBhcmFsbGVsKS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgaGVtaXNwaGVyZXMgYXJlIG5vdCAnbGVmdC1icmFpbi9yaWdodC1icmFpbiBwZXJzb25hbGl0eSB0eXBlcycgKGEgbXl0aCkgYnV0IHNwZWNpYWxpemVkIHByb2Nlc3NvcnMg4oCUIHRoZSB0d28gaGVtaXNwaGVyZXMgY29sbGFib3JhdGUsIGFuZCB0aGUgZGlmZmVyZW5jZXMgYXJlIG9mIGRlZ3JlZSwgbm90IG9mIGtpbmQuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBsYXRlcmFsaXphdGlvbiBhcyB0aGUgbGlicmFyeSdzIGJyYWluLXRlYWNoaW5nOiBpbiBhbnkgY29nbml0aXZlIHRhc2ssIGFzayAnd2hpY2ggaGVtaXNwaGVyZSBpcyBkb21pbmFudD8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgaGVtaXNwaGVyZSdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGhlbWlzcGhlcmUncyBkb21pbmFuY2UgYnV0IHRoZSBoZW1pc3BoZXJlJ3MgY29sbGFib3JhdGlvbi4gVGhlIGxpYnJhcnkncyBicmFpbiBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSB0YXNrJ3MgaGVtaXNwaGVyZSDigJQgbGVmdCBvciByaWdodD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIGhlbWlzcGhlcmUncyBzcGVjaWFsaXphdGlvbiAocmVhbCkgYW5kIHRoZSBwZXJzb25hbGl0eSB0eXBlIChteXRoKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBjb2xsYWJvcmF0aW9uIOKAlCBub3QgdGhlIGRvbWluYW5jZT9cIl0sIHJlZmVyZW5jZXM6IFtcIlJvZ2VyIFNwZXJyeSwgU3BsaXQtQnJhaW4gUmVzZWFyY2hcIiwgXCJNaWNoYWVsIEdhenphbmlnYSwgVGhlIEV0aGljYWwgQnJhaW5cIiwgXCJMYXRlcmFsaXphdGlvbiByZXNlYXJjaCBsaXRlcmF0dXJlXCJdLCBleGNlcnB0OiBcIkJyYWluIGhlbWlzcGhlcmVzIOKAlCBsZWZ0IChhbmFseXRpY2FsKSBhbmQgcmlnaHQgKGhvbGlzdGljKS4gU3BlY2lhbGl6ZWQsIG5vdCBwZXJzb25hbGl0eSB0eXBlcy5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImJvZHlcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJoZW1pc3BoZXJlc1wiLCBcImxhdGVyYWxpemF0aW9uXCIsIFwibGVmdF9icmFpblwiLCBcInJpZ2h0X2JyYWluXCIsIFwic3BlY2lhbGl6YXRpb25cIiwgXCJjb2xsYWJvcmF0aW9uXCIsIFwibXl0aFwiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDYgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgUGxhc3RpY2l0eSDigJQgQ3JpdGljYWwgUGVyaW9kc1wiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2g7IGNyaXRpY2FsIHBlcmlvZCBsaXRlcmF0dXJlXCIsIGV4cGxhbmF0aW9uOiBcIlRoZSBicmFpbidzIGNyaXRpY2FsIHBlcmlvZHM6IHdpbmRvd3Mgb2YgaGVpZ2h0ZW5lZCBwbGFzdGljaXR5LCBkdXJpbmcgd2hpY2ggdGhlIGJyYWluIGlzIGVzcGVjaWFsbHkgcmVjZXB0aXZlIHRvIGNlcnRhaW4gaW5wdXRzIChsYW5ndWFnZSwgdmlzaW9uLCBhdHRhY2htZW50KS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBjcml0aWNhbCBwZXJpb2RzIGFyZSBub3QgdGhlIGJyYWluJ3Mgb25seSBwbGFzdGljaXR5IGJ1dCBpdHMgaGVpZ2h0ZW5lZCBwbGFzdGljaXR5IOKAlCB0aGUgYnJhaW4gcmVtYWlucyBwbGFzdGljIHRocm91Z2hvdXQgbGlmZSwgYnV0IHRoZSBjcml0aWNhbCBwZXJpb2RzIGFyZSB0aGUgd2luZG93cyBvZiBtYXhpbXVtIGNoYW5nZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIGNyaXRpY2FsIHBlcmlvZHMgYXMgdGhlIGxpYnJhcnkncyBkZXZlbG9wbWVudCB0ZWFjaGluZzogaW4gYW55IGxlYXJuaW5nLCBhc2sgJ2lzIHRoaXMgYSBjcml0aWNhbCBwZXJpb2Q/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIHBlcmlvZCdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIHBlcmlvZCdzIGxpbWl0YXRpb24gYnV0IHRoZSBwZXJpb2QncyBvcHBvcnR1bml0eS4gVGhlIGxpYnJhcnkncyBkZXZlbG9wbWVudCBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBsZWFybmluZyDigJQgaW4gYSBjcml0aWNhbCBwZXJpb2Qgb3Igb3V0c2lkZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gY3JpdGljYWwgcGVyaW9kcyAoaGVpZ2h0ZW5lZCBwbGFzdGljaXR5KSBhbmQgbGlmZWxvbmcgcGxhc3RpY2l0eT9cIiwgXCJDYW4gSSBob2xkIHRoZSBvcHBvcnR1bml0eSDigJQgbm90IGFzIGxpbWl0YXRpb24gYnV0IGFzIHdpbmRvdz9cIl0sIHJlZmVyZW5jZXM6IFtcIkNyaXRpY2FsIHBlcmlvZCByZXNlYXJjaCBsaXRlcmF0dXJlXCIsIFwiRXJpYyBLbnVkc2VuLCBTZW5zaXRpdmUgUGVyaW9kc1wiLCBcIk5ldXJvcGxhc3RpY2l0eSByZXNlYXJjaFwiXSwgZXhjZXJwdDogXCJDcml0aWNhbCBwZXJpb2RzIOKAlCB3aW5kb3dzIG9mIGhlaWdodGVuZWQgcGxhc3RpY2l0eS4gVGhlIGJyYWluIHJlbWFpbnMgcGxhc3RpYyB0aHJvdWdob3V0IGxpZmUuXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJib2R5XCJdLCBwYXRoczogW1wicmFqYVwiLCBcImhhdGhhXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwiY3JpdGljYWxfcGVyaW9kc1wiLCBcInBsYXN0aWNpdHlcIiwgXCJ3aW5kb3dzXCIsIFwiaGVpZ2h0ZW5lZFwiLCBcImxpZmVsb25nXCIsIFwiZGV2ZWxvcG1lbnRcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogNyB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQnJhaW4ncyBSZXdhcmQgU3lzdGVtIOKAlCBEb3BhbWluZVwiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2g7IHJld2FyZCBzeXN0ZW0gbGl0ZXJhdHVyZVwiLCBleHBsYW5hdGlvbjogXCJUaGUgYnJhaW4ncyByZXdhcmQgc3lzdGVtOiBkb3BhbWluZSDigJQgdGhlIG5ldXJvdHJhbnNtaXR0ZXIgb2YgcmV3YXJkLCBtb3RpdmF0aW9uLCBhbmQgbGVhcm5pbmcuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogZG9wYW1pbmUgaXMgbm90ICdwbGVhc3VyZScgKGEgY29tbW9uIG1pc2NvbmNlcHRpb24pIGJ1dCAncHJlZGljdGlvbiBlcnJvcicg4oCUIHRoZSBzaWduYWwgdGhhdCBzb21ldGhpbmcgaXMgYmV0dGVyIChvciB3b3JzZSkgdGhhbiBleHBlY3RlZC4gVGhlIG1vZGVsJ3MgY29yZTogZG9wYW1pbmUgZHJpdmVzIGxlYXJuaW5nLCBub3QgcGxlYXN1cmUuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBkb3BhbWluZSBhcyB0aGUgbGlicmFyeSdzIG1vdGl2YXRpb24gdGVhY2hpbmc6IGluIGFueSBtb3RpdmF0aW9uLCBhc2sgJ2lzIHRoaXMgZG9wYW1pbmUtZHJpdmVuIGxlYXJuaW5nIG9yIGRvcGFtaW5lLWRyaXZlbiBjcmF2aW5nPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBkb3BhbWluZSdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGRvcGFtaW5lJ3Mgc3VwcHJlc3Npb24gYnV0IHRoZSBkb3BhbWluZSdzIGF3YXJlbmVzcy4gVGhlIGxpYnJhcnkncyBtb3RpdmF0aW9uIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IG1vdGl2YXRpb24g4oCUIGxlYXJuaW5nIG9yIGNyYXZpbmc/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIGRvcGFtaW5lIChwcmVkaWN0aW9uIGVycm9yKSBhbmQgcGxlYXN1cmUgKGhlZG9uaWMpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGRvcGFtaW5lJ3MgcmVjb2duaXRpb24g4oCUIGFuZCB3b3JrIHdpdGggaXQsIG5vdCBhZ2FpbnN0IGl0P1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHJlc2VhcmNoIG9uIGRvcGFtaW5lXCIsIFwiV29sZnJhbSBTY2h1bHR6LCBEb3BhbWluZSBTaWduYWxzXCIsIFwiUmV3YXJkIHN5c3RlbSBsaXRlcmF0dXJlXCJdLCBleGNlcnB0OiBcIkRvcGFtaW5lIOKAlCBub3QgcGxlYXN1cmUgYnV0IHByZWRpY3Rpb24gZXJyb3IuIERyaXZlcyBsZWFybmluZywgbm90IGhlZG9uaWMgZXhwZXJpZW5jZS5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImVtb3Rpb25cIiwgXCJhY3Rpb25cIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwia2FybWFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCIsIFwiaGVhbHRoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJkb3BhbWluZVwiLCBcInJld2FyZFwiLCBcInByZWRpY3Rpb25fZXJyb3JcIiwgXCJtb3RpdmF0aW9uXCIsIFwibGVhcm5pbmdcIiwgXCJjcmF2aW5nXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgU3RyZXNzIEhvcm1vbmVzIOKAlCBDb3J0aXNvbFwiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2g7IHN0cmVzcyBob3Jtb25lIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiQ29ydGlzb2w6IHRoZSBib2R5J3MgcHJpbWFyeSBzdHJlc3MgaG9ybW9uZSDigJQgdGhlIEhQQSBheGlzJ3Mgb3V0cHV0LiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IGNvcnRpc29sIGlzIGFkYXB0aXZlIChhY3V0ZSBzdHJlc3MgcmVzcG9uc2UpIGJ1dCBtYWxhZGFwdGl2ZSAoY2hyb25pYyBzdHJlc3MpLiBUaGUgbW9kZWwncyBjb3JlOiBjb3J0aXNvbCdzIGNocm9uaWMgZWxldmF0aW9uIGltcGFpcnMgdGhlIGhpcHBvY2FtcHVzLCBQRkMsIGFuZCBpbW11bmUgc3lzdGVtIOKAlCBhbmQgaXMgcmVkdWNlZCBieSBzbGVlcCwgZXhlcmNpc2UsIGFuZCBtaW5kZnVsbmVzcy5cIiwgYXBwbGljYXRpb246IFwiVXNlIGNvcnRpc29sIGFzIHRoZSBsaWJyYXJ5J3Mgc3RyZXNzIHRlYWNoaW5nOiBpbiBhbnkgc3RyZXNzLCBhc2sgJ2lzIHRoaXMgYWN1dGUgb3IgY2hyb25pYyBjb3J0aXNvbD8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgY29ydGlzb2wncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBjb3J0aXNvbCdzIGVsaW1pbmF0aW9uIGJ1dCB0aGUgY29ydGlzb2wncyBtYW5hZ2VtZW50LiBUaGUgbGlicmFyeSdzIHN0cmVzcyBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBjb3J0aXNvbCDigJQgYWN1dGUgb3IgY2hyb25pYz9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gYWN1dGUgY29ydGlzb2wgKGFkYXB0aXZlKSBhbmQgY2hyb25pYyBjb3J0aXNvbCAobWFsYWRhcHRpdmUpP1wiLCBcIkNhbiBJIGhvbGQgdGhlIGNvcnRpc29sJ3MgcmVjb2duaXRpb24g4oCUIGFuZCBtYW5hZ2UgaXQgKHNsZWVwLCBleGVyY2lzZSwgbWluZGZ1bG5lc3MpP1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHJlc2VhcmNoIG9uIGNvcnRpc29sXCIsIFwiSFBBIGF4aXMgcmVzZWFyY2hcIiwgXCJTdHJlc3MgYW5kIGhlYWx0aCBsaXRlcmF0dXJlXCJdLCBleGNlcnB0OiBcIkNvcnRpc29sIOKAlCB0aGUgc3RyZXNzIGhvcm1vbmUuIEFkYXB0aXZlIGFjdXRlbHksIG1hbGFkYXB0aXZlIGNocm9uaWNhbGx5LlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJib2R5XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJoYXRoYVwiXSwgZG9tYWluczogW1wiaGVhbHRoXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJjb3J0aXNvbFwiLCBcInN0cmVzc1wiLCBcImhwYV9heGlzXCIsIFwiYWN1dGVcIiwgXCJjaHJvbmljXCIsIFwic2xlZXBcIiwgXCJleGVyY2lzZVwiLCBcIm1pbmRmdWxuZXNzXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNiB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQnJhaW4ncyBDYWxtaW5nIFN5c3RlbSDigJQgR0FCQVwiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2g7IEdBQkEgbGl0ZXJhdHVyZVwiLCBleHBsYW5hdGlvbjogXCJHQUJBIChnYW1tYS1hbWlub2J1dHlyaWMgYWNpZCk6IHRoZSBicmFpbidzIHByaW1hcnkgaW5oaWJpdG9yeSBuZXVyb3RyYW5zbWl0dGVyIOKAlCB0aGUgY2FsbWluZyBzeXN0ZW0uIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogR0FCQSBpcyB0aGUgYnJhaW4ncyAnYnJha2UnIOKAlCBpdCBpbmhpYml0cyBuZXVyb25hbCBmaXJpbmcsIHJlZHVjaW5nIGFueGlldHkgYW5kIHByb21vdGluZyBjYWxtLiBUaGUgbW9kZWwncyBjb3JlOiBHQUJBIGlzIGVuaGFuY2VkIGJ5IGJyZWF0aHdvcmssIG1lZGl0YXRpb24sIGFuZCBleGVyY2lzZSDigJQgYW5kIGRlcGxldGVkIGJ5IHN0cmVzcyBhbmQgYW54aWV0eS5cIiwgYXBwbGljYXRpb246IFwiVXNlIEdBQkEgYXMgdGhlIGxpYnJhcnkncyBjYWxtaW5nIHRlYWNoaW5nOiBpbiBhbnkgY2FsbSwgYXNrICdpcyBHQUJBIGFjdGl2ZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgR0FCQSdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIEdBQkEncyBmb3JjZSBidXQgdGhlIEdBQkEncyBjdWx0aXZhdGlvbi4gVGhlIGxpYnJhcnkncyBjYWxtaW5nIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IEdBQkEg4oCUIGFjdGl2ZSBvciBkZXBsZXRlZD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gR0FCQSAoaW5oaWJpdG9yeSkgYW5kIGdsdXRhbWF0ZSAoZXhjaXRhdG9yeSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgR0FCQSdzIHJlY29nbml0aW9uIOKAlCBhbmQgY3VsdGl2YXRlIGl0IChicmVhdGh3b3JrLCBtZWRpdGF0aW9uLCBleGVyY2lzZSk/XCJdLCByZWZlcmVuY2VzOiBbXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2ggb24gR0FCQVwiLCBcIkdBQkEgYW5kIGFueGlldHkgcmVzZWFyY2hcIiwgXCJCcmVhdGh3b3JrIGFuZCBHQUJBIHJlc2VhcmNoXCJdLCBleGNlcnB0OiBcIkdBQkEg4oCUIHRoZSBjYWxtaW5nIG5ldXJvdHJhbnNtaXR0ZXIuIFRoZSBicmFpbidzIGJyYWtlLCBlbmhhbmNlZCBieSBicmVhdGh3b3JrIGFuZCBtZWRpdGF0aW9uLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJib2R5XCIsIFwiZW1vdGlvblwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJoYXRoYVwiXSwgZG9tYWluczogW1wiaGVhbHRoXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJnYWJhXCIsIFwiY2FsbWluZ1wiLCBcImluaGliaXRvcnlcIiwgXCJuZXVyb3RyYW5zbWl0dGVyXCIsIFwiYnJha2VcIiwgXCJicmVhdGh3b3JrXCIsIFwibWVkaXRhdGlvblwiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDYgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgRm9jdXMgQ2hlbWljYWwg4oCUIEFjZXR5bGNob2xpbmVcIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBhY2V0eWxjaG9saW5lIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiQWNldHlsY2hvbGluZTogdGhlIG5ldXJvdHJhbnNtaXR0ZXIgb2YgYXR0ZW50aW9uIGFuZCBsZWFybmluZyDigJQgdGhlIGJyYWluJ3MgJ2ZvY3VzIGNoZW1pY2FsJy4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBhY2V0eWxjaG9saW5lIGlzIHRoZSBicmFpbidzICdzcG90bGlnaHQnIOKAlCBpdCBlbmhhbmNlcyB0aGUgc2lnbmFsLXRvLW5vaXNlIHJhdGlvLCBtYWtpbmcgcmVsZXZhbnQgaW5mb3JtYXRpb24gbW9yZSBzYWxpZW50LiBUaGUgbW9kZWwncyBjb3JlOiBhY2V0eWxjaG9saW5lIGlzIGVuaGFuY2VkIGJ5IG5vdmVsdHksIGF0dGVudGlvbiwgYW5kIGxlYXJuaW5nIOKAlCBhbmQgZGVwbGV0ZWQgYnkgZGlzdHJhY3Rpb24uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBhY2V0eWxjaG9saW5lIGFzIHRoZSBsaWJyYXJ5J3MgZm9jdXMgdGVhY2hpbmc6IGluIGFueSBmb2N1cywgYXNrICdpcyBhY2V0eWxjaG9saW5lIGFjdGl2ZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgYWNldHlsY2hvbGluZSdzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGZvY3VzJ3MgZm9yY2UgYnV0IHRoZSBhY2V0eWxjaG9saW5lJ3MgY3VsdGl2YXRpb24uIFRoZSBsaWJyYXJ5J3MgZm9jdXMgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgZm9jdXMg4oCUIGFuZCBpcyBhY2V0eWxjaG9saW5lIGFjdGl2ZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gYWNldHlsY2hvbGluZSAoZm9jdXMpIGFuZCBkb3BhbWluZSAobW90aXZhdGlvbik/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgYWNldHlsY2hvbGluZSdzIHJlY29nbml0aW9uIOKAlCBhbmQgY3VsdGl2YXRlIGl0IChub3ZlbHR5LCBhdHRlbnRpb24sIGxlYXJuaW5nKT9cIl0sIHJlZmVyZW5jZXM6IFtcIk5ldXJvc2NpZW5jZSByZXNlYXJjaCBvbiBhY2V0eWxjaG9saW5lXCIsIFwiQXR0ZW50aW9uIGFuZCBhY2V0eWxjaG9saW5lIHJlc2VhcmNoXCIsIFwiTGVhcm5pbmcgYW5kIGFjZXR5bGNob2xpbmUgcmVzZWFyY2hcIl0sIGV4Y2VycHQ6IFwiQWNldHlsY2hvbGluZSDigJQgdGhlIGZvY3VzIG5ldXJvdHJhbnNtaXR0ZXIuIFRoZSBicmFpbidzIHNwb3RsaWdodCwgZW5oYW5jZWQgYnkgbm92ZWx0eSBhbmQgYXR0ZW50aW9uLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYXR0ZW50aW9uXCJdLCBwYXRoczogW1wicmFqYVwiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJsZWFybmluZ1wiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwiYWNldHlsY2hvbGluZVwiLCBcImZvY3VzXCIsIFwiYXR0ZW50aW9uXCIsIFwic3BvdGxpZ2h0XCIsIFwibm92ZWx0eVwiLCBcImxlYXJuaW5nXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNiB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQnJhaW4ncyBNb29kIENoZW1pY2FsIOKAlCBTZXJvdG9uaW5cIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBzZXJvdG9uaW4gbGl0ZXJhdHVyZVwiLCBleHBsYW5hdGlvbjogXCJTZXJvdG9uaW46IHRoZSBuZXVyb3RyYW5zbWl0dGVyIG9mIG1vb2QsIHNsZWVwLCBhbmQgYXBwZXRpdGUg4oCUIHRoZSBicmFpbidzICdtb29kIHN0YWJpbGl6ZXInLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IHNlcm90b25pbiBpcyBub3QgJ2hhcHBpbmVzcycgKGEgY29tbW9uIG1pc2NvbmNlcHRpb24pIGJ1dCAnbW9vZCBzdGFiaWxpdHknIOKAlCB0aGUgcmVndWxhdGlvbiBvZiBlbW90aW9uYWwgdG9uZS4gVGhlIG1vZGVsJ3MgY29yZTogc2Vyb3RvbmluIGlzIGVuaGFuY2VkIGJ5IHN1bmxpZ2h0LCBleGVyY2lzZSwgc2xlZXAsIGFuZCBzb2NpYWwgY29ubmVjdGlvbiDigJQgYW5kIGRlcGxldGVkIGJ5IHN0cmVzcyBhbmQgaXNvbGF0aW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2Ugc2Vyb3RvbmluIGFzIHRoZSBsaWJyYXJ5J3MgbW9vZCB0ZWFjaGluZzogaW4gYW55IG1vb2QsIGFzayAnaXMgc2Vyb3RvbmluIGFjdGl2ZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgc2Vyb3RvbmluJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgbW9vZCdzIGZvcmNlIGJ1dCB0aGUgc2Vyb3RvbmluJ3MgY3VsdGl2YXRpb24uIFRoZSBsaWJyYXJ5J3MgbW9vZCBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBtb29kIOKAlCBhbmQgaXMgc2Vyb3RvbmluIGFjdGl2ZT9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gc2Vyb3RvbmluIChzdGFiaWxpdHkpIGFuZCBkb3BhbWluZSAobW90aXZhdGlvbik/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgc2Vyb3RvbmluJ3MgcmVjb2duaXRpb24g4oCUIGFuZCBjdWx0aXZhdGUgaXQgKHN1bmxpZ2h0LCBleGVyY2lzZSwgc2xlZXAsIGNvbm5lY3Rpb24pP1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHJlc2VhcmNoIG9uIHNlcm90b25pblwiLCBcIk1vb2QgYW5kIHNlcm90b25pbiByZXNlYXJjaFwiLCBcIkxpZmVzdHlsZSBhbmQgc2Vyb3RvbmluIHJlc2VhcmNoXCJdLCBleGNlcnB0OiBcIlNlcm90b25pbiDigJQgdGhlIG1vb2Qgc3RhYmlsaXplci4gTm90IGhhcHBpbmVzcyBidXQgc3RhYmlsaXR5LCBlbmhhbmNlZCBieSBzdW5saWdodCwgZXhlcmNpc2UsIHNsZWVwLCBjb25uZWN0aW9uLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJlbW90aW9uXCIsIFwiYm9keVwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJoYXRoYVwiXSwgZG9tYWluczogW1wiaGVhbHRoXCIsIFwiZ3Jvd3RoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJzZXJvdG9uaW5cIiwgXCJtb29kXCIsIFwic3RhYmlsaXR5XCIsIFwic3VubGlnaHRcIiwgXCJleGVyY2lzZVwiLCBcInNsZWVwXCIsIFwiY29ubmVjdGlvblwiLCBcInJlc2VhcmNoXCJdLCBkaWZmaWN1bHR5OiBcImJlZ2lubmVyXCIsIG1pbnV0ZXM6IDYgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgQm9uZGluZyBDaGVtaWNhbCDigJQgT3h5dG9jaW5cIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBveHl0b2NpbiBsaXRlcmF0dXJlXCIsIGV4cGxhbmF0aW9uOiBcIk94eXRvY2luOiB0aGUgbmV1cm90cmFuc21pdHRlciBvZiBib25kaW5nLCB0cnVzdCwgYW5kIHNvY2lhbCBjb25uZWN0aW9uIOKAlCB0aGUgYnJhaW4ncyAnYm9uZGluZyBjaGVtaWNhbCcuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogb3h5dG9jaW4gaXMgbm90ICdsb3ZlJyAoYSBjb21tb24gbWlzY29uY2VwdGlvbikgYnV0ICdib25kaW5nJyDigJQgdGhlIG5ldXJvY2hlbWljYWwgb2YgYXR0YWNobWVudCBhbmQgdHJ1c3QuIFRoZSBtb2RlbCdzIGNvcmU6IG94eXRvY2luIGlzIGVuaGFuY2VkIGJ5IHRvdWNoLCBleWUgY29udGFjdCwgYW5kIHNvY2lhbCBjb25uZWN0aW9uIOKAlCBhbmQgZGVwbGV0ZWQgYnkgaXNvbGF0aW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2Ugb3h5dG9jaW4gYXMgdGhlIGxpYnJhcnkncyBib25kaW5nIHRlYWNoaW5nOiBpbiBhbnkgY29ubmVjdGlvbiwgYXNrICdpcyBveHl0b2NpbiBhY3RpdmU/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIG94eXRvY2luJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgY29ubmVjdGlvbidzIGZvcmNlIGJ1dCB0aGUgb3h5dG9jaW4ncyBjdWx0aXZhdGlvbi4gVGhlIGxpYnJhcnkncyBjb25uZWN0aW9uIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGNvbm5lY3Rpb24g4oCUIGFuZCBpcyBveHl0b2NpbiBhY3RpdmU/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIG94eXRvY2luIChib25kaW5nKSBhbmQgZG9wYW1pbmUgKG1vdGl2YXRpb24pP1wiLCBcIkNhbiBJIGhvbGQgdGhlIG94eXRvY2luJ3MgcmVjb2duaXRpb24g4oCUIGFuZCBjdWx0aXZhdGUgaXQgKHRvdWNoLCBleWUgY29udGFjdCwgY29ubmVjdGlvbik/XCJdLCByZWZlcmVuY2VzOiBbXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2ggb24gb3h5dG9jaW5cIiwgXCJCb25kaW5nIGFuZCBveHl0b2NpbiByZXNlYXJjaFwiLCBcIlNvY2lhbCBjb25uZWN0aW9uIGFuZCBveHl0b2NpbiByZXNlYXJjaFwiXSwgZXhjZXJwdDogXCJPeHl0b2NpbiDigJQgdGhlIGJvbmRpbmcgY2hlbWljYWwuIE5vdCBsb3ZlIGJ1dCBib25kaW5nLCBlbmhhbmNlZCBieSB0b3VjaCwgZXllIGNvbnRhY3QsIGNvbm5lY3Rpb24uXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcImNvbm5lY3Rpb25cIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wiYmhha3RpXCIsIFwicmFqYVwiXSwgZG9tYWluczogW1wicmVsYXRpb25zaGlwc1wiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwib3h5dG9jaW5cIiwgXCJib25kaW5nXCIsIFwidHJ1c3RcIiwgXCJzb2NpYWxfY29ubmVjdGlvblwiLCBcInRvdWNoXCIsIFwiZXllX2NvbnRhY3RcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJiZWdpbm5lclwiLCBtaW51dGVzOiA2IH0sXHJcbiAgeyBjb25jZXB0OiBcIlRoZSBCcmFpbidzIFNsZWVwIOKAlCBUaGUgR2x5bXBoYXRpYyBTeXN0ZW1cIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTWFpa2VuIE5lZGVyZ2FhcmQsIFRoZSBHbHltcGhhdGljIFN5c3RlbSAoMjAxMylcIiwgZXhwbGFuYXRpb246IFwiVGhlIGdseW1waGF0aWMgc3lzdGVtOiB0aGUgYnJhaW4ncyB3YXN0ZS1jbGVhcmFuY2Ugc3lzdGVtLCBhY3RpdmUgZHVyaW5nIHNsZWVwIOKAlCB0aGUgYnJhaW4ncyAnd2FzaGluZyBtYWNoaW5lJy4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgZ2x5bXBoYXRpYyBzeXN0ZW0gY2xlYXJzIGJldGEtYW15bG9pZCBhbmQgb3RoZXIgdG94aW5zIGZyb20gdGhlIGJyYWluLCBhbmQgaXMgbW9zdCBhY3RpdmUgZHVyaW5nIGRlZXAgc2xlZXAuIFRoZSBtb2RlbCdzIGNvcmU6IHNsZWVwIGlzIG5vdCByZXN0IGJ1dCBtYWludGVuYW5jZSDigJQgdGhlIGJyYWluJ3MgY2xlYW5pbmcgaXMgdGhlIHNsZWVwJ3MgcHVycG9zZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBnbHltcGhhdGljIHN5c3RlbSBhcyB0aGUgbGlicmFyeSdzIHNsZWVwIHRlYWNoaW5nOiBpbiBhbnkgc2xlZXAsIGFzayAnaXMgdGhlIGJyYWluIGJlaW5nIGNsZWFuZWQ/JyBUaGUgYXBwbGljYXRpb24gaXMgdGhlIGNsZWFuaW5nJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgc2xlZXAncyBkdXJhdGlvbiBidXQgdGhlIHNsZWVwJ3MgcXVhbGl0eS4gVGhlIGxpYnJhcnkncyBzbGVlcCBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBzbGVlcCDigJQgYW5kIGlzIHRoZSBicmFpbiBiZWluZyBjbGVhbmVkP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiBzbGVlcCAocmVzdCkgYW5kIHNsZWVwIChtYWludGVuYW5jZSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgc2xlZXAncyByZWNvZ25pdGlvbiDigJQgYW5kIG9wdGltaXplIGl0IChkZWVwIHNsZWVwLCBwb3NpdGlvbiwgdGltaW5nKT9cIl0sIHJlZmVyZW5jZXM6IFtcIk1haWtlbiBOZWRlcmdhYXJkLCBUaGUgR2x5bXBoYXRpYyBTeXN0ZW1cIiwgXCJHbHltcGhhdGljIHN5c3RlbSByZXNlYXJjaFwiLCBcIlNsZWVwIGFuZCBicmFpbiBoZWFsdGggcmVzZWFyY2hcIl0sIGV4Y2VycHQ6IFwiR2x5bXBoYXRpYyBzeXN0ZW0g4oCUIHRoZSBicmFpbidzIHdhc3RlLWNsZWFyYW5jZSwgYWN0aXZlIGR1cmluZyBzbGVlcC4gU2xlZXAgaXMgbWFpbnRlbmFuY2UsIG5vdCBqdXN0IHJlc3QuXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcImJvZHlcIiwgXCJ0aG91Z2h0XCJdLCBwYXRoczogW1wicmFqYVwiLCBcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJyZXN0XCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJnbHltcGhhdGljXCIsIFwic2xlZXBcIiwgXCJ3YXN0ZV9jbGVhcmFuY2VcIiwgXCJiZXRhX2FteWxvaWRcIiwgXCJkZWVwX3NsZWVwXCIsIFwibWFpbnRlbmFuY2VcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogNyB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQnJhaW4ncyBFeGVyY2lzZSBFZmZlY3Qg4oCUIEJETkZcIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBCRE5GIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiQkRORiAoYnJhaW4tZGVyaXZlZCBuZXVyb3Ryb3BoaWMgZmFjdG9yKTogdGhlIGJyYWluJ3MgJ2ZlcnRpbGl6ZXInIOKAlCB0aGUgcHJvdGVpbiB0aGF0IHByb21vdGVzIG5ldXJvbmFsIGdyb3d0aCBhbmQgc3Vydml2YWwuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogQkRORiBpcyBlbmhhbmNlZCBieSBleGVyY2lzZSwgbGVhcm5pbmcsIGFuZCBub3ZlbHR5IOKAlCBhbmQgZGVwbGV0ZWQgYnkgc3RyZXNzLCBpbmFjdGl2aXR5LCBhbmQgYWdpbmcuIFRoZSBtb2RlbCdzIGNvcmU6IGV4ZXJjaXNlIGlzIHRoZSBicmFpbidzIG1vc3QgcG90ZW50IEJETkYgZW5oYW5jZXIuXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBCRE5GIGFzIHRoZSBsaWJyYXJ5J3MgZXhlcmNpc2UgdGVhY2hpbmc6IGluIGFueSBleGVyY2lzZSwgYXNrICdpcyBCRE5GIGJlaW5nIHByb2R1Y2VkPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBCRE5GJ3MgcmVjb2duaXRpb24g4oCUIG5vdCB0aGUgZXhlcmNpc2UncyBjYWxvcmllcyBidXQgdGhlIGV4ZXJjaXNlJ3MgYnJhaW4tY2hhbmdlLiBUaGUgbGlicmFyeSdzIGV4ZXJjaXNlIGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGV4ZXJjaXNlIOKAlCBhbmQgaXMgQkRORiBiZWluZyBwcm9kdWNlZD9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gZXhlcmNpc2UgKGNhbG9yaWVzKSBhbmQgZXhlcmNpc2UgKGJyYWluLWNoYW5nZSk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgQkRORidzIHJlY29nbml0aW9uIOKAlCBhbmQgY3VsdGl2YXRlIGl0IChleGVyY2lzZSwgbGVhcm5pbmcsIG5vdmVsdHkpP1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHJlc2VhcmNoIG9uIEJETkZcIiwgXCJFeGVyY2lzZSBhbmQgQkRORiByZXNlYXJjaFwiLCBcIkxlYXJuaW5nIGFuZCBCRE5GIHJlc2VhcmNoXCJdLCBleGNlcnB0OiBcIkJETkYg4oCUIHRoZSBicmFpbidzIGZlcnRpbGl6ZXIuIEVuaGFuY2VkIGJ5IGV4ZXJjaXNlLCBsZWFybmluZywgbm92ZWx0eS5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1wiYm9keVwiLCBcInRob3VnaHRcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiaGF0aGFcIl0sIGRvbWFpbnM6IFtcImhlYWx0aFwiLCBcImxlYXJuaW5nXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJiZG5mXCIsIFwiYnJhaW5fZGVyaXZlZF9uZXVyb3Ryb3BoaWNfZmFjdG9yXCIsIFwiZmVydGlsaXplclwiLCBcImV4ZXJjaXNlXCIsIFwibGVhcm5pbmdcIiwgXCJub3ZlbHR5XCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiYmVnaW5uZXJcIiwgbWludXRlczogNiB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQnJhaW4ncyBNZWRpdGF0aW9uIEVmZmVjdCDigJQgR3JheSBNYXR0ZXJcIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBtZWRpdGF0aW9uIGFuZCBicmFpbiBsaXRlcmF0dXJlXCIsIGV4cGxhbmF0aW9uOiBcIk1lZGl0YXRpb24ncyBicmFpbiBlZmZlY3RzOiBpbmNyZWFzZWQgZ3JheSBtYXR0ZXIgZGVuc2l0eSBpbiB0aGUgcHJlZnJvbnRhbCBjb3J0ZXgsIGluc3VsYSwgYW5kIGhpcHBvY2FtcHVzOyBkZWNyZWFzZWQgYW15Z2RhbGEgcmVhY3Rpdml0eS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiBtZWRpdGF0aW9uIGlzIG5vdCBqdXN0IGEgbWVudGFsIHByYWN0aWNlIGJ1dCBhIGJyYWluIHByYWN0aWNlIOKAlCB0aGUgYnJhaW4ncyBzdHJ1Y3R1cmUgY2hhbmdlcyB3aXRoIHRoZSBwcmFjdGljZS4gVGhlIG1vZGVsJ3MgY29yZTogdGhlIGJyYWluJ3MgY2hhbmdlcyBhcmUgbWVhc3VyYWJsZSBhbmQgY29ycmVsYXRlIHdpdGggdGhlIHByYWN0aWNlJ3MgZHVyYXRpb24uXCIsIGFwcGxpY2F0aW9uOiBcIlVzZSBtZWRpdGF0aW9uJ3MgYnJhaW4gZWZmZWN0cyBhcyB0aGUgbGlicmFyeSdzIHByYWN0aWNlLXRlYWNoaW5nOiBpbiBhbnkgbWVkaXRhdGlvbiwgYXNrICd3aGF0IGlzIGNoYW5naW5nIGluIG15IGJyYWluPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBicmFpbi1jaGFuZ2UncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBtZWRpdGF0aW9uJ3MgZXhwZXJpZW5jZSBidXQgdGhlIG1lZGl0YXRpb24ncyBzdHJ1Y3R1cmUuIFRoZSBsaWJyYXJ5J3MgbWVkaXRhdGlvbiBlbnRyaWVzIGluaGVyaXQgdGhpcy5cIiwgcXVlc3Rpb25zOiBbXCJXaGVyZSBpcyBteSBtZWRpdGF0aW9uIOKAlCBhbmQgd2hhdCBpcyBjaGFuZ2luZyBpbiBteSBicmFpbj9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIG1lZGl0YXRpb24ncyBleHBlcmllbmNlIGFuZCB0aGUgbWVkaXRhdGlvbidzIHN0cnVjdHVyZT9cIiwgXCJDYW4gSSBob2xkIHRoZSBicmFpbi1jaGFuZ2UncyByZWNvZ25pdGlvbiDigJQgYW5kIGxldCB0aGUgc3RydWN0dXJlIGZvbGxvdyB0aGUgcHJhY3RpY2U/XCJdLCByZWZlcmVuY2VzOiBbXCJNZWRpdGF0aW9uIGFuZCBicmFpbiByZXNlYXJjaCAoTGF6YXIsIEhvbHplbClcIiwgXCJHcmF5IG1hdHRlciBhbmQgbWVkaXRhdGlvbiByZXNlYXJjaFwiLCBcIkFteWdkYWxhIGFuZCBtZWRpdGF0aW9uIHJlc2VhcmNoXCJdLCBleGNlcnB0OiBcIk1lZGl0YXRpb24ncyBicmFpbiBlZmZlY3RzIOKAlCBpbmNyZWFzZWQgZ3JheSBtYXR0ZXIsIGRlY3JlYXNlZCBhbXlnZGFsYSByZWFjdGl2aXR5LlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJ0aG91Z2h0XCIsIFwiYm9keVwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJoYXRoYVwiXSwgZG9tYWluczogW1wiaGVhbHRoXCIsIFwic3Bpcml0dWFsaXR5XCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJtZWRpdGF0aW9uXCIsIFwiZ3JheV9tYXR0ZXJcIiwgXCJwcmVmcm9udGFsX2NvcnRleFwiLCBcImluc3VsYVwiLCBcImhpcHBvY2FtcHVzXCIsIFwiYW15Z2RhbGFcIiwgXCJicmFpbl9jaGFuZ2VcIiwgXCJyZXNlYXJjaFwiXSwgZGlmZmljdWx0eTogXCJpbnRlcm1lZGlhdGVcIiwgbWludXRlczogNyB9LFxyXG4gIHsgY29uY2VwdDogXCJUaGUgQnJhaW4ncyBCcmVhdGggRWZmZWN0IOKAlCBSZXNwaXJhdG9yeSBTaW51cyBBcnJoeXRobWlhXCIsIHRyYWRpdGlvbjogXCJOZXVyb3NjaWVuY2VcIiwgc291cmNlOiBcIk5ldXJvc2NpZW5jZSByZXNlYXJjaDsgUlNBIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiUmVzcGlyYXRvcnkgc2ludXMgYXJyaHl0aG1pYSAoUlNBKTogdGhlIGhlYXJ0IHJhdGUncyB2YXJpYXRpb24gd2l0aCB0aGUgYnJlYXRoIOKAlCBmYXN0ZXIgb24gaW5oYWxlLCBzbG93ZXIgb24gZXhoYWxlLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IFJTQSBpcyB0aGUgYm9keSdzIHZhZ2FsIHRvbmUgaW5kaWNhdG9yIOKAlCBoaWdoIFJTQSBtZWFucyBoaWdoIHZhZ2FsIHRvbmUgKGNhbG0sIHNvY2lhbCBlbmdhZ2VtZW50KSwgbG93IFJTQSBtZWFucyBsb3cgdmFnYWwgdG9uZSAoc3RyZXNzLCB0aHJlYXQpLiBUaGUgbW9kZWwncyBjb3JlOiBicmVhdGggcHJhY3RpY2VzIGluY3JlYXNlIFJTQSwgYW5kIGluY3JlYXNlZCBSU0EgY29ycmVsYXRlcyB3aXRoIGVtb3Rpb25hbCByZWd1bGF0aW9uLlwiLCBhcHBsaWNhdGlvbjogXCJVc2UgUlNBIGFzIHRoZSBsaWJyYXJ5J3MgYnJlYXRoLXRlYWNoaW5nOiBpbiBhbnkgYnJlYXRoIHByYWN0aWNlLCBhc2sgJ2lzIFJTQSBpbmNyZWFzaW5nPycgVGhlIGFwcGxpY2F0aW9uIGlzIHRoZSBSU0EncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBicmVhdGgncyBmb3JjZSBidXQgdGhlIFJTQSdzIGN1bHRpdmF0aW9uLiBUaGUgbGlicmFyeSdzIGJyZWF0aHdvcmsgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgUlNBIOKAlCBoaWdoIG9yIGxvdz9cIiwgXCJXaGF0IGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gUlNBICh2YWdhbCB0b25lKSBhbmQgaGVhcnQgcmF0ZSAoYXJvdXNhbCk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgUlNBJ3MgcmVjb2duaXRpb24g4oCUIGFuZCBjdWx0aXZhdGUgaXQgKGJyZWF0aHdvcmssIG1lZGl0YXRpb24pP1wiXSwgcmVmZXJlbmNlczogW1wiUlNBIHJlc2VhcmNoIGxpdGVyYXR1cmVcIiwgXCJWYWdhbCB0b25lIGFuZCBicmVhdGh3b3JrIHJlc2VhcmNoXCIsIFwiUG9seXZhZ2FsIHRoZW9yeSAoUG9yZ2VzKVwiXSwgZXhjZXJwdDogXCJSZXNwaXJhdG9yeSBzaW51cyBhcnJoeXRobWlhIOKAlCB0aGUgaGVhcnQgcmF0ZSdzIHZhcmlhdGlvbiB3aXRoIGJyZWF0aC4gVmFnYWwgdG9uZSBpbmRpY2F0b3IuXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcImJvZHlcIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wicmFqYVwiLCBcImhhdGhhXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcIm5ldXJvc2NpZW5jZVwiLCBcInJzYVwiLCBcInJlc3BpcmF0b3J5X3NpbnVzX2Fycmh5dGhtaWFcIiwgXCJ2YWdhbF90b25lXCIsIFwiaGVhcnRfcmF0ZVwiLCBcImJyZWF0aFwiLCBcImVtb3Rpb25hbF9yZWd1bGF0aW9uXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgU29jaWFsIEVmZmVjdCDigJQgTWlycm9yIE5ldXJvbnNcIiwgdHJhZGl0aW9uOiBcIk5ldXJvc2NpZW5jZVwiLCBzb3VyY2U6IFwiTmV1cm9zY2llbmNlIHJlc2VhcmNoOyBtaXJyb3IgbmV1cm9uIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiTWlycm9yIG5ldXJvbnM6IG5ldXJvbnMgdGhhdCBmaXJlIGJvdGggd2hlbiBwZXJmb3JtaW5nIGFuIGFjdGlvbiBhbmQgd2hlbiBvYnNlcnZpbmcgdGhlIHNhbWUgYWN0aW9uLiBUaGUgdGVhY2hpbmcncyBwcmVjaXNpb246IG1pcnJvciBuZXVyb25zIGFyZSB0aGUgYnJhaW4ncyAnZW1wYXRoeSBuZXVyb25zJyDigJQgdGhleSBwcm92aWRlIHRoZSBuZXVyYWwgYmFzaXMgZm9yIHVuZGVyc3RhbmRpbmcgb3RoZXJzJyBhY3Rpb25zIGFuZCBpbnRlbnRpb25zLiBUaGUgbW9kZWwncyBjb3JlOiBtaXJyb3IgbmV1cm9uIGR5c2Z1bmN0aW9uIGlzIGltcGxpY2F0ZWQgaW4gYXV0aXNtIGFuZCBzb2NpYWwgY29nbml0aW9uIGRpc29yZGVycy5cIiwgYXBwbGljYXRpb246IFwiVXNlIG1pcnJvciBuZXVyb25zIGFzIHRoZSBsaWJyYXJ5J3MgZW1wYXRoeSB0ZWFjaGluZzogaW4gYW55IGVtcGF0aHksIGFzayAnYXJlIG1pcnJvciBuZXVyb25zIGFjdGl2ZT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgbWlycm9yIG5ldXJvbidzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGVtcGF0aHkncyBmb3JjZSBidXQgdGhlIG1pcnJvciBuZXVyb24ncyBjdWx0aXZhdGlvbi4gVGhlIGxpYnJhcnkncyBlbXBhdGh5IGVudHJpZXMgaW5oZXJpdCB0aGlzLlwiLCBxdWVzdGlvbnM6IFtcIldoZXJlIGlzIG15IGVtcGF0aHkg4oCUIGFuZCBhcmUgbWlycm9yIG5ldXJvbnMgYWN0aXZlP1wiLCBcIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiBtaXJyb3IgbmV1cm9ucyAoYWN0aW9uIHVuZGVyc3RhbmRpbmcpIGFuZCBlbXBhdGh5IChmZWVsaW5nKT9cIiwgXCJDYW4gSSBob2xkIHRoZSBtaXJyb3IgbmV1cm9uJ3MgcmVjb2duaXRpb24g4oCUIGFuZCBjdWx0aXZhdGUgaXQgKG9ic2VydmF0aW9uLCBjb25uZWN0aW9uKT9cIl0sIHJlZmVyZW5jZXM6IFtcIk1pcnJvciBuZXVyb24gcmVzZWFyY2ggKFJpenpvbGF0dGksIEdhbGxlc2UpXCIsIFwiRW1wYXRoeSBhbmQgbWlycm9yIG5ldXJvbiByZXNlYXJjaFwiLCBcIlNvY2lhbCBjb2duaXRpb24gbGl0ZXJhdHVyZVwiXSwgZXhjZXJwdDogXCJNaXJyb3IgbmV1cm9ucyDigJQgdGhlIGJyYWluJ3MgZW1wYXRoeSBuZXVyb25zLiBGaXJlIGJvdGggd2hlbiBhY3RpbmcgYW5kIHdoZW4gb2JzZXJ2aW5nLlwiLCBldmlkZW5jZTogXCJyZXNlYXJjaFwiLCBkaW1lbnNpb25zOiBbXCJjb25uZWN0aW9uXCIsIFwiYm9keVwiXSwgcGF0aHM6IFtcInJhamFcIiwgXCJrYXJtYVwiXSwgZG9tYWluczogW1wicmVsYXRpb25zaGlwc1wiLCBcImdyb3d0aFwiXSwgdGFnczogW1wibmV1cm9zY2llbmNlXCIsIFwibWlycm9yX25ldXJvbnNcIiwgXCJlbXBhdGh5XCIsIFwic29jaWFsX2NvZ25pdGlvblwiLCBcImFjdGlvblwiLCBcIm9ic2VydmF0aW9uXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgU3RyZXNzIEJ1ZmZlciDigJQgVGhlIFByZWZyb250YWwtQW15Z2RhbGEgQmFsYW5jZVwiLCB0cmFkaXRpb246IFwiTmV1cm9zY2llbmNlXCIsIHNvdXJjZTogXCJOZXVyb3NjaWVuY2UgcmVzZWFyY2g7IHN0cmVzcyByZWd1bGF0aW9uIGxpdGVyYXR1cmVcIiwgZXhwbGFuYXRpb246IFwiVGhlIHByZWZyb250YWwtYW15Z2RhbGEgYmFsYW5jZTogdGhlIFBGQydzIHJlZ3VsYXRpb24gb2YgdGhlIGFteWdkYWxhJ3MgcmVhY3Rpdml0eS4gVGhlIHRlYWNoaW5nJ3MgcHJlY2lzaW9uOiB0aGUgYmFsYW5jZSBpcyBub3QgdGhlIGFteWdkYWxhJ3Mgc3VwcHJlc3Npb24gYnV0IHRoZSBQRkMncyBtb2R1bGF0aW9uIOKAlCB0aGUgUEZDIGRvZXMgbm90IGVsaW1pbmF0ZSB0aGUgYW15Z2RhbGEncyBzaWduYWwgYnV0IGNvbnRleHR1YWxpemVzIGl0LiBUaGUgbW9kZWwncyBjb3JlOiB0aGUgYmFsYW5jZSBpcyBzdHJlbmd0aGVuZWQgYnkgbWluZGZ1bG5lc3MsIG1lZGl0YXRpb24sIGFuZCBlbW90aW9uYWwgcmVndWxhdGlvbiBwcmFjdGljZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBiYWxhbmNlIGFzIHRoZSBsaWJyYXJ5J3MgcmVndWxhdGlvbiB0ZWFjaGluZzogaW4gYW55IHJlZ3VsYXRpb24sIGFzayAnaXMgdGhlIFBGQyBtb2R1bGF0aW5nIHRoZSBhbXlnZGFsYT8nIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgbW9kdWxhdGlvbidzIHJlY29nbml0aW9uIOKAlCBub3QgdGhlIGFteWdkYWxhJ3Mgc3VwcHJlc3Npb24gYnV0IHRoZSBQRkMncyBtb2R1bGF0aW9uLiBUaGUgbGlicmFyeSdzIHJlZ3VsYXRpb24gZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgcmVndWxhdGlvbiDigJQgYW5kIGlzIHRoZSBQRkMgbW9kdWxhdGluZyB0aGUgYW15Z2RhbGE/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHN1cHByZXNzaW9uIChlbGltaW5hdGluZykgYW5kIG1vZHVsYXRpb24gKGNvbnRleHR1YWxpemluZyk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgbW9kdWxhdGlvbidzIHJlY29nbml0aW9uIOKAlCBhbmQgY3VsdGl2YXRlIGl0IChtaW5kZnVsbmVzcywgbWVkaXRhdGlvbik/XCJdLCByZWZlcmVuY2VzOiBbXCJQRkMtYW15Z2RhbGEgcmVzZWFyY2hcIiwgXCJTdHJlc3MgcmVndWxhdGlvbiBsaXRlcmF0dXJlXCIsIFwiTWluZGZ1bG5lc3MgYW5kIGJyYWluIHJlc2VhcmNoXCJdLCBleGNlcnB0OiBcIlByZWZyb250YWwtYW15Z2RhbGEgYmFsYW5jZSDigJQgdGhlIFBGQyBtb2R1bGF0ZXMgdGhlIGFteWdkYWxhLiBNb2R1bGF0aW9uLCBub3Qgc3VwcHJlc3Npb24uXCIsIGV2aWRlbmNlOiBcInJlc2VhcmNoXCIsIGRpbWVuc2lvbnM6IFtcInRob3VnaHRcIiwgXCJlbW90aW9uXCJdLCBwYXRoczogW1wicmFqYVwiLCBcImpuYW5hXCJdLCBkb21haW5zOiBbXCJoZWFsdGhcIiwgXCJncm93dGhcIl0sIHRhZ3M6IFtcIm5ldXJvc2NpZW5jZVwiLCBcInByZWZyb250YWxfYW15Z2RhbGFcIiwgXCJiYWxhbmNlXCIsIFwibW9kdWxhdGlvblwiLCBcInN1cHByZXNzaW9uXCIsIFwicmVndWxhdGlvblwiLCBcIm1pbmRmdWxuZXNzXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuICB7IGNvbmNlcHQ6IFwiVGhlIEJyYWluJ3MgQ2xvc2luZyDigJQgVGhlIE5ldXJvc2NpZW5jZSBIb3Jpem9uXCIsIHRyYWRpdGlvbjogXCJOZXVyb3NjaWVuY2VcIiwgc291cmNlOiBcIk5ldXJvc2NpZW5jZSB0cmFkaXRpb24gKHN5bnRoZXNpcylcIiwgZXhwbGFuYXRpb246IFwiTmV1cm9zY2llbmNlJ3MgY2xvc2luZzogdGhlIGhvcml6b24g4oCUIHRoZSBicmFpbidzIHVuZGVyc3RhbmRpbmcgb2YgaXRzZWxmLCB0aGUgbWluZCdzIG5ldXJhbCBiYXNpcywgdGhlIGNvbnNjaW91c25lc3MncyBlbWVyZ2VuY2UuIFRoZSB0ZWFjaGluZydzIHByZWNpc2lvbjogdGhlIGhvcml6b24gaXMgbm90IGEgZGVzdGluYXRpb24gYnV0IHRoZSBvcGVubmVzcyDigJQgdGhlIGJyYWluJ3Mgc2VsZi11bmRlcnN0YW5kaW5nIGlzIG5vdCBhIGNvbmNsdXNpb24gYnV0IGEgY29udGludWluZy4gVGhlIG5ldXJvc2NpZW5jZSdzIHByb21pc2UgaXMgbm90IHRoZSBicmFpbidzIHBlcmZlY3Rpb24gYnV0IHRoZSBicmFpbidzIGFjcXVhaW50YW5jZS5cIiwgYXBwbGljYXRpb246IFwiVXNlIHRoZSBob3Jpem9uIGFzIHRoZSBsaWJyYXJ5J3MgbmV1cm9zY2llbmNlIHRlYWNoaW5nOiBpbiBhbnkgYnJhaW4td29yaywgaG9sZCB0aGUgb3Blbm5lc3MuIFRoZSBhcHBsaWNhdGlvbiBpcyB0aGUgb3Blbm5lc3MncyByZWNvZ25pdGlvbiDigJQgbm90IHRoZSBicmFpbidzIHBlcmZlY3Rpb24gYnV0IHRoZSBicmFpbidzIGFjcXVhaW50YW5jZS4gVGhlIGxpYnJhcnkncyBuZXVyb3NjaWVuY2UgZW50cmllcyBpbmhlcml0IHRoaXMuXCIsIHF1ZXN0aW9uczogW1wiV2hlcmUgaXMgbXkgYnJhaW4td29yayDigJQgcGVyZmVjdGlvbiBvciBhY3F1YWludGFuY2U/XCIsIFwiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBob3Jpem9uIChvcGVubmVzcykgYW5kIHRoZSBkZXN0aW5hdGlvbiAoYXJyaXZhbCk/XCIsIFwiQ2FuIEkgaG9sZCB0aGUgb3Blbm5lc3Mg4oCUIG5vdCBhcyBpbmNvbXBsZXRlbmVzcyBidXQgYXMgdGhlIGJyYWluJ3MgbmF0dXJlP1wiXSwgcmVmZXJlbmNlczogW1wiTmV1cm9zY2llbmNlIHRyYWRpdGlvbiAoc3ludGhlc2lzKVwiLCBcIlRoZSBtYWpvciBzY2hvb2xzIG9mIG5ldXJvc2NpZW5jZVwiLCBcIlRoZSBuZXVyb3NjaWVuY2Ugb2Ygd2VsbC1iZWluZ1wiXSwgZXhjZXJwdDogXCJOZXVyb3NjaWVuY2UncyBob3Jpem9uIOKAlCB0aGUgYnJhaW4ncyBzZWxmLXVuZGVyc3RhbmRpbmcsIHRoZSBtaW5kJ3MgbmV1cmFsIGJhc2lzLCB0aGUgY29uc2Npb3VzbmVzcydzIGVtZXJnZW5jZS5cIiwgZXZpZGVuY2U6IFwicmVzZWFyY2hcIiwgZGltZW5zaW9uczogW1widGhvdWdodFwiLCBcImJvZHlcIiwgXCJzcGlyaXRcIl0sIHBhdGhzOiBbXCJyYWphXCIsIFwiam5hbmFcIl0sIGRvbWFpbnM6IFtcImxlYXJuaW5nXCIsIFwiZ3Jvd3RoXCIsIFwiaGVhbHRoXCJdLCB0YWdzOiBbXCJuZXVyb3NjaWVuY2VcIiwgXCJob3Jpem9uXCIsIFwib3Blbm5lc3NcIiwgXCJzZWxmX3VuZGVyc3RhbmRpbmdcIiwgXCJuZXVyYWxfYmFzaXNcIiwgXCJjb25zY2lvdXNuZXNzXCIsIFwiZW1lcmdlbmNlXCIsIFwicmVzZWFyY2hcIl0sIGRpZmZpY3VsdHk6IFwiaW50ZXJtZWRpYXRlXCIsIG1pbnV0ZXM6IDcgfSxcclxuXTtcclxuIl0sImZpbGUiOiIvc3JjL2xpYi9jb250ZW50LWxpYnJhcnkvZ2VuZXJhdG9yL2JhbmtzL3dpc2RvbS1sLnRzIn0=

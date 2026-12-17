@@ -1,0 +1,98 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/01-rest.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/02-crown.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/03-torso.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/04-feet.jpg?import", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/src/assets/sensorial/buddha-bodyscan/05-whole.jpg?import", {"importedNames":["default"]});
+
+
+
+
+
+/**
+ * Buddha — Body Scan (Kāyānupassanā / Vipassanā sweep)
+ * Slow head-to-toe sweep of bare attention through the body. ~12 minutes.
+ * No mic, no camera. Pure inner sensation observation.
+ */ const buddhaBodyScan = {
+    key: "buddha:body-scan",
+    guruId: "buddha",
+    practiceMatch: "body scan",
+    title: "Body Scan — Sweep of Awareness",
+    voiceId: "guru_male",
+    backdropImage: __vite_ssr_import_0__.default,
+    sensors: {
+        mic: false,
+        camera: false
+    },
+    totalMinutes: 12,
+    steps: [
+        {
+            id: "settle",
+            modality: "narrate",
+            narration: "Lie down on your back, or sit upright if you prefer. Let the body be still. Close the eyes. Feel the weight of the body resting on the earth. Three slow breaths.",
+            caption: "Arrive. Let the body be still.",
+            imageUrl: __vite_ssr_import_0__.default,
+            holdMs: 18000
+        },
+        {
+            id: "crown",
+            modality: "narrate",
+            narration: "Bring attention to the very top of the head — the crown. Notice any sensation. Tingling. Warmth. Pressure. Or nothing at all. Whatever is there, simply observe. Do not judge.",
+            caption: "The crown of the head.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 60000
+        },
+        {
+            id: "face",
+            modality: "narrate",
+            narration: "Move down through the forehead, the eyes, the cheeks, the jaw. Let each part soften as awareness touches it. The tongue rests. The throat opens.",
+            caption: "Forehead. Eyes. Jaw.",
+            imageUrl: __vite_ssr_import_1__.default,
+            holdMs: 60000
+        },
+        {
+            id: "shoulders",
+            modality: "narrate",
+            narration: "Sweep down through the shoulders. Down each arm — upper arm, elbow, forearm, wrist. Through each finger to the very tips. Feel the fingertips alive.",
+            caption: "Shoulders. Arms. Fingertips.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 90000
+        },
+        {
+            id: "torso",
+            modality: "silence",
+            narration: "Now the chest. The heart space. The belly rising and falling. The whole back resting. Let awareness move slowly, like warm honey, through the entire torso.",
+            caption: "Chest. Belly. Back.",
+            imageUrl: __vite_ssr_import_2__.default,
+            holdMs: 120000
+        },
+        {
+            id: "legs",
+            modality: "narrate",
+            narration: "Move down through the hips. Through each thigh, knee, calf. Down to the ankles, the heels, the soles. Out through every toe.",
+            caption: "Hips. Legs. Toes.",
+            imageUrl: __vite_ssr_import_3__.default,
+            holdMs: 90000
+        },
+        {
+            id: "whole",
+            modality: "silence",
+            narration: "Now feel the whole body at once. A field of sensation. Nothing to fix. Nothing to change. Just this living body, breathing itself. Rest here.",
+            caption: "The whole body, alive.",
+            imageUrl: __vite_ssr_import_4__.default,
+            holdMs: 120000
+        },
+        {
+            id: "return",
+            modality: "narrate",
+            narration: "Gently wiggle the fingers and toes. Take a deeper breath. When you are ready, open the eyes — bringing this awareness with you into the next moment.",
+            caption: "Return softly.",
+            imageUrl: __vite_ssr_import_0__.default,
+            holdMs: 16000
+        }
+    ],
+    closing: "The body is the first foundation of mindfulness. By sweeping attention through it, again and again, you train the mind to rest in direct sensation — the doorway to insight."
+};
+Object.defineProperty(__vite_ssr_exports__, "buddhaBodyScan", { enumerable: true, configurable: true, get(){ return buddhaBodyScan }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJtYXBwaW5ncyI6IkFBQUEsQ0FBQTs7Ozs7QUFDa0U7QUFDRTtBQUNBO0FBQ0Y7QUFDRTtBQUVwRTs7OztDQUlDLEdBQ00sTUFBTUEsaUJBQW9DO0lBQy9DQyxLQUFLO0lBQ0xDLFFBQVE7SUFDUkMsZUFBZTtJQUNmQyxPQUFPO0lBQ1BDLFNBQVM7SUFDVEMsZUFBZUM7SUFDZkMsU0FBUztRQUFFQyxLQUFLO1FBQU9DLFFBQVE7SUFBTTtJQUNyQ0MsY0FBYztJQUNkQyxPQUFPO1FBQ0w7WUFDRUMsSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVVjtZQUNWVyxRQUFRO1FBQ1Y7UUFDQTtZQUNFTCxJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVFO1lBQ1ZELFFBQVE7UUFDVjtRQUNBO1lBQ0VMLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUU7WUFDVkQsUUFBUTtRQUNWO1FBQ0E7WUFDRUwsSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVRztZQUNWRixRQUFRO1FBQ1Y7UUFDQTtZQUNFTCxJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVHO1lBQ1ZGLFFBQVE7UUFDVjtRQUNBO1lBQ0VMLElBQUk7WUFDSkMsVUFBVTtZQUNWQyxXQUNFO1lBQ0ZDLFNBQVM7WUFDVEMsVUFBVUk7WUFDVkgsUUFBUTtRQUNWO1FBQ0E7WUFDRUwsSUFBSTtZQUNKQyxVQUFVO1lBQ1ZDLFdBQ0U7WUFDRkMsU0FBUztZQUNUQyxVQUFVSztZQUNWSixRQUFRO1FBQ1Y7UUFDQTtZQUNFTCxJQUFJO1lBQ0pDLFVBQVU7WUFDVkMsV0FDRTtZQUNGQyxTQUFTO1lBQ1RDLFVBQVVWO1lBQ1ZXLFFBQVE7UUFDVjtLQUNEO0lBQ0RLLFNBQ0U7QUFDSjt1SUFBRSIsIm5hbWVzIjpbImJ1ZGRoYUJvZHlTY2FuIiwia2V5IiwiZ3VydUlkIiwicHJhY3RpY2VNYXRjaCIsInRpdGxlIiwidm9pY2VJZCIsImJhY2tkcm9wSW1hZ2UiLCJyZXN0Iiwic2Vuc29ycyIsIm1pYyIsImNhbWVyYSIsInRvdGFsTWludXRlcyIsInN0ZXBzIiwiaWQiLCJtb2RhbGl0eSIsIm5hcnJhdGlvbiIsImNhcHRpb24iLCJpbWFnZVVybCIsImhvbGRNcyIsImNyb3duIiwidG9yc28iLCJmZWV0Iiwid2hvbGUiLCJjbG9zaW5nIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbImJ1ZGRoYS1ib2R5LXNjYW4udHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHR5cGUgeyBTZW5zb3JpYWxNYW5pZmVzdCB9IGZyb20gXCIuL3R5cGVzXCI7XHJcbmltcG9ydCByZXN0IGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhLWJvZHlzY2FuLzAxLXJlc3QuanBnXCI7XHJcbmltcG9ydCBjcm93biBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS1ib2R5c2Nhbi8wMi1jcm93bi5qcGdcIjtcclxuaW1wb3J0IHRvcnNvIGZyb20gXCJAL2Fzc2V0cy9zZW5zb3JpYWwvYnVkZGhhLWJvZHlzY2FuLzAzLXRvcnNvLmpwZ1wiO1xyXG5pbXBvcnQgZmVldCBmcm9tIFwiQC9hc3NldHMvc2Vuc29yaWFsL2J1ZGRoYS1ib2R5c2Nhbi8wNC1mZWV0LmpwZ1wiO1xyXG5pbXBvcnQgd2hvbGUgZnJvbSBcIkAvYXNzZXRzL3NlbnNvcmlhbC9idWRkaGEtYm9keXNjYW4vMDUtd2hvbGUuanBnXCI7XHJcblxyXG4vKipcclxuICogQnVkZGhhIOKAlCBCb2R5IFNjYW4gKEvEgXnEgW51cGFzc2FuxIEgLyBWaXBhc3NhbsSBIHN3ZWVwKVxyXG4gKiBTbG93IGhlYWQtdG8tdG9lIHN3ZWVwIG9mIGJhcmUgYXR0ZW50aW9uIHRocm91Z2ggdGhlIGJvZHkuIH4xMiBtaW51dGVzLlxyXG4gKiBObyBtaWMsIG5vIGNhbWVyYS4gUHVyZSBpbm5lciBzZW5zYXRpb24gb2JzZXJ2YXRpb24uXHJcbiAqL1xyXG5leHBvcnQgY29uc3QgYnVkZGhhQm9keVNjYW46IFNlbnNvcmlhbE1hbmlmZXN0ID0ge1xyXG4gIGtleTogXCJidWRkaGE6Ym9keS1zY2FuXCIsXHJcbiAgZ3VydUlkOiBcImJ1ZGRoYVwiLFxyXG4gIHByYWN0aWNlTWF0Y2g6IFwiYm9keSBzY2FuXCIsXHJcbiAgdGl0bGU6IFwiQm9keSBTY2FuIOKAlCBTd2VlcCBvZiBBd2FyZW5lc3NcIixcclxuICB2b2ljZUlkOiBcImd1cnVfbWFsZVwiLFxyXG4gIGJhY2tkcm9wSW1hZ2U6IHJlc3QsXHJcbiAgc2Vuc29yczogeyBtaWM6IGZhbHNlLCBjYW1lcmE6IGZhbHNlIH0sXHJcbiAgdG90YWxNaW51dGVzOiAxMixcclxuICBzdGVwczogW1xyXG4gICAge1xyXG4gICAgICBpZDogXCJzZXR0bGVcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJMaWUgZG93biBvbiB5b3VyIGJhY2ssIG9yIHNpdCB1cHJpZ2h0IGlmIHlvdSBwcmVmZXIuIExldCB0aGUgYm9keSBiZSBzdGlsbC4gQ2xvc2UgdGhlIGV5ZXMuIEZlZWwgdGhlIHdlaWdodCBvZiB0aGUgYm9keSByZXN0aW5nIG9uIHRoZSBlYXJ0aC4gVGhyZWUgc2xvdyBicmVhdGhzLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkFycml2ZS4gTGV0IHRoZSBib2R5IGJlIHN0aWxsLlwiLFxyXG4gICAgICBpbWFnZVVybDogcmVzdCxcclxuICAgICAgaG9sZE1zOiAxODAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImNyb3duXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiQnJpbmcgYXR0ZW50aW9uIHRvIHRoZSB2ZXJ5IHRvcCBvZiB0aGUgaGVhZCDigJQgdGhlIGNyb3duLiBOb3RpY2UgYW55IHNlbnNhdGlvbi4gVGluZ2xpbmcuIFdhcm10aC4gUHJlc3N1cmUuIE9yIG5vdGhpbmcgYXQgYWxsLiBXaGF0ZXZlciBpcyB0aGVyZSwgc2ltcGx5IG9ic2VydmUuIERvIG5vdCBqdWRnZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaGUgY3Jvd24gb2YgdGhlIGhlYWQuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBjcm93bixcclxuICAgICAgaG9sZE1zOiA2MDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcImZhY2VcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJNb3ZlIGRvd24gdGhyb3VnaCB0aGUgZm9yZWhlYWQsIHRoZSBleWVzLCB0aGUgY2hlZWtzLCB0aGUgamF3LiBMZXQgZWFjaCBwYXJ0IHNvZnRlbiBhcyBhd2FyZW5lc3MgdG91Y2hlcyBpdC4gVGhlIHRvbmd1ZSByZXN0cy4gVGhlIHRocm9hdCBvcGVucy5cIixcclxuICAgICAgY2FwdGlvbjogXCJGb3JlaGVhZC4gRXllcy4gSmF3LlwiLFxyXG4gICAgICBpbWFnZVVybDogY3Jvd24sXHJcbiAgICAgIGhvbGRNczogNjAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJzaG91bGRlcnNcIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJTd2VlcCBkb3duIHRocm91Z2ggdGhlIHNob3VsZGVycy4gRG93biBlYWNoIGFybSDigJQgdXBwZXIgYXJtLCBlbGJvdywgZm9yZWFybSwgd3Jpc3QuIFRocm91Z2ggZWFjaCBmaW5nZXIgdG8gdGhlIHZlcnkgdGlwcy4gRmVlbCB0aGUgZmluZ2VydGlwcyBhbGl2ZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJTaG91bGRlcnMuIEFybXMuIEZpbmdlcnRpcHMuXCIsXHJcbiAgICAgIGltYWdlVXJsOiB0b3JzbyxcclxuICAgICAgaG9sZE1zOiA5MDAwMCxcclxuICAgIH0sXHJcbiAgICB7XHJcbiAgICAgIGlkOiBcInRvcnNvXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcInNpbGVuY2VcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiTm93IHRoZSBjaGVzdC4gVGhlIGhlYXJ0IHNwYWNlLiBUaGUgYmVsbHkgcmlzaW5nIGFuZCBmYWxsaW5nLiBUaGUgd2hvbGUgYmFjayByZXN0aW5nLiBMZXQgYXdhcmVuZXNzIG1vdmUgc2xvd2x5LCBsaWtlIHdhcm0gaG9uZXksIHRocm91Z2ggdGhlIGVudGlyZSB0b3Jzby5cIixcclxuICAgICAgY2FwdGlvbjogXCJDaGVzdC4gQmVsbHkuIEJhY2suXCIsXHJcbiAgICAgIGltYWdlVXJsOiB0b3JzbyxcclxuICAgICAgaG9sZE1zOiAxMjAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJsZWdzXCIsXHJcbiAgICAgIG1vZGFsaXR5OiBcIm5hcnJhdGVcIixcclxuICAgICAgbmFycmF0aW9uOlxyXG4gICAgICAgIFwiTW92ZSBkb3duIHRocm91Z2ggdGhlIGhpcHMuIFRocm91Z2ggZWFjaCB0aGlnaCwga25lZSwgY2FsZi4gRG93biB0byB0aGUgYW5rbGVzLCB0aGUgaGVlbHMsIHRoZSBzb2xlcy4gT3V0IHRocm91Z2ggZXZlcnkgdG9lLlwiLFxyXG4gICAgICBjYXB0aW9uOiBcIkhpcHMuIExlZ3MuIFRvZXMuXCIsXHJcbiAgICAgIGltYWdlVXJsOiBmZWV0LFxyXG4gICAgICBob2xkTXM6IDkwMDAwLFxyXG4gICAgfSxcclxuICAgIHtcclxuICAgICAgaWQ6IFwid2hvbGVcIixcclxuICAgICAgbW9kYWxpdHk6IFwic2lsZW5jZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJOb3cgZmVlbCB0aGUgd2hvbGUgYm9keSBhdCBvbmNlLiBBIGZpZWxkIG9mIHNlbnNhdGlvbi4gTm90aGluZyB0byBmaXguIE5vdGhpbmcgdG8gY2hhbmdlLiBKdXN0IHRoaXMgbGl2aW5nIGJvZHksIGJyZWF0aGluZyBpdHNlbGYuIFJlc3QgaGVyZS5cIixcclxuICAgICAgY2FwdGlvbjogXCJUaGUgd2hvbGUgYm9keSwgYWxpdmUuXCIsXHJcbiAgICAgIGltYWdlVXJsOiB3aG9sZSxcclxuICAgICAgaG9sZE1zOiAxMjAwMDAsXHJcbiAgICB9LFxyXG4gICAge1xyXG4gICAgICBpZDogXCJyZXR1cm5cIixcclxuICAgICAgbW9kYWxpdHk6IFwibmFycmF0ZVwiLFxyXG4gICAgICBuYXJyYXRpb246XHJcbiAgICAgICAgXCJHZW50bHkgd2lnZ2xlIHRoZSBmaW5nZXJzIGFuZCB0b2VzLiBUYWtlIGEgZGVlcGVyIGJyZWF0aC4gV2hlbiB5b3UgYXJlIHJlYWR5LCBvcGVuIHRoZSBleWVzIOKAlCBicmluZ2luZyB0aGlzIGF3YXJlbmVzcyB3aXRoIHlvdSBpbnRvIHRoZSBuZXh0IG1vbWVudC5cIixcclxuICAgICAgY2FwdGlvbjogXCJSZXR1cm4gc29mdGx5LlwiLFxyXG4gICAgICBpbWFnZVVybDogcmVzdCxcclxuICAgICAgaG9sZE1zOiAxNjAwMCxcclxuICAgIH0sXHJcbiAgXSxcclxuICBjbG9zaW5nOlxyXG4gICAgXCJUaGUgYm9keSBpcyB0aGUgZmlyc3QgZm91bmRhdGlvbiBvZiBtaW5kZnVsbmVzcy4gQnkgc3dlZXBpbmcgYXR0ZW50aW9uIHRocm91Z2ggaXQsIGFnYWluIGFuZCBhZ2FpbiwgeW91IHRyYWluIHRoZSBtaW5kIHRvIHJlc3QgaW4gZGlyZWN0IHNlbnNhdGlvbiDigJQgdGhlIGRvb3J3YXkgdG8gaW5zaWdodC5cIixcclxufTtcclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvc2Vuc29yaWFsUHJhY3RpY2VzL2J1ZGRoYS1ib2R5LXNjYW4udHMifQ==

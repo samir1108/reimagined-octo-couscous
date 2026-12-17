@@ -1,0 +1,408 @@
+/**
+ * Loop × Band Affinity — which consciousness bands each behavioral loop lives in.
+ * ─────────────────────────────────────────────────────────────────────────────
+ * The 400+ loop library carries no band information; the gap audit found 386
+ * loops claimed by no band at all. Left unclaimed, they are invisible to the
+ * band-aware layer (stage profiles, onboarding band hints, session seeding).
+ *
+ * Two-tier mapping, deliberately weaker than curated data:
+ *
+ *   1. CATEGORY_BAND_AFFINITY — every loop category maps to the band range
+ *      where that category of pattern typically dominates (weight 0.4).
+ *   2. LOOP_BAND_OVERRIDES — hand-narrowed ranges for the loops already cited
+ *      by BAND_GUIDEBOOK or marker curation, so marker-linked loops sit at the
+ *      bands the content actually names (weight 0.5).
+ *
+ * Category-level edges are a floor, not a ceiling: curated bandGuidebook edges
+ * (0.7) always win over these.
+ */ const CATEGORY_BAND_AFFINITY = {
+    validation: [
+        0,
+        1,
+        2,
+        3,
+        4
+    ],
+    control: [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    avoidance: [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    attachment: [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    comparison: [
+        0,
+        1,
+        2,
+        3,
+        4
+    ],
+    narrative: [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    survival: [
+        0,
+        1,
+        2
+    ],
+    body: [
+        0,
+        1,
+        2,
+        3
+    ],
+    energy: [
+        0,
+        1,
+        2,
+        3
+    ],
+    emotional: [
+        0,
+        1,
+        2,
+        3,
+        4
+    ],
+    mental: [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    behavioral: [
+        0,
+        1,
+        2
+    ],
+    habit: [
+        0,
+        1,
+        2
+    ],
+    social: [
+        0,
+        1,
+        2,
+        3
+    ],
+    relationship: [
+        0,
+        1,
+        2,
+        3,
+        4
+    ],
+    identity: [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    ego: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+    ],
+    belief: [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    cognitive_bias: [
+        0,
+        1,
+        2,
+        3
+    ],
+    attention: [
+        0,
+        1,
+        2,
+        3
+    ],
+    motivation: [
+        0,
+        1,
+        2,
+        3
+    ],
+    decision: [
+        0,
+        1,
+        2,
+        3,
+        4
+    ],
+    learning: [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    productivity: [
+        0,
+        1,
+        2,
+        3,
+        4
+    ],
+    creativity: [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    purpose: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+    ],
+    spiritual: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+    ],
+    scarcity: [
+        0,
+        1,
+        2,
+        3
+    ]
+};
+Object.defineProperty(__vite_ssr_exports__, "CATEGORY_BAND_AFFINITY", { enumerable: true, configurable: true, get(){ return CATEGORY_BAND_AFFINITY }});
+/**
+ * Hand-narrowed ranges for the loops the corpus explicitly ties to bands:
+ * BAND_GUIDEBOOK commonLoops, marker curation overrides, and the loops our
+ * kundalini-sign layer flags as commonly confused with energetic signs.
+ */ const LOOP_BAND_OVERRIDES = {
+    // Band 0 staples (bandGuidebook + sleeper markers)
+    VAL001: [
+        0,
+        1,
+        2,
+        3
+    ],
+    VAL002: [
+        0,
+        1,
+        2
+    ],
+    VAL003: [
+        0,
+        1,
+        2
+    ],
+    VAL004: [
+        0,
+        1,
+        2
+    ],
+    VAL036: [
+        0,
+        1,
+        2,
+        3
+    ],
+    VAL008: [
+        0,
+        1,
+        2,
+        3
+    ],
+    ATT168: [
+        0,
+        1
+    ],
+    AVD147: [
+        0,
+        1
+    ],
+    ATT155: [
+        0,
+        1,
+        2
+    ],
+    SRV320: [
+        0,
+        1,
+        2
+    ],
+    CTL087: [
+        0,
+        1
+    ],
+    HAB013: [
+        0,
+        1
+    ],
+    PRD001: [
+        0,
+        1,
+        2
+    ],
+    NAR266: [
+        0,
+        1,
+        2
+    ],
+    NAR285: [
+        0,
+        1,
+        2
+    ],
+    // Seeker / Questioner band staples
+    EMO009: [
+        0,
+        1,
+        2
+    ],
+    MEN001: [
+        0,
+        1,
+        2,
+        3
+    ],
+    RUM001: [
+        0,
+        1,
+        2,
+        3
+    ],
+    RUM002: [
+        0,
+        1,
+        2,
+        3
+    ],
+    AVD132: [
+        1,
+        2,
+        3
+    ],
+    ATT200: [
+        1,
+        2,
+        3
+    ],
+    SRV331: [
+        1,
+        2,
+        3
+    ],
+    VAL038: [
+        1,
+        2,
+        3
+    ],
+    VAL009: [
+        1,
+        2,
+        3
+    ],
+    SPR007: [
+        1,
+        2,
+        3
+    ],
+    CTL064: [
+        0,
+        1,
+        2
+    ],
+    VAL018: [
+        2,
+        3,
+        4
+    ],
+    VAL021: [
+        1,
+        2,
+        3
+    ],
+    VAL025: [
+        0,
+        1,
+        2,
+        3
+    ],
+    VAL026: [
+        0,
+        1,
+        2
+    ],
+    VAL017: [
+        0,
+        1,
+        2
+    ],
+    AVD121: [
+        0,
+        1,
+        2
+    ],
+    AVD113: [
+        0,
+        1,
+        2
+    ],
+    AVD118: [
+        1,
+        2,
+        3,
+        4
+    ]
+};
+Object.defineProperty(__vite_ssr_exports__, "LOOP_BAND_OVERRIDES", { enumerable: true, configurable: true, get(){ return LOOP_BAND_OVERRIDES }});
+function bandsForLoop(loopId, category) {
+    return LOOP_BAND_OVERRIDES[loopId] ?? CATEGORY_BAND_AFFINITY[category] ?? [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ];
+}
+Object.defineProperty(__vite_ssr_exports__, "bandsForLoop", { enumerable: true, configurable: true, get(){ return bandsForLoop }});
+
+//# sourceMappingSource=vite-node
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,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QyxRQUFRO1FBQUM7UUFBRztRQUFHO1FBQUc7S0FBRTtJQUNwQkMsUUFBUTtRQUFDO1FBQUc7UUFBRztRQUFHO0tBQUU7SUFDcEJDLFFBQVE7UUFBQztRQUFHO1FBQUc7UUFBRztLQUFFO0lBQ3BCQyxRQUFRO1FBQUM7UUFBRztRQUFHO0tBQUU7SUFDakJDLFFBQVE7UUFBQztRQUFHO1FBQUc7S0FBRTtJQUNqQkMsUUFBUTtRQUFDO1FBQUc7UUFBRztLQUFFO0lBQ2pCQyxRQUFRO1FBQUM7UUFBRztRQUFHO0tBQUU7SUFDakJDLFFBQVE7UUFBQztRQUFHO1FBQUc7S0FBRTtJQUNqQkMsUUFBUTtRQUFDO1FBQUc7UUFBRztLQUFFO0lBQ2pCQyxRQUFRO1FBQUM7UUFBRztRQUFHO0tBQUU7SUFDakJDLFFBQVE7UUFBQztRQUFHO1FBQUc7S0FBRTtJQUNqQkMsUUFBUTtRQUFDO1FBQUc7UUFBRztLQUFFO0lBQ2pCQyxRQUFRO1FBQUM7UUFBRztRQUFHO1FBQUc7S0FBRTtJQUNwQkMsUUFBUTtRQUFDO1FBQUc7UUFBRztLQUFFO0lBQ2pCQyxRQUFRO1FBQUM7UUFBRztRQUFHO0tBQUU7SUFDakJDLFFBQVE7UUFBQztRQUFHO1FBQUc7S0FBRTtJQUNqQkMsUUFBUTtRQUFDO1FBQUc7UUFBRztLQUFFO0lBQ2pCQyxRQUFRO1FBQUM7UUFBRztRQUFHO1FBQUc7S0FBRTtBQUN0QjtpSkFBRTtBQUVLLFNBQVNDLGFBQWFDLE1BQWMsRUFBRUMsUUFBc0I7SUFDakUsT0FBT3JDLG1CQUFtQixDQUFDb0MsT0FBTyxJQUFJakUsc0JBQXNCLENBQUNrRSxTQUFTLElBQUk7UUFBQztRQUFHO1FBQUc7UUFBRztRQUFHO1FBQUc7S0FBRTtBQUM5RjttSUFBQSIsIm5hbWVzIjpbIkNBVEVHT1JZX0JBTkRfQUZGSU5JVFkiLCJ2YWxpZGF0aW9uIiwiY29udHJvbCIsImF2b2lkYW5jZSIsImF0dGFjaG1lbnQiLCJjb21wYXJpc29uIiwibmFycmF0aXZlIiwic3Vydml2YWwiLCJib2R5IiwiZW5lcmd5IiwiZW1vdGlvbmFsIiwibWVudGFsIiwiYmVoYXZpb3JhbCIsImhhYml0Iiwic29jaWFsIiwicmVsYXRpb25zaGlwIiwiaWRlbnRpdHkiLCJlZ28iLCJiZWxpZWYiLCJjb2duaXRpdmVfYmlhcyIsImF0dGVudGlvbiIsIm1vdGl2YXRpb24iLCJkZWNpc2lvbiIsImxlYXJuaW5nIiwicHJvZHVjdGl2aXR5IiwiY3JlYXRpdml0eSIsInB1cnBvc2UiLCJzcGlyaXR1YWwiLCJzY2FyY2l0eSIsIkxPT1BfQkFORF9PVkVSUklERVMiLCJWQUwwMDEiLCJWQUwwMDIiLCJWQUwwMDMiLCJWQUwwMDQiLCJWQUwwMzYiLCJWQUwwMDgiLCJBVFQxNjgiLCJBVkQxNDciLCJBVFQxNTUiLCJTUlYzMjAiLCJDVEwwODciLCJIQUIwMTMiLCJQUkQwMDEiLCJOQVIyNjYiLCJOQVIyODUiLCJFTU8wMDkiLCJNRU4wMDEiLCJSVU0wMDEiLCJSVU0wMDIiLCJBVkQxMzIiLCJBVFQyMDAiLCJTUlYzMzEiLCJWQUwwMzgiLCJWQUwwMDkiLCJTUFIwMDciLCJDVEwwNjQiLCJWQUwwMTgiLCJWQUwwMjEiLCJWQUwwMjUiLCJWQUwwMjYiLCJWQUwwMTciLCJBVkQxMjEiLCJBVkQxMTMiLCJBVkQxMTgiLCJiYW5kc0Zvckxvb3AiLCJsb29wSWQiLCJjYXRlZ29yeSJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJsb29wQmFuZEFmZmluaXR5LnRzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBMb29wIMOXIEJhbmQgQWZmaW5pdHkg4oCUIHdoaWNoIGNvbnNjaW91c25lc3MgYmFuZHMgZWFjaCBiZWhhdmlvcmFsIGxvb3AgbGl2ZXMgaW4uXHJcbiAqIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgFxyXG4gKiBUaGUgNDAwKyBsb29wIGxpYnJhcnkgY2FycmllcyBubyBiYW5kIGluZm9ybWF0aW9uOyB0aGUgZ2FwIGF1ZGl0IGZvdW5kIDM4NlxyXG4gKiBsb29wcyBjbGFpbWVkIGJ5IG5vIGJhbmQgYXQgYWxsLiBMZWZ0IHVuY2xhaW1lZCwgdGhleSBhcmUgaW52aXNpYmxlIHRvIHRoZVxyXG4gKiBiYW5kLWF3YXJlIGxheWVyIChzdGFnZSBwcm9maWxlcywgb25ib2FyZGluZyBiYW5kIGhpbnRzLCBzZXNzaW9uIHNlZWRpbmcpLlxyXG4gKlxyXG4gKiBUd28tdGllciBtYXBwaW5nLCBkZWxpYmVyYXRlbHkgd2Vha2VyIHRoYW4gY3VyYXRlZCBkYXRhOlxyXG4gKlxyXG4gKiAgIDEuIENBVEVHT1JZX0JBTkRfQUZGSU5JVFkg4oCUIGV2ZXJ5IGxvb3AgY2F0ZWdvcnkgbWFwcyB0byB0aGUgYmFuZCByYW5nZVxyXG4gKiAgICAgIHdoZXJlIHRoYXQgY2F0ZWdvcnkgb2YgcGF0dGVybiB0eXBpY2FsbHkgZG9taW5hdGVzICh3ZWlnaHQgMC40KS5cclxuICogICAyLiBMT09QX0JBTkRfT1ZFUlJJREVTIOKAlCBoYW5kLW5hcnJvd2VkIHJhbmdlcyBmb3IgdGhlIGxvb3BzIGFscmVhZHkgY2l0ZWRcclxuICogICAgICBieSBCQU5EX0dVSURFQk9PSyBvciBtYXJrZXIgY3VyYXRpb24sIHNvIG1hcmtlci1saW5rZWQgbG9vcHMgc2l0IGF0IHRoZVxyXG4gKiAgICAgIGJhbmRzIHRoZSBjb250ZW50IGFjdHVhbGx5IG5hbWVzICh3ZWlnaHQgMC41KS5cclxuICpcclxuICogQ2F0ZWdvcnktbGV2ZWwgZWRnZXMgYXJlIGEgZmxvb3IsIG5vdCBhIGNlaWxpbmc6IGN1cmF0ZWQgYmFuZEd1aWRlYm9vayBlZGdlc1xyXG4gKiAoMC43KSBhbHdheXMgd2luIG92ZXIgdGhlc2UuXHJcbiAqL1xyXG5cclxuaW1wb3J0IHR5cGUgeyBMb29wQ2F0ZWdvcnkgfSBmcm9tICdAL2RhdGEvbG9vcHMnO1xyXG5cclxuZXhwb3J0IGNvbnN0IENBVEVHT1JZX0JBTkRfQUZGSU5JVFk6IFJlY29yZDxMb29wQ2F0ZWdvcnksIG51bWJlcltdPiA9IHtcclxuICB2YWxpZGF0aW9uOiBbMCwgMSwgMiwgMywgNF0sXHJcbiAgY29udHJvbDogWzAsIDEsIDIsIDMsIDQsIDVdLFxyXG4gIGF2b2lkYW5jZTogWzAsIDEsIDIsIDMsIDQsIDVdLFxyXG4gIGF0dGFjaG1lbnQ6IFsxLCAyLCAzLCA0LCA1XSxcclxuICBjb21wYXJpc29uOiBbMCwgMSwgMiwgMywgNF0sXHJcbiAgbmFycmF0aXZlOiBbMSwgMiwgMywgNCwgNV0sXHJcbiAgc3Vydml2YWw6IFswLCAxLCAyXSxcclxuICBib2R5OiBbMCwgMSwgMiwgM10sXHJcbiAgZW5lcmd5OiBbMCwgMSwgMiwgM10sXHJcbiAgZW1vdGlvbmFsOiBbMCwgMSwgMiwgMywgNF0sXHJcbiAgbWVudGFsOiBbMCwgMSwgMiwgMywgNCwgNV0sXHJcbiAgYmVoYXZpb3JhbDogWzAsIDEsIDJdLFxyXG4gIGhhYml0OiBbMCwgMSwgMl0sXHJcbiAgc29jaWFsOiBbMCwgMSwgMiwgM10sXHJcbiAgcmVsYXRpb25zaGlwOiBbMCwgMSwgMiwgMywgNF0sXHJcbiAgaWRlbnRpdHk6IFswLCAxLCAyLCAzLCA0LCA1XSxcclxuICBlZ286IFsxLCAyLCAzLCA0LCA1LCA2XSxcclxuICBiZWxpZWY6IFsxLCAyLCAzLCA0LCA1XSxcclxuICBjb2duaXRpdmVfYmlhczogWzAsIDEsIDIsIDNdLFxyXG4gIGF0dGVudGlvbjogWzAsIDEsIDIsIDNdLFxyXG4gIG1vdGl2YXRpb246IFswLCAxLCAyLCAzXSxcclxuICBkZWNpc2lvbjogWzAsIDEsIDIsIDMsIDRdLFxyXG4gIGxlYXJuaW5nOiBbMCwgMSwgMiwgMywgNCwgNV0sXHJcbiAgcHJvZHVjdGl2aXR5OiBbMCwgMSwgMiwgMywgNF0sXHJcbiAgY3JlYXRpdml0eTogWzEsIDIsIDMsIDQsIDVdLFxyXG4gIHB1cnBvc2U6IFsxLCAyLCAzLCA0LCA1LCA2XSxcclxuICBzcGlyaXR1YWw6IFsxLCAyLCAzLCA0LCA1LCA2XSxcclxuICBzY2FyY2l0eTogWzAsIDEsIDIsIDNdLFxyXG59O1xyXG5cclxuLyoqXHJcbiAqIEhhbmQtbmFycm93ZWQgcmFuZ2VzIGZvciB0aGUgbG9vcHMgdGhlIGNvcnB1cyBleHBsaWNpdGx5IHRpZXMgdG8gYmFuZHM6XHJcbiAqIEJBTkRfR1VJREVCT09LIGNvbW1vbkxvb3BzLCBtYXJrZXIgY3VyYXRpb24gb3ZlcnJpZGVzLCBhbmQgdGhlIGxvb3BzIG91clxyXG4gKiBrdW5kYWxpbmktc2lnbiBsYXllciBmbGFncyBhcyBjb21tb25seSBjb25mdXNlZCB3aXRoIGVuZXJnZXRpYyBzaWducy5cclxuICovXHJcbmV4cG9ydCBjb25zdCBMT09QX0JBTkRfT1ZFUlJJREVTOiBSZWNvcmQ8c3RyaW5nLCBudW1iZXJbXT4gPSB7XHJcbiAgLy8gQmFuZCAwIHN0YXBsZXMgKGJhbmRHdWlkZWJvb2sgKyBzbGVlcGVyIG1hcmtlcnMpXHJcbiAgVkFMMDAxOiBbMCwgMSwgMiwgM10sXHJcbiAgVkFMMDAyOiBbMCwgMSwgMl0sXHJcbiAgVkFMMDAzOiBbMCwgMSwgMl0sXHJcbiAgVkFMMDA0OiBbMCwgMSwgMl0sXHJcbiAgVkFMMDM2OiBbMCwgMSwgMiwgM10sXHJcbiAgVkFMMDA4OiBbMCwgMSwgMiwgM10sXHJcbiAgQVRUMTY4OiBbMCwgMV0sXHJcbiAgQVZEMTQ3OiBbMCwgMV0sXHJcbiAgQVRUMTU1OiBbMCwgMSwgMl0sXHJcbiAgU1JWMzIwOiBbMCwgMSwgMl0sXHJcbiAgQ1RMMDg3OiBbMCwgMV0sXHJcbiAgSEFCMDEzOiBbMCwgMV0sXHJcbiAgUFJEMDAxOiBbMCwgMSwgMl0sXHJcbiAgTkFSMjY2OiBbMCwgMSwgMl0sXHJcbiAgTkFSMjg1OiBbMCwgMSwgMl0sXHJcbiAgLy8gU2Vla2VyIC8gUXVlc3Rpb25lciBiYW5kIHN0YXBsZXNcclxuICBFTU8wMDk6IFswLCAxLCAyXSxcclxuICBNRU4wMDE6IFswLCAxLCAyLCAzXSxcclxuICBSVU0wMDE6IFswLCAxLCAyLCAzXSxcclxuICBSVU0wMDI6IFswLCAxLCAyLCAzXSxcclxuICBBVkQxMzI6IFsxLCAyLCAzXSxcclxuICBBVFQyMDA6IFsxLCAyLCAzXSxcclxuICBTUlYzMzE6IFsxLCAyLCAzXSxcclxuICBWQUwwMzg6IFsxLCAyLCAzXSxcclxuICBWQUwwMDk6IFsxLCAyLCAzXSxcclxuICBTUFIwMDc6IFsxLCAyLCAzXSxcclxuICBDVEwwNjQ6IFswLCAxLCAyXSxcclxuICBWQUwwMTg6IFsyLCAzLCA0XSxcclxuICBWQUwwMjE6IFsxLCAyLCAzXSxcclxuICBWQUwwMjU6IFswLCAxLCAyLCAzXSxcclxuICBWQUwwMjY6IFswLCAxLCAyXSxcclxuICBWQUwwMTc6IFswLCAxLCAyXSxcclxuICBBVkQxMjE6IFswLCAxLCAyXSxcclxuICBBVkQxMTM6IFswLCAxLCAyXSxcclxuICBBVkQxMTg6IFsxLCAyLCAzLCA0XSxcclxufTtcclxuXHJcbmV4cG9ydCBmdW5jdGlvbiBiYW5kc0Zvckxvb3AobG9vcElkOiBzdHJpbmcsIGNhdGVnb3J5OiBMb29wQ2F0ZWdvcnkpOiBudW1iZXJbXSB7XHJcbiAgcmV0dXJuIExPT1BfQkFORF9PVkVSUklERVNbbG9vcElkXSA/PyBDQVRFR09SWV9CQU5EX0FGRklOSVRZW2NhdGVnb3J5XSA/PyBbMCwgMSwgMiwgMywgNCwgNV07XHJcbn1cclxuIl0sImZpbGUiOiIvc3JjL2RhdGEvZ3JhcGgvbG9vcEJhbmRBZmZpbml0eS50cyJ9
