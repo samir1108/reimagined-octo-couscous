@@ -3,6 +3,7 @@
  * User types what they feel → AI responds like a guru sitting beside them
  */
 import { useState, useRef, useEffect } from "react";
+import { getAuthBearer } from "@/lib/supabase/authHeader";
 import { motion } from "framer-motion";
 import { Send, Loader2 } from "lucide-react";
 
@@ -62,7 +63,7 @@ export default function WitnessChat({ guideId, guideName, duration, timeRemainin
           headers: {
             "Content-Type": "application/json",
             apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            Authorization: await getAuthBearer(),
           },
           body: JSON.stringify({
             messages: [

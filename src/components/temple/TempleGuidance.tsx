@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { getAuthBearer } from "@/lib/supabase/authHeader";
 import { X, Send, HeartPulse, ArrowLeft, Loader2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import type { Guru } from "@/lib/guru-data";
@@ -61,7 +62,7 @@ export default function TempleGuidance({ onClose, onTalk }: TempleGuidanceProps)
           headers: {
             "Content-Type": "application/json",
             apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            Authorization: await getAuthBearer(),
           },
           body: JSON.stringify({
             messages: [{ role: "user", content: text }],

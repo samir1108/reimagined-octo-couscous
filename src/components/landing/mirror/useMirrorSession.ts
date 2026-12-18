@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef } from "react";
+import { getAuthBearer } from "@/lib/supabase/authHeader";
 import type { Msg, MirrorPhase, RevealData } from "./types";
 
 const DISCOVERY_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/discovery-session`;

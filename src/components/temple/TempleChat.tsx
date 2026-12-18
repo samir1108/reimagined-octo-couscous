@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { getAuthBearer } from "@/lib/supabase/authHeader";
 import { X, Send, ArrowLeft } from "lucide-react";
 import { useState, useRef, useEffect, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
@@ -159,7 +160,7 @@ export default function TempleChat({ guru, band, onBack, onClose, initialMessage
           headers: {
             "Content-Type": "application/json",
             apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            Authorization: await getAuthBearer(),
           },
           body: JSON.stringify({
             messages: newMessages,

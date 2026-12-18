@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { getAuthBearer } from "@/lib/supabase/authHeader";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Send, Eye, PenLine, Loader2 } from "lucide-react";
 import type { Guru, GuruPractice } from "@/lib/guru-data";
@@ -34,7 +35,7 @@ async function streamPractice({
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+      Authorization: await getAuthBearer(),
     },
     body: JSON.stringify({ messages, guruId, practiceName, practiceSteps }),
   });

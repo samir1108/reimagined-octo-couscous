@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { getAuthBearer } from "@/lib/supabase/authHeader";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Sparkles, Volume2, VolumeX, Mic, MicOff } from "lucide-react";
 import samPortrait from "@/assets/showroom/sam-portrait.jpg";
@@ -121,7 +122,7 @@ export default function SamBranching({ onPick, onSkip }: Props) {
           headers: {
             "Content-Type": "application/json",
             apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
+            Authorization: await getAuthBearer(),
           },
           body: JSON.stringify({ text: line, voice: "guru_male" }),
         });

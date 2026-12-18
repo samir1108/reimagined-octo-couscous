@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { getAuthBearer } from "@/lib/supabase/authHeader";
 import { Button } from "@/design-system";
 import { Input } from "@/design-system";
 import { ScrollArea } from "@/design-system";
@@ -23,7 +24,7 @@ async function streamChat({
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+      Authorization: await getAuthBearer(),
     },
     body: JSON.stringify({ messages }),
   });
