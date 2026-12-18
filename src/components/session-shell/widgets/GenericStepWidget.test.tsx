@@ -66,4 +66,44 @@ describe("GenericStepWidget", () => {
     render(<GenericStepWidget spec={spec} onComplete={vi.fn()} />);
     expect(screen.getByText("Nothing here is required.")).toBeTruthy();
   });
+
+  it("unlocks Continue after tapping an interactive figure (focus/witness-eye)", () => {
+    // The live bug: focus families open with an interactive witness-eye figure
+    // that never called onPart, so Continue stayed disabled forever.
+    const focusSpec: WidgetSpec = {
+      version: 1,
+      title: "One Point",
+      seconds: 180,
+      intensity: 2,
+      blocks: [
+        { type: "figure", figure: "witness-eye", tint: "#d4a94e", caption: "One Point", interactive: true },
+        { type: "input", inputType: "text", prompt: "One line from the sit.", minChars: 3 },
+      ],
+    };
+    render(<GenericStepWidget spec={focusSpec} onComplete={vi.fn()} />);
+    const cont = screen.getByRole("button", { name: /continue/i }) as HTMLButtonElement;
+    expect(cont.disabled, "interactive figure gates continue").toBe(true);
+
+    // Tap the figure svg (the clickable interactive witness-eye)
+    fireEvent.click(screen.getByText(/tap the eye to enter the witness/i));
+    expect(cont.disabled, "after the tap the step unlocks").toBe(false);
+  });
+
+  it("unlocks Continue after a sort stage reports ready (stageReady dep)", () => {
+    const sortSpec: WidgetSpec = {
+      version: 1,
+      title: "Sort the Day",
+      seconds: 120,
+      intensity: 2,
+      blocks: [
+        { type: "sort", prompt: "Order by what ran the day.", items: ["obligation", "curiosity", "habit"] },
+        { type: "input", inputType: "text", prompt: "One line.", minChars: 2 },
+      ],
+    };
+    render(<GenericStepWidget spec={sortSpec} onComplete={vi.fn()} />);
+    const cont = screen.getByRole("button", { name: /continue/i }) as HTMLButtonElement;
+    expect(cont.disabled).toBe(true);
+    fireEvent.click(screen.getByText(/Lock this order/i));
+    expect(cont.disabled, "stage readiness must recompute satisfied").toBe(false);
+  });
 });

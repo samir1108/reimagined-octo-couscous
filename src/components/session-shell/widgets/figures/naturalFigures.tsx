@@ -64,11 +64,18 @@ export function LotusFigure({ progress, tint }: FigureProps) {
 }
 
 /* ── Witness Eye: the lid lifts, the iris deepens ───────────────────────── */
-export function WitnessEyeFigure({ progress, tint }: FigureProps) {
+export function WitnessEyeFigure({ progress, tint, interactive, onPart, selected }: FigureProps) {
   const uid = useId().replace(/:/g, "");
   const openAmount = 0.2 + progress * 0.8;
+  const pick = () => interactive && onPart?.("gaze");
+  const isSel = selected === "gaze";
   return (
-    <svg viewBox="0 0 200 140" className="h-32 w-full" aria-hidden>
+    <svg
+      viewBox="0 0 200 140"
+      className={interactive ? "h-32 w-full cursor-pointer" : "h-32 w-full"}
+      aria-hidden
+      onClick={pick}
+    >
       <defs>
         <radialGradient id={`${uid}-iris`}>
           <stop offset="0%" stopColor={tint} stopOpacity={0.95} />
@@ -82,22 +89,22 @@ export function WitnessEyeFigure({ progress, tint }: FigureProps) {
         rx={54}
         ry={9 + openAmount * 20}
         fill="#07090e"
-        stroke={tint}
+        stroke={isSel ? "#f5ecd8" : tint}
         strokeOpacity={0.7}
-        strokeWidth={1.6}
+        strokeWidth={isSel ? 2.2 : 1.6}
       />
       {openAmount > 0.25 && (
         <motion.circle
           cx="100"
           cy="70"
-          r={9 + openAmount * 8}
+          r={9 + openAmount * 8 + (isSel ? 2 : 0)}
           fill={`url(#${uid}-iris)`}
           animate={{ r: [9, 11, 9] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         />
       )}
       {openAmount > 0.5 && (
-        <circle cx="100" cy="70" r={2.6} fill="#f5ecd8" />
+        <circle cx="100" cy="70" r="2.6" fill="#f5ecd8" />
       )}
       {openAmount > 0.7 &&
         [0, 1, 2, 3].map((i) => (
@@ -112,6 +119,11 @@ export function WitnessEyeFigure({ progress, tint }: FigureProps) {
             strokeWidth={1}
           />
         ))}
+      {interactive && (
+        <text x="100" y="130" textAnchor="middle" fill={tint} fillOpacity={0.55} fontSize="9" fontFamily="monospace">
+          {isSel ? "the witness is watching" : "tap the eye to enter the witness"}
+        </text>
+      )}
     </svg>
   );
 }

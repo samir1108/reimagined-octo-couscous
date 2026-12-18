@@ -124,7 +124,7 @@ export function GenericStepWidget({ spec, durationSeconds, onComplete }: Generic
       default:
         return true;
     }
-  }, [need, block, index, responses, choices, scales, timedDone, figureDone]);
+  }, [need, block, index, responses, choices, scales, timedDone, figureDone, stageReady]);
 
   function advance() {
     if (!satisfied) return;
