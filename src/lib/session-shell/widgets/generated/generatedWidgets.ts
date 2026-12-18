@@ -17,7 +17,7 @@
 import type { StepWidgetDefinition, WidgetConfig, WidgetEngine, WidgetFamily } from "../types";
 import type { WidgetSpec, WidgetBlock } from "../spec";
 import { WIDGET_SPEC_VERSION } from "../spec";
-import { FAMILY_TINT } from "@/components/session-shell/widgets/figures/FigureRegistry";
+import { FAMILY_TINT, type FigureId } from "@/components/session-shell/widgets/figures/FigureRegistry";
 
 type Intensity = 1 | 2 | 3 | 4 | 5;
 
@@ -519,24 +519,24 @@ function withGateContext(config: WidgetConfig, gate: string, energyScale: number
 
 type SpecBlock = WidgetSpec["blocks"][number];
 
-/** Family → figure: which illustration depicts this family's practice. */
-const FAMILY_FIGURE: Record<WidgetFamily, "meditator" | "mind-field" | "body-outline" | "breath-orb"> = {
+/** Family → figure: each family gets its own contemplative illustration. */
+const FAMILY_FIGURE: Record<WidgetFamily, FigureId> = {
   stillness: "meditator",
   breath: "breath-orb",
   body: "body-outline",
-  heart: "mind-field",
-  mind: "mind-field",
-  shadow: "mind-field",
-  devotion: "meditator",
-  sound: "meditator",
-  movement: "body-outline",
-  energy: "breath-orb",
-  nature: "meditator",
-  focus: "mind-field",
-  sleep: "meditator",
-  integration: "body-outline",
-  relational: "meditator",
-  challenge: "mind-field",
+  heart: "lotus",
+  mind: "witness-eye",
+  shadow: "moon",
+  devotion: "lotus",
+  sound: "waves",
+  movement: "mountain-path",
+  energy: "chakra-column",
+  nature: "tree",
+  focus: "witness-eye",
+  sleep: "moon",
+  integration: "mandala",
+  relational: "two-souls",
+  challenge: "flame",
 };
 
 function figureForFamily(family: WidgetFamily) {

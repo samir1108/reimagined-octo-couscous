@@ -155,7 +155,24 @@ export const widgetBlockSchema = z.discriminatedUnion("type", [
     id: z.string().trim().min(1).max(40).optional(),
     when: z.union([z.object({ block: z.string().trim().min(1).max(40), equals: z.union([z.string(), z.number()]) }), z.object({ afterSeconds: z.number().int().min(1).max(1800) })]).optional(),
     type: z.literal("figure"),
-    figure: z.enum(["meditator", "mind-field", "body-outline", "breath-orb"]),
+    figure: z.enum([
+      "meditator",
+      "mind-field",
+      "body-outline",
+      "breath-orb",
+      "lotus",
+      "witness-eye",
+      "chakra-column",
+      "moon",
+      "flame",
+      "mountain-path",
+      "waves",
+      "tree",
+      "mandala",
+      "two-souls",
+      "cosmos",
+      "sun-moon-dial",
+    ]),
     caption: z.string().trim().max(120).optional(),
     tint: z.string().trim().max(20).optional(),
   }),
@@ -303,6 +320,6 @@ timeline{prompt,days? 3-14,labels?},
 hold{seconds:3-60,prompt?} (press-and-hold attention anchor),
 sort{prompt,items[3-10]} (order by truth — top is most true),
 weather{prompt?} (build the inner climate as a live sky scene),
-figure{figure:meditator|mind-field|body-outline|breath-orb,caption?} (living SVG illustration).
+figure{figure:meditator|mind-field|body-outline|breath-orb|lotus|witness-eye|chakra-column|moon|flame|mountain-path|waves|tree|mandala|two-souls|cosmos|sun-moon-dial,caption?,tint?} (living SVG illustration that reacts to progress).
 No exclamation marks. No streaks, scores, or gamified language. Always include a way to stop.`;
 

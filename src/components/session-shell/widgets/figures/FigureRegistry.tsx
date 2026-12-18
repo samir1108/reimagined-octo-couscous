@@ -15,6 +15,20 @@
 import { motion } from "framer-motion";
 import { useMemo } from "react";
 import type { ComponentType } from "react";
+import {
+  CosmosFigure,
+  ChakraColumnFigure,
+  FlameFigure,
+  LotusFigure,
+  MandalaFigure,
+  MoonFigure,
+  MountainPathFigure,
+  SunMoonDialFigure,
+  TreeFigure,
+  TwoSoulsFigure,
+  WavesFigure,
+  WitnessEyeFigure,
+} from "./naturalFigures";
 
 export interface FigureProps {
   /** 0..1 — overall practice progress. */
@@ -25,7 +39,23 @@ export interface FigureProps {
   tint: string;
 }
 
-export type FigureId = "meditator" | "mind-field" | "body-outline" | "breath-orb";
+export type FigureId =
+  | "meditator"
+  | "mind-field"
+  | "body-outline"
+  | "breath-orb"
+  | "lotus"
+  | "witness-eye"
+  | "chakra-column"
+  | "moon"
+  | "flame"
+  | "mountain-path"
+  | "waves"
+  | "tree"
+  | "mandala"
+  | "two-souls"
+  | "cosmos"
+  | "sun-moon-dial";
 
 export const FAMILY_TINT: Record<string, string> = {
   stillness: "#d4a94e",
@@ -200,6 +230,18 @@ const FIGURES: Record<FigureId, ComponentType<FigureProps>> = {
   "mind-field": MindFieldFigure,
   "body-outline": BodyOutlineFigure,
   "breath-orb": BreathOrbFigure,
+  lotus: LotusFigure,
+  "witness-eye": WitnessEyeFigure,
+  "chakra-column": ChakraColumnFigure,
+  moon: MoonFigure,
+  flame: FlameFigure,
+  "mountain-path": MountainPathFigure,
+  waves: WavesFigure,
+  tree: TreeFigure,
+  mandala: MandalaFigure,
+  "two-souls": TwoSoulsFigure,
+  cosmos: CosmosFigure,
+  "sun-moon-dial": SunMoonDialFigure,
 };
 
 export function getFigure(id: string): ComponentType<FigureProps> | undefined {

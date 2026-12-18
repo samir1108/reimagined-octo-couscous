@@ -64,6 +64,17 @@ describe("generated expansion", () => {
     }
   });
 
+  it("spreads generated widgets across many distinct figures", () => {
+    const used = new Set<string>();
+    for (const widget of GENERATED_WIDGETS) {
+      const spec = parseWidgetSpec((widget.config as { spec?: unknown }).spec);
+      if (!spec) continue;
+      const first = spec.blocks[0];
+      if (first.type === "figure") used.add(first.figure);
+    }
+    expect(used.size, `only ${[...used].join(", ")} used`).toBeGreaterThanOrEqual(12);
+  });
+
   it("lints clean through the generatedCopy fallback", () => {
     for (const widget of GENERATED_WIDGETS) {
       expect(lintCopy(generatedCopy(widget)), widget.id).toEqual([]);
