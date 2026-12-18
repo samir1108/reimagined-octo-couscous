@@ -569,7 +569,17 @@ function specFor(
   };
 
   // The figure leads: every generated sitting opens with its living illustration.
-  push({ type: "figure", figure: figureForFamily(arch.family), tint: FAMILY_TINT[arch.family], caption: arch.label });
+  // Figures with tappable parts become the input device themselves — the
+  // reader catches a thought, picks a body region, or selects a chakra
+  // directly on the illustration instead of answering a separate question.
+  const interactiveFigure = arch.family === "mind" || arch.family === "focus" || arch.family === "body" || arch.family === "energy" || arch.family === "relational";
+  push({
+    type: "figure",
+    figure: figureForFamily(arch.family),
+    tint: FAMILY_TINT[arch.family],
+    caption: arch.label,
+    interactive: interactiveFigure,
+  });
 
   switch (arch.stem) {
     case "gen_still_arrival":
@@ -608,8 +618,8 @@ function specFor(
       break;
 
     case "gen_body_region":
-      push({ type: "choice", prompt: "Which region speaks first?", options: [{ id: "head", label: "Head" }, { id: "chest", label: "Chest" }, { id: "gut", label: "Gut" }, { id: "back", label: "Back" }, { id: "limbs", label: "Arms and legs" }] });
-      push({ type: "timer", seconds: s(90), prompt: "Stay only there." });
+      // Region selection happens on the interactive body figure above.
+      push({ type: "timer", seconds: s(90), prompt: "Stay only in the region you tapped." });
       push({ type: "input", inputType: "textarea", prompt: "What it actually feels like, in plain words.", minChars: 10 });
       break;
 

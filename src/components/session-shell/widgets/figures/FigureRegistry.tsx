@@ -37,6 +37,12 @@ export interface FigureProps {
   active: boolean;
   /** Family tint as a CSS colour. */
   tint: string;
+  /** Interactive mode: parts are tappable; onPart fires with the part id. */
+  interactive?: boolean;
+  /** Fired when the reader taps a part (interactive mode). */
+  onPart?: (part: string) => void;
+  /** Currently selected part id (interactive mode). */
+  selected?: string | null;
 }
 
 export type FigureId =
@@ -113,7 +119,7 @@ function MeditatorFigure({ progress, tint }: FigureProps) {
 }
 
 /* ── Mind Field: a head profile with drifting thoughts inside ───────────── */
-function MindFieldFigure({ progress, active, tint }: FigureProps) {
+function MindFieldFigure({ progress, active, tint, interactive, onPart, selected }: FigureProps) {
   const particles = useMemo(
     () =>
       Array.from({ length: 7 }, (_, i) => ({
@@ -127,8 +133,12 @@ function MindFieldFigure({ progress, active, tint }: FigureProps) {
       })),
     [],
   );
+  const pick = (id: number) => {
+    if (!interactive || !onPart) return;
+    onPart(`thought-${id}`);
+  };
   return (
-    <svg viewBox="0 0 200 140" className="h-32 w-full" aria-hidden>
+    <svg viewBox="0 0 200 140" className={interactive ? "h-32 w-full cursor-pointer" : "h-32 w-full"} aria-hidden>
       <path
         d="M96 12 q40 0 44 40 q2 22 -10 34 l2 20 q0 8 -10 8 l-14 0 0 14 -36 0 0 -22 q-18 -16 -18 -44 q0 -50 42 -50 Z"
         fill="transparent"
@@ -136,39 +146,48 @@ function MindFieldFigure({ progress, active, tint }: FigureProps) {
         strokeOpacity={0.9}
         strokeWidth={2}
       />
-      {particles.map((p) => (
-        <motion.circle
-          key={p.id}
-          cx={p.cx}
-          cy={p.cy}
-          r={p.r}
-          fill={tint}
-          fillOpacity={0.35 + progress * 0.4}
-          animate={{ x: [0, p.dx, 0, -p.dx * 0.6, 0], y: [0, -p.dx * 0.4, 0, p.dx * 0.3, 0] }}
-          transition={{ duration: p.dur, repeat: Infinity, ease: "easeInOut", delay: p.delay }}
-        />
-      ))}
+      {particles.map((p) => {
+        const isSel = selected === `thought-${p.id}`;
+        return (
+          <g key={p.id} onClick={() => pick(p.id)}>
+            <motion.circle
+              cx={p.cx}
+              cy={p.cy}
+              r={p.r + (isSel ? 2.5 : 0)}
+              fill={tint}
+              fillOpacity={isSel ? 0.9 : 0.35 + progress * 0.4}
+              stroke={isSel ? "#f5ecd8" : "none"}
+              strokeWidth={isSel ? 1.4 : 0}
+              className={interactive ? "cursor-pointer" : ""}
+              animate={{ x: [0, p.dx, 0, -p.dx * 0.6, 0], y: [0, -p.dx * 0.4, 0, p.dx * 0.3, 0] }}
+              transition={{ duration: p.dur, repeat: Infinity, ease: "easeInOut", delay: p.delay }}
+            />
+            {interactive && <circle cx={p.cx} cy={p.cy} r={p.r + 7} fill="transparent" />}
+          </g>
+        );
+      })}
       <text x="14" y="132" fill={tint} fillOpacity={0.55} fontSize="9" fontFamily="monospace">
-        {active ? "field active" : `${Math.round(progress * 100)}% observed`}
+        {interactive ? "tap a thought to catch it" : active ? "field active" : `${Math.round(progress * 100)}% observed`}
       </text>
     </svg>
   );
 }
 
 /* ── Body Outline: regions light up as attention moves ──────────────────── */
-function BodyOutlineFigure({ progress, tint }: FigureProps) {
-  const regions = [
-    { cx: 100, cy: 30, r: 7 },
-    { cx: 100, cy: 58, r: 6 },
-    { cx: 100, cy: 84, r: 6 },
-    { cx: 74, cy: 58, r: 4.5 },
-    { cx: 126, cy: 58, r: 4.5 },
-    { cx: 86, cy: 118, r: 4.5 },
-    { cx: 114, cy: 118, r: 4.5 },
-  ];
-  const lit = Math.ceil(progress * regions.length);
+const BODY_REGIONS = [
+  { id: "head", cx: 100, cy: 30, r: 7, label: "Head" },
+  { id: "chest", cx: 100, cy: 58, r: 6, label: "Chest" },
+  { id: "gut", cx: 100, cy: 84, r: 6, label: "Gut" },
+  { id: "left-arm", cx: 74, cy: 58, r: 4.5, label: "Left arm" },
+  { id: "right-arm", cx: 126, cy: 58, r: 4.5, label: "Right arm" },
+  { id: "left-leg", cx: 86, cy: 118, r: 4.5, label: "Left leg" },
+  { id: "right-leg", cx: 114, cy: 118, r: 4.5, label: "Right leg" },
+];
+
+function BodyOutlineFigure({ progress, tint, interactive, onPart, selected }: FigureProps) {
+  const lit = Math.ceil(progress * BODY_REGIONS.length);
   return (
-    <svg viewBox="0 0 200 140" className="h-32 w-full" aria-hidden>
+    <svg viewBox="0 0 200 140" className={interactive ? "h-32 w-full cursor-pointer" : "h-32 w-full"} aria-hidden>
       <circle cx="100" cy="28" r="10" fill="transparent" stroke={tint} strokeOpacity={0.9} strokeWidth={2} />
       <path
         d="M100 40 L100 96 M76 52 L100 44 L124 52 M100 96 L84 126 M100 96 L116 126"
@@ -178,18 +197,31 @@ function BodyOutlineFigure({ progress, tint }: FigureProps) {
         strokeWidth={2.4}
         strokeLinecap="round"
       />
-      {regions.map((region, i) => (
-        <motion.circle
-          key={i}
-          cx={region.cx}
-          cy={region.cy}
-          r={region.r}
-          fill={tint}
-          fillOpacity={i < lit ? 0.55 : 0.12}
-          animate={i < lit ? { fillOpacity: [0.4, 0.7, 0.5] } : {}}
-          transition={{ duration: 2.4, repeat: i < lit ? Infinity : 0, delay: i * 0.2 }}
-        />
-      ))}
+      {BODY_REGIONS.map((region, i) => {
+        const isSel = selected === region.id;
+        return (
+          <g key={region.id} onClick={() => interactive && onPart?.(region.id)}>
+            <motion.circle
+              cx={region.cx}
+              cy={region.cy}
+              r={region.r + (isSel ? 2 : 0)}
+              fill={tint}
+              fillOpacity={isSel ? 0.85 : i < lit ? 0.55 : 0.12}
+              stroke={isSel ? "#f5ecd8" : "none"}
+              strokeWidth={isSel ? 1.4 : 0}
+              className={interactive ? "cursor-pointer" : ""}
+            >
+              {interactive && <title>{region.label}</title>}
+            </motion.circle>
+            {interactive && <circle cx={region.cx} cy={region.cy} r={region.r + 7} fill="transparent" />}
+            {isSel && (
+              <text x={region.cx + 12} y={region.cy + 3} fill="#f5ecd8" fontSize="9" fontFamily="monospace">
+                {region.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }

@@ -175,6 +175,8 @@ export const widgetBlockSchema = z.discriminatedUnion("type", [
     ]),
     caption: z.string().trim().max(120).optional(),
     tint: z.string().trim().max(20).optional(),
+    /** Parts are tappable; the block gates until a part is selected. */
+    interactive: z.boolean().optional(),
   }),
 ]);
 

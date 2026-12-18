@@ -22,6 +22,7 @@ interface GenericStepWidgetProps {
       choices: string[][];
       scales: Record<string, number>;
       stages?: unknown[];
+      figureParts?: string[];
       blocks: number;
       specTitle: string;
     },
@@ -29,7 +30,7 @@ interface GenericStepWidgetProps {
   ) => void;
 }
 
-type Needs = "none" | "text" | "choice" | "scale" | "timer" | "breath" | "stage" | "hold";
+type Needs = "none" | "text" | "choice" | "scale" | "timer" | "breath" | "stage" | "hold" | "figure";
 
 function needOf(block: WidgetBlock): Needs {
   switch (block.type) {
@@ -45,6 +46,8 @@ function needOf(block: WidgetBlock): Needs {
       return "breath";
     case "hold":
       return "hold";
+    case "figure":
+      return block.interactive ? "figure" : "none";
     case "voice":
     case "draw":
     case "constellation":
@@ -71,6 +74,8 @@ export function GenericStepWidget({ spec, durationSeconds, onComplete }: Generic
   const [choices, setChoices] = useState<Record<number, string[]>>({});
   const [scales, setScales] = useState<Record<number, number>>({});
   const [timedDone, setTimedDone] = useState<Record<number, boolean>>({});
+  const [figureDone, setFigureDone] = useState<Record<number, boolean>>({});
+  const [figureParts, setFigureParts] = useState<Record<number, string>>({});
   const [stageReady, setStageReady] = useState<Record<number, boolean>>({});
   const [stageValues, setStageValues] = useState<Record<number, unknown>>({});
   // Timed edges measure from the step opening, not from mount of the app.
@@ -112,12 +117,14 @@ export function GenericStepWidget({ spec, durationSeconds, onComplete }: Generic
       case "breath":
       case "hold":
         return timedDone[index] === true;
+      case "figure":
+        return figureDone[index] === true;
       case "stage":
         return stageReady[index] === true;
       default:
         return true;
     }
-  }, [need, block, index, responses, choices, scales, timedDone]);
+  }, [need, block, index, responses, choices, scales, timedDone, figureDone]);
 
   function advance() {
     if (!satisfied) return;
@@ -140,13 +147,20 @@ export function GenericStepWidget({ spec, durationSeconds, onComplete }: Generic
         .filter(([, value]) => value !== undefined && value !== null && value !== "")
         .sort((a, b) => a[0] - b[0])
         .map(([, value]) => value);
-      const parts = orderedResponses.length + orderedChoices.length + Object.keys(labelledScales).length + orderedStages.length;
+      const orderedFigureParts = Object.entries(figureParts)
+        .map(([key, value]) => [Number(key), value] as const)
+        .filter(([, value]) => value.length > 0)
+        .sort((a, b) => a[0] - b[0])
+        .map(([, value]) => value);
+      const parts =
+        orderedResponses.length + orderedChoices.length + Object.keys(labelledScales).length + orderedStages.length + orderedFigureParts.length;
       onComplete?.(
         {
           responses: orderedResponses,
           choices: orderedChoices,
           scales: labelledScales,
           stages: orderedStages,
+          figureParts: orderedFigureParts,
           blocks: blocks.length,
           specTitle: spec.title,
         },
@@ -207,6 +221,8 @@ export function GenericStepWidget({ spec, durationSeconds, onComplete }: Generic
           onTimedDone={() => setTimedDone((prev) => ({ ...prev, [index]: true }))}
           onStageReady={(r) => markStageReady(index, r)}
           onStageValue={(v) => markStageValue(index, v)}
+          onFigureDone={() => setFigureDone((prev) => ({ ...prev, [index]: true }))}
+          onFigurePart={(part) => setFigureParts((prev) => ({ ...prev, [index]: part }))}
           index={index}
           blocksLength={blocks.length}
         />
@@ -245,6 +261,8 @@ function Block({
   onTimedDone,
   onStageReady,
   onStageValue,
+  onFigureDone,
+  onFigurePart,
   index,
   blocksLength,
 }: {
@@ -259,6 +277,8 @@ function Block({
   onTimedDone: () => void;
   onStageReady: (ready: boolean) => void;
   onStageValue: (value: unknown) => void;
+  onFigureDone: () => void;
+  onFigurePart: (part: string) => void;
   index: number;
   blocksLength: number;
 }) {
@@ -331,12 +351,18 @@ function Block({
     case "figure": {
       const Fig = getFigure(block.figure);
       if (!Fig) return null;
+      const interactive = Boolean(block.interactive && onFigurePart);
       return (
         <figure className="flex flex-col items-center gap-2 rounded-2xl border border-border/20 bg-card/40 px-3 py-2">
           <Fig
             progress={Math.min(1, (index + 1) / blocksLength)}
             active={index !== blocksLength - 1}
             tint={block.tint ?? "#d4a94e"}
+            interactive={interactive}
+            onPart={(part) => {
+              onFigurePart(part);
+              onFigureDone();
+            }}
           />
           {block.caption && (
             <figcaption className="text-[0.68rem] italic text-muted-foreground/70 font-body">{block.caption}</figcaption>

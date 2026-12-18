@@ -117,48 +117,57 @@ export function WitnessEyeFigure({ progress, tint }: FigureProps) {
 }
 
 /* ── Chakra Column: seven centres light from root upward ────────────────── */
-export function ChakraColumnFigure({ progress, tint }: FigureProps) {
-  const centres = [
-    { y: 118, r: 6.5, c: "#e05c5c" },
-    { y: 100, r: 6, c: "#e08c3c" },
-    { y: 82, r: 5.5, c: "#e0c23c" },
-    { y: 64, r: 5, c: "#5cb87a" },
-    { y: 46, r: 4.5, c: "#4e9ed4" },
-    { y: 30, r: 4, c: "#5b6ed4" },
-    { y: 16, r: 3.6, c: "#a06ec4" },
-  ];
-  const lit = Math.ceil(progress * centres.length);
+const CHAKRA_CENTRES = [
+  { id: "root", y: 118, r: 6.5, c: "#e05c5c" },
+  { id: "sacral", y: 100, r: 6, c: "#e08c3c" },
+  { id: "solar", y: 82, r: 5.5, c: "#e0c23c" },
+  { id: "heart", y: 64, r: 5, c: "#5cb87a" },
+  { id: "throat", y: 46, r: 4.5, c: "#4e9ed4" },
+  { id: "third-eye", y: 30, r: 4, c: "#5b6ed4" },
+  { id: "crown", y: 16, r: 3.6, c: "#a06ec4" },
+];
+
+export function ChakraColumnFigure({ progress, tint, interactive, onPart, selected }: FigureProps) {
+  const lit = Math.ceil(progress * CHAKRA_CENTRES.length);
   return (
-    <svg viewBox="0 0 200 140" className="h-32 w-full" aria-hidden>
+    <svg viewBox="0 0 200 140" className={interactive ? "h-32 w-full cursor-pointer" : "h-32 w-full"} aria-hidden>
       <line x1="100" y1="10" x2="100" y2="128" stroke={tint} strokeOpacity={0.28} strokeWidth={1.4} />
-      {centres.map((c, i) => (
-        <g key={i}>
-          <motion.circle
-            cx="100"
-            cy={c.y}
-            r={c.r}
-            fill={c.c}
-            fillOpacity={i < lit ? 0.85 : 0.12}
-            stroke={c.c}
-            strokeOpacity={0.8}
-            strokeWidth={1.2}
-            animate={i < lit ? { fillOpacity: [0.6, 0.95, 0.7] } : {}}
-            transition={{ duration: 2.2, repeat: Infinity, delay: i * 0.3 }}
-          />
-          {i < lit && (
+      {CHAKRA_CENTRES.map((c, i) => {
+        const isSel = selected === c.id;
+        return (
+          <g key={c.id} onClick={() => interactive && onPart?.(c.id)}>
             <motion.circle
               cx="100"
               cy={c.y}
-              r={c.r + 4}
-              fill="none"
-              stroke={c.c}
-              strokeOpacity={0.35}
-              animate={{ r: [c.r + 3, c.r + 6, c.r + 3], strokeOpacity: [0.4, 0.1, 0.4] }}
-              transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.25 }}
+              r={c.r + (isSel ? 2 : 0)}
+              fill={c.c}
+              fillOpacity={isSel ? 0.95 : i < lit ? 0.85 : 0.12}
+              stroke={isSel ? "#f5ecd8" : c.c}
+              strokeOpacity={isSel ? 1 : 0.8}
+              strokeWidth={isSel ? 1.6 : 1.2}
+              className={interactive ? "cursor-pointer" : ""}
             />
-          )}
-        </g>
-      ))}
+            {i < lit && !isSel && (
+              <motion.circle
+                cx="100"
+                cy={c.y}
+                r={c.r + 4}
+                fill="none"
+                stroke={c.c}
+                strokeOpacity={0.35}
+                animate={{ r: [c.r + 3, c.r + 6, c.r + 3], strokeOpacity: [0.4, 0.1, 0.4] }}
+                transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.25 }}
+              />
+            )}
+            {interactive && <circle cx="100" cy={c.y} r={c.r + 8} fill="transparent" />}
+            {isSel && (
+              <text x="116" y={c.y + 3} fill="#f5ecd8" fontSize="9" fontFamily="monospace">
+                {c.id}
+              </text>
+            )}
+          </g>
+        );
+      })}
       <text x="150" y="132" fill={tint} fillOpacity={0.55} fontSize="9" fontFamily="monospace">
         {lit}/7 centres
       </text>
@@ -414,13 +423,40 @@ export function MandalaFigure({ progress, tint }: FigureProps) {
 }
 
 /* ── Two Souls: figures face each other, a thread bridges them ──────────── */
-export function TwoSoulsFigure({ progress, tint }: FigureProps) {
+export function TwoSoulsFigure({ progress, tint, interactive, onPart, selected }: FigureProps) {
+  const pick = (part: string) => interactive && onPart?.(part);
   return (
-    <svg viewBox="0 0 200 140" className="h-32 w-full" aria-hidden>
-      <circle cx="52" cy="52" r="11" fill="none" stroke={tint} strokeOpacity={0.85} strokeWidth={2} />
-      <path d="M36 108 q16 -30 32 0 Z" fill={tint} fillOpacity={0.2} stroke={tint} strokeOpacity={0.6} strokeWidth={1.4} />
-      <circle cx="148" cy="52" r="11" fill="none" stroke={tint} strokeOpacity={0.85} strokeWidth={2} />
-      <path d="M132 108 q16 -30 32 0 Z" fill={tint} fillOpacity={0.2} stroke={tint} strokeOpacity={0.6} strokeWidth={1.4} />
+    <svg viewBox="0 0 200 140" className={interactive ? "h-32 w-full cursor-pointer" : "h-32 w-full"} aria-hidden>
+      <g onClick={() => pick("self")}>
+        <circle
+          cx="52"
+          cy="52"
+          r={selected === "self" ? 13 : 11}
+          fill="none"
+          stroke={selected === "self" ? "#f5ecd8" : tint}
+          strokeOpacity={0.9}
+          strokeWidth={selected === "self" ? 2.6 : 2}
+          className={interactive ? "cursor-pointer" : ""}
+        />
+        <path d="M36 108 q16 -30 32 0 Z" fill={tint} fillOpacity={0.2} stroke={tint} strokeOpacity={0.6} strokeWidth={1.4} />
+        {interactive && <circle cx="52" cy="70" r="24" fill="transparent" />}
+        {selected === "self" && <text x="30" y="34" fill="#f5ecd8" fontSize="9" fontFamily="monospace">you</text>}
+      </g>
+      <g onClick={() => pick("other")}>
+        <circle
+          cx="148"
+          cy="52"
+          r={selected === "other" ? 13 : 11}
+          fill="none"
+          stroke={selected === "other" ? "#f5ecd8" : tint}
+          strokeOpacity={0.9}
+          strokeWidth={selected === "other" ? 2.6 : 2}
+          className={interactive ? "cursor-pointer" : ""}
+        />
+        <path d="M132 108 q16 -30 32 0 Z" fill={tint} fillOpacity={0.2} stroke={tint} strokeOpacity={0.6} strokeWidth={1.4} />
+        {interactive && <circle cx="148" cy="70" r="24" fill="transparent" />}
+        {selected === "other" && <text x="136" y="34" fill="#f5ecd8" fontSize="9" fontFamily="monospace">them</text>}
+      </g>
       <motion.path
         d={`M62 66 Q100 ${54 - progress * 16} 138 66`}
         fill="none"
@@ -438,7 +474,7 @@ export function TwoSoulsFigure({ progress, tint }: FigureProps) {
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       />
       <text x="14" y="132" fill={tint} fillOpacity={0.55} fontSize="9" fontFamily="monospace">
-        {progress >= 1 ? "connected" : "reaching…"}
+        {progress >= 1 ? "connected" : interactive ? "tap a figure" : "reaching…"}
       </text>
     </svg>
   );
