@@ -6,7 +6,11 @@
  */
 
 import { readNeedSignals } from "@/lib/needEngine";
+import { supabase } from "@/lib/supabase";
+import { computeHumanModel } from "@/lib/human/humanModel";
+import { loadTwin } from "@/lib/intelligence/twinStore";
 import { buildHumanModel } from "./build";
+import { livingModelToHumanModel } from "./fromLiving";
 import { loadHumanModelSnapshot, saveHumanModelSnapshot } from "./snapshot";
 import type { HumanModel } from "./types";
 
@@ -24,10 +28,30 @@ export async function readHumanModel(
     return buildHumanModel({ userId: "anonymous", now: opts.now });
   }
 
-  if (!opts.force) {
-    const snapshot = await loadHumanModelSnapshot(userId);
-    if (snapshot) return snapshot;
+  const now = opts.now ?? new Date();
+  const prior = opts.force ? null : await loadHumanModelSnapshot(userId);
+
+  // E11 — the 100-dimension Living Human Model over the Twin is canonical.
+  // When the Twin can support at least one dimension, project it onto the
+  // twelve layers so HumanModelPage and LifePlan read the same source as the
+  // brain. The older signal builder below is the fallback for an empty Twin.
+  try {
+    const twin = await loadTwin(supabase, userId);
+    const living = computeHumanModel(twin, now.toISOString());
+    if (living.measured > 0) {
+      const projected = livingModelToHumanModel(living, {
+        userId,
+        now,
+        previous: prior ?? undefined,
+      });
+      await saveHumanModelSnapshot(projected);
+      return projected;
+    }
+  } catch {
+    /* Twin unreadable — fall through to the legacy snapshot/signals */
   }
+
+  if (prior) return prior;
 
   const signals = await readNeedSignals(userId);
   const sessionCount = Object.values(signals.concepts).reduce(
