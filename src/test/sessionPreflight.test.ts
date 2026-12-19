@@ -256,3 +256,47 @@ describe("ambient preflight", () => {
     expect(shaped.plan._meta?.ambient?.volume).toBe(0.3);
   });
 });
+
+describe("preflight repairs that used to hard-fail", () => {
+  it("a copy violation offers and applies a clean_copy repair", () => {
+    const banned = plan([step({ title: "You failed again! Level up your streak!" })], {
+      mode: "single",
+    });
+    const result = preflightSessionPlan(banned, { mode: "single", budgetSeconds: 120 });
+    expect(result.ok).toBe(false);
+    expect(result.issues.some((i) => i.code === "copy_violation")).toBe(true);
+    expect(result.repairs.some((r) => r.id === "clean_copy")).toBe(true);
+
+    const repaired = applyPreflightRepair(banned, "clean_copy", { mode: "single" });
+    expect(repaired.plan.steps[0].title).not.toMatch(/!|streak|level up|failed/i);
+    const recheck = preflightSessionPlan(repaired.plan, { mode: "single", budgetSeconds: 120 });
+    expect(recheck.ok).toBe(true);
+  });
+
+  it("shorten never drops the closer while more than one step remains", () => {
+    // 3 steps x 300s = 900s, budget 600s → over by 300s; shaving spare keeps all 3.
+    const steps = [
+      step({ title: "Open", durationSeconds: 300 }),
+      step({ title: "Middle", durationSeconds: 300 }),
+      step({ title: "Close", durationSeconds: 300 }),
+    ];
+    const shaped = applyPreflightRepair(plan(steps, { mode: "sequence" }), "shorten", {
+      mode: "sequence",
+      budgetSeconds: 600,
+    });
+    expect(shaped.plan.steps[shaped.plan.steps.length - 1].title).toBe("Close");
+    expect(planSeconds(shaped.plan.steps)).toBeLessThanOrEqual(budgetWindow(600).max);
+  });
+
+  it("holds the safety single repair to a grounding kind", () => {
+    const steps = [
+      step({ kind: "witness", title: "Witness" }),
+      step({ kind: "breathwork", title: "Breathe" }),
+    ];
+    const shaped = applyPreflightRepair(plan(steps, { mode: "sequence", safety: "hold" }), "single", {
+      mode: "sequence",
+    });
+    expect(shaped.plan.steps).toHaveLength(1);
+    expect(shaped.plan.steps[0].kind).toBe("breathwork");
+  });
+});

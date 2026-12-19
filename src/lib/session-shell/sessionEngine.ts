@@ -50,9 +50,12 @@ function scoreFramework(
   gate: string,
   energy: string,
   minutes: number,
+  requestedMode: SessionMode | null = null,
 ): SessionFramework | undefined {
   if (!intent.trim()) return undefined;
-  const scored = SESSION_FRAMEWORKS.filter((framework) => !framework.groundingOnly)
+  const scored = SESSION_FRAMEWORKS.filter(
+    (framework) => !framework.groundingOnly && (requestedMode === null || framework.mode === requestedMode),
+  )
     .map((framework) => {
       const tagHits = (framework.tags ?? []).filter((tag) => intent.includes(tag)).length;
       const gateFit = framework.gates ? (framework.gates.includes(gate) ? 2 : -1) : 0;
@@ -73,6 +76,7 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
   const intent = (input.intent ?? "").toLowerCase();
 
   let mode: SessionMode = input.mode ?? "sequence";
+  const requestedMode: SessionMode | null = input.mode ?? null;
   let framework: SessionFramework | undefined;
 
   // 1. Safety outranks everything.
@@ -111,7 +115,7 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
     } else if (/\b(inquiry|truth|awareness)\b|who am i|\bself\b/.test(intent)) {
       framework = byId("deep_inquiry");
       reasons.push("intent names inquiry");
-    } else if (/\b(open|space|unfold|longer)/.test(intent)) {
+    } else if (/\b(open|space|unfold|longer)/.test(intent) && (requestedMode === null || requestedMode === "open")) {
       framework = byId("field_open");
       mode = "open";
       reasons.push("intent asks for space");
@@ -127,9 +131,14 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
       framework = byId("sleep_release") ?? byId("evening_unwind");
       if (framework) reasons.push(`brain:${brain.action} → ${framework.id}`);
     } else if (brain.action === "practice" && brain.weakestDomain) {
-      const match = SESSION_FRAMEWORKS.find(
+      const matches = SESSION_FRAMEWORKS.filter(
         (f) => !f.groundingOnly && (f.tags ?? []).includes(brain.weakestDomain as string),
       );
+      // Explicit mode wins: a reader who asked for a sequence must not get a
+      // micro arc just because the tag match came first in the expanded list.
+      const match =
+        (requestedMode ? matches.find((f) => f.mode === requestedMode) : undefined) ??
+        (!requestedMode ? matches.find((f) => f.mode === "sequence") ?? matches[0] : undefined);
       if (match) {
         framework = match;
         reasons.push(`brain: weakest ${brain.weakest} → ${match.id}`);
@@ -147,7 +156,7 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
     const gate = (input.gate ?? "").toLowerCase();
     const energy = input.energy ?? "medium";
     // The expanded arc library speaks the reader's language first.
-    framework = scoreFramework(intent, gate, String(energy), minutes);
+    framework = scoreFramework(intent, gate, String(energy), minutes, requestedMode);
     if (framework) reasons.push(`intent tags matched "${framework.id}"`);
     else if (gate === "morning") framework = byId("morning_threshold");
     else if (gate === "midday") framework = byId("midday_reset");

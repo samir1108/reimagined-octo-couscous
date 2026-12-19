@@ -55,6 +55,10 @@ export interface EvidenceRecord {
   /** The envelope this came from. */
   inputId: string;
   concept: string;
+  /** Every concept this observation moved — multi-concept signals move several. */
+  concepts?: string[];
+  /** The observed 0–1 value folded into the belief, kept so replay is exact. */
+  observedValue?: number;
   observedAt: string;
   provenance: "reported" | "inferred" | "estimated";
   /** The sentence/event, verbatim where possible. */
@@ -241,6 +245,8 @@ export function updateTwin(
       id: evidenceId,
       inputId: input.id,
       concept: allowed[0],
+      concepts: [...allowed],
+      observedValue: signal.confidence,
       observedAt,
       provenance: signal.provenance,
       detail: signal.evidence,
@@ -293,8 +299,13 @@ export function updateTwin(
 export function replayTwin(evidence: EvidenceRecord[]): Record<string, Estimate> {
   const out: Record<string, Estimate> = {};
   for (const record of evidence) {
-    const prior = out[record.concept];
-    out[record.concept] = blend(prior, record.weight, record.weight, record.observedAt);
+    const concepts = record.concepts && record.concepts.length ? record.concepts : [record.concept];
+    // Older records predate observedValue; their weight was the value.
+    const value = record.observedValue ?? record.weight;
+    for (const concept of concepts) {
+      const prior = out[concept];
+      out[concept] = blend(prior, record.weight, value, record.observedAt);
+    }
   }
   return out;
 }

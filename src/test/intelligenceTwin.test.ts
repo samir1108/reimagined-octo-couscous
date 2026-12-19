@@ -206,3 +206,46 @@ describe("evidence ageing", () => {
     expect(twin.beliefs.energy.estimate.mean).toBeCloseTo(0.9, 10);
   });
 });
+
+describe("the evidence record is replayable", () => {
+  it("keeps the observed value and every moved concept", () => {
+    // A body signal moves TWO concepts (body_awareness + stress). The record
+    // used to credit only the first and drop the value, so replay was wrong.
+    const body = envelope({
+      signals: [{ domain: "body", construct: "tension", provenance: "reported", confidence: 0.7, evidence: ["tense"], observedAt: "2026-12-06T09:00:00Z" }],
+    });
+    const twin = updateTwin(emptyTwin("u"), body, 0.3, "2026-12-06T09:00:00Z").twin;
+    expect(twin.evidence).toHaveLength(1);
+    expect(twin.evidence[0].concepts).toEqual(informedConcepts("body"));
+    expect(twin.evidence[0].observedValue).toBeCloseTo(0.7, 10);
+  });
+
+  it("rebuilds the exact beliefs — mean, spread, sd and observation count", () => {
+    let twin = emptyTwin("u");
+    const at = ["2026-12-06T09:00:00Z", "2026-12-06T10:00:00Z", "2026-12-07T09:00:00Z"];
+    twin = updateTwin(twin, envelope({
+      signals: [{ domain: "body", construct: "tension", provenance: "reported", confidence: 0.7, evidence: ["tense"], observedAt: at[0] }],
+    }), 0.3, at[0]).twin;
+    twin = updateTwin(twin, envelope({
+      signals: [{ domain: "energy", construct: "steady", provenance: "reported", confidence: 0.55, evidence: ["ok"], observedAt: at[1] }],
+    }), 0.25, at[1]).twin;
+    twin = updateTwin(twin, envelope({
+      signals: [{ domain: "body", construct: "calm", provenance: "estimated", confidence: 0.4, evidence: [], observedAt: at[2] }],
+    }), 0.2, at[2]).twin;
+
+    const replayed = replayTwin(twin.evidence);
+    for (const [concept, belief] of Object.entries(twin.beliefs)) {
+      expect(replayed[concept], concept).toBeDefined();
+      expect(replayed[concept].mean, `${concept}.mean`).toBeCloseTo(belief.estimate.mean, 10);
+      expect(replayed[concept].sd, `${concept}.sd`).toBeCloseTo(belief.estimate.sd, 10);
+      expect(replayed[concept].spread, `${concept}.spread`).toBeCloseTo(belief.estimate.spread, 10);
+      expect(replayed[concept].observations, `${concept}.observations`).toBeCloseTo(belief.estimate.observations, 10);
+    }
+  });
+
+  it("still replays legacy records that predate observedValue", () => {
+    const legacy = [{ id: "ev1", inputId: "i1", concept: "energy", observedAt: "2026-12-06T09:00:00Z", provenance: "reported" as const, detail: [], weight: 0.5 }];
+    const replayed = replayTwin(legacy);
+    expect(replayed.energy.mean).toBeCloseTo(0.5, 10);
+  });
+});

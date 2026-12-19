@@ -14,7 +14,7 @@
  */
 
 import { foldHumanSignals, journalSignals } from "./journalIngest";
-import { loadTwin, saveTwin } from "./twinStore";
+import { mutateTwin } from "./twinStore";
 
 /**
  * Persist a voice-transcript fold. Empty/short transcripts write nothing —
@@ -28,17 +28,17 @@ export async function ingestVoiceTranscript(
 ): Promise<void> {
   if (!userId || !transcript || transcript.trim().length < 2) return;
   try {
-    const twin = await loadTwin(client, userId);
-    const humans = journalSignals(transcript, userId, at, "voice").map((s) => ({
-      ...s,
-      validity: 0.85,
-    }));
-    const { twin: next, moved } = foldHumanSignals(twin, humans, transcript, at, 0.25, {
-      modality: "voice",
-      source: "self_report",
+    await mutateTwin(client, userId, (twin) => {
+      const humans = journalSignals(transcript, userId, at, "voice").map((s) => ({
+        ...s,
+        validity: 0.85,
+      }));
+      const { twin: next, moved } = foldHumanSignals(twin, humans, transcript, at, 0.25, {
+        modality: "voice",
+        source: "self_report",
+      });
+      return { next, changed: moved.length > 0 };
     });
-    if (moved.length === 0) return;
-    await saveTwin(client, userId, next, at);
   } catch {
     /* best-effort: the reflection is kept; the model learns at the next one */
   }

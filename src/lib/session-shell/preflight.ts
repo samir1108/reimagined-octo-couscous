@@ -29,7 +29,7 @@ export interface PreflightIssue {
 }
 
 export interface PreflightRepair {
-  id: "shorten" | "trim" | "single" | "drop_invalid" | "simplify_spec" | "ambient_default";
+  id: "shorten" | "trim" | "single" | "drop_invalid" | "simplify_spec" | "ambient_default" | "clean_copy";
   label: string;
   detail: string;
 }
@@ -251,11 +251,37 @@ export function preflightSessionPlan(
       message: "The copy uses exclamation marks, streaks, scores, or gamified language.",
       severity: "error",
     });
+    repairs.push({
+      id: "clean_copy",
+      label: "Soften the copy",
+      detail: "Remove exclamation marks and gamified words.",
+    });
   }
 
   const ok = !issues.some((issue) => issue.severity === "error");
   return { ok, mode, steps, totalSeconds, issues, repairs };
 }
+
+const GROUNDING_KINDS = new Set([
+  "breathwork",
+  "body_scan",
+  "silent_sit",
+  "practice",
+  "noticing",
+  "contemplation",
+  "walking",
+  "movement",
+  "stretching",
+]);
+
+const CLEAN_COPY = (text: string): string =>
+  text
+    .replace(/!/g, ".")
+    .replace(/\bstreaks?\b/gi, "continuity")
+    .replace(/\blevel up\b/gi, "grow")
+    .replace(/\bbeat your\b/gi, "meet your")
+    .replace(/\bperfect score\b/gi, "honest reading")
+    .replace(/\bfailed\b/gi, "missed");
 
 /**
  * Apply the least invasive repair. Returns the shaped plan plus the repair id
@@ -276,9 +302,15 @@ export function applyPreflightRepair(
     case "trim":
       steps = steps.slice(0, MODE_LIMITS[mode].max);
       break;
-    case "single":
-      steps = steps.slice(0, 1);
+    case "single": {
+      // Under a safety hold the surviving step must be a grounding one — the
+      // first step of an arc may be an inquiry or a witness that safety forbade.
+      const verdict = plan._meta?.safety;
+      const held = verdict === "hold" || verdict === "refer" || verdict === "rest_only";
+      const grounding = steps.find((step) => GROUNDING_KINDS.has(String(step.kind)));
+      steps = held && grounding ? [grounding] : steps.slice(0, 1);
       break;
+    }
     case "simplify_spec":
       steps = steps.map((step) => {
         if (!step.params) return step;
@@ -302,23 +334,54 @@ export function applyPreflightRepair(
       };
       break;
     case "shorten": {
-      // Shave the last step's seconds until the plan fits the window.
+      // Shave spare seconds off the longest step(s) first.
       const budget = opts.budgetSeconds ?? plan._meta?.budgetSeconds ?? planSeconds(steps);
       const max = budgetWindow(budget).max;
-      while (steps.length > 1 && planSeconds(steps) > max) {
-        const last = steps[steps.length - 1];
-        const current = secondsOf(last);
+      let guard = 0;
+      while (planSeconds(steps) > max && guard < 24) {
+        guard += 1;
         const overflow = planSeconds(steps) - max;
-        if (current - overflow >= MIN_STEP_SECONDS) {
-          steps[steps.length - 1] = {
-            ...last,
-            durationSeconds: current - overflow,
-            est_minutes: Math.max(1, Math.round((current - overflow) / 60)),
-          };
-          break;
+        let idx = -1;
+        let bestSpare = 0;
+        for (let i = 0; i < steps.length; i += 1) {
+          const spare = secondsOf(steps[i]) - MIN_STEP_SECONDS;
+          if (spare > bestSpare) {
+            bestSpare = spare;
+            idx = i;
+          }
         }
-        steps.pop();
+        if (idx < 0 || bestSpare <= 0) break;
+        const step = steps[idx];
+        const reduced = secondsOf(step) - Math.min(overflow, bestSpare);
+        steps[idx] = {
+          ...step,
+          durationSeconds: reduced,
+          est_minutes: Math.max(1, Math.round(reduced / 60)),
+        };
       }
+      // Still over: drop from the MIDDLE so the opener and the closer survive.
+      let drops = 0;
+      while (planSeconds(steps) > max && steps.length > 1 && drops < 24) {
+        drops += 1;
+        const index = steps.length > 2 ? Math.floor(steps.length / 2) : 0;
+        steps.splice(index, 1);
+      }
+      break;
+    }
+    case "clean_copy": {
+      // Tone violations are repaired locally rather than failing the sitting.
+      plan = {
+        ...plan,
+        intent: CLEAN_COPY(plan.intent ?? ""),
+        intro: CLEAN_COPY(plan.intro ?? ""),
+        steps: steps.map((step) => ({
+          ...step,
+          title: step.title ? CLEAN_COPY(step.title) : step.title,
+          prompt: step.prompt ? CLEAN_COPY(step.prompt) : step.prompt,
+          script: step.script ? step.script.map(CLEAN_COPY) : step.script,
+        })),
+      };
+      steps = plan.steps ?? steps;
       break;
     }
   }

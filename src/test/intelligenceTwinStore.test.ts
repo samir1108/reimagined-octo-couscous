@@ -4,6 +4,7 @@ import { TWIN_VERSION, emptyTwin, updateTwin } from "@/lib/intelligence/twin";
 import {
   deserializeTwin,
   loadTwin,
+  mutateTwin,
   saveTwin,
   serializeTwin,
   type TwinStoreClient,
@@ -139,5 +140,39 @@ describe("the ingest helper is unused here but keeps the types honest", () => {
       signals: [{ domain: "energy", construct: "e", provenance: "reported", confidence: 0.5 }],
     });
     expect(input.understood).not.toBeNull();
+  });
+});
+
+describe("serialised Twin folds (mutateTwin)", () => {
+  it("two concurrent folds both land — no lost update", async () => {
+    // Without the per-user queue both folds load the same empty Twin and the
+    // second save overwrites the first: the lost-update race the audit found.
+    const { client } = spyClient();
+    await Promise.all([
+      mutateTwin(client, "u1", (twin) => {
+        const { twin: next } = updateTwin(twin, signal(0.9), 0.3, "2026-12-06T09:00:00Z");
+        return { next, changed: true };
+      }),
+      mutateTwin(client, "u1", (twin) => {
+        const { twin: next } = updateTwin(twin, signal(0.1), 0.3, "2026-12-06T09:00:00Z");
+        return { next, changed: true };
+      }),
+    ]);
+    const loaded = await loadTwin(client, "u1");
+    expect(loaded.beliefs.energy.estimate.observations).toBe(2);
+  });
+
+  it("skips the write when the fold reports no change", async () => {
+    const { client, state } = spyClient();
+    await mutateTwin(client, "u1", (twin) => ({ next: twin, changed: false }));
+    expect(state.inserted).toHaveLength(0);
+    expect(state.deleted).toBe(false);
+  });
+
+  it("returns the fold's result and ignores folds without a reader", async () => {
+    const { client } = spyClient();
+    const result = await mutateTwin(client, "u1", () => ({ next: emptyTwin("u1"), changed: false, result: 42 }));
+    expect(result).toBe(42);
+    expect(await mutateTwin(client, "", () => ({ next: emptyTwin(""), changed: false, result: 1 }))).toBeUndefined();
   });
 });

@@ -13,7 +13,7 @@
 
 import { decide } from "./decision";
 import { updateTwin } from "./twin";
-import { loadTwin, saveTwin } from "./twinStore";
+import { loadTwin, mutateTwin } from "./twinStore";
 import { ingestInput } from "./ingest";
 import { toIntelligenceSignals, type HumanSignal } from "./humanSignal";
 import { loadPracticeState } from "./practiceStore";
@@ -86,9 +86,10 @@ export async function ingestEnergyReport(
       signals: toIntelligenceSignals([human]),
     });
     if (!understood) return;
-    const twin = await loadTwin(client, userId);
-    const { twin: next } = updateTwin(twin, understood, 0.25, at);
-    await saveTwin(client, userId, next, at);
+    await mutateTwin(client, userId, (twin) => {
+      const { twin: next, moved } = updateTwin(twin, understood, 0.25, at);
+      return { next, changed: moved.length > 0 };
+    });
   } catch {
     /* best-effort: a start must never fail on a snapshot write */
   }

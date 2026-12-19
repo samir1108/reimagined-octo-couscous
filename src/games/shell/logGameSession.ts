@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { ingestInput } from "@/lib/intelligence/ingest";
 import { toIntelligenceSignals, type HumanSignal } from "@/lib/intelligence/humanSignal";
-import { loadTwin, saveTwin } from "@/lib/intelligence/twinStore";
+import { mutateTwin } from "@/lib/intelligence/twinStore";
 import { updateTwin } from "@/lib/intelligence/twin";
 import { track } from "@/lib/observability";
 
@@ -71,9 +71,10 @@ export async function logGameSession(payload: GameSessionPayload): Promise<void>
         signals: toIntelligenceSignals([gameHumanSignal(payload, user.id, at)]),
       });
       if (understood) {
-        const twin = await loadTwin(supabase, user.id);
-        const { twin: next } = updateTwin(twin, understood, 0.2, at);
-        await saveTwin(supabase, user.id, next, at);
+        await mutateTwin(supabase, user.id, (twin) => {
+          const { twin: next, moved } = updateTwin(twin, understood, 0.2, at);
+          return { next, changed: moved.length > 0 };
+        });
       }
     } catch {
       /* silent — best-effort enrichment only */

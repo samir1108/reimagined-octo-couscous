@@ -8,7 +8,7 @@ import { readVLevelHistory, recordVLevel } from "@/lib/intelligence/recordVLevel
 import { readVLevelChange } from "@/lib/intelligence/vlevelRecord";
 import { calculateVLevel } from "@/lib/shared/vLevel";
 import { updateTwin } from "@/lib/intelligence/twin";
-import { loadTwin, saveTwin } from "@/lib/intelligence/twinStore";
+import { mutateTwin } from "@/lib/intelligence/twinStore";
 import { sessionInputIsInformative, sessionTwinInput, stepEvidence } from "@/lib/intelligence/sessionTwin";
 import { observeSittingPractices } from "@/lib/intelligence/practiceStore";
 
@@ -604,9 +604,10 @@ export async function persistSessionTwin(
     });
     const input = sessionTwinInput(steps, at, "completion", userId);
     if (!sessionInputIsInformative(input)) return;
-    const twin = await loadTwin(supabase, userId);
-    const { twin: next } = updateTwin(twin, input, 0.3, at);
-    await saveTwin(supabase, userId, next, at);
+    await mutateTwin(supabase, userId, (twin) => {
+      const { twin: next, moved } = updateTwin(twin, input, 0.3, at);
+      return { next, changed: moved.length > 0 };
+    });
 
     // Practice mastery: the same sitting, seen as practice development. One
     // observation per distinct practice, honest evidence only.

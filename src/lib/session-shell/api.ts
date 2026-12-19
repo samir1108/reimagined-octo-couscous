@@ -620,11 +620,19 @@ export async function startGenerativeSession(args: {
       // Mirror of the server brain lock: when the Twin rested this reader, the
       // skeleton is trimmed to the lock's ceiling BEFORE shape is restored —
       // otherwise this re-application would undo the server's trim.
+      const safetyHold = ["hold", "refer", "rest_only"].includes(
+        String(args.prescription?.suitability?.verdict ?? ""),
+      );
       const brainTrim = shapeBrainLock(brain, parsedSkeleton?.steps.length ?? 0);
-      const lockedSkeleton =
+      let lockedSkeleton =
         parsedSkeleton && brainTrim.rests
           ? { ...parsedSkeleton, steps: trimToCeiling(parsedSkeleton.steps, brainTrim.stepCeil) }
           : parsedSkeleton;
+      // Mirror of the server safety shaping: a held body gets one grounding
+      // step, however large the engine skeleton was.
+      if (lockedSkeleton && safetyHold && lockedSkeleton.steps.length > 1) {
+        lockedSkeleton = { ...lockedSkeleton, steps: trimToCeiling(lockedSkeleton.steps, 1) };
+      }
       const shapedSteps = isCrisisPlan
         ? composerSteps
         : lockedSkeleton
@@ -701,7 +709,11 @@ export async function startGenerativeSession(args: {
       const guard = isCrisisPlan
         ? { plan: built, quality: Number(meta.contentQuality ?? 0), errors: [] as string[] }
         : guardPlan(built, args.timeBudgetMin ?? 8, gate);
-      const mode = args.mode ?? deriveSessionMode(guard.plan.steps.length);
+      // The mode is the sitting's own shape: an explicit "sequence" over a
+      // one-step plan can never be repaired into two steps, and preflight would
+      // otherwise hard-fail a sitting that is simply single. Downgrade instead.
+      let mode: SessionMode = args.mode ?? decision.mode ?? deriveSessionMode(guard.plan.steps.length);
+      if (mode === "sequence" && guard.plan.steps.length < 2) mode = "single";
       const budgetSeconds =
         args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined);
 
@@ -712,7 +724,11 @@ export async function startGenerativeSession(args: {
       for (let attempt = 0; !isCrisisPlan && !preflight.ok && attempt < 3; attempt += 1) {
         const repair = preflight.repairs[0];
         if (!repair) break;
-        plan = applyPreflightRepair(plan, repair.id, { mode, budgetSeconds }).plan;
+        const applied = applyPreflightRepair(plan, repair.id, { mode, budgetSeconds });
+        plan = applied.plan;
+        // Repairs can change the shape (single → sequence becomes single); the
+        // next preflight must judge the plan by its new mode, not the old one.
+        mode = applied.mode;
         preflight = preflightSessionPlan(plan, { mode, budgetSeconds });
       }
       if (plan._meta) {

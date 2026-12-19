@@ -808,7 +808,7 @@ const brainHint = (body.brain && typeof body.brain === "object" ? body.brain : n
     // one. This is enforced independently of what the model returns.
     const brainLock = shapeBrainLock(brainHint, rawStepBudget);
     const brainCeil = brainLock.rests ? brainLock.stepCeil : rawStepBudget;
-    const stepBudget = rx?.oneStep || crisisElevated ? Math.min(2, brainCeil) : brainCeil;
+    const stepBudget = rx?.oneStep || crisisElevated || safetyBlocked ? Math.min(2, brainCeil) : brainCeil;
     // The brain lock outranks both the council and the skeleton: a resting
     // reader gets the Settling archetype and a skeleton trimmed to the
     // ceiling, or applySkeleton would restore the full shape over the lock.
@@ -816,6 +816,15 @@ const brainHint = (body.brain && typeof body.brain === "object" ? body.brain : n
       council.archetype = "Settling";
       if (skeleton && skeleton.steps.length > brainLock.stepCeil) {
         skeleton = { ...skeleton, steps: trimToCeiling(skeleton.steps, brainLock.stepCeil) };
+      }
+    }
+    // Safety verdicts govern the skeleton too, not only the prompt text: a held
+    // body gets one grounding step; elevated distress at most two. Without the
+    // trim, applySkeleton restores the full engine arc over the verdict.
+    if ((safetyBlocked || crisisElevated) && skeleton && skeleton.steps.length > 1) {
+      const ceiling = safetyBlocked ? 1 : Math.min(2, stepBudget);
+      if (skeleton.steps.length > ceiling) {
+        skeleton = { ...skeleton, steps: trimToCeiling(skeleton.steps, ceiling) };
       }
     }
     const frameworkLock = typeof body.framework === "string" ? body.framework : null;

@@ -87,3 +87,32 @@ describe("session engine decisions", () => {
   });
 });
 
+describe("an explicit mode is respected", () => {
+  it("a sequence request never resolves to a single-step sitting", () => {
+    const d = decideSession({ mode: "sequence", intent: "I want open space and a longer sit", minutes: 12 });
+    expect(d.framework.mode).toBe("sequence");
+    expect(d.mode).toBe("sequence");
+    expect(d.steps).toBeGreaterThanOrEqual(2);
+  });
+
+  it("a sequence request picks a sequence arc for a brain domain match, not the micro arc", () => {
+    const brain = {
+      action: "practice" as const,
+      weakest: "focus",
+      weakestDomain: "focus",
+      coverage: 0.6,
+      contradictions: 0,
+      reason: "test",
+    };
+    const d = decideSession({ mode: "sequence", minutes: 12, brain });
+    expect(d.framework.mode).toBe("sequence");
+    expect(d.framework.id.endsWith("_micro")).toBe(false);
+  });
+
+  it("an explicit open request keeps the open arc even when intent asks for space", () => {
+    const d = decideSession({ mode: "open", minutes: 30, intent: "open space unfold" });
+    expect(d.framework.mode).toBe("open");
+    expect(d.mode).toBe("open");
+  });
+});
+

@@ -20,7 +20,7 @@ import { toIntelligenceSignals, type HumanSignal } from "./humanSignal";
 import { ingestInput, type RawInput } from "./ingest";
 import type { SignalDomain } from "./signals";
 import { updateTwin, type Twin } from "./twin";
-import { loadTwin, saveTwin } from "./twinStore";
+import { mutateTwin } from "./twinStore";
 
 /**
  * Emotion families are not intelligence domains. A fear-family word is evidence
@@ -168,15 +168,17 @@ export async function ingestJournalEntry(
 ): Promise<void> {
   if (!userId || !text || text.trim().length < 2) return;
   try {
-    const twin = await loadTwin(client, userId);
-    // Interpret-first (tone-aware), lexicon fallback (deterministic). Either
-    // way the entry folds exactly once.
-    const llmSignals = await interpretSignals(text, userId, at);
-    const { twin: next, moved } = llmSignals
-      ? foldHumanSignals(twin, llmSignals, text, at, 0.25)
-      : ingestJournalText(twin, text, at);
-    if (moved.length === 0) return;
-    await saveTwin(client, userId, next, at);
+    // Serialised fold: the read + LLM interpret + fold + save happen inside
+    // the per-user queue, so a concurrent energy/game fold cannot be lost.
+    await mutateTwin(client, userId, async (twin) => {
+      // Interpret-first (tone-aware), lexicon fallback (deterministic). Either
+      // way the entry folds exactly once.
+      const llmSignals = await interpretSignals(text, userId, at);
+      const { twin: next, moved } = llmSignals
+        ? foldHumanSignals(twin, llmSignals, text, at, 0.25)
+        : ingestJournalText(twin, text, at);
+      return { next, changed: moved.length > 0 };
+    });
   } catch {
     /* best-effort: the entry is saved; the model learns at the next entry */
   }

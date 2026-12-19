@@ -15,7 +15,7 @@
 import { toIntelligenceSignals, type HumanSignal } from "./humanSignal";
 import { ingestInput } from "./ingest";
 import { updateTwin } from "./twin";
-import { loadTwin, saveTwin } from "./twinStore";
+import { mutateTwin } from "./twinStore";
 
 /** Elder-assessment band → intelligence domain. The reviewable mapping. */
 export const ELDER_BAND_DOMAIN = {
@@ -79,9 +79,10 @@ export async function ingestAssessmentReading(
       signals: toIntelligenceSignals(humans),
     });
     if (!understood) return;
-    const twin = await loadTwin(client, userId);
-    const { twin: next } = updateTwin(twin, understood, 0.35, at);
-    await saveTwin(client, userId, next, at);
+    await mutateTwin(client, userId, (twin) => {
+      const { twin: next, moved } = updateTwin(twin, understood, 0.35, at);
+      return { next, changed: moved.length > 0 };
+    });
   } catch {
     /* best-effort: the assessment is saved; the model learns at the next one */
   }

@@ -114,3 +114,39 @@ export async function saveTwin(
     return { saved: false, reason: (e as Error).message };
   }
 }
+
+/**
+ * Serialised read-modify-write for the Twin.
+ *
+ * Every writer used to `loadTwin → updateTwin → saveTwin` independently. Two
+ * writers (e.g. energy tap + journal) interleaved: both loaded the same base,
+ * both saved — the second overwrite silently dropped the first fold. The queue
+ * below serialises folds per user within the tab, so each fold sees the
+ * previous one's result. `changed: false` skips the write entirely.
+ */
+const writeQueues = new Map<string, Promise<void>>();
+
+export type TwinFoldResult<T = unknown> = { next: Twin; changed: boolean; result?: T };
+
+export function mutateTwin<T = unknown>(
+  client: unknown,
+  userId: string,
+  fold: (twin: Twin) => Promise<TwinFoldResult<T>> | TwinFoldResult<T>,
+): Promise<T | undefined> {
+  if (!userId) return Promise.resolve(undefined);
+  const previous = writeQueues.get(userId) ?? Promise.resolve();
+  const run = previous
+    .then(async () => {
+      const twin = await loadTwin(client, userId);
+      const out = await fold(twin);
+      if (out.changed) await saveTwin(client, userId, out.next);
+      return out.result;
+    })
+    .catch(() => undefined as T | undefined);
+  const tail = run.then(() => undefined);
+  writeQueues.set(userId, tail);
+  void tail.then(() => {
+    if (writeQueues.get(userId) === tail) writeQueues.delete(userId);
+  });
+  return run;
+}
