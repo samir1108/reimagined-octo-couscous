@@ -1,109 +1,125 @@
 import { describe, expect, it } from "vitest";
-import {
-  applyOutcome,
-  buildHumanModel,
-  HUMAN_LAYER_IDS,
-  HUMAN_MODEL_DISCLAIMER,
-  projectHumanModel,
-  projectLayer,
-  type HumanModel,
-} from "@/lib/humanModel";
 
-const NOW = new Date("2026-11-17T10:00:00Z");
+import { computeHumanModel, readDimensionByKey, measuredReadings, HUMAN_MODEL_NOTE } from "@/lib/human/humanModel";
+import { emptyTwin, type Twin } from "@/lib/intelligence/twin";
 
-function model(overrides: Record<string, unknown> = {}): HumanModel {
-  return buildHumanModel({
-    userId: "u1",
-    now: NOW,
-    dimensionBands: { body: 4, emotion: 5, thought: 6, awareness: 3 },
-    capabilityLevels: { observation: 2, self_inquiry: 1, breath: 2 },
-    overallBand: 4,
-    sessionCount: 12,
-    lastSessionAt: "2026-11-16T10:00:00Z",
-    ...overrides,
+function belief(concept: string, mean: number, observations = 4, spread = 0.1) {
+  return {
+    concept,
+    modelVersion: "blend.v1",
+    estimate: {
+      mean,
+      sd: 0.1,
+      spread,
+      observations,
+      lastUpdated: "2026-12-19T08:00:00Z",
+      evidenceIds: [],
+    },
+  };
+}
+
+function twinWith(partial: Record<string, { mean: number; observations?: number; spread?: number }>): Twin {
+  const twin = emptyTwin("u1");
+  for (const [concept, spec] of Object.entries(partial)) {
+    twin.beliefs[concept] = belief(concept, spec.mean, spec.observations ?? 4, spec.spread ?? 0.1);
+  }
+  return twin;
+}
+
+function addEvidence(
+  twin: Twin,
+  concept: string,
+  observedValue: number,
+  observedAt: string,
+  weight = 1,
+): void {
+  twin.evidence.push({
+    id: `${concept}-${twin.evidence.length}`,
+    inputId: "inp",
+    concept,
+    concepts: [concept],
+    observedValue,
+    observedAt,
+    provenance: "reported",
+    detail: [],
+    weight,
   });
 }
 
-describe("human model", () => {
-  it("builds all twelve layers with bounded state", () => {
-    const m = model();
-    expect(Object.keys(m.layers)).toHaveLength(12);
-    for (const id of HUMAN_LAYER_IDS) {
-      expect(m.layers[id].state).toBeGreaterThanOrEqual(0);
-      expect(m.layers[id].state).toBeLessThanOrEqual(1);
-      expect(m.layers[id].predicted.y1.mid).toBeLessThanOrEqual(m.layers[id].predicted.y10.mid);
-    }
-    expect(m.summary.readiness).toBeGreaterThan(0);
+describe("the Living Human Model", () => {
+  it("is an empty, honest model when there is no Twin", () => {
+    const model = computeHumanModel(null);
+    expect(model.total).toBe(100);
+    expect(model.measured).toBe(0);
+    expect(model.readings).toHaveLength(100);
+    expect(model.readings.every((r) => r.level === null)).toBe(true);
+    expect(model.byGroup).toHaveLength(9);
+    expect(model.byGroup.every((g) => g.measured === 0 && g.averageLevel === null)).toBe(true);
+    expect(model.note).toContain("not a clinical measure");
+    expect(HUMAN_MODEL_NOTE).toBe(model.note);
   });
 
-  it("turns low sleep into a body drop and a rest intervention", () => {
-    const m = model({ sleepHours: 4 });
-    expect(m.layers.body.state).toBeLessThan(0.5);
-    expect(m.layers.body.interventions).toContain("rest_protocol");
+  it("reads capacity, level, levelName, stability and basis for an informed dimension", () => {
+    const twin = twinWith({ awareness: { mean: 0.8, observations: 4, spread: 0.1 } });
+    const reading = readDimensionByKey(twin, "self_awareness", "2026-12-19T09:00:00Z")!;
+    expect(reading.capacity).toBeCloseTo(0.8, 10);
+    expect(reading.level).toBe(8);
+    expect(reading.levelName).toBe("Stable");
+    expect(reading.stability).toBeCloseTo(0.9, 10);
+    expect(reading.basis).toEqual(["awareness"]);
+    expect(reading.confidence).toBeGreaterThan(0);
+    expect(reading.confidence).toBeLessThanOrEqual(1);
   });
 
-  it("lowers body and emotion under pain", () => {
-    const calm = model();
-    const hurt = model({ painLevel: 8 });
-    expect(hurt.layers.body.state).toBeLessThan(calm.layers.body.state);
-    expect(hurt.layers.emotion.state).toBeLessThan(calm.layers.emotion.state);
+  it("uses only the informed concepts of a composite dimension", () => {
+    // observation = awareness + witness; only awareness is informed.
+    const twin = twinWith({ awareness: { mean: 0.8 } });
+    const reading = readDimensionByKey(twin, "observation", "2026-12-19T09:00:00Z")!;
+    expect(reading.basis).toEqual(["awareness"]);
+    expect(reading.levelName).toBe("Stable");
   });
 
-  it("marks the layer a loop belongs to as declining", () => {
-    const m = model({ activeLoops: ["validation_seeking"] });
-    expect(m.layers.identity.trajectory).toBe("declining");
-    expect(m.layers.identity.evidence.some((e) => e.signal.includes("validation"))).toBe(true);
+  it("inverts an inverted concept (inner silence reads stress inverted)", () => {
+    const twin = twinWith({ thought: { mean: 0.8 }, stress: { mean: 0.2 } });
+    const reading = readDimensionByKey(twin, "inner_silence", "2026-12-19T09:00:00Z")!;
+    // (1 - 0.8 + 1 - 0.2) / 2 = 0.5 → level 5
+    expect(reading.capacity).toBeCloseTo(0.5, 10);
+    expect(reading.level).toBe(5);
+    expect(reading.levelName).toBe("Practicing");
   });
 
-  it("uses capability levels to raise the home layer", () => {
-    const low = model({ capabilityLevels: { self_inquiry: 0 } });
-    const high = model({ capabilityLevels: { self_inquiry: 5 } });
-    expect(high.layers.identity.state).toBeGreaterThan(low.layers.identity.state);
+  it("stays null for a dimension the Twin cannot yet speak to", () => {
+    const twin = twinWith({ awareness: { mean: 0.8 } });
+    const reading = readDimensionByKey(twin, "identification", "2026-12-19T09:00:00Z")!;
+    expect(reading.level).toBeNull();
+    expect(reading.basis).toEqual([]);
   });
 
-  it("writes a completed sitting back into the model", () => {
-    const m = model();
-    const before = m.layers.thought.state;
-    const next = applyOutcome(m, {
-      concept: "observation",
-      completed: true,
-      feltShift: "lighter",
-      qualityScore: 0.9,
-      at: "2026-11-17T11:00:00Z",
-    });
-    expect(next.layers.thought.state).toBeGreaterThan(before);
-    expect(next.layers.thought.trajectory).toBe("rising");
-    expect(next.version).toBe(m.version + 1);
+  it("derives EVOLUTION and recent STATE from evidence records", () => {
+    const twin = twinWith({ awareness: { mean: 0.6, spread: 0.05 } });
+    addEvidence(twin, "awareness", 0.4, "2026-12-10T09:00:00Z");
+    addEvidence(twin, "awareness", 0.8, "2026-12-19T08:00:00Z");
+    const reading = readDimensionByKey(twin, "self_awareness", "2026-12-19T09:00:00Z")!;
+    expect(reading.evolution).toEqual({ from: 0.4, to: 0.8, trend: expect.closeTo(0.4, 5), points: 2 });
+    expect(reading.state).toBeCloseTo(0.6, 10);
+
+    // Same evidence, months later: STATE goes quiet, EVOLUTION stays.
+    const later = readDimensionByKey(twin, "self_awareness", "2027-03-01T00:00:00Z")!;
+    expect(later.state).toBeNull();
+    expect(later.evolution.points).toBe(2);
   });
 
-  it("does not reward an abandoned or heavier sitting", () => {
-    const m = model();
-    const before = m.layers.thought.state;
-    const next = applyOutcome(m, {
-      concept: "observation",
-      completed: false,
-      feltShift: "heavier",
-    });
-    expect(next.layers.thought.state).toBeLessThan(before);
-  });
-
-  it("projects further under practice than default", () => {
-    const m = model();
-    const def = projectHumanModel(m, "default");
-    const practice = projectHumanModel(m, "practice");
-    expect(practice.layers.thought.y10.mid).toBeGreaterThanOrEqual(def.layers.thought.y10.mid);
-    expect(practice.disclaimer).toBe(HUMAN_MODEL_DISCLAIMER);
-  });
-
-  it("keeps projection ranges ordered at every horizon", () => {
-    const projection = projectLayer(
-      { id: "thought", state: 0.4, confidence: 0.5, interventions: ["observation"] },
-      "intensive",
-    );
-    for (const band of [projection.y1, projection.y3, projection.y10]) {
-      expect(band.low).toBeLessThanOrEqual(band.mid);
-      expect(band.mid).toBeLessThanOrEqual(band.high);
-    }
-    expect(projection.y10.mid).toBeGreaterThanOrEqual(projection.y1.mid);
+  it("summarises measured counts per group", () => {
+    const twin = twinWith({ awareness: { mean: 0.6 }, energy: { mean: 0.5 } });
+    const model = computeHumanModel(twin, "2026-12-19T09:00:00Z");
+    expect(model.measured).toBe(model.readings.filter((r) => r.level !== null).length);
+    expect(model.measured).toBeGreaterThan(0);
+    expect(model.measured).toBeLessThan(100);
+    expect(measuredReadings(model)).toHaveLength(model.measured);
+    const consciousness = model.byGroup.find((g) => g.id === "consciousness_awareness")!;
+    expect(consciousness.measured).toBeGreaterThan(0);
+    expect(consciousness.averageLevel).not.toBeNull();
+    expect(consciousness.averageLevel!).toBeGreaterThanOrEqual(0);
+    expect(consciousness.averageLevel!).toBeLessThanOrEqual(10);
   });
 });
