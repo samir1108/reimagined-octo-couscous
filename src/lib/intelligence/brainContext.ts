@@ -18,6 +18,7 @@ import { ingestInput } from "./ingest";
 import { toIntelligenceSignals, type HumanSignal } from "./humanSignal";
 import { loadPracticeState } from "./practiceStore";
 import { masteryOf, readinessFor, strongestPractice } from "./practice";
+import { developmentProfile } from "./developmentProfile";
 import type { BrainHint } from "./brainHint";
 
 export interface BrainContextInput {
@@ -128,6 +129,15 @@ export async function loadBrainHint(
         }
       : null;
 
+    // The Living Human Model's headline coordinates, from the same Twin.
+    const profile = developmentProfile(twin);
+    const development = {
+      band: profile.band?.band ?? null,
+      observationLevel: profile.observationLevel?.level ?? null,
+      selfInquiryLevel: profile.selfInquiryLevel?.level ?? null,
+      confidence: profile.confidence,
+    };
+
     return {
       action: decision.action,
       weakest: decision.weakest,
@@ -136,6 +146,7 @@ export async function loadBrainHint(
       contradictions: decision.conflicts.length,
       reason: decision.because,
       practice,
+      development,
     };
   } catch {
     return null;

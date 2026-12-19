@@ -203,6 +203,10 @@ export interface SessionPlanMeta {
    * visible in the plan and can be tuned against real sittings.
    */
   libraryOverride?: { from: string; to: string } | null;
+  /** Session Genome that shaped this sitting (E4), when one was used. */
+  genomeId?: string | null;
+  /** `${theme.kind}:${theme.id}` of the genome's theme. */
+  genomeTheme?: string | null;
   languageRefinedBy?: string;
   archetype?: string;
   archetypeReason?: string;

@@ -17,6 +17,8 @@ import {
 } from "@/lib/session/compose";
 import { applySkeleton, parseSkeleton } from "@/supabase/_shared/skeleton-lock";
 import { ingestEnergyReport, loadBrainHint } from "@/lib/intelligence/brainContext";
+import { genomeFromContext, genomeFromPersona } from "@/lib/session/genome/wire";
+import { genomeToSessionInput, type SessionGenome } from "@/lib/session/genome/genome";
 import { shapeBrainLock, trimToCeiling } from "@/supabase/_shared/brain-lock";
 import { WIDGET_CATALOG_VERSION, isCurrentPlan, stampPlan } from "./planVersion";
 import { clampStepsToMode, deriveSessionMode } from "./sessionMode";
@@ -348,6 +350,10 @@ export async function startGenerativeSession(args: {
   budgetSeconds?: number;
   /** Engine-owned framework id (optional). */
   framework?: string;
+  /** Optional Session Genome (E4): persona/context → intent, theme, depth. */
+  genome?: SessionGenome;
+  /** Persona seed id (e.g. "software_engineer"); builds a genome when no genome is given. */
+  personaId?: string;
   /** The room for this sitting. Defaults from gate + energy, on by default. */
   ambient?: { preset?: string; volume?: number; muted?: boolean };
   /**
@@ -415,19 +421,51 @@ export async function startGenerativeSession(args: {
   // The energy tap is a real self-report; fold it in for the next sitting.
   if (user?.id) void ingestEnergyReport(supabase, user.id, args.energy);
 
+  // E4 — the Living Human Model → Session Genome. A persona (or an explicit
+  // genome) turns a role into a state vector via the Twin's development
+  // profile; the genome supplies theme, domain and intent when the reader did
+  // not type one. Without either, the sitting behaves exactly as before.
+  const personaMode = Boolean(args.genome || args.personaId);
+  const genome =
+    args.genome ??
+    (args.personaId
+      ? genomeFromPersona(args.personaId, {
+          gate,
+          energy: args.energy,
+          minutes,
+          band: brain?.development?.band ?? null,
+          observationLevel: brain?.development?.observationLevel ?? null,
+          selfInquiryLevel: brain?.development?.selfInquiryLevel ?? null,
+        })
+      : genomeFromContext({
+          intent: args.intent,
+          gate,
+          energy: args.energy,
+          minutes,
+          band: brain?.development?.band ?? null,
+          observationLevel: brain?.development?.observationLevel ?? null,
+          selfInquiryLevel: brain?.development?.selfInquiryLevel ?? null,
+        }));
+  const genomeInput = genomeToSessionInput(genome);
+  const effectiveIntent = args.intent?.trim()
+    ? args.intent
+    : personaMode
+      ? genome.intent
+      : (args.intent ?? null);
+
   const decision = decideSession({
-    intent: args.intent ?? null,
+    intent: effectiveIntent ?? null,
     minutes,
     energy: args.energy ?? null,
     gate,
     mode: args.mode ?? null,
-    preferredFramework: args.framework ?? null,
+    preferredFramework: args.framework ?? (personaMode ? genomeInput.framework ?? null : null),
     brain,
     safety,
   });
 
   const library = retrieveSession({
-    intent: args.intent ?? null,
+    intent: effectiveIntent ?? null,
     minutes,
     gate,
   });
@@ -453,7 +491,7 @@ export async function startGenerativeSession(args: {
   // local build is somehow invalid the composer is free to compose from
   // scratch, and the reason is logged for the draft it fell back to.
   const draftInput = {
-    intent: args.intent ?? null,
+    intent: effectiveIntent ?? null,
     gate,
     energy: args.energy ?? null,
     minutes,
@@ -462,7 +500,7 @@ export async function startGenerativeSession(args: {
     // is only a fallback for when the engine is silent.
     mode: decision.mode,
     steps: decision.steps,
-    universe: libraryUniverse,
+    universe: libraryUniverse ?? (personaMode ? genomeInput.universe ?? null : null),
     framework: decision.framework.id,
     phases: decision.arc,
     // The decider's own engine preferences, parallel to its phases. Dropping
@@ -743,6 +781,9 @@ export async function startGenerativeSession(args: {
         plan._meta.librarySessionId = library.session?.id ?? null;
         plan._meta.libraryTitle = library.session?.title ?? null;
         plan._meta.libraryOverride = libraryOverride;
+        // E4 — which genome shaped this sitting, for tuning and analytics.
+        plan._meta.genomeId = genome.id;
+        plan._meta.genomeTheme = `${genome.theme.kind}:${genome.theme.id}`;
         // Kept on the plan so a recomposition asks for the same body again.
         plan._meta.energy = args.energy ?? null;
         // The mode the sitting was actually built in. The engine's intent and

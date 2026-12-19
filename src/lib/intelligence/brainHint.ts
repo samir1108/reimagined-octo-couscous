@@ -28,4 +28,15 @@ export interface BrainHint {
    * consume it once that layer is arc-aware.
    */
   practice?: { practiceId: string; level: number; readiness: number } | null;
+  /**
+   * The Living Human Model's three headline coordinates from Twin evidence
+   * (developmentProfile). Null fields mean the Twin cannot support a level yet.
+   * The genome bridge reads these so a sitting's depth matches the reader.
+   */
+  development?: {
+    band: number | null;
+    observationLevel: number | null;
+    selfInquiryLevel: number | null;
+    confidence: number;
+  } | null;
 }
