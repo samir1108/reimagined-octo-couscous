@@ -37,6 +37,13 @@ export const TABLE_FACTS: Record<string, TableFact> = {
   "total": 0,
   "usedBy": "none"
  },
+ "admin_messages": {
+  "declared": true,
+  "client": 0,
+  "edge": 2,
+  "total": 2,
+  "usedBy": "edge"
+ },
  "ai_callback_log": {
   "declared": true,
   "client": 0,
@@ -57,6 +64,13 @@ export const TABLE_FACTS: Record<string, TableFact> = {
   "edge": 9,
   "total": 11,
   "usedBy": "both"
+ },
+ "analytics_events": {
+  "declared": true,
+  "client": 1,
+  "edge": 0,
+  "total": 1,
+  "usedBy": "client"
  },
  "anomalies": {
   "declared": true,
@@ -152,8 +166,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "bio_signals": {
   "declared": true,
   "client": 2,
-  "edge": 4,
-  "total": 6,
+  "edge": 6,
+  "total": 8,
   "usedBy": "both"
  },
  "broadcasts": {
@@ -256,9 +270,9 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  },
  "consciousness_signals": {
   "declared": true,
-  "client": 9,
-  "edge": 8,
-  "total": 17,
+  "client": 10,
+  "edge": 10,
+  "total": 20,
   "usedBy": "both"
  },
  "consciousness_weather": {
@@ -306,8 +320,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "crisis_events": {
   "declared": true,
   "client": 1,
-  "edge": 4,
-  "total": 5,
+  "edge": 5,
+  "total": 6,
   "usedBy": "both"
  },
  "cross_pollination_log": {
@@ -467,8 +481,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "device_signals": {
   "declared": true,
   "client": 1,
-  "edge": 2,
-  "total": 3,
+  "edge": 3,
+  "total": 4,
   "usedBy": "both"
  },
  "dimension_map_scores": {
@@ -1223,8 +1237,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "notifications": {
   "declared": true,
   "client": 6,
-  "edge": 5,
-  "total": 11,
+  "edge": 7,
+  "total": 13,
   "usedBy": "both"
  },
  "nudge_queue": {
@@ -1323,6 +1337,13 @@ export const TABLE_FACTS: Record<string, TableFact> = {
   "client": 5,
   "edge": 0,
   "total": 5,
+  "usedBy": "client"
+ },
+ "outcome_ledger": {
+  "declared": true,
+  "client": 3,
+  "edge": 0,
+  "total": 3,
   "usedBy": "client"
  },
  "pattern_insights": {
@@ -1496,8 +1517,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "profiles": {
   "declared": true,
   "client": 45,
-  "edge": 8,
-  "total": 53,
+  "edge": 9,
+  "total": 54,
   "usedBy": "both"
  },
  "program_day_progress": {
@@ -1748,8 +1769,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "signal_consents": {
   "declared": true,
   "client": 4,
-  "edge": 4,
-  "total": 8,
+  "edge": 6,
+  "total": 10,
   "usedBy": "both"
  },
  "soul_profile": {
@@ -1807,6 +1828,13 @@ export const TABLE_FACTS: Record<string, TableFact> = {
   "edge": 0,
   "total": 0,
   "usedBy": "none"
+ },
+ "support_messages": {
+  "declared": true,
+  "client": 7,
+  "edge": 1,
+  "total": 8,
+  "usedBy": "both"
  },
  "tasks": {
   "declared": true,
@@ -1985,9 +2013,9 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  },
  "user_consciousness_profile": {
   "declared": true,
-  "client": 46,
+  "client": 47,
   "edge": 26,
-  "total": 72,
+  "total": 73,
   "usedBy": "both"
  },
  "user_credits": {
@@ -2126,8 +2154,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "user_memory_vectors": {
   "declared": true,
   "client": 0,
-  "edge": 8,
-  "total": 8,
+  "edge": 9,
+  "total": 9,
   "usedBy": "edge"
  },
  "user_orientation_progress": {
@@ -2189,8 +2217,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "user_roles": {
   "declared": true,
   "client": 1,
-  "edge": 1,
-  "total": 2,
+  "edge": 2,
+  "total": 3,
   "usedBy": "both"
  },
  "user_samskaras": {
@@ -2230,9 +2258,9 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  },
  "user_state_snapshot": {
   "declared": true,
-  "client": 1,
+  "client": 3,
   "edge": 0,
-  "total": 1,
+  "total": 3,
   "usedBy": "client"
  },
  "user_text_annotations": {
@@ -2258,10 +2286,10 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  },
  "v_level_history": {
   "declared": true,
-  "client": 0,
+  "client": 2,
   "edge": 0,
-  "total": 0,
-  "usedBy": "none"
+  "total": 2,
+  "usedBy": "client"
  },
  "voice_patterns": {
   "declared": true,
@@ -2357,8 +2385,8 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  "work_signals": {
   "declared": true,
   "client": 1,
-  "edge": 4,
-  "total": 5,
+  "edge": 5,
+  "total": 6,
   "usedBy": "both"
  },
  "workplace_loop_logs": {
@@ -2377,6 +2405,6 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  }
 };
 
-export const TABLE_COUNT = 337;
-export const DECLARED_COUNT = 323;
-export const UNREFERENCED_COUNT = 112;
+export const TABLE_COUNT = 341;
+export const DECLARED_COUNT = 327;
+export const UNREFERENCED_COUNT = 111;

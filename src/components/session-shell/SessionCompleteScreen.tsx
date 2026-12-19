@@ -80,6 +80,26 @@ export function SessionCompleteScreen({
     return () => window.clearTimeout(id);
   }, [inSilence]);
 
+  // ── One honest question: did this help? (feeds the outcome ledger) ──
+  const [helpedAnswer, setHelpedAnswer] = useState<"yes" | "somewhat" | "no" | null>(null);
+  const [helpedSaving, setHelpedSaving] = useState(false);
+  const [helpedSaved, setHelpedSaved] = useState(false);
+
+  async function answerHelped(value: "yes" | "somewhat" | "no") {
+    if (helpedSaving || helpedSaved) return;
+    setHelpedAnswer(value);
+    setHelpedSaving(true);
+    try {
+      const { rateSittingOutcome } = await import("@/lib/session-shell/api");
+      const ok = await rateSittingOutcome(result.sessionId, value);
+      setHelpedSaved(ok);
+    } catch {
+      setHelpedSaved(false);
+    } finally {
+      setHelpedSaving(false);
+    }
+  }
+
   // ── Whisper forward — one sentence for your next sitting ──
   const [whisperText, setWhisperText] = useState("");
   const [whisperSaved, setWhisperSaved] = useState(false);
@@ -282,6 +302,51 @@ export function SessionCompleteScreen({
                   </p>
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* DID IT HELP — one question, feeds the outcome ledger */}
+          {!engagedNothing && (
+            <div className="mt-6 rounded-2xl border border-border/40 bg-card/60 p-4">
+              {helpedSaved ? (
+                <p className="text-sm text-foreground/80">
+                  Noted. It will shape what is offered next time.
+                </p>
+              ) : (
+                <>
+                  <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                    Did this sitting help?
+                  </p>
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {(
+                      [
+                        ["yes", "Yes"],
+                        ["somewhat", "Somewhat"],
+                        ["no", "Not really"],
+                      ] as const
+                    ).map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => void answerHelped(value)}
+                        disabled={helpedSaving}
+                        className={`rounded-full border px-3 py-2 text-sm transition ${
+                          helpedAnswer === value
+                            ? "border-primary/60 bg-primary/15 text-foreground"
+                            : "border-border/50 bg-background/50 text-foreground/75 hover:border-primary/40"
+                        } disabled:opacity-60`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  {helpedAnswer && !helpedSaving && !helpedSaved && (
+                    <p className="mt-2 text-[11px] text-muted-foreground">
+                      Not saved yet — it will not be asked again.
+                    </p>
+                  )}
+                </>
+              )}
             </div>
           )}
 

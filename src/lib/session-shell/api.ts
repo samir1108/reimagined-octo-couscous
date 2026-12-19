@@ -17,6 +17,8 @@ import {
 } from "@/lib/session/compose";
 import { applySkeleton, parseSkeleton } from "@/supabase/_shared/skeleton-lock";
 import { ingestEnergyReport, loadBrainHint } from "@/lib/intelligence/brainContext";
+import { recordOutcome, recordOutcomeFeedback, sittingOutcomeTarget } from "@/lib/intelligence/outcomeStore";
+import type { HelpedAnswer } from "@/lib/intelligence/outcomeLedger";
 import { genomeFromContext, genomeFromPersona } from "@/lib/session/genome/wire";
 import { genomeToSessionInput, type SessionGenome } from "@/lib/session/genome/genome";
 import { shapeBrainLock, trimToCeiling } from "@/supabase/_shared/brain-lock";
@@ -911,6 +913,36 @@ export async function loadGenerativeSession(
 }
 
 /** Closes a generative session and returns the completion summary. */
+/** Best-effort: one outcome row per completed sitting (E6). */
+function recordSittingOutcome(
+  userId: string,
+  sessionId: string,
+  plan: SessionPlan | null,
+  primaryPractice?: string | null,
+): void {
+  if (!userId) return;
+  const target = sittingOutcomeTarget(plan, primaryPractice);
+  void recordOutcome(supabase, userId, {
+    practiceId: target.practiceId,
+    loopId: target.loopId,
+    sessionId,
+    completed: true,
+    helped: null,
+  });
+}
+
+/** Post-sitting self-report: did this sitting help? Updates the outcome row. */
+export async function rateSittingOutcome(sessionId: string, helped: HelpedAnswer): Promise<boolean> {
+  try {
+    const userId = (await supabase.auth.getUser()).data.user?.id || "";
+    if (!userId) return false;
+    const res = await recordOutcomeFeedback(supabase, userId, sessionId, helped);
+    return res.saved;
+  } catch {
+    return false;
+  }
+}
+
 export async function completeGenerativeSession(args: {
   sessionId: string;
   completedSteps: CompletedStepRecord[];
@@ -996,6 +1028,7 @@ export async function completeGenerativeSession(args: {
         // brain nothing at all.
         void persistSessionTwin(userId, args.plan ?? null, args.completedSteps);
         void persistSessionVLevel(userId, args.sessionId);
+        recordSittingOutcome(userId, args.sessionId, args.plan ?? null, data.primaryPractice);
         track("session_completed", {
           steps: args.completedSteps.length,
           durationSeconds: args.totalSeconds,
@@ -1069,6 +1102,7 @@ export async function completeGenerativeSession(args: {
       completed: true,
       qualityScore: result.qualityScore,
     }).catch(() => { /* ledger is best-effort */ });
+    recordSittingOutcome(userId, args.sessionId, args.plan ?? null, result.primaryPractice);
   }
 
   track("session_completed", {
