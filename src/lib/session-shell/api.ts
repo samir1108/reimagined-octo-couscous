@@ -761,7 +761,11 @@ export async function startGenerativeSession(args: {
       // repair. A sitting that cannot be repaired still ships nothing.
       let plan: SessionPlan = { ...guard.plan, steps: clampStepsToMode(guard.plan.steps, mode) };
       let preflight = preflightSessionPlan(plan, { mode, budgetSeconds });
-      for (let attempt = 0; !isCrisisPlan && !preflight.ok && attempt < 3; attempt += 1) {
+      for (let attempt = 0; !preflight.ok && attempt < 3; attempt += 1) {
+        // A crisis plan is the server's grounding response: shape, budget and
+        // mode judgments never rewrite it, but a safety violation (a step that
+        // is not gentle grounding) is repaired before anything ships.
+        if (isCrisisPlan && !preflight.issues.some((issue) => issue.code.startsWith("safety_"))) break;
         const repair = preflight.repairs[0];
         if (!repair) break;
         const applied = applyPreflightRepair(plan, repair.id, { mode, budgetSeconds });
@@ -810,6 +814,9 @@ export async function startGenerativeSession(args: {
       if (!preflight.ok && !isCrisisPlan) {
         console.warn("[session] sitting failed preflight; nothing composed:", preflight.issues.slice(0, 5));
         throw new Error("session_compose_failed: preflight");
+      }
+      if (!preflight.ok) {
+        console.warn("[session] crisis plan still failed preflight after repair:", preflight.issues.slice(0, 5));
       }
       if (plan.steps.length) {
         await persistActiveSession({ sessionId, userId: user.id, plan, gate, themeId: args.themeId });

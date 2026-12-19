@@ -216,23 +216,54 @@ export function preflightSessionPlan(
   // the session engine treats it as blocked, so preflight must as well, or a
   // rest-only sitting ships as a valid one.
   const verdict = plan._meta?.safety;
-  if (verdict === "hold" || verdict === "refer" || verdict === "rest_only") {
-    // A blocked verdict is satisfied by an already rest-shaped sitting: one
-    // gentle step. Without this shape test the "single" repair could never
-    // clear its own error (the verdict persists on meta), so every safety
-    // hold threw instead of shipping rest.
-    if (steps.length > 1) {
+  const blocked = verdict === "hold" || verdict === "refer" || verdict === "rest_only" || verdict === "crisis";
+  if (blocked) {
+    const crisis = verdict === "crisis";
+    if (!crisis && steps.length > 1) {
+      // A blocked verdict is satisfied by an already rest-shaped sitting: one
+      // gentle step. Without this shape test the "single" repair could never
+      // clear its own error (the verdict persists on meta), so every safety
+      // hold threw instead of shipping rest.
       issues.push({
         code: "safety_blocked",
         message: "Safety holds this sitting. Grounding or rest only.",
         severity: "error",
       });
       repairs.push({ id: "single", label: "Rest only", detail: "One gentle practice, no witnessing." });
-    } else {
+    } else if (!crisis) {
       issues.push({
         code: "safety_rest",
         message: "Safety verdict held — resting shape in place.",
         severity: "info",
+      });
+    }
+
+    // Semantic safety, not just shape: every step under a blocked verdict has
+    // to actually be a gentle grounding practice. A one-step sitting that is
+    // an inquiry, a journal, a breath-hold or a demanding widget is not rest.
+    let unsafe = 0;
+    steps.forEach((step, index) => {
+      const resolved = resolveStepWidget(step);
+      const widget = resolved?.definition;
+      const widgetSafe = Boolean(widget) && widget.engine !== "breath_hold" && (widget.intensity ?? 5) <= 2;
+      const kindSafe = GROUNDING_KINDS.has(String(step.kind));
+      if (!kindSafe || !widgetSafe) {
+        unsafe += 1;
+        issues.push({
+          code: "safety_non_grounding",
+          message: `Step ${index + 1} is not a gentle grounding practice; safety requires rest only.`,
+          stepIndex: index,
+          severity: "error",
+        });
+      }
+    });
+    if (unsafe > 0 && !repairs.some((repair) => repair.id === "single")) {
+      // One repair per plan, not one per duplicated rule: the "single" repair
+      // already keeps a gentle grounding step when one exists.
+      repairs.push({
+        id: "single",
+        label: "Ground the sitting",
+        detail: "Keep one gentle grounding practice; drop witnessing, inquiry and strenuous work.",
       });
     }
   }
@@ -303,11 +334,19 @@ export function applyPreflightRepair(
       steps = steps.slice(0, MODE_LIMITS[mode].max);
       break;
     case "single": {
-      // Under a safety hold the surviving step must be a grounding one — the
-      // first step of an arc may be an inquiry or a witness that safety forbade.
+      // Under a blocked verdict the surviving step must be a gentler grounding
+      // practice — the first step of an arc may be an inquiry or a witness that
+      // safety forbade, and a one-step sitting must still be safe, not merely
+      // alone.
       const verdict = plan._meta?.safety;
-      const held = verdict === "hold" || verdict === "refer" || verdict === "rest_only";
-      const grounding = steps.find((step) => GROUNDING_KINDS.has(String(step.kind)));
+      const held = verdict === "hold" || verdict === "refer" || verdict === "rest_only" || verdict === "crisis";
+      const safeGrounding = (candidate: SessionStep): boolean => {
+        if (!GROUNDING_KINDS.has(String(candidate.kind))) return false;
+        const widget = resolveStepWidget(candidate)?.definition;
+        return Boolean(widget) && widget.engine !== "breath_hold" && (widget.intensity ?? 5) <= 2;
+      };
+      const grounding =
+        steps.find(safeGrounding) ?? steps.find((candidate) => GROUNDING_KINDS.has(String(candidate.kind)));
       steps = held && grounding ? [grounding] : steps.slice(0, 1);
       break;
     }
