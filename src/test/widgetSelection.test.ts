@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { composeSessionDraft } from "@/lib/session/compose/architect";
 import { selectWidgetForContext, scoreWidgetForContext } from "@/lib/session/compose/selection";
 import type { SlotContext } from "@/lib/session/compose/types";
-import { getStepWidget } from "@/lib/session-shell/widgets/catalog";
+import { getStepWidget, STEP_WIDGETS } from "@/lib/session-shell/widgets/catalog";
 
 /**
  * E1 — metadata-aware widget selection. Gate, energy, role, grounding and the
@@ -28,21 +28,34 @@ function ctx(over: Partial<SlotContext> = {}): SlotContext {
   };
 }
 
+const live = (pred: (w: (typeof STEP_WIDGETS)[number]) => boolean) => STEP_WIDGETS.filter(pred);
+const SLEEP_IDS = live((w) => w.family === "sleep").slice(0, 4).map((w) => w.id);
+const ACTIVE_IDS = live((w) => w.family === "energy" || w.family === "movement").map((w) => w.id);
+const DEMANDING = live((w) => w.intensity >= 3)[0];
+const GENTLE_BODY = STEP_WIDGETS.find((w) => w.family === "body" && w.intensity <= 1)!;
+
 describe("E1 metadata-aware widget selection", () => {
-  it("scores a grounding widget above an arousing one for a grounded sitting", () => {
-    const grounding = scoreWidgetForContext(
-      getStepWidget("grounding_54321"),
-      ctx({ groundingOnly: true, intensity: 2 }),
-    );
-    const arousing = scoreWidgetForContext(
-      getStepWidget("bellows_breath"),
-      ctx({ groundingOnly: true, intensity: 2 }),
-    );
-    expect(grounding).toBeGreaterThan(arousing + 5);
+  it("scoring needs live widgets — the fixtures exist", () => {
+    expect(SLEEP_IDS.length).toBeGreaterThan(0);
+    expect(ACTIVE_IDS.length).toBeGreaterThan(0);
+    expect(DEMANDING).toBeDefined();
+    expect(GENTLE_BODY).toBeDefined();
   });
 
-  it("a can't-sleep night sitting selects a rest-family widget over an activating one", () => {
-    const pool = ["bellows_breath", "yoga_nidra", "body_melt", "grounding_54321"];
+  it("scores a grounding widget above a demanding non-grounding one for a grounded sitting", () => {
+    const grounding = scoreWidgetForContext(
+      getStepWidget("body_ground_close"),
+      ctx({ groundingOnly: true, intensity: 2 }),
+    );
+    const demanding = scoreWidgetForContext(
+      DEMANDING,
+      ctx({ groundingOnly: true, intensity: 2 }),
+    );
+    expect(grounding).toBeGreaterThan(demanding + 5);
+  });
+
+  it("a can't-sleep night sitting selects a rest-family widget over activating ones", () => {
+    const pool = [DEMANDING.id, ...ACTIVE_IDS.slice(0, 3), ...SLEEP_IDS, GENTLE_BODY.id];
     const c = ctx({
       gate: "night",
       energy: "low",
@@ -57,7 +70,7 @@ describe("E1 metadata-aware widget selection", () => {
   });
 
   it("never exceeds the reader's intensity when gentle widgets are available", () => {
-    const pool = ["bellows_breath", "breath_pause", "tension_release", "feet_to_earth"];
+    const pool = [DEMANDING.id, GENTLE_BODY.id, ...SLEEP_IDS];
     const c = ctx({ energy: "low", intensity: 2, gate: "evening" });
     for (let i = 0; i < 40; i += 1) {
       const id = selectWidgetForContext(pool, c, `gentle-${i}`);
@@ -66,7 +79,7 @@ describe("E1 metadata-aware widget selection", () => {
   });
 
   it("is deterministic for one seed and honours the avoid list", () => {
-    const pool = ["yoga_nidra", "body_melt", "tension_release", "feet_to_earth"];
+    const pool = [...SLEEP_IDS, GENTLE_BODY.id];
     const c = ctx({ gate: "night", energy: "low", intensity: 2 });
     const a = selectWidgetForContext(pool, c, "same");
     const b = selectWidgetForContext(pool, c, "same");
@@ -76,14 +89,14 @@ describe("E1 metadata-aware widget selection", () => {
   });
 
   it("morning and night prefer different widget families from the same pool", () => {
-    const pool = ["yoga_nidra", "body_melt", "bellows_breath", "breath_pause"];
+    const pool = [...SLEEP_IDS, ...ACTIVE_IDS.slice(0, 4)];
     const night = ctx({ gate: "night", energy: "medium", intensity: 2 });
     const morning = ctx({ gate: "morning", energy: "high", intensity: 4 });
     const nightPick = selectWidgetForContext(pool, night, "gate-seed");
     const morningPick = selectWidgetForContext(pool, morning, "gate-seed");
-    expect(["sleep", "stillness"]).toContain(getStepWidget(nightPick)?.family);
+    expect(getStepWidget(nightPick)?.family).toBe("sleep");
     expect(nightPick).not.toBe(morningPick);
-    expect(["breath", "energy"].includes(getStepWidget(morningPick)?.family ?? "")).toBe(true);
+    expect(["energy", "movement"].includes(getStepWidget(morningPick)?.family ?? "")).toBe(true);
   });
 
   it("a can't-sleep sitting never composes a challenge-family / micro-act step", () => {
@@ -99,7 +112,7 @@ describe("E1 metadata-aware widget selection", () => {
         const widget = getStepWidget(step.widgetId);
         expect(widget?.id).not.toBe("action_micro_act");
         expect(widget?.family).not.toBe("challenge");
-        expect(widget?.engine).not.toBe("breath_hold");
+        expect(widget?.family).not.toBe("energy");
       }
     }
   });
