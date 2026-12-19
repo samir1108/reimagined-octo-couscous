@@ -80,3 +80,36 @@ describe("session contract", () => {
     expect(checked.plan.steps.length).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe("the contract speaks every shell step kind", () => {
+  // All 30 StepKind values the session shell can emit. Before this the
+  // contract knew 9, so a body_scan arrived as a 3-minute reflection.
+  const SHELL_KINDS = [
+    "wisdom-read", "breathwork", "journal", "micro-act", "reflection", "guide-chat",
+    "practice", "temple-chat", "witness", "silent_sit", "body_scan", "gratitude",
+    "loving_kindness", "forgiveness", "movement", "walking", "yoga_asana", "sound_bath",
+    "mantra", "visualization", "scripture", "affirmation", "contemplation", "noticing",
+    "stretching", "tai_chi", "balance", "free_write", "plan",
+  ] as const;
+
+  it("keeps the kind and its seconds for every shell kind", () => {
+    for (const kind of SHELL_KINDS) {
+      const normalized = normalizeContractStep({
+        kind: kind as never,
+        title: `Do ${kind}`,
+        durationSeconds: 300,
+        script: ["one", "two", "three"],
+        params: { widgetId: "some_widget" },
+      });
+      expect(normalized.kind, kind).toBe(kind);
+      expect(normalized.durationSeconds, kind).toBeGreaterThanOrEqual(60);
+      expect(normalized.params?.widgetId, kind).toBe("some_widget");
+    }
+  });
+
+  it("a body_scan is no longer coerced to a short reflection", () => {
+    const normalized = normalizeContractStep({ kind: "body_scan", title: "Scan", durationSeconds: 300, script: ["a", "b", "c"] });
+    expect(normalized.kind).toBe("body_scan");
+    expect(normalized.durationSeconds).toBe(300);
+  });
+});

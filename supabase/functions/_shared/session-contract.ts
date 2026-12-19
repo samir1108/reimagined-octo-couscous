@@ -22,7 +22,27 @@ export type StepKind =
   | "guide-chat"
   | "practice"
   | "temple-chat"
-  | "witness";
+  | "witness"
+  | "silent_sit"
+  | "body_scan"
+  | "gratitude"
+  | "loving_kindness"
+  | "forgiveness"
+  | "movement"
+  | "walking"
+  | "yoga_asana"
+  | "sound_bath"
+  | "mantra"
+  | "visualization"
+  | "scripture"
+  | "affirmation"
+  | "contemplation"
+  | "noticing"
+  | "stretching"
+  | "tai_chi"
+  | "balance"
+  | "free_write"
+  | "plan";
 
 export const STEP_KINDS: StepKind[] = [
   "wisdom-read",
@@ -34,6 +54,26 @@ export const STEP_KINDS: StepKind[] = [
   "practice",
   "temple-chat",
   "witness",
+  "silent_sit",
+  "body_scan",
+  "gratitude",
+  "loving_kindness",
+  "forgiveness",
+  "movement",
+  "walking",
+  "yoga_asana",
+  "sound_bath",
+  "mantra",
+  "visualization",
+  "scripture",
+  "affirmation",
+  "contemplation",
+  "noticing",
+  "stretching",
+  "tai_chi",
+  "balance",
+  "free_write",
+  "plan",
 ];
 
 export interface ContractStep {
@@ -166,6 +206,149 @@ export const KIND_RULES: Record<StepKind, KindRule> = {
     interactive: true,
     verbs: ["sit", "ask", "enter", "wait", "speak"],
   },
+  // ── The rest of the shell's 30 step kinds. Without rules here, an unknown
+  // kind was coerced to "reflection" and clamped to 1–3 minutes, so a 5-minute
+  // body scan from the engine skeleton arrived as a 3-minute reflection.
+  silent_sit: {
+    minMinutes: 3, maxMinutes: 30, defaultMinutes: 8,
+    allowedParams: ["durationSeconds", "focus", "object"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["sit", "rest", "stay", "be"],
+  },
+  body_scan: {
+    minMinutes: 2, maxMinutes: 20, defaultMinutes: 6,
+    allowedParams: ["durationSeconds", "focus", "regions"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["scan", "notice", "feel", "rest"],
+  },
+  gratitude: {
+    minMinutes: 1, maxMinutes: 8, defaultMinutes: 3,
+    allowedParams: ["prompts", "questions", "minChars", "durationSeconds"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["name", "thank", "note", "write"],
+  },
+  loving_kindness: {
+    minMinutes: 2, maxMinutes: 15, defaultMinutes: 5,
+    allowedParams: ["durationSeconds", "phrases", "target"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["offer", "wish", "send", "hold"],
+  },
+  forgiveness: {
+    minMinutes: 2, maxMinutes: 15, defaultMinutes: 5,
+    allowedParams: ["durationSeconds", "target", "questions"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["forgive", "release", "name", "offer"],
+  },
+  movement: {
+    minMinutes: 1, maxMinutes: 20, defaultMinutes: 5,
+    allowedParams: ["durationSeconds", "exercise", "family", "instructions"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["move", "stretch", "stand", "reach"],
+  },
+  walking: {
+    minMinutes: 3, maxMinutes: 30, defaultMinutes: 10,
+    allowedParams: ["durationSeconds", "minMinutes", "focus"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["walk", "step", "go", "move"],
+  },
+  yoga_asana: {
+    minMinutes: 2, maxMinutes: 20, defaultMinutes: 6,
+    allowedParams: ["durationSeconds", "sequence", "pose", "exercise"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["move", "hold", "flow", "rise"],
+  },
+  sound_bath: {
+    minMinutes: 3, maxMinutes: 30, defaultMinutes: 10,
+    allowedParams: ["durationSeconds", "tone", "volume", "prompt"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["listen", "let", "rest", "receive"],
+  },
+  mantra: {
+    minMinutes: 2, maxMinutes: 20, defaultMinutes: 6,
+    allowedParams: ["mantra", "durationSeconds", "targetCount", "japCount"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["repeat", "say", "offer", "chant"],
+  },
+  visualization: {
+    minMinutes: 2, maxMinutes: 15, defaultMinutes: 5,
+    allowedParams: ["durationSeconds", "prompt", "background", "image"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["imagine", "see", "picture", "let"],
+  },
+  scripture: {
+    minMinutes: 2, maxMinutes: 8, defaultMinutes: 4,
+    allowedParams: ["passage", "source", "highlightPrompt", "maxWords"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["read", "receive", "hold", "hear"],
+  },
+  affirmation: {
+    minMinutes: 1, maxMinutes: 6, defaultMinutes: 2,
+    allowedParams: ["prompt", "affirmation", "phrase"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["say", "hold", "repeat", "tell"],
+  },
+  contemplation: {
+    minMinutes: 2, maxMinutes: 20, defaultMinutes: 6,
+    allowedParams: ["prompt", "questions", "durationSeconds"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["sit", "hold", "consider", "turn"],
+  },
+  noticing: {
+    minMinutes: 2, maxMinutes: 15, defaultMinutes: 5,
+    allowedParams: ["durationSeconds", "categories", "focus", "prompt"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["notice", "watch", "mark", "observe"],
+  },
+  stretching: {
+    minMinutes: 1, maxMinutes: 10, defaultMinutes: 3,
+    allowedParams: ["durationSeconds", "areas", "exercise"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["stretch", "reach", "move", "open"],
+  },
+  tai_chi: {
+    minMinutes: 2, maxMinutes: 15, defaultMinutes: 6,
+    allowedParams: ["durationSeconds", "form", "sequence"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["move", "flow", "shift", "turn"],
+  },
+  balance: {
+    minMinutes: 1, maxMinutes: 10, defaultMinutes: 3,
+    allowedParams: ["durationSeconds", "focus", "prompt"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["stand", "balance", "hold", "steady"],
+  },
+  free_write: {
+    minMinutes: 2, maxMinutes: 15, defaultMinutes: 5,
+    allowedParams: ["prompts", "questions", "minChars", "maxChars"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["write", "let", "pour", "keep"],
+  },
+  plan: {
+    minMinutes: 1, maxMinutes: 5, defaultMinutes: 2,
+    allowedParams: ["prompt", "steps"],
+    requiredParams: [],
+    interactive: true,
+    verbs: ["plan", "choose", "name", "commit"],
+  },
 };
 
 const SIGNAL_RE = /^(closure|(loop|dim|dimension|chakra|practice|memory|gate|theme|session):[a-z0-9_\-:.]+)$/i;
@@ -239,7 +422,29 @@ export function normalizeContractStep(raw: Partial<ContractStep> | null | undefi
       Number(raw?.durationSeconds ?? params.durationSeconds ?? minutes * 60) || minutes * 60,
     ),
   );
-  if (kind === "witness" || kind === "practice" || kind === "breathwork" || kind === "wisdom-read" || kind === "temple-chat" || kind === "guide-chat") {
+  if (
+    kind === "witness" ||
+    kind === "practice" ||
+    kind === "breathwork" ||
+    kind === "wisdom-read" ||
+    kind === "temple-chat" ||
+    kind === "guide-chat" ||
+    kind === "silent_sit" ||
+    kind === "body_scan" ||
+    kind === "loving_kindness" ||
+    kind === "forgiveness" ||
+    kind === "movement" ||
+    kind === "walking" ||
+    kind === "yoga_asana" ||
+    kind === "sound_bath" ||
+    kind === "mantra" ||
+    kind === "visualization" ||
+    kind === "contemplation" ||
+    kind === "noticing" ||
+    kind === "stretching" ||
+    kind === "tai_chi" ||
+    kind === "balance"
+  ) {
     // The widget reads duration from params — keep them in sync.
     params.durationSeconds = durationSeconds;
   }
