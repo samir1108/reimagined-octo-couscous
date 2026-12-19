@@ -52,6 +52,10 @@ export interface SlotContext {
   universe: string | null;
   /** 1 = gentle, 5 = demanding. Caps intensity the engine may reach. */
   intensity: 1 | 2 | 3 | 4 | 5;
+  /** Time-of-day gate, when known: morning / midday / evening / night. */
+  gate?: string | null;
+  /** Self-reported energy, when known: low / medium / high. */
+  energy?: string | null;
   /** Crisis / rest-only sittings never hold witnessing or inquiry. */
   groundingOnly: boolean;
   /**

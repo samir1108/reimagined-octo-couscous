@@ -13,6 +13,7 @@
 import { getStepWidget, STEP_WIDGETS } from "@/lib/session-shell/widgets/catalog";
 import type { WidgetEngine } from "@/lib/session-shell/widgets/types";
 import { pick, pickFresh, seedString } from "./seededRandom";
+import { selectWidgetForContext } from "./selection";
 import type {
   SlotContext,
   SlotRole,
@@ -87,7 +88,7 @@ function defineEngine(def: EngineDef): StepEngine {
       const pool = excluded
         ? def.widgets.filter((id) => !excluded.has(getStepWidget(id)?.engine ?? ""))
         : def.widgets;
-      const widgetId = pickFresh(pool.length > 0 ? pool : def.widgets, ctx.avoid, seed);
+      const widgetId = selectWidgetForContext(pool.length > 0 ? pool : def.widgets, ctx, seed);
       const widget = getStepWidget(widgetId);
       const kind = def.kindFor?.[widgetId] ?? def.kind;
       const effort = capIntensity(def.effort[ctx.role] ?? 2, ctx.intensity);
