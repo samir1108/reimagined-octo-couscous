@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/design-system";
 import { cn } from "@/lib/utils";
 import { FAMILY_META, type WidgetDef, type WidgetEvent, type WidgetEventType } from "@/lib/session-shell/widgets-v2/types";
@@ -8,12 +9,23 @@ import { familyAura } from "./familyAuras";
 import { WIDGET_REGISTRY } from "./implementations";
 import { SectionLabel } from "./primitives";
 
+const INTENSITY_LABEL = ["Gentle", "Working", "Demanding"];
+
 function IntensityDots({ value }: { value: number }) {
   return (
-    <span className="inline-flex items-center gap-1" aria-label={`Intensity ${value} of 3`}>
+    <span className="inline-flex items-center gap-1" aria-label={`Intensity ${value} of 3 — ${INTENSITY_LABEL[value - 1] ?? "unknown"}`}>
       {[1, 2, 3].map((dot) => (
-        <span key={dot} className={cn("h-1.5 w-1.5 rounded-full", dot <= value ? "bg-primary/80" : "bg-border/50")} />
+        <span
+          key={dot}
+          className={cn(
+            "h-1.5 w-1.5 rounded-full transition-colors",
+            dot <= value ? "bg-primary/80" : "bg-border/50",
+          )}
+        />
       ))}
+      <span className="ml-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
+        {INTENSITY_LABEL[value - 1]}
+      </span>
     </span>
   );
 }
@@ -31,9 +43,9 @@ export function WidgetHost({
   events?: WidgetEvent[];
   compact?: boolean;
   className?: string;
-  /** Render only the interactive body — the surrounding session shell already provides chrome. */
   embedded?: boolean;
 }) {
+  const reduceMotion = useReducedMotion();
   const onEventRef = useRef(onEvent);
   onEventRef.current = onEvent;
 
@@ -54,7 +66,6 @@ export function WidgetHost({
   }, [emit]);
 
   const [justCompleted, setJustCompleted] = useState(false);
-
   useEffect(() => {
     const latest = events.find((event) => event.widgetId === def.id && event.type === "complete");
     setJustCompleted(Boolean(latest));
@@ -75,12 +86,23 @@ export function WidgetHost({
   );
 
   const capabilities = useMemo(() => capabilitiesFor(def.requires), [def.requires]);
-
   const minutes = Math.max(1, Math.round(def.seconds / 60));
+
+  const entrance = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 10 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
+      };
 
   if (embedded) {
     return (
-      <div className={cn("relative", className)} data-widget-id={def.id}>
+      <motion.div
+        {...entrance}
+        className={cn("relative", className)}
+        data-widget-id={def.id}
+      >
         <p className="max-w-prose text-[13px] leading-relaxed text-muted-foreground">{def.description}</p>
         {capabilities.length ? (
           <ul className="mt-1 space-y-1">
@@ -98,32 +120,19 @@ export function WidgetHost({
           {Impl ? (
             <Impl def={def} emit={emit} compact={compact} events={events} />
           ) : (
-            <div className="space-y-3">
-              <p className="rounded-2xl border border-dashed border-border/40 px-3 py-4 text-sm text-muted-foreground">
-                This widget is catalogued but its renderer is not built yet. The contract is ready.
-              </p>
-              <div className="flex justify-end">
-                <Button onClick={() => emit("complete", { placeholder: true })} className="rounded-full">
-                  Mark practiced
-                </Button>
-              </div>
-            </div>
+            <Placeholder def={def} emit={emit} />
           )}
         </div>
         {aftercare.map((check) => (
-          <p
-            key={check.widgetId}
-            className="mt-2 rounded-xl border border-primary/25 bg-primary/5 px-3 py-2 text-[12px] text-primary/90"
-          >
-            Aftercare: {check.reason}
-          </p>
+          <AftercareCard key={check.widgetId} check={check} />
         ))}
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <section
+    <motion.section
+      {...entrance}
       data-widget-id={def.id}
       role="region"
       aria-label={def.name}
@@ -134,8 +143,8 @@ export function WidgetHost({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-32"
-        style={{ background: aura.glow }}
+        className={cn("pointer-events-none absolute inset-x-0 top-0 h-32", !reduceMotion && "animate-pulse")}
+        style={{ background: aura.glow, animationDuration: "6s" }}
       />
       <header className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -145,13 +154,16 @@ export function WidgetHost({
           </div>
           <h3 className="mt-1 truncate font-display text-xl tracking-tight">{def.name}</h3>
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-1 text-[10px] text-muted-foreground">
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
           <IntensityDots value={def.intensity} />
-          <span className="tabular-nums">{minutes} min</span>
+          <span className="tabular-nums text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
+            {minutes} min
+          </span>
         </div>
       </header>
 
       <p className="relative mt-2 max-w-prose text-[13px] leading-relaxed text-muted-foreground">{def.description}</p>
+
       {capabilities.length ? (
         <ul className="relative mt-1 space-y-1">
           {capabilities.map((cap) => (
@@ -169,27 +181,20 @@ export function WidgetHost({
         {Impl ? (
           <Impl def={def} emit={emit} compact={compact} events={events} />
         ) : (
-          <div className="space-y-3">
-            <p className="rounded-2xl border border-dashed border-border/40 px-3 py-4 text-sm text-muted-foreground">
-              This widget is catalogued but its renderer is not built yet. The contract is ready.
-            </p>
-            <div className="flex justify-end">
-              <Button onClick={() => emit("complete", { placeholder: true })} className="rounded-full">
-                Mark practiced
-              </Button>
-            </div>
-          </div>
+          <Placeholder def={def} emit={emit} />
         )}
       </div>
 
-      <div className="relative mt-2" aria-live="polite">
+      {justCompleted && (
+        <div className="relative mt-3 flex items-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+          <p className="text-[12px] text-emerald-300/90">Practiced — carried into the next step.</p>
+        </div>
+      )}
+
+      <div className="relative mt-2 space-y-2" aria-live="polite">
         {aftercare.map((check) => (
-          <p
-            key={check.widgetId}
-            className="rounded-xl border border-primary/25 bg-primary/5 px-3 py-2 text-[12px] text-primary/90"
-          >
-            Aftercare: {check.reason}
-          </p>
+          <AftercareCard key={check.widgetId} check={check} />
         ))}
       </div>
 
@@ -199,6 +204,29 @@ export function WidgetHost({
           Skip
         </Button>
       </footer>
-    </section>
+    </motion.section>
+  );
+}
+
+function Placeholder({ def, emit }: { def: WidgetDef; emit: (type: WidgetEventType, payload?: Record<string, unknown>) => void }) {
+  return (
+    <div className="space-y-3">
+      <p className="rounded-2xl border border-dashed border-border/40 px-3 py-4 text-sm text-muted-foreground">
+        This widget is catalogued but its renderer is not built yet. The contract is ready.
+      </p>
+      <div className="flex justify-end">
+        <Button onClick={() => emit("complete", { placeholder: true })} className="rounded-full">
+          Mark practiced
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function AftercareCard({ check }: { check: { widgetId: string; name: string; reason: string } }) {
+  return (
+    <p className="rounded-xl border border-primary/25 bg-primary/5 px-3 py-2 text-[12px] leading-relaxed text-primary/90">
+      Aftercare: {check.reason}
+    </p>
   );
 }
