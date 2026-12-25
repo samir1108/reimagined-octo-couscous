@@ -124,22 +124,21 @@ function defineEngine(def: EngineDef): StepEngine {
 }
 
 /**
- * Expand a curated widget pool with every other catalog widget the same
- * engines can render.
+ * Build the widget pool for a composition engine.
  *
- * The curated ids are the ones this composition engine was written for, and
- * they stay first. Without this, 176 of the 300 authored widgets were never
- * reachable by the composer at all — a widget could be written, authored and
- * tested, and still never appear in a single sitting. Derived from the catalog
- * so the list cannot drift again; `engineCompletion`-style test asserts 100%.
+ * Sessions use the atomic v2 widgets exclusively. The legacy v1 curated and
+ * generated widgets are never offered for a new sitting; if a v2 pool is
+ * ever empty for an engine (no v2 interaction matches), the engine falls back
+ * to its v1 pool so a sitting is still produced rather than a broken step.
  */
 function withCatalog(curated: readonly string[], engines: readonly WidgetEngine[]): string[] {
+  const v2 = v2WidgetIdsForEngines(engines);
+  if (v2.length > 0) return v2;
   const seen = new Set(curated);
   const extra = STEP_WIDGETS.filter(
     (widget) => engines.includes(widget.engine) && !seen.has(widget.id),
   ).map((widget) => widget.id);
-  const v2 = v2WidgetIdsForEngines(engines).filter((id) => !seen.has(id));
-  return [...curated, ...extra, ...v2];
+  return [...curated, ...extra];
 }
 
 const OBSERVATION = defineEngine({
