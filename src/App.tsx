@@ -75,6 +75,10 @@ const lazyImporters = {
   Explore:                   () => import("./pages/Explore"),
   TheMirrorPage:             () => import("./pages/TheMirrorPage"),
   Library:                   () => import("./pages/Library"),
+  SessionUniverse:           () => import("./pages/SessionUniverse"),
+  ConsciousnessMapPage:      () => import("./pages/ConsciousnessMapPage"),
+  DreamLogPage:              () => import("./pages/DreamLogPage"),
+  WisdomHubPage:             () => import("./pages/WisdomHubPage"),
   ExploreLibrary:            () => import("./pages/ExploreLibrary"),
   ExploreCategory:           () => import("./pages/ExploreCategory"),
   ItemDetailPage:            () => import("./pages/ItemDetailPage"),
@@ -200,6 +204,10 @@ const JourneyPickerPage         = lazy(lazyImporters.JourneyPickerPage);
   const Explore                   = lazy(lazyImporters.Explore);
   const TheMirrorPage             = lazy(lazyImporters.TheMirrorPage);
 const Library                   = lazy(lazyImporters.Library);
+const SessionUniverse           = lazy(lazyImporters.SessionUniverse);
+const ConsciousnessMapPage      = lazy(lazyImporters.ConsciousnessMapPage);
+const DreamLogPage              = lazy(lazyImporters.DreamLogPage);
+const WisdomHubPage             = lazy(lazyImporters.WisdomHubPage);
 const ExploreLibrary            = lazy(lazyImporters.ExploreLibrary);
 const ExploreCategory           = lazy(lazyImporters.ExploreCategory);
 const ItemDetailPage            = lazy(lazyImporters.ItemDetailPage);
@@ -521,6 +529,7 @@ const App = () => (
                   <Route path="/auth" element={<Auth />} />
                   <Route path="/app" element={<AppEntry />}>
                     <Route index element={<Home />} />
+                    <Route path="temple" element={<Navigate to="/temple" replace />} />
                     <Route path="practice" element={<Practice />} />
                     <Route path="practice/orb" element={<OrbPractice />} />
                     <Route path="observer" element={<ArcRunPage arcId="observer" />} />
@@ -575,6 +584,10 @@ const App = () => (
                      <Route path="meet-yourself" element={<MeetYourself />} />
                      <Route path="yourself" element={<YourSelf />} />
 <Route path="library" element={<Library />} />
+                      <Route path="universe" element={<SessionUniverse />} />
+                      <Route path="consciousness-map" element={<ConsciousnessMapPage />} />
+                      <Route path="dreams" element={<DreamLogPage />} />
+                      <Route path="wisdom" element={<WisdomHubPage />} />
                       <Route path="library/item/:id" element={<ItemDetailPage />} />
                       <Route path="library/explore" element={<ExploreLibrary />} />
                       <Route path="library/explore/:slug" element={<ExploreCategory />} />

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
 import { GENERATED_WIDGETS, GENERATED_ARCHETYPE_COUNT } from "@/lib/session-shell/widgets/generated/generatedWidgets";
+import { STEP_WIDGETS } from "@/lib/session-shell/widgets/catalog";
 import { parseWidgetSpec } from "@/lib/session-shell/widgets/spec";
 import { generatedCopy, lintCopy } from "@/lib/session-shell/widgets/copy";
 
@@ -16,6 +17,12 @@ describe("generated expansion", () => {
   it("takes the total catalog past 1000", () => {
     expect(GENERATED_WIDGETS.length).toBeGreaterThanOrEqual(700);
     expect(GENERATED_ARCHETYPE_COUNT).toBeGreaterThanOrEqual(45);
+  });
+
+  it("takes the total catalog past 1500", () => {
+    expect(GENERATED_WIDGETS.length).toBeGreaterThanOrEqual(1400);
+    expect(GENERATED_ARCHETYPE_COUNT).toBeGreaterThanOrEqual(90);
+    expect(STEP_WIDGETS.length).toBeGreaterThanOrEqual(1500);
   });
 
   it("is id-unique within the expansion", () => {

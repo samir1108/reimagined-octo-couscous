@@ -109,6 +109,21 @@ describe("an explicit mode is respected", () => {
     expect(d.framework.id.endsWith("_micro")).toBe(false);
   });
 
+  it("rotates the brain's weakest-domain arc day-stably", () => {
+    const brain = {
+      action: "practice" as const,
+      weakest: "awareness",
+      weakestDomain: "awareness",
+      coverage: 0.8,
+      contradictions: 0,
+      reason: "test",
+    };
+    const base = decideSession({ minutes: 12, brain, brainRotation: 0 });
+    const rotated = decideSession({ minutes: 12, brain, brainRotation: 3 });
+    expect(rotated.framework.id).not.toBe(base.framework.id);
+    expect(decideSession({ minutes: 12, brain, brainRotation: 3 }).framework.id).toBe(rotated.framework.id);
+  });
+
   it("an explicit open request keeps the open arc even when intent asks for space", () => {
     const d = decideSession({ mode: "open", minutes: 30, intent: "open space unfold" });
     expect(d.framework.mode).toBe("open");

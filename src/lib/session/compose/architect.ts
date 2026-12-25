@@ -216,8 +216,16 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
     const preferred = engines[index];
     const candidates = enginesFor(effectiveRole).filter((engine) => allowed.has(engine.id));
     const viable = candidates.filter((engine) => engine.id !== steps[index - 1]?.engine);
+    // Blog knowledge: when the framework is silent, prefer the engines the
+    // matched concepts point at (works for every role and every engine).
+    const knowledgePick = !preferred && input.knowledge?.engines?.length
+      ? (input.knowledge.engines
+          .map((id) => viable.find((candidate) => candidate.id === id))
+          .find(Boolean) ?? undefined)
+      : undefined;
     const engine =
       (preferred && viable.find((candidate) => candidate.id === preferred)) ||
+      knowledgePick ||
       viable[0] ||
       candidates[0] ||
       STEP_ENGINES.find((candidate) => candidate.supports(effectiveRole))!;
@@ -237,6 +245,9 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
       excludeWidgetEngines,
       avoid: [...usedWidgets],
       seed: `${pickSeed(input)}|${index}`,
+      preferredEngines: input.knowledge?.engines,
+      preferredFamilies: input.knowledge?.families,
+      knowledgeNote: input.knowledge?.note ?? null,
     };
     const draft = engine.generate(ctx);
     draft.keystone = active > 1 && (index === Math.floor(active / 2) || index === active - 1);
@@ -266,6 +277,9 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
         excludeWidgetEngines,
         avoid: usedWidgets.filter((id) => id !== middle.widgetId),
         seed: `${pickSeed(input)}|swapped`,
+        preferredEngines: input.knowledge?.engines,
+        preferredFamilies: input.knowledge?.families,
+        knowledgeNote: input.knowledge?.note ?? null,
       };
       steps[steps.indexOf(middle)] = swap.generate(ctx);
     }

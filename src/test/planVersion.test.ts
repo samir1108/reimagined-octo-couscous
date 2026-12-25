@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CORE_STEP_WIDGETS } from "@/lib/session-shell/widgets/authoredCatalog";
+import { STEP_WIDGETS } from "@/lib/session-shell/widgets/catalog";
 import {
   WIDGET_CATALOG_VERSION,
   isCurrentPlan,
@@ -8,8 +8,7 @@ import {
 
 describe("session plan versioning", () => {
   it("pins the version to the live curated catalog size", () => {
-    expect(WIDGET_CATALOG_VERSION).toBe(CORE_STEP_WIDGETS.length);
-    expect(WIDGET_CATALOG_VERSION).toBe(300);
+    expect(WIDGET_CATALOG_VERSION).toBe(STEP_WIDGETS.length);
   });
 
   it("accepts a plan stamped with the live catalog version", () => {

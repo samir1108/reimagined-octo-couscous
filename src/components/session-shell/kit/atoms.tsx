@@ -82,7 +82,7 @@ export function TimerRing({
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - pct)}
-          className="text-primary/80 transition-[stroke-dashoffset] duration-1000 ease-linear"
+          className="text-primary/80 transition-[stroke-dashoffset] duration-1000 ease-linear motion-reduce:transition-none"
         />
       </svg>
       {label && <span className="absolute font-display text-2xl font-light tabular-nums">{label}</span>}

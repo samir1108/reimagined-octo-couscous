@@ -1,5 +1,5 @@
 /**
- * Generated widgets — the expansion from 300 to 1000+.
+ * Generated widgets — the expansion from 300 to 1500+.
  *
  * The core 300 are hand-authored. This module composes the expansion from
  * ARCHETYPE templates: each archetype is a hand-designed interaction shape
@@ -461,6 +461,377 @@ const ARCHETYPES: Archetype[] = [
     config: { focus: "sounds", allowLogging: true, showCounter: true, categories: ["sound", "silence", "pull"] },
     why: "A single sound is the smallest door into concentration.",
   },
+  // ── Third pass (fills the systems out to 1500+) ───────────────────────────
+  // ── Stillness ──
+  {
+    stem: "gen_still_window", label: "The Five-Minute Window", family: "stillness", engine: "timer",
+    seconds: 300, intensity: 1,
+    description: "Sit by a window and let the world move without you.",
+    config: { mode: "countdown", showOrb: false, showPhase: false, gentleBell: true },
+    why: "The world can keep moving; you do not have to join it.",
+  },
+  {
+    stem: "gen_still_light", label: "Light on the Wall", family: "stillness", engine: "observation",
+    seconds: 240, intensity: 1,
+    description: "Watch one patch of light change while you stay still.",
+    config: { focus: "open", allowLogging: false, showCounter: false },
+    why: "Light changes slowly enough to teach patience.",
+  },
+  {
+    stem: "gen_still_naming", label: "Name It, Then Release", family: "stillness", engine: "selection",
+    seconds: 180, intensity: 1,
+    description: "Name what is here in one word, then let the word go.",
+    config: { prompt: "What is here right now?", options: [{ value: "tight", label: "Tight" }, { value: "tired", label: "Tired" }, { value: "okay", label: "Okay" }, { value: "open", label: "Open" }, { value: "restless", label: "Restless" }] },
+    why: "Naming is enough; the label does not need to stay.",
+  },
+  {
+    stem: "gen_still_no_effort", label: "Nothing to Fix Sit", family: "stillness", engine: "timer",
+    seconds: 360, intensity: 1,
+    description: "Sit with no agenda, no improvement, and no fixing.",
+    config: { mode: "countdown", showOrb: true, showPhase: false, gentleBell: true },
+    why: "For a few minutes, nothing needs to be different.",
+  },
+  {
+    stem: "gen_still_drop", label: "Let the Shoulders Drop", family: "stillness", engine: "guided",
+    seconds: 120, intensity: 1,
+    description: "Three slow cues to let the body's bracing release.",
+    config: { phases: [
+      { label: "Notice", seconds: 30, cue: "Notice where the body is holding on." },
+      { label: "Release", seconds: 45, cue: "Let those places soften, without forcing." },
+      { label: "Rest", seconds: 45, cue: "Stay with the softer body." },
+    ] },
+    why: "The body often keeps a posture the moment has already ended.",
+  },
+  // ── Breath ──
+  {
+    stem: "gen_breath_alternate", label: "Left, Right, Even", family: "breath", engine: "breath",
+    seconds: 300, intensity: 2,
+    description: "Alternate nostrils, natural pace, nothing forced.",
+    config: { pattern: "natural", inhaleSeconds: 4, exhaleSeconds: 6, showPhaseText: true, alternate: true },
+    why: "Switching sides gives restless attention something simple to hold.",
+  },
+  {
+    stem: "gen_breath_sigh", label: "Two Sighs and a Pause", family: "breath", engine: "breath",
+    seconds: 180, intensity: 1,
+    description: "Two long sighs, then let the breath find itself.",
+    config: { pattern: "natural", inhaleSeconds: 4, exhaleSeconds: 8, showPhaseText: true, showOrb: true },
+    why: "A sigh tells the nervous system the emergency is over.",
+  },
+  {
+    stem: "gen_breath_wave", label: "Wave Breath", family: "breath", engine: "breath",
+    seconds: 240, intensity: 2,
+    description: "Let the breath arrive and leave like a wave, no edges.",
+    config: { pattern: "coherent", inhaleSeconds: 5, exhaleSeconds: 5, showPhaseText: false, showOrb: true },
+    why: "Even rhythm without edges is easier for a tired mind to follow.",
+  },
+  // ── Body ──
+  {
+    stem: "gen_body_scan_line", label: "The Long Scan", family: "body", engine: "body_map",
+    seconds: 360, intensity: 2,
+    description: "Travel slowly from crown to feet, one region at a time.",
+    config: { regions: ["head", "face", "neck", "shoulders", "chest", "belly", "hands", "legs", "feet"], track: "sensation" },
+    why: "A full scan shows where the body has gone quiet.",
+  },
+  {
+    stem: "gen_body_jaw", label: "Jaw and Temple", family: "body", engine: "body_map",
+    seconds: 150, intensity: 1,
+    description: "Unclench the jaw and let the temples widen.",
+    config: { regions: ["jaw", "temple", "tongue", "eyes"], track: "release" },
+    why: "Many people carry the day in the jaw and never notice.",
+  },
+  {
+    stem: "gen_body_stand", label: "Stand and Feel Tall", family: "body", engine: "guided",
+    seconds: 120, intensity: 2,
+    description: "Stand for a moment and feel the spine arrange itself.",
+    config: { phases: [
+      { label: "Stand", seconds: 30, cue: "Stand slowly and feel both feet." },
+      { label: "Lengthen", seconds: 45, cue: "Let the crown rise without strain." },
+      { label: "Settle", seconds: 45, cue: "Stay tall and easy." },
+    ] },
+    why: "Posture changes the breath before the mind has a say.",
+  },
+  // ── Heart ──
+  {
+    stem: "gen_heart_self", label: "A Kindness to Yourself", family: "heart", engine: "guided",
+    seconds: 240, intensity: 2,
+    description: "Offer yourself three short phrases of goodwill.",
+    config: { phrases: ["May I be steady.", "May I be kind to what is hard.", "May I rest when I need to."] },
+    why: "Kindness is lighter when it is practiced as words.",
+  },
+  {
+    stem: "gen_heart_forgive", label: "Hello, Who Hurt You", family: "heart", engine: "writing",
+    seconds: 300, intensity: 3,
+    description: "Write to someone who hurt you without needing to send it.",
+    config: { prompts: ["What happened, in plain words.", "What you needed then.", "What you would say now."], minChars: 60 },
+    why: "Forgiveness starts as honesty, not as a decision.",
+  },
+  {
+    stem: "gen_heart_safe", label: "The Safe Room", family: "heart", engine: "visualization",
+    seconds: 300, intensity: 1,
+    description: "Build a simple inner room you can return to.",
+    config: { prompts: ["What does it look like?", "What can you hear in it?", "How does the body feel there?"] },
+    why: "The mind returns to places it has been helped to build.",
+  },
+  // ── Mind ──
+  {
+    stem: "gen_mind_label", label: "Thought, Named", family: "mind", engine: "observation",
+    seconds: 240, intensity: 2,
+    description: "Name each thought as planning, worry, memory, or judgment.",
+    config: { focus: "thoughts", allowLogging: true, showCounter: true, categories: ["planning", "worry", "memory", "judgment"] },
+    why: "A named thought is easier to see as a thought.",
+  },
+  {
+    stem: "gen_mind_evidence", label: "Evidence Check", family: "mind", engine: "writing",
+    seconds: 300, intensity: 3,
+    description: "Put one belief on trial with what is actually true.",
+    config: { prompts: ["The belief, in one sentence.", "What supports it.", "What does not.", "A truer sentence."], minChars: 60 },
+    why: "Beliefs loosen when they are tested without hostility.",
+  },
+  {
+    stem: "gen_mind_question", label: "The Question Under the Question", family: "mind", engine: "inquiry",
+    seconds: 240, intensity: 3,
+    description: "Stay with a question until the one beneath it appears.",
+    config: { prompts: ["What is the question?", "What does it assume?", "What is the question beneath that?"] },
+    why: "The first question is rarely the real one.",
+  },
+  // ── Shadow ──
+  {
+    stem: "gen_shadow_letter", label: "Letter From the Part", family: "shadow", engine: "writing",
+    seconds: 300, intensity: 3,
+    description: "Write a short letter from the part you usually ignore.",
+    config: { prompts: ["I am the part that…", "What I want you to know.", "What I have been doing for you."], minChars: 60 },
+    why: "What is exiled often has a letter it wanted to send.",
+  },
+  {
+    stem: "gen_shadow_trigger", label: "The Trigger's Body", family: "shadow", engine: "body_map",
+    seconds: 240, intensity: 2,
+    description: "Locate where a trigger shows up in the body first.",
+    config: { regions: ["throat", "chest", "belly", "hands", "jaw"], track: "trigger" },
+    why: "A trigger felt in the body is no longer only a story.",
+  },
+  // ── Devotion ──
+  {
+    stem: "gen_devot_lineage", label: "One Who Came Before", family: "devotion", engine: "visualization",
+    seconds: 240, intensity: 1,
+    description: "Bring to mind someone who practiced before you.",
+    config: { prompts: ["Who comes to mind?", "What did they carry?", "What are you glad they kept?"] },
+    why: "Practice is easier when it is not done alone in time.",
+  },
+  {
+    stem: "gen_devot_surrender", label: "Hand It Over", family: "devotion", engine: "writing",
+    seconds: 240, intensity: 2,
+    description: "Name one thing you can stop carrying tonight.",
+    config: { prompts: ["What are you carrying?", "What would it look like to set it down?"], minChars: 40 },
+    why: "Surrender begins as naming what is too heavy.",
+  },
+  {
+    stem: "gen_devot_altar", label: "What You Place First", family: "devotion", engine: "selection",
+    seconds: 180, intensity: 1,
+    description: "Choose what gets the first minutes of your day.",
+    config: { prompt: "What gets the first minutes tomorrow?", options: [{ value: "breath", label: "Breath" }, { value: "quiet", label: "Quiet" }, { value: "body", label: "Body" }, { value: "word", label: "A remembered word" }, { value: "phone", label: "The phone" }] },
+    why: "What comes first sets the tone for what follows.",
+  },
+  // ── Sound ──
+  {
+    stem: "gen_sound_scan", label: "The Widest Sound", family: "sound", engine: "observation",
+    seconds: 240, intensity: 1,
+    description: "Find the farthest sound you can hear and rest there.",
+    config: { focus: "sounds", allowLogging: false, showCounter: false },
+    why: "The widest sound opens the attention wider than the nearest one.",
+  },
+  {
+    stem: "gen_sound_silence", label: "Behind the Sound", family: "sound", engine: "timer",
+    seconds: 300, intensity: 1,
+    description: "Listen for the quiet that the sounds sit inside.",
+    config: { mode: "countdown", showOrb: false, showPhase: false, gentleBell: true, silence: true },
+    why: "Silence is easier to notice than to make.",
+  },
+  {
+    stem: "gen_sound_river", label: "Let the Sound Pass", family: "sound", engine: "guided",
+    seconds: 240, intensity: 1,
+    description: "Let each sound arrive and leave without following it.",
+    config: { phases: [
+      { label: "Open", seconds: 45, cue: "Open to all sounds at once." },
+      { label: "Pass", seconds: 90, cue: "Let each sound go as it came." },
+      { label: "Rest", seconds: 60, cue: "Rest in the passing." },
+    ] },
+    why: "Attention stays fresh when sounds are allowed to leave.",
+  },
+  // ── Movement ──
+  {
+    stem: "gen_move_walk_slow", label: "Slow Ten Steps", family: "movement", engine: "timer",
+    seconds: 180, intensity: 1,
+    description: "Walk ten steps slower than you think you can.",
+    config: { mode: "countdown", showOrb: false, showPhase: false, gentleBell: true },
+    why: "Slowness reveals the body the rush has been hiding.",
+  },
+  {
+    stem: "gen_move_arms", label: "Lift and Let Fall", family: "movement", engine: "guided",
+    seconds: 180, intensity: 2,
+    description: "Raise the arms with the breath and let them fall.",
+    config: { phases: [
+      { label: "Lift", seconds: 45, cue: "Inhale and lift the arms slowly." },
+      { label: "Fall", seconds: 45, cue: "Exhale and let them drop." },
+      { label: "Still", seconds: 45, cue: "Feel the arms after moving." },
+    ] },
+    why: "A small movement can move more than the arms.",
+  },
+  {
+    stem: "gen_move_nature", label: "Walk With the Trees", family: "movement", engine: "timer",
+    seconds: 240, intensity: 2,
+    description: "Walk outside at an easy pace and watch the trees go by.",
+    config: { mode: "countdown", showOrb: false, showPhase: false, gentleBell: true },
+    why: "Walking with no destination is its own kind of sitting.",
+  },
+  // ── Energy ──
+  {
+    stem: "gen_energy_zones", label: "Where the Energy Lives", family: "energy", engine: "body_map",
+    seconds: 180, intensity: 2,
+    description: "Find where energy is present and where it is quiet.",
+    config: { regions: ["chest", "belly", "throat", "hands", "legs", "head"], track: "energy" },
+    why: "Energy is easier to work with once you know where it is.",
+  },
+  {
+    stem: "gen_energy_fire", label: "Build and Settle", family: "energy", engine: "breath",
+    seconds: 240, intensity: 3,
+    description: "Stoke the breath gently, then let it settle.",
+    config: { pattern: "natural", inhaleSeconds: 4, exhaleSeconds: 4, showPhaseText: true, stoke: true },
+    why: "Warmth built on purpose can be laid down on purpose.",
+  },
+  {
+    stem: "gen_energy_rest", label: "The Permission to Rest", family: "energy", engine: "intention",
+    seconds: 180, intensity: 1,
+    description: "Give yourself permission to stop for a few minutes.",
+    config: { prompt: "What are you allowed to stop doing for the next few minutes?" },
+    why: "Rest that is chosen is different from rest that is stolen.",
+  },
+  // ── Nature ──
+  {
+    stem: "gen_nature_sky", label: "A Patch of Sky", family: "nature", engine: "observation",
+    seconds: 240, intensity: 1,
+    description: "Find one patch of sky and let it be the whole field.",
+    config: { focus: "open", allowLogging: false, showCounter: false },
+    why: "Sky is the simplest reminder that there is room.",
+  },
+  {
+    stem: "gen_nature_ground", label: "Earth Under You", family: "nature", engine: "body_map",
+    seconds: 180, intensity: 1,
+    description: "Feel the ground under the body, through the feet or the seat.",
+    config: { regions: ["feet", "seat", "legs"], track: "support" },
+    why: "The earth is under you whether or not you remember.",
+  },
+  // ── Focus ──
+  {
+    stem: "gen_focus_dot", label: "The Dot and the Breath", family: "focus", engine: "timer",
+    seconds: 240, intensity: 2,
+    description: "Rest attention on one point and let the breath move around it.",
+    config: { mode: "countdown", showOrb: true, showPhase: false, gentleBell: true, point: "center" },
+    why: "One small point holds attention better than a whole room.",
+  },
+  {
+    stem: "gen_focus_task", label: "One Task, One Sitting", family: "focus", engine: "checklist",
+    seconds: 300, intensity: 2,
+    description: "Choose one task and let this sitting begin it.",
+    config: { prompt: "What is the one task?", items: ["Open what I need", "Start for five minutes", "Leave the rest for after"] },
+    why: "Starting is the hardest part, and it needs only one task.",
+  },
+  {
+    stem: "gen_focus_return_count", label: "Ten Returns", family: "focus", engine: "timer",
+    seconds: 300, intensity: 2,
+    description: "Count ten gentle returns to the breath; that is the sit.",
+    config: { mode: "countdown", showOrb: true, showPhase: false, gentleBell: true, countReturns: true },
+    why: "The return is the practice, not the staying.",
+  },
+  // ── Sleep ──
+  {
+    stem: "gen_sleep_hand", label: "Hand on Heart, Hand on Belly", family: "sleep", engine: "breath",
+    seconds: 180, intensity: 1,
+    description: "Rest both hands where you can feel the breath and heartbeat.",
+    config: { pattern: "natural", inhaleSeconds: 4, exhaleSeconds: 6, showPhaseText: false, showOrb: true },
+    why: "Warmth and rhythm tell the body the day is over.",
+  },
+  {
+    stem: "gen_sleep_replay", label: "The Day, Let Go", family: "sleep", engine: "guided",
+    seconds: 300, intensity: 1,
+    description: "Move through the day once, then let each scene go.",
+    config: { phases: [
+      { label: "Morning", seconds: 45, cue: "See the morning without holding it." },
+      { label: "Afternoon", seconds: 60, cue: "Let the afternoon pass through." },
+      { label: "Evening", seconds: 60, cue: "Let the evening finish." },
+      { label: "Rest", seconds: 60, cue: "Nothing more is needed tonight." },
+    ] },
+    why: "The day ends more easily when it has been walked through once.",
+  },
+  {
+    stem: "gen_sleep_countdown", label: "Count Down From Fifty", family: "sleep", engine: "visualization",
+    seconds: 240, intensity: 1,
+    description: "Count slowly backward and let the numbers get heavier.",
+    config: { prompts: ["Fifty…", "Forty…", "Thirty…", "Let the number be soft."] },
+    why: "A gentle countdown gives the mind a simple place to land.",
+  },
+  // ── Integration ──
+  {
+    stem: "gen_integ_review", label: "Three Lines of Today", family: "integration", engine: "writing",
+    seconds: 240, intensity: 1,
+    description: "Write three plain lines: what happened, what mattered, what remains.",
+    config: { prompts: ["What happened.", "What mattered.", "What remains."], minChars: 40 },
+    why: "A day met in three lines stops leaking into the night.",
+  },
+  {
+    stem: "gen_integ_intention", label: "Tomorrow's First Move", family: "integration", engine: "intention",
+    seconds: 180, intensity: 1,
+    description: "Name the first small move you will make tomorrow.",
+    config: { prompt: "What is the first small move tomorrow?" },
+    why: "The morning is easier with one move already chosen.",
+  },
+  {
+    stem: "gen_integ_ritual", label: "One Small Closing Ritual", family: "integration", engine: "checklist",
+    seconds: 180, intensity: 1,
+    description: "Close the day with one small repeating act.",
+    config: { prompt: "How do you close today?", items: ["Put the phone away", "Take three slow breaths", "Say what went well", "Set what can wait aside"] },
+    why: "A closing ritual tells the day it can end.",
+  },
+  // ── Relational ──
+  {
+    stem: "gen_rel_gratitude", label: "Tell Them Now", family: "relational", engine: "writing",
+    seconds: 240, intensity: 2,
+    description: "Draft a short message of thanks to someone today.",
+    config: { prompts: ["Who, and for what.", "The message, in your own words."], minChars: 40 },
+    why: "Gratitude becomes real when it is addressed to someone.",
+  },
+  {
+    stem: "gen_rel_boundary", label: "The Kind No", family: "relational", engine: "reflection",
+    seconds: 240, intensity: 2,
+    description: "Practice saying no with warmth and clarity.",
+    config: { prompts: ["What are you saying no to?", "How can you say it kindly?", "What are you protecting?"], minChars: 40 },
+    why: "A boundary said kindly protects both people.",
+  },
+  // ── Challenge ──
+  {
+    stem: "gen_challenge_no", label: "The Ten-Second No", family: "challenge", engine: "timer",
+    seconds: 180, intensity: 2,
+    description: "Hold one pause before doing the thing you usually obey.",
+    config: { mode: "countdown", showOrb: false, showPhase: false, gentleBell: true, pause: 10 },
+    why: "A short pause is enough to turn a habit into a choice.",
+  },
+  {
+    stem: "gen_challenge_discomfort", label: "Sit With the Itch", family: "challenge", engine: "guided",
+    seconds: 240, intensity: 3,
+    description: "Stay with a mild discomfort without fixing it.",
+    config: { phases: [
+      { label: "Locate", seconds: 45, cue: "Find a mild discomfort." },
+      { label: "Stay", seconds: 90, cue: "Stay with it without moving or solving." },
+      { label: "Notice", seconds: 45, cue: "Notice if it changes on its own." },
+    ] },
+    why: "Small discomforts can be met before the large ones are.",
+  },
+  {
+    stem: "gen_challenge_vow", label: "One Vow for Today", family: "challenge", engine: "intention",
+    seconds: 180, intensity: 3,
+    description: "Make one small vow you can actually keep today.",
+    config: { prompt: "What one small vow will you keep today?" },
+    why: "A small vow kept rebuilds trust with yourself.",
+  },
 ];
 
 /**
@@ -783,6 +1154,188 @@ function specFor(
     case "gen_challenge_micro":
       push({ type: "input", inputType: "text", prompt: "What is one small thing you have been avoiding?", minChars: 5 });
       push({ type: "input", inputType: "text", prompt: "When today will you do it?", minChars: 3 });
+      break;
+
+    // ── Third pass cases ──
+    case "gen_still_window":
+    case "gen_still_no_effort":
+      push({ type: "timer", seconds: s(Math.round(arch.seconds * 0.75)), prompt: "Sit with nowhere else to be." });
+      push({ type: "scale", prompt: "How is the body right now?", min: 1, max: 10, labels: { "1": "tight", "10": "at ease" } });
+      break;
+
+    case "gen_still_light":
+      push({ type: "timer", seconds: s(Math.round(arch.seconds * 0.8)), prompt: "Watch the light change. Do not name it." });
+      push({ type: "input", inputType: "text", prompt: "What changed, slowly?", minChars: 3 });
+      break;
+
+    case "gen_still_naming":
+    case "gen_devot_altar":
+      push({ type: "choice", prompt: String(arch.config.prompt ?? "What is here?"), options: (arch.config.options as Array<{ value: string; label: string }>).map((o) => ({ id: o.value, label: o.label })) });
+      push({ type: "scale", prompt: "How strongly does that sit?", min: 1, max: 10 });
+      break;
+
+    case "gen_still_drop":
+    case "gen_body_stand":
+    case "gen_move_arms":
+    case "gen_sound_river":
+    case "gen_sleep_replay":
+    case "gen_challenge_discomfort":
+      for (const phase of (arch.config.phases ?? []) as Array<{ label: string; seconds: number; cue?: string }>) {
+        push({ type: "timer", seconds: s(phase.seconds), prompt: `${phase.label} — ${phase.cue ?? ""}`.trim() });
+      }
+      push({ type: "input", inputType: "text", prompt: "What changed while you stayed?", minChars: 3 });
+      break;
+
+    case "gen_breath_alternate":
+    case "gen_breath_sigh":
+    case "gen_breath_wave":
+    case "gen_energy_fire":
+    case "gen_sleep_hand":
+      push({ type: "breath", pattern: (arch.config.pattern as "natural" | "box" | "4-7-8" | "coherent") ?? "natural", seconds: bs(Math.round(arch.seconds * 0.7)) });
+      push({ type: "input", inputType: "text", prompt: "One line from the breath.", minChars: 3 });
+      break;
+
+    case "gen_body_scan_line":
+    case "gen_body_jaw":
+    case "gen_shadow_trigger":
+    case "gen_energy_zones":
+    case "gen_nature_ground":
+      push({ type: "hold", seconds: 6, prompt: "Tap the regions on the figure as you feel them." });
+      push({ type: "timer", seconds: s(90), prompt: "Stay with what you noticed." });
+      push({ type: "input", inputType: "textarea", prompt: "What did you find there?", minChars: 10 });
+      break;
+
+    case "gen_heart_self":
+      push({ type: "breath", pattern: "natural", seconds: bs(30) });
+      for (const phrase of (arch.config.phrases ?? []) as string[]) {
+        push({ type: "paragraph", text: phrase });
+      }
+      push({ type: "input", inputType: "text", prompt: "Which phrase landed?", minChars: 3 });
+      break;
+
+    case "gen_heart_forgive":
+      push({ type: "input", inputType: "textarea", prompt: "What happened, in plain words.", minChars: 30 });
+      push({ type: "input", inputType: "textarea", prompt: "What you needed then.", minChars: 15 });
+      push({ type: "scale", prompt: "How heavy is it right now?", min: 1, max: 10 });
+      break;
+
+    case "gen_heart_safe":
+    case "gen_sleep_countdown":
+      push({ type: "timer", seconds: s(60), prompt: "Let the first image or number arrive." });
+      for (const prompt of (arch.config.prompts ?? []) as string[]) {
+        push({ type: "paragraph", text: prompt });
+      }
+      push({ type: "input", inputType: "text", prompt: "How does the body feel there?", minChars: 3 });
+      break;
+
+    case "gen_mind_label":
+      push({ type: "choice", prompt: "What kind of thought was loudest?", options: [{ id: "planning", label: "Planning" }, { id: "worry", label: "Worry" }, { id: "memory", label: "Memory" }, { id: "judgment", label: "Judgment" }] });
+      push({ type: "timer", seconds: s(120), prompt: "Watch for the next thought and name it quietly." });
+      break;
+
+    case "gen_mind_evidence":
+      push({ type: "input", inputType: "text", prompt: "The belief, in one sentence.", minChars: 10 });
+      push({ type: "input", inputType: "textarea", prompt: "What supports it — and what does not.", minChars: 30 });
+      push({ type: "input", inputType: "text", prompt: "A truer sentence.", minChars: 5 });
+      break;
+
+    case "gen_mind_question":
+      push({ type: "hold", seconds: 8, prompt: "Let the question sit without answering it." });
+      push({ type: "input", inputType: "textarea", prompt: "What is the question beneath the question?", minChars: 20 });
+      break;
+
+    case "gen_shadow_letter":
+      push({ type: "input", inputType: "textarea", prompt: "I am the part that…", minChars: 30 });
+      push({ type: "input", inputType: "text", prompt: "What I want you to know.", minChars: 10 });
+      push({ type: "scale", prompt: "How far away does that part feel now?", min: 1, max: 10, labels: { "1": "near", "10": "distant" } });
+      break;
+
+    case "gen_devot_lineage":
+      push({ type: "timer", seconds: s(120), prompt: "Bring one person to mind. Let them sit beside you." });
+      push({ type: "input", inputType: "text", prompt: "What are you glad they kept?", minChars: 3 });
+      break;
+
+    case "gen_devot_surrender":
+      push({ type: "input", inputType: "textarea", prompt: "What are you carrying?", minChars: 20 });
+      push({ type: "input", inputType: "text", prompt: "What would setting it down look like?", minChars: 5 });
+      break;
+
+    case "gen_sound_scan":
+      push({ type: "timer", seconds: s(150), prompt: "Find the farthest sound and rest there." });
+      push({ type: "input", inputType: "text", prompt: "What was the widest sound?", minChars: 3 });
+      break;
+
+    case "gen_sound_silence":
+      push({ type: "timer", seconds: s(180), prompt: "Listen for the quiet under the sounds." });
+      push({ type: "scale", prompt: "How quiet did it get?", min: 1, max: 10, labels: { "1": "noisy", "10": "still" } });
+      break;
+
+    case "gen_move_walk_slow":
+    case "gen_move_nature":
+      push({ type: "timer", seconds: s(150), prompt: "Walk easy. Nothing to reach." });
+      push({ type: "input", inputType: "text", prompt: "What did the body notice?", minChars: 3 });
+      break;
+
+    case "gen_energy_rest":
+      push({ type: "input", inputType: "textarea", prompt: "What are you allowed to stop doing for a few minutes?", minChars: 5 });
+      push({ type: "scale", prompt: "How much permission does that have?", min: 1, max: 10 });
+      break;
+
+    case "gen_nature_sky":
+      push({ type: "timer", seconds: s(150), prompt: "Let one patch of sky be the whole field." });
+      push({ type: "input", inputType: "text", prompt: "What did the sky do?", minChars: 3 });
+      break;
+
+    case "gen_focus_dot":
+      push({ type: "timer", seconds: s(150), prompt: "Rest on one point. Let the breath move around it." });
+      push({ type: "input", inputType: "text", prompt: "How many times did attention wander?", minChars: 1 });
+      break;
+
+    case "gen_focus_task":
+      push({ type: "input", inputType: "text", prompt: "What is the one task?", minChars: 5 });
+      push({ type: "choice", prompt: "What is the first step?", options: [{ id: "open", label: "Open what I need" }, { id: "start", label: "Start for five minutes" }, { id: "ask", label: "Ask for help" }] });
+      push({ type: "timer", seconds: s(120), prompt: "Begin it now. Nothing else." });
+      break;
+
+    case "gen_focus_return_count":
+      push({ type: "breath", pattern: "natural", seconds: bs(45) });
+      push({ type: "timer", seconds: s(150), prompt: "Count each gentle return to the breath." });
+      push({ type: "input", inputType: "text", prompt: "How many returns, honestly?", minChars: 1 });
+      break;
+
+    case "gen_integ_review":
+      push({ type: "input", inputType: "textarea", prompt: "What happened — what mattered — what remains.", minChars: 30 });
+      push({ type: "scale", prompt: "How closed does today feel?", min: 1, max: 10, labels: { "1": "open", "10": "closed" } });
+      break;
+
+    case "gen_integ_intention":
+      push({ type: "input", inputType: "text", prompt: String(arch.config.prompt ?? "What is the first small move?"), minChars: 5 });
+      push({ type: "scale", prompt: "How likely are you to do it?", min: 1, max: 10 });
+      break;
+
+    case "gen_integ_ritual":
+      push({ type: "choice", prompt: "How do you close today?", allowMultiple: true, options: ((arch.config.items ?? []) as string[]).map((item, index) => ({ id: `i${index}`, label: item })) });
+      push({ type: "input", inputType: "text", prompt: "One line to close the day.", minChars: 3 });
+      break;
+
+    case "gen_rel_gratitude":
+      push({ type: "input", inputType: "text", prompt: "Who, and for what?", minChars: 10 });
+      push({ type: "input", inputType: "textarea", prompt: "The message, in your own words.", minChars: 30 });
+      break;
+
+    case "gen_rel_boundary":
+      push({ type: "input", inputType: "textarea", prompt: "What are you saying no to — and how can you say it kindly?", minChars: 30 });
+      push({ type: "scale", prompt: "How clear does the boundary feel?", min: 1, max: 10 });
+      break;
+
+    case "gen_challenge_no":
+      push({ type: "hold", seconds: 10, prompt: "Pause before the thing you usually obey." });
+      push({ type: "input", inputType: "text", prompt: "What did the pause make visible?", minChars: 3 });
+      break;
+
+    case "gen_challenge_vow":
+      push({ type: "input", inputType: "text", prompt: "What one small vow will you keep today?", minChars: 5 });
+      push({ type: "scale", prompt: "How keepable is it?", min: 1, max: 10 });
       break;
 
     default:

@@ -4,6 +4,7 @@ import { Search, X } from "lucide-react";
 import { Button } from "@/design-system";
 import {
   filterWidgetChoices,
+  listWidgetChoices,
   widgetChoiceFamilies,
   type WidgetChoiceFamily,
 } from "@/lib/session-shell/widgets/choice";
@@ -44,6 +45,7 @@ export function WidgetChooser({ open, currentId, onClose, onPick }: WidgetChoose
   }, [open, onClose]);
 
   const families = useMemo(() => widgetChoiceFamilies(), []);
+  const total = useMemo(() => listWidgetChoices().length, []);
   const results = useMemo(() => filterWidgetChoices({ query, family }), [query, family]);
 
   return (
@@ -70,7 +72,7 @@ export function WidgetChooser({ open, currentId, onClose, onPick }: WidgetChoose
             <div className="flex items-center justify-between gap-3 border-b border-border/30 px-4 py-3 sm:px-5">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground/80">Choose a practice</p>
-                <p className="text-xs text-muted-foreground/60">{results.length} of 300</p>
+                <p className="text-xs text-muted-foreground/60">{results.length} of {total}</p>
               </div>
               <button
                 type="button"
@@ -126,6 +128,11 @@ export function WidgetChooser({ open, currentId, onClose, onPick }: WidgetChoose
                               {isCurrent && (
                                 <span className="shrink-0 rounded-full border border-primary/40 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-primary">
                                   current
+                                </span>
+                              )}
+                              {widget.engine === "v2" && (
+                                <span className="shrink-0 rounded-full border border-primary/25 bg-primary/5 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-primary/80">
+                                  new
                                 </span>
                               )}
                             </span>

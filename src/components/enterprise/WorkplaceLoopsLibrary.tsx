@@ -91,7 +91,7 @@ export default function WorkplaceLoopsLibrary({ orgId, teamId, department }: { o
                 <p className="text-sm text-foreground font-body">{selected.micropractice}</p>
               </div>
               <p className="text-[11px] text-muted-foreground font-body mt-4 mb-2">How strong right now? (private — only aggregated at n≥5)</p>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
                 {[1,2,3,4,5].map((n) => (
                   <Button key={n} size="sm" variant="outline" onClick={() => onLog(n)} disabled={log.isPending}>{n}</Button>
                 ))}

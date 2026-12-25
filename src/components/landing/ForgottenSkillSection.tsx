@@ -11,7 +11,7 @@ const line = (i: number) => ({
 });
 
 const ForgottenSkillSection = () => (
-  <section className="relative py-32 md:py-44 px-6 overflow-hidden">
+  <section className="relative py-32 md:py-44 px-4 sm:px-6 overflow-hidden">
     {/* Deep background */}
     <div className="absolute inset-0 opacity-[0.08]">
       <img src={cosmicVoid} alt="" className="w-full h-full object-cover" />

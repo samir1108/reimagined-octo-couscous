@@ -179,7 +179,7 @@ export default function TeamComparison({ teamStats, profiles, teams }: TeamCompa
             <BarChart3 className="w-4 h-4 text-chart-4" />
             <span className="text-[10px] font-body font-semibold text-muted-foreground uppercase tracking-wider">Industry Benchmarks</span>
           </div>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div>
               <p className="text-xs text-muted-foreground font-body">Avg Band</p>
               <p className="text-sm font-display font-bold text-foreground">{INDUSTRY_BENCHMARKS.band}</p>

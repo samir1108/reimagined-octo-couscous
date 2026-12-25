@@ -295,7 +295,7 @@ const ElderEntrance = ({ onNext }: { onNext: () => void }) => {
 };
 
 // ─── Screen 2: The Elder Speaks — Choice
-const ElderSpeaks = ({ onTalk, onSkip }: { onTalk: () => void; onSkip: () => void }) => {
+const ElderSpeaks = ({ onTalk }: { onTalk: () => void }) => {
   return (
     <motion.div
       className="fixed inset-0 flex items-center justify-center bg-black"
@@ -364,13 +364,6 @@ const ElderSpeaks = ({ onTalk, onSkip }: { onTalk: () => void; onSkip: () => voi
             whileTap={{ scale: 0.97 }}
           >
             Yes, Let's Talk
-          </motion.button>
-          <motion.button
-            onClick={onSkip}
-            className="flex-1 py-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white/30 text-sm font-display tracking-wider hover:bg-white/[0.08] hover:text-white/50 transition-all"
-            whileTap={{ scale: 0.97 }}
-          >
-            Start Directly
           </motion.button>
         </motion.div>
       </div>
@@ -1517,7 +1510,6 @@ const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
               setConditioningResult(result);
               setScreen("foundation_v2");
             }}
-            onSkip={() => setScreen("foundation_v2")}
           />
         )}
 
@@ -1533,10 +1525,6 @@ const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
           <ElderSpeaks
             key="speaks"
             onTalk={() => {
-              setTookAssessment(true);
-              setScreen("name");
-            }}
-            onSkip={() => {
               setTookAssessment(true);
               setScreen("name");
             }}
@@ -1608,7 +1596,6 @@ const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
               setGoalsValue(v);
               setScreen("daily_routine");
             }}
-            onSkip={() => setScreen("daily_routine")}
             cta="Set my path"
           />
         )}
@@ -1622,7 +1609,6 @@ const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
               setDailyAnchors(anchors as unknown as Record<string, string>);
               setScreen("loop_swipe");
             }}
-            onSkip={() => setScreen("loop_swipe")}
           />
         )}
 
@@ -1634,7 +1620,6 @@ const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
               setLoopSwipeResult(result);
               setScreen("initiation");
             }}
-            onSkip={() => setScreen("initiation")}
           />
         )}
 
@@ -1661,18 +1646,6 @@ const Onboarding = ({ userId, onComplete }: OnboardingProps) => {
         )}
       </AnimatePresence>
 
-      {/* Skip on entrance only */}
-      {screen === "elder_entrance" && (
-        <motion.button
-          onClick={() => setScreen("elder_speaks")}
-          className="fixed bottom-8 right-8 z-50 text-white/20 text-sm font-display tracking-wider hover:text-white/40 transition-colors cursor-pointer"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 3 }}
-        >
-          Skip →
-        </motion.button>
-      )}
     </div>
   );
 };

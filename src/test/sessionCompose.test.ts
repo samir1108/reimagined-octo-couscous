@@ -103,7 +103,9 @@ describe("engines", () => {
     expect(ids.length).toBeGreaterThan(80);
     for (const id of ids) {
       expect(getStepWidget(id), `engine names missing widget "${id}"`).toBeDefined();
-      expect(STEP_WIDGETS.some((widget) => widget.id === id)).toBe(true);
+      if (!id.startsWith("v2:")) {
+        expect(STEP_WIDGETS.some((widget) => widget.id === id)).toBe(true);
+      }
     }
   });
 

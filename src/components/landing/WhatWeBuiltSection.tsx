@@ -159,7 +159,7 @@ const stats = [
 ];
 
 const WhatWeBuiltSection = () => (
-  <section id="what-we-built" className="py-32 px-6 relative">
+  <section id="what-we-built" className="py-16 md:py-28 px-4 sm:px-6 relative">
     <div className="max-w-6xl mx-auto">
       <motion.p
         className="text-sm font-body tracking-[0.3em] uppercase text-primary/70 mb-4 text-center"

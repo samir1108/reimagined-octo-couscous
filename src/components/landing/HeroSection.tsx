@@ -37,7 +37,7 @@ const HeroSection = () => {
   }, [videoSrc, enableSound]);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+    <section className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-black">
       <video
         ref={videoRef}
         src={videoSrc}
@@ -57,9 +57,9 @@ const HeroSection = () => {
         }}
       />
 
-      <div className="relative z-10 text-center max-w-4xl px-6 pt-20">
+      <div className="relative z-10 max-w-4xl px-4 pt-24 text-center sm:px-6 sm:pt-20">
         <motion.h1
-          className="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-[0.95] mb-4 text-white"
+          className="mb-4 font-display text-4xl font-bold leading-[1.02] text-white sm:text-5xl sm:leading-[0.95] md:text-7xl lg:text-8xl"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -84,7 +84,7 @@ const HeroSection = () => {
         >
           <button
             onClick={() => navigate("/app")}
-            className="group px-8 py-4 rounded-full border border-white/25 text-white font-display font-medium text-lg tracking-wide hover:bg-white/10 transition-all flex items-center gap-2"
+            className="group flex w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-display text-base font-medium tracking-wide text-white transition-all hover:bg-white/10 sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
           >
             Go to App
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

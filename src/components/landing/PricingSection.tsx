@@ -36,7 +36,7 @@ const usageCosts = [
 const PricingSection = () => {
   const navigate = useNavigate();
   return (
-    <section id="pricing" className="py-32 px-6 relative scroll-mt-28">
+    <section id="pricing" className="relative scroll-mt-28 px-4 py-16 sm:px-6 md:py-28">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div

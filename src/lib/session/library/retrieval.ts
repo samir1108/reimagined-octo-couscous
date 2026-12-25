@@ -5,6 +5,8 @@
  * only invents when the library has no honest match, and it says so.
  */
 import { buildLibrarySeed, UNIVERSES, type LibrarySession } from "./universes";
+import { DOMAIN_LIBRARY_UNIVERSE } from "@/lib/knowledge/blogGraph";
+import type { SessionDomainId } from "@/lib/session/universe/types";
 
 const seed = buildLibrarySeed();
 
@@ -16,6 +18,12 @@ export interface RetrieveInput {
   gate?: string | null;
   energy?: string | null;
   exclude?: string[];
+  /** Blog-derived knowledge: matched concepts → preferred universes/keywords. */
+  knowledge?: {
+    domains?: SessionDomainId[];
+    concepts?: string[];
+    universe?: string | null;
+  } | null;
 }
 
 export interface RetrieveResult {
@@ -70,6 +78,15 @@ export function retrieveSession(input: RetrieveInput = {}): RetrieveResult {
   const excluded = new Set(input.exclude ?? []);
   const preferredUniverse = input.universe ? universeOf(input.universe.toUpperCase() + "-000") : null;
 
+  // Blog knowledge turns matched concepts into preferred library universes.
+  const knowledgeUniverses = new Set<string>();
+  for (const domain of input.knowledge?.domains ?? []) {
+    const mapped = DOMAIN_LIBRARY_UNIVERSE[domain];
+    if (mapped) knowledgeUniverses.add(mapped);
+  }
+  if (input.knowledge?.universe) knowledgeUniverses.add(input.knowledge.universe);
+  const knowledgeConcepts = (input.knowledge?.concepts ?? []).map((c) => c.toLowerCase()).filter((c) => c.length >= 4);
+
   const scored = seed
     .filter((session) => !excluded.has(session.id))
     .map((session) => {
@@ -77,6 +94,11 @@ export function retrieveSession(input: RetrieveInput = {}): RetrieveResult {
       const keywords = UNIVERSE_KEYWORDS[session.universe] ?? [];
       score += keywords.filter((keyword) => intent.includes(keyword)).length * 5;
       if (preferredUniverse && session.universe === preferredUniverse) score += 4;
+      if (knowledgeUniverses.has(session.universe)) score += 5;
+      if (knowledgeConcepts.length > 0) {
+        const hay = `${session.title} ${session.objective}`.toLowerCase();
+        for (const concept of knowledgeConcepts) if (hay.includes(concept)) score += 2;
+      }
       if (input.gate) score += (GATE_UNIVERSE[input.gate] ?? []).includes(session.universe) ? 2 : 0;
       if (minutes) score += Math.abs(session.minutes - minutes) <= 5 ? 2 : 0;
       if (difficulty) score += Math.abs(session.difficulty - difficulty) <= 1 ? 1 : 0;

@@ -564,10 +564,10 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  },
  "dream_entries": {
   "declared": true,
-  "client": 0,
+  "client": 3,
   "edge": 0,
-  "total": 0,
-  "usedBy": "none"
+  "total": 3,
+  "usedBy": "client"
  },
  "drill_attempts": {
   "declared": true,
@@ -1248,6 +1248,13 @@ export const TABLE_FACTS: Record<string, TableFact> = {
   "total": 6,
   "usedBy": "both"
  },
+ "observation_assessments": {
+  "declared": true,
+  "client": 2,
+  "edge": 0,
+  "total": 2,
+  "usedBy": "client"
+ },
  "observation_runs": {
   "declared": true,
   "client": 0,
@@ -1761,9 +1768,9 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  },
  "sessions": {
   "declared": true,
-  "client": 49,
+  "client": 50,
   "edge": 15,
-  "total": 64,
+  "total": 65,
   "usedBy": "both"
  },
  "signal_consents": {
@@ -1821,6 +1828,13 @@ export const TABLE_FACTS: Record<string, TableFact> = {
   "edge": 0,
   "total": 0,
   "usedBy": "none"
+ },
+ "state_space_readings": {
+  "declared": true,
+  "client": 2,
+  "edge": 0,
+  "total": 2,
+  "usedBy": "client"
  },
  "streak_history": {
   "declared": true,
@@ -2405,6 +2419,6 @@ export const TABLE_FACTS: Record<string, TableFact> = {
  }
 };
 
-export const TABLE_COUNT = 341;
-export const DECLARED_COUNT = 327;
-export const UNREFERENCED_COUNT = 111;
+export const TABLE_COUNT = 343;
+export const DECLARED_COUNT = 329;
+export const UNREFERENCED_COUNT = 110;

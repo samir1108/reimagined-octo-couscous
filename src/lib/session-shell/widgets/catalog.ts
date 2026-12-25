@@ -8,6 +8,7 @@ import {
 import { EXTRA_WIDGET_ROWS } from "./extra";
 import { CORE_STEP_WIDGETS, CORE_WIDGET_DEFAULTS } from "./authoredCatalog";
 import { GENERATED_WIDGETS } from "./generated/generatedWidgets";
+import { getV2BridgeDefinition } from "./v2Bridge";
 
 type Intensity = 1 | 2 | 3 | 4 | 5;
 
@@ -277,7 +278,10 @@ export function getStepWidget(id: string | null | undefined): StepWidgetDefiniti
   const current = byId.get(id);
   if (current) return current;
   const legacy = legacyById.get(id);
-  return legacy ? byId.get(CORE_WIDGET_DEFAULTS[legacy.family]) : undefined;
+  if (legacy) return byId.get(CORE_WIDGET_DEFAULTS[legacy.family]);
+  // v2 atomic widgets (192 gesture-sized renderers) are addressable as
+  // "v2:<id>" or by their bare id when no curated widget claims it.
+  return getV2BridgeDefinition(id) ?? undefined;
 }
 
 export function widgetsByFamily(family: WidgetFamily): StepWidgetDefinition[] {

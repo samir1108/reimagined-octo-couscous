@@ -29,7 +29,7 @@ interface Props {
   onSkip?: () => void;
 }
 
-export default function DomainsScreen({ name, initial, onComplete, onSkip }: Props) {
+export default function DomainsScreen({ name, initial, onComplete }: Props) {
   const [active, setActive] = useState<string[]>(
     initial?.activeDomains?.length ? initial.activeDomains : DEFAULT_ACTIVE_DOMAINS,
   );
@@ -111,15 +111,6 @@ export default function DomainsScreen({ name, initial, onComplete, onSkip }: Pro
       </div>
 
       <div className="flex items-center justify-center gap-3 mt-6">
-        {onSkip && (
-          <button
-            type="button"
-            onClick={onSkip}
-            className="text-sm font-body text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Skip
-          </button>
-        )}
         <button
           type="button"
           disabled={active.length < 3}

@@ -12,6 +12,7 @@
  */
 
 import { getStepWidget } from "./widgets/catalog";
+import { getV2BridgeDefinition } from "./widgets/v2Bridge";
 import { parseWidgetSpec, specSummary } from "./widgets/spec";
 import type { StepWidgetDefinition, WidgetFamily } from "./widgets/types";
 import type { SessionStep, StepKind } from "./types";
@@ -236,6 +237,10 @@ export function resolveStepWidget(step: SessionStep, forcedWidgetId?: string | n
     if (forced) {
       return { definition: forced, overrides: buildOverrides(step, forced), source: "explicit" };
     }
+    const forcedV2 = getV2BridgeDefinition(forcedWidgetId);
+    if (forcedV2) {
+      return { definition: forcedV2, overrides: buildOverrides(step, forcedV2), source: "explicit" };
+    }
   }
 
   const explicitId = typeof params.widgetId === "string" ? params.widgetId : null;
@@ -243,6 +248,10 @@ export function resolveStepWidget(step: SessionStep, forcedWidgetId?: string | n
     const named = getStepWidget(explicitId);
     if (named) {
       return { definition: named, overrides: buildOverrides(step, named), source: "explicit" };
+    }
+    const namedV2 = getV2BridgeDefinition(explicitId);
+    if (namedV2) {
+      return { definition: namedV2, overrides: buildOverrides(step, namedV2), source: "explicit" };
     }
   }
 

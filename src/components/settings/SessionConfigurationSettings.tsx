@@ -343,7 +343,7 @@ export default function SessionConfigurationSettings() {
         className="glass-card rounded-2xl p-2"
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid grid-cols-4 bg-transparent p-1">
+            <TabsList className="grid grid-cols-2 sm:grid-cols-4 bg-transparent p-1">
             <TabsTrigger value="simple" className="text-xs">Simple</TabsTrigger>
             <TabsTrigger value="intermediate" className="text-xs">Intermediate</TabsTrigger>
             <TabsTrigger value="advanced" className="text-xs">Advanced</TabsTrigger>

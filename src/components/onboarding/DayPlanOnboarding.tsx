@@ -15,7 +15,6 @@ import { saveDayPlanConfig } from "@/lib/dayPlanStore";
 interface DayPlanOnboardingProps {
   userId: string;
   onComplete: () => void;
-  onSkip?: () => void;
 }
 
 const DENSITIES: Array<{ value: DayDensity; label: string; hint: string }> = [
@@ -26,7 +25,7 @@ const DENSITIES: Array<{ value: DayDensity; label: string; hint: string }> = [
 
 const BLOCK_ICONS = [Sunrise, Sun, Sunset, Moon];
 
-export default function DayPlanOnboarding({ userId, onComplete, onSkip }: DayPlanOnboardingProps) {
+export default function DayPlanOnboarding({ userId, onComplete }: DayPlanOnboardingProps) {
   const [density, setDensity] = useState<DayDensity>("standard");
   const [kinds, setKinds] = useState<ActivityKind[]>([...DEFAULT_ENABLED_KINDS]);
   const [saving, setSaving] = useState(false);
@@ -161,14 +160,6 @@ export default function DayPlanOnboarding({ userId, onComplete, onSkip }: DayPla
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
               {saving ? "Saving…" : "Use this rhythm"}
             </motion.button>
-            <button
-              type="button"
-              onClick={onSkip ?? onComplete}
-              className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground/70 hover:text-foreground transition"
-            >
-              <Sparkles className="h-3 w-3" />
-              Skip — I'll shape it later in Settings
-            </button>
           </div>
         </motion.div>
       </div>

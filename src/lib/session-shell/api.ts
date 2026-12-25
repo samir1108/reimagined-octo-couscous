@@ -17,10 +17,44 @@ import {
 } from "@/lib/session/compose";
 import { applySkeleton, parseSkeleton } from "@/supabase/_shared/skeleton-lock";
 import { ingestEnergyReport, loadBrainHint } from "@/lib/intelligence/brainContext";
-import { recordOutcome, recordOutcomeFeedback, sittingOutcomeTarget } from "@/lib/intelligence/outcomeStore";
+import { loadOutcomes, recordOutcome, recordOutcomeFeedback, sittingOutcomeTarget } from "@/lib/intelligence/outcomeStore";
 import type { HelpedAnswer } from "@/lib/intelligence/outcomeLedger";
 import { genomeFromContext, genomeFromPersona } from "@/lib/session/genome/wire";
 import { genomeToSessionInput, type SessionGenome } from "@/lib/session/genome/genome";
+import { getUniverseSession, retrieveUniverseSession } from "@/lib/session/universe/expand";
+import { consciousSessionToPlan } from "@/lib/session/universe/plan";
+import { applyWayToPlan, pickWay } from "@/lib/session/universe/ways";
+import { preferDomainsFromBrain, rotatedPreferDomains } from "@/lib/session/universe/personalization";
+import { chooseBreadthDomain, hLevelFromUniverseDomains, universeDomainsFromOutcomes } from "@/lib/session/universe/breadth";
+import { lifeDomainsForIntent, lifeDomainsForDomain, LIFE_DOMAINS } from "@/lib/session/universe/lifeDomains";
+import { foundationDayToUniverse, type FoundationUniversePath } from "@/lib/session/universe/foundationPaths";
+import { YOGA_PATH_IDS, yogaPathsForIntent } from "@/lib/session/universe/yogaPaths";
+import { deleteDreamEntry, listDreamEntries, saveDreamEntry, type DreamEntry, type DreamInput } from "@/lib/dreams";
+import { loadTwin } from "@/lib/intelligence/twinStore";
+import { computeHumanModel } from "@/lib/human/humanModel";
+import {
+  CORE_LOOP_LABELS,
+  buildConsciousnessMap,
+  coreLoopsFromOutcomes,
+  integrateCapacitiesFromOutcomes,
+  listObservationAssessments,
+  listStateSpaceReadings,
+  readCapacities,
+  saveObservationAssessment,
+  saveStateSpaceReading,
+  stateSpaceSummary,
+  vLevelFromValue,
+  type CapacityReading,
+  type ConsciousnessMapDimension,
+  type ObservationRecord,
+  type StateSpaceCheckin,
+  type VLevelReading,
+} from "@/lib/framework";
+import type { StateSpaceReadingInput } from "@/lib/framework/stateSpace";
+import type { ObservationResult } from "@/lib/framework/observation";
+import type { ConsciousSession, SessionDomainId, SessionGate } from "@/lib/session/universe/types";
+import { loadOnboardingEngineProfile } from "@/lib/onboarding/engineProfile";
+import { knowledgeForText } from "@/lib/knowledge/blogGraph";
 import { shapeBrainLock, trimToCeiling } from "@/supabase/_shared/brain-lock";
 import { WIDGET_CATALOG_VERSION, isCurrentPlan, stampPlan } from "./planVersion";
 import { clampStepsToMode, deriveSessionMode } from "./sessionMode";
@@ -449,20 +483,38 @@ export async function startGenerativeSession(args: {
           selfInquiryLevel: brain?.development?.selfInquiryLevel ?? null,
         }));
   const genomeInput = genomeToSessionInput(genome);
+  // Onboarding Starting Mirror profile (same device) feeds the engines:
+  // intent hint, yoga path, preferred domains, mode, energy, minutes, band.
+  const onboarding = user?.id ? loadOnboardingEngineProfile(user.id) : null;
   const effectiveIntent = args.intent?.trim()
     ? args.intent
     : personaMode
       ? genome.intent
-      : (args.intent ?? null);
+      : onboarding?.intentHint ?? (args.intent ?? null);
+
+  const brainRotation = user?.id ? brainRotationFor(user.id) : 0;
+  // Blog-derived knowledge graph: concepts → domains, engines, widget families,
+  // library universe, article provenance. Fed to the decider, the library, the
+  // 100k universe retrieval and every composition engine.
+  const blogKnowledge = knowledgeForText(effectiveIntent ?? "");
+  const decisionIntent = blogKnowledge.matched
+    ? `${effectiveIntent ?? ""} ${blogKnowledge.tokens.join(" ")}`.trim()
+    : (effectiveIntent ?? null);
+  // The four yogic paths rotate day-stably; the reader's words or onboarding path can name one.
+  const intentYoga = yogaPathsForIntent(effectiveIntent ?? "");
+  const activeYogaPath =
+    intentYoga[0] ?? onboarding?.yogaPath ?? YOGA_PATH_IDS[brainRotation % YOGA_PATH_IDS.length];
 
   const decision = decideSession({
-    intent: effectiveIntent ?? null,
+    intent: decisionIntent,
     minutes,
-    energy: args.energy ?? null,
+    energy: args.energy ?? onboarding?.energy ?? null,
     gate,
-    mode: args.mode ?? null,
+    mode: args.mode ?? onboarding?.mode ?? null,
     preferredFramework: args.framework ?? (personaMode ? genomeInput.framework ?? null : null),
     brain,
+    brainRotation,
+    yogaPath: activeYogaPath,
     safety,
   });
 
@@ -470,7 +522,55 @@ export async function startGenerativeSession(args: {
     intent: effectiveIntent ?? null,
     minutes,
     gate,
+    knowledge: blogKnowledge.matched
+      ? {
+          domains: blogKnowledge.domains,
+          concepts: blogKnowledge.conceptLabels,
+          universe: blogKnowledge.libraryUniverse,
+        }
+      : null,
   });
+
+  // Nearest design from the 100,000-session Conscious Session Universe. It
+  // rides on the sitting as provenance and as a fallback intent when the
+  // reader came without words; it never overrides library-first selection.
+  // The brain's weakest domain, the reader's H-Level breadth, V-Level depth
+  // and the life domain in their words personalise the pick.
+  const brainPreference = rotatedPreferDomains(preferDomainsFromBrain(brain), brainRotation);
+  const recentOutcomes = user?.id ? await loadOutcomes(supabase, user.id, 60) : [];
+  const hState = hLevelFromUniverseDomains(universeDomainsFromOutcomes([...recentOutcomes].reverse()));
+  const breadth = chooseBreadthDomain({
+    hState,
+    weakest: brainPreference.prefer[0] ?? null,
+    rotation: brainRotation,
+  });
+  const preferredDomains =
+    breadth.mode === "expand" && breadth.domain
+      ? { prefer: [breadth.domain], avoid: brainPreference.avoid }
+      : brainPreference;
+  const wantedLifeDomain = lifeDomainsForIntent(effectiveIntent ?? "")[0] ?? null;
+  const developmentLevel =
+    brain?.development?.band ?? brain?.development?.observationLevel ?? onboarding?.level ?? null;
+  const preferDomains: SessionDomainId[] = Array.from(
+    new Set<SessionDomainId>([...(onboarding?.preferDomains ?? []), ...preferredDomains.prefer]),
+  );
+  const universePick = retrieveUniverseSession({
+    intent: effectiveIntent ?? null,
+    gate,
+    energy: args.energy ?? onboarding?.energy ?? null,
+    minutes: onboarding?.minutes && !args.timeBudgetMin ? onboarding.minutes : minutes,
+    domain: library.session?.universe ?? null,
+    preferDomains,
+    avoidDomains: preferredDomains.avoid,
+    lifeDomain: wantedLifeDomain,
+    mode: onboarding?.mode ?? null,
+    yogaPath: intentYoga[0] ?? (breadth.mode === "expand" ? null : activeYogaPath),
+    level: developmentLevel,
+    knowledge: blogKnowledge.matched
+      ? { domains: blogKnowledge.domains, conceptTokens: blogKnowledge.tokens }
+      : null,
+  });
+  const universeSession = universePick.session;
 
   // The library's universe arc outranks the decider's framework arc in
   // arcForInput. That used to happen silently, with the plan still naming the
@@ -509,6 +609,9 @@ export async function startGenerativeSession(args: {
     // these left the architect to list order — the choice half-applied.
     engines: decision.framework.engines ?? null,
     safety,
+    knowledge: blogKnowledge.matched
+      ? { engines: blogKnowledge.engines, families: blogKnowledge.families, note: blogKnowledge.note }
+      : null,
     // Per-call entropy. Measured: with a day-granular seed, the same reader +
     // intent produced ONE distinct sitting across 50 attempts (same seed ->
     // identical draft). Determinism across calls was never needed — draft and
@@ -575,6 +678,9 @@ export async function startGenerativeSession(args: {
       librarySteps: library.session?.steps ?? null,
       libraryUniverse,
       libraryOverride,
+      consciousSessionId: universeSession?.id ?? null,
+      knowledgeConcepts: blogKnowledge.matched ? blogKnowledge.conceptLabels : null,
+      knowledgeArticles: blogKnowledge.matched ? blogKnowledge.articleSlugs : null,
       mode: decision.mode,
       /**
        * What the Personal Twin concluded, so the server composer can hold the
@@ -787,6 +893,9 @@ export async function startGenerativeSession(args: {
         plan._meta.librarySessionId = library.session?.id ?? null;
         plan._meta.libraryTitle = library.session?.title ?? null;
         plan._meta.libraryOverride = libraryOverride;
+        plan._meta.consciousSessionId = universeSession?.id ?? null;
+        plan._meta.knowledgeConcepts = blogKnowledge.matched ? blogKnowledge.conceptLabels : null;
+        plan._meta.knowledgeArticles = blogKnowledge.matched ? blogKnowledge.articleSlugs : null;
         // E4 — which genome shaped this sitting, for tuning and analytics.
         plan._meta.genomeId = genome.id;
         plan._meta.genomeTheme = `${genome.theme.kind}:${genome.theme.id}`;
@@ -884,6 +993,329 @@ export async function createSessionWithPlan(plan: SessionPlan): Promise<{ sessio
 }
 
 /** Hydrates an existing session from the DB row. */
+function fnv1a(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/** Day-stable rotation across the brain's developmental domains. */
+function brainRotationFor(userId: string, date = new Date()): number {
+  const day = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  return fnv1a(`${userId}|${day}`) % 10;
+}
+
+function gateForConsciousSession(session: ConsciousSession): SessionGate {
+  const suitable = session.eligibility.suitableStates;
+  if (suitable.length === 0 || suitable.includes("any")) return "any";
+  const hour = new Date().getHours();
+  const natural: SessionGate = hour < 11 ? "morning" : hour < 15 ? "midday" : hour < 20 ? "evening" : "night";
+  return suitable.includes(natural) ? natural : suitable[0] ?? "any";
+}
+
+/**
+ * Start a specific session from the 100,000-session Conscious Session Universe.
+ *
+ * The plan is built deterministically from the session definition (real
+ * widgets from the shared catalog, kinds, durations), persisted like any other
+ * sitting, and then loaded by the same GenerativeSessionPage. No server
+ * composer round-trip is needed — the universe is the content foundation.
+ */
+export async function startUniverseSession(
+  consciousSessionId: string,
+  opts: { energy?: "low" | "medium" | "high" } = {},
+): Promise<{ sessionId: string; plan: SessionPlan }> {
+  const session = getUniverseSession(consciousSessionId);
+  if (!session) throw new Error("This session is not part of the 100,000-session universe.");
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Not authenticated");
+
+  // One active sitting per user, same rule as startGenerativeSession.
+  await supabase
+    .from("sessions")
+    .update({ status: "completed", ended_at: new Date().toISOString() })
+    .eq("user_id", user.id)
+    .eq("status", "active");
+
+  const gate = gateForConsciousSession(session);
+  const planId =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now()}`;
+  const basePlan = consciousSessionToPlan(session, { gate, energy: opts.energy ?? null, planId });
+  const way = pickWay({ domain: session.classification.domain, seed: session.id });
+  const plan = applyWayToPlan(basePlan, way, session);
+  const sessionId = await persistActiveSession({
+    sessionId: planId,
+    userId: user.id,
+    plan,
+    gate,
+    themeId: null,
+  });
+  plan.id = sessionId;
+  track("session_started", { intent: "universe", mode: plan._meta?.mode ?? "sequence" });
+  return { sessionId, plan };
+}
+
+export interface ConsciousnessMapResult {
+  authenticated: boolean;
+  vLevel: VLevelReading | null;
+  hOverall: number | null;
+  capacities: CapacityReading[];
+  lifeDomains: Array<{ id: string; label: string; count: number }>;
+  map: ConsciousnessMapDimension[];
+}
+
+/** Read the reader's dream log (newest first). Empty when signed out. */
+export async function loadDreamEntries(limit = 100): Promise<DreamEntry[]> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return [];
+    return await listDreamEntries(supabase, user.id, limit);
+  } catch {
+    return [];
+  }
+}
+
+/** Analyse + save one dream entry. */
+export async function createDreamEntry(input: DreamInput): Promise<{ entry: DreamEntry | null; reason?: string }> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { entry: null, reason: "Sign in to keep a dream log." };
+    const res = await saveDreamEntry(supabase, user.id, input);
+    if (res.entry) track("dream_logged", { category: res.entry.category, lucidity: res.entry.lucidity });
+    return res;
+  } catch (e) {
+    return { entry: null, reason: (e as Error).message };
+  }
+}
+
+export async function removeDreamEntry(id: string): Promise<boolean> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return false;
+    return await deleteDreamEntry(supabase, user.id, id);
+  } catch {
+    return false;
+  }
+}
+
+/** Save a six-axis State Space check-in. */
+export async function saveStateSpaceCheckin(
+  reading: StateSpaceReadingInput,
+  note = "",
+): Promise<StateSpaceCheckin | null> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return null;
+    const saved = await saveStateSpaceReading(supabase, user.id, reading, note);
+    if (saved) track("state_space_checkin", { dominant: stateSpaceSummary(reading).dominant });
+    return saved;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadStateSpaceCheckins(limit = 30): Promise<StateSpaceCheckin[]> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return [];
+    return await listStateSpaceReadings(supabase, user.id, limit);
+  } catch {
+    return [];
+  }
+}
+
+/** Save an Observation assessment result (self-report, 0–10). */
+export async function saveObservationResult(result: ObservationResult): Promise<boolean> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return false;
+    const ok = await saveObservationAssessment(supabase, user.id, result);
+    if (ok) track("observation_assessment", { band: result.band ?? "" });
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function loadObservationHistory(limit = 20): Promise<ObservationRecord[]> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return [];
+    return await listObservationAssessments(supabase, user.id, limit);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Load the full 15-dimension Consciousness Map for this reader: canonical
+ * V-21 (from the development band), H-12 capacities (from the 100-dim Living
+ * Human Model), 8-domain breadth + 9 life domains (from universe outcomes) —
+ * and every not-yet-modelled dimension shown honestly as such.
+ */
+export async function loadConsciousnessMap(): Promise<ConsciousnessMapResult> {
+  const emptyCapacities = readCapacities(null);
+  const empty = {
+    authenticated: false,
+    vLevel: null,
+    hOverall: null,
+    capacities: emptyCapacities,
+    lifeDomains: [],
+    map: buildConsciousnessMap({ capacities: emptyCapacities }),
+  };
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return empty;
+    const gate = getCurrentTimeSlot();
+    const brain = await loadBrainHint(supabase, user.id, { gate, energy: null, minutes: 8 });
+    const band = brain?.development?.band ?? null;
+    const vLevel = band !== null && band !== undefined ? vLevelFromValue(band) : null;
+
+    const outcomes = await loadOutcomes(supabase, user.id, 120);
+    const chronological = [...outcomes].reverse();
+    const touchedDomains = universeDomainsFromOutcomes(chronological);
+    const hState = hLevelFromUniverseDomains(touchedDomains);
+    const hOverall = hState.totalSittings > 0 ? hState.overall : null;
+
+    const twin = await loadTwin(supabase, user.id).catch(() => null);
+    const human = computeHumanModel(twin ?? null);
+    // P3: outcomes fold into the model — measured capacities stay measured; an
+    // unmeasured capacity with helped outcomes becomes an INFERRED reading.
+    const capacities = integrateCapacitiesFromOutcomes(readCapacities(human), outcomes);
+    const activeCoreLoops = coreLoopsFromOutcomes(outcomes);
+    const loops =
+      activeCoreLoops.length > 0
+        ? { active: activeCoreLoops.length, core: activeCoreLoops.map((id) => CORE_LOOP_LABELS[id]).join(", ") }
+        : null;
+
+    const counts = new Map<string, number>();
+    for (const domain of touchedDomains) {
+      for (const id of lifeDomainsForDomain(domain)) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    const lifeDomains = LIFE_DOMAINS.map((l) => ({ id: l.id, label: l.label, count: counts.get(l.id) ?? 0 }));
+    const activeLife = lifeDomains.filter((l) => l.count > 0);
+
+    const map = buildConsciousnessMap({
+      vLevel,
+      hOverall,
+      capacities,
+      lifeDomains: activeLife,
+      loops,
+      time: gate,
+    });
+    return { authenticated: true, vLevel, hOverall, capacities, lifeDomains, map };
+  } catch {
+    return empty;
+  }
+}
+
+/**
+ * Start a Foundation day (1–118) as its mapped Conscious Session in the
+ * universe. The day runs real steps with tracking and preflight safety, and
+ * records its `consciousSessionId` (so outcomes feed H-Level breadth).
+ */
+export async function startFoundationUniverseDay(
+  day: number,
+  opts: { energy?: "low" | "medium" | "high" } = {},
+): Promise<{ sessionId: string; plan: SessionPlan; path: FoundationUniversePath }> {
+  const path = foundationDayToUniverse(day);
+  if (!path) throw new Error("Foundation day must be between 1 and 118.");
+  const res = await startUniverseSession(path.variantId, opts);
+  return { ...res, path };
+}
+
+/**
+ * Recommend one session from the 100,000-session universe for this reader,
+ * from the brain's reading of their Twin (weakest domain + contradictions).
+ * Best-effort: returns null when the Twin has nothing to say or auth is absent.
+ */
+export async function recommendUniverseSession(): Promise<{
+  session: ConsciousSession | null;
+  reason: string;
+  prefers: string[];
+}> {
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { session: null, reason: "", prefers: [] };
+    const onboarding = loadOnboardingEngineProfile(user.id);
+    // Onboarding intent line → blog knowledge graph (concepts → domains).
+    const blogKnowledge = knowledgeForText(onboarding?.intentHint ?? "");
+    const gate = getCurrentTimeSlot();
+    const brain = await loadBrainHint(supabase, user.id, {
+      gate,
+      energy: onboarding?.energy ?? null,
+      minutes: onboarding?.minutes ?? 8,
+    });
+    const rotation = brainRotationFor(user.id);
+    const pref = rotatedPreferDomains(preferDomainsFromBrain(brain), rotation);
+    const outcomes = await loadOutcomes(supabase, user.id, 60);
+    const hState = hLevelFromUniverseDomains(universeDomainsFromOutcomes([...outcomes].reverse()));
+    const breadth = chooseBreadthDomain({
+      hState,
+      weakest: pref.prefer[0] ?? onboarding?.preferDomains[0] ?? blogKnowledge.domains[0] ?? null,
+      rotation,
+    });
+    const preferDomains: SessionDomainId[] = Array.from(
+      new Set<SessionDomainId>([
+        ...(blogKnowledge.matched ? blogKnowledge.domains : []),
+        ...(breadth.mode === "expand" && breadth.domain ? [breadth.domain] : pref.prefer),
+        ...(onboarding?.preferDomains ?? []),
+      ]),
+    );
+    const level = brain?.development?.band ?? brain?.development?.observationLevel ?? onboarding?.level ?? null;
+    const activeYogaPath = onboarding?.yogaPath ?? YOGA_PATH_IDS[rotation % YOGA_PATH_IDS.length];
+    const pick = retrieveUniverseSession({
+      minutes: onboarding?.minutes ?? 8,
+      gate,
+      energy: onboarding?.energy ?? null,
+      preferDomains,
+      avoidDomains: pref.avoid,
+      mode: onboarding?.mode ?? null,
+      yogaPath: breadth.mode === "expand" ? null : activeYogaPath,
+      level,
+      knowledge: blogKnowledge.matched
+        ? { domains: blogKnowledge.domains, conceptTokens: blogKnowledge.tokens }
+        : null,
+    });
+    return {
+      session: pick.session,
+      reason:
+        (brain?.reason ?? (pref.prefer.length ? `Focused on ${pref.prefer.join(", ")}` : "matched to your state")) +
+        (breadth.mode === "expand" ? " · widening your breadth" : ` · ${activeYogaPath} path`) +
+        (onboarding?.intentHint ? " · shaped by your Starting Mirror" : "") +
+        (blogKnowledge.matched ? ` · knowledge: ${blogKnowledge.conceptLabels[0]}` : ""),
+      prefers: preferDomains,
+    };
+  } catch {
+    return { session: null, reason: "", prefers: [] };
+  }
+}
+
 export async function loadGenerativeSession(
   sessionId: string,
 ): Promise<{ plan: SessionPlan; status: string } | null> {

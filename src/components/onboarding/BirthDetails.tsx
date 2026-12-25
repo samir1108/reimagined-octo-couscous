@@ -267,7 +267,7 @@ export default function BirthDetails({ userId, name, onComplete }: Props) {
               disabled={saving}
               className="text-xs text-muted-foreground/70 hover:text-foreground transition tracking-wide"
             >
-              Skip for now — add later in Settings
+              Prefer not to say — add later in Settings
             </button>
           </div>
         </motion.div>

@@ -12,7 +12,10 @@
 export type PaymentMode = "development" | "production";
 
 // ━━━━━━━━━━━━━━━━ SINGLE TOGGLE ━━━━━━━━━━━━━━━━
-export const PAYMENT_MODE = "development" as PaymentMode;
+// Production builds default to production UI (no test badge / test prefill);
+// set VITE_PAYMENT_MODE=development locally for Razorpay test cards.
+const _envPaymentMode = (import.meta.env.VITE_PAYMENT_MODE as string | undefined) ?? "";
+export const PAYMENT_MODE: PaymentMode = _envPaymentMode === "development" || _envPaymentMode === "test" ? "development" : "production";
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export const isDev = () => PAYMENT_MODE === "development";

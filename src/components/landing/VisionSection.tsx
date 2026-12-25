@@ -45,7 +45,7 @@ const visionItems = [
 ];
 
 const VisionSection = () => (
-  <section id="vision" className="py-32 px-6 relative overflow-hidden">
+  <section id="vision" className="py-16 md:py-28 px-4 sm:px-6 relative overflow-hidden">
     <div className="absolute inset-0 opacity-15">
       <img src={cosmicNebula} alt="" className="w-full h-full object-cover" />
     </div>

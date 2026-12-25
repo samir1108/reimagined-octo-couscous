@@ -384,7 +384,11 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
     else if (sessions >= 2) currentDepthMode = 'investigate';
     else if (sessions >= 1) currentDepthMode = 'observe';
     if (currentDepthMode !== primaryThread.depthMode) {
-      await admin.from('open_threads').update({ depth_mode: currentDepthMode, updated_at: new Date().toISOString() }).eq('id', primaryThread.id).catch(() => {});
+      const { error: depthErr } = await admin
+        .from('open_threads')
+        .update({ depth_mode: currentDepthMode, updated_at: new Date().toISOString() })
+        .eq('id', primaryThread.id);
+      if (depthErr) console.warn("[session-composer] depth_mode update failed:", depthErr.message);
       primaryThread.depthMode = currentDepthMode;
     }
   }
@@ -1027,16 +1031,15 @@ async function handleCompose(req: Request, user: any, admin: any, t0: number) {
   }
 
   // Background: store future-self whisper from closing step
-  background(
-    admin.from("future_self_whispers")
-      .insert({
-        user_id: user.id,
-        whisper: plan.steps[plan.steps.length - 1]?.whyForYou ?? "Return to this moment with kindness.",
-        tone: "gentle",
-        expires_at: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
-      })
-      .catch(() => {})
-  );
+  background((async () => {
+    const { error: whisperErr } = await admin.from("future_self_whispers").insert({
+      user_id: user.id,
+      whisper: plan.steps[plan.steps.length - 1]?.whyForYou ?? "Return to this moment with kindness.",
+      tone: "gentle",
+      expires_at: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
+    });
+    if (whisperErr) console.warn("[session-composer] whisper write failed:", whisperErr.message);
+  })());
 
   return successResponse({
     ok: true,

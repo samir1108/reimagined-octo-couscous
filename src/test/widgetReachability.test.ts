@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { STEP_WIDGETS } from "@/lib/session-shell/widgets/catalog";
+import { STEP_WIDGETS, getStepWidget } from "@/lib/session-shell/widgets/catalog";
 import { STEP_ENGINES, allEngineWidgetIds } from "@/lib/session/compose/engines";
+import { listV2BridgeDefinitions, V2_POOL_EXCLUDE } from "@/lib/session-shell/widgets/v2Bridge";
 
 /**
  * Reachability contract.
@@ -34,8 +35,17 @@ describe("composer reachability", () => {
 
   it("keeps every engine pool free of ids that are not in the catalog", () => {
     const live = new Set(STEP_WIDGETS.map((widget) => widget.id));
-    const ghosts = allEngineWidgetIds().filter((id) => !live.has(id));
+    const ghosts = allEngineWidgetIds().filter((id) => !live.has(id) && !getStepWidget(id));
     expect(ghosts, `engine names missing widgets: ${ghosts.join(", ")}`).toEqual([]);
+  });
+
+  it("reaches every composer-eligible v2 widget", () => {
+    const pools = new Set(allEngineWidgetIds());
+    const missing = listV2BridgeDefinitions()
+      .filter((def) => !V2_POOL_EXCLUDE.has(def.id.slice(3)))
+      .filter((def) => !pools.has(def.id))
+      .map((def) => def.id);
+    expect(missing, `v2 widgets unreachable by the composer: ${missing.join(", ")}`).toEqual([]);
   });
 
   it("keeps each curated engine's own widgets reachable", () => {

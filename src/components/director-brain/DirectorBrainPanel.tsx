@@ -192,7 +192,7 @@ function KnowledgeGraphPanel({ shot }: { shot: Shot }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         {/* Shot Node */}
         <div className="col-span-1 bg-white/5 rounded-xl p-4 border border-amber-500/30">
           <div className="text-xs text-amber-400 font-medium mb-2">CURRENT SHOT</div>
@@ -365,7 +365,7 @@ function SimulatePanel({ shot }: { shot: Shot }) {
             <h4 className="text-sm font-medium text-white/70 mb-3">Predicted Differences</h4>
             <div className="space-y-3">
               {simulation.differences.map((diff, i) => (
-                <div key={i} className="grid grid-cols-3 gap-3 items-center">
+                <div key={i} className="grid grid-cols-2 gap-2 items-center sm:grid-cols-3 sm:gap-3">
                   <div className="text-xs text-white/50 font-medium">{diff.aspect}</div>
                   <div className="text-xs text-rose-400/80 line-through">{diff.before}</div>
                   <div className="text-xs text-emerald-400/80">{diff.after}</div>
@@ -377,7 +377,7 @@ function SimulatePanel({ shot }: { shot: Shot }) {
           {/* Audience Impact */}
           <div className="bg-white/5 rounded-xl p-5 border border-white/10">
             <h4 className="text-sm font-medium text-white/70 mb-3">Audience Impact Prediction</h4>
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
               <ImpactMeter label="Attention" value={simulation.audienceImpact.attentionChange} />
               <ImpactMeter label="Emotion" value={simulation.audienceImpact.emotionalEngagementChange} />
               <ImpactMeter label="Clarity" value={simulation.audienceImpact.comprehensionChange} />

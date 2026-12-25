@@ -13,7 +13,6 @@ import { GuideChatStep } from "./steps/GuideChatStep";
 import { TempleChatStep } from "./steps/TempleChatStep";
 import { GenericPlaceholderStep } from "./steps/GenericPlaceholderStep";
 import { AgendaCard } from "./AgendaCard";
-import SessionAmbient from "./SessionAmbient";
 import { CinematicStage } from "./CinematicStage";
 import { SessionCompleteScreen } from "./SessionCompleteScreen";
 import StepKindIntro from "./StepKindIntro";
@@ -168,8 +167,7 @@ export function UniversalSessionShell() {
   const keystoneIndex = pickKeystoneIndex(plan.steps);
 
   return (
-    <div className="dark fixed inset-0 z-[60] flex flex-col bg-background text-foreground">
-      <SessionAmbient />
+    <div className="dark fixed inset-0 z-[60] flex flex-col bg-background/75 text-foreground backdrop-blur-[2px]">
       <CinematicStage kind={plan.steps[cursor]?.kind} slot={getCurrentTimeSlot()} />
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between border-b border-border/40 bg-background/60 px-4 py-3 backdrop-blur-md sm:px-6">

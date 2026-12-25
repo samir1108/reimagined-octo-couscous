@@ -32,15 +32,8 @@ import PathDetailSheet from "@/components/practice/dojo/PathDetailSheet";
 import ThemePracticeSession from "@/components/practice/ThemePracticeSession";
 // PracticeLaunchSheet removed — cinematic PracticeRunner used instead
 import PracticeRunner from "@/components/practice/PracticeRunner";
-import OffAppTab from "@/components/practice/OffAppTab";
-import MicroTab from "@/components/practice/MicroTab";
-import RitualsTab from "@/components/practice/RitualsTab";
-import LibraryTab from "@/components/practice/LibraryTab";
-import ForYouTab from "@/components/practice/ForYouTab";
-import { usePrefetchForYou } from "@/hooks/useForYouPractices";
-import PersonalizationLockedCard from "@/components/practice/PersonalizationLockedCard";
-import { usePersonalizationReadiness } from "@/hooks/usePersonalizationReadiness";
-import { useOnboardingPath } from "@/hooks/useOnboardingPath";
+import { CurriculumTab } from "@/components/practice/curriculum/CurriculumTab";
+import { AtlasLibrary } from "@/components/practice/curriculum/AtlasLibrary";
 import { useCompleteGate } from "@/hooks/useSpiritualDNA";
 import { isGateId } from "@/lib/consciousness/dailyGates";
 import SuitabilityCard from "@/components/practice/SuitabilityCard";
@@ -51,14 +44,12 @@ import {
   type SuitabilityInput,
 } from "@/lib/prescription";
 
-type PracticeTab = "today" | "foryou" | "offapp" | "rituals" | "micro" | "library";
+type PracticeTab = "today" | "levels" | "library";
 
 const TABS: { id: PracticeTab; label: string; emoji: string }[] = [
   { id: "today",   label: "Today",   emoji: "✨" },
-  { id: "foryou",  label: "For You", emoji: "🪞" },
-  { id: "offapp",  label: "Off-App", emoji: "🌿" },
-  { id: "rituals", label: "Rituals", emoji: "📿" },
-  { id: "micro",   label: "Micro",   emoji: "⚡" },
+  { id: "levels",  label: "Levels",  emoji: "🧭" },
+  { id: "library", label: "Library", emoji: "📚" },
 ];
 
 const PRACTICE_EMOJI: Record<string, string> = {
@@ -93,9 +84,6 @@ export default function Practice() {
   const { data: pack, isLoading: packLoading } = useTodayPracticePack();
   const compose = useComposeTodayPractice();
   const { data: levels } = usePracticeLevels();
-
-  // Background-prefetch For You so the tab opens instantly (cached per day)
-  usePrefetchForYou();
 
   const completeObservation = useCompleteObservationTask();
   const awardKarma = useAwardKarma();
@@ -214,8 +202,8 @@ export default function Practice() {
 
       <TwinLine />
 
-      {/* Tab switcher — gated tabs hidden until foundation (1 session + 1 mirror) complete */}
-      <GatedTabBar tab={tab} setTab={setTab} />
+      {/* Tab switcher — one practice surface: today, levels, library */}
+      <PracticeTabBar tab={tab} setTab={setTab} />
 
 
       {tab === "today" && (
@@ -281,11 +269,8 @@ export default function Practice() {
         </>
       )}
 
-      {tab === "foryou" && <GatedTab tabLabel="For You"><ForYouTab /></GatedTab>}
-      {tab === "offapp" && <OffAppTab />}
-      {tab === "rituals" && <GatedTab tabLabel="Rituals"><RitualsTab /></GatedTab>}
-      {tab === "micro" && <MicroTab />}
-      {tab === "library" && <LibraryTab />}
+      {tab === "levels" && <CurriculumTab />}
+      {tab === "library" && <AtlasLibrary />}
       {/* ─── Sheets & sessions ─── */}
       <AnimatePresence>
         {sessionOpen && theme && (
@@ -330,40 +315,14 @@ export default function Practice() {
 }
 
 /**
- * GatedTab — wraps personalization-dependent tabs (For You, Off-App, Rituals)
- * Renders the live tab when the user has at least 1 completed session AND
- * 1 completed mirror; otherwise shows the locked card with next steps.
+ * PracticeTabBar — one practice surface with three doors:
+ * Today (the composed sitting), Levels (the 118-level curriculum), and
+ * Library (the 432-practice authored atlas).
  */
-function GatedTab({ tabLabel, children }: { tabLabel: string; children: React.ReactNode }) {
-  const { data } = usePersonalizationReadiness();
-  const { data: path } = useOnboardingPath();
-  if (path === "quick" || data.ready) return <>{children}</>;
-  return (
-    <PersonalizationLockedCard
-      tabLabel={tabLabel}
-      needsSession={data.needsSession}
-      needsMirror={data.needsMirror}
-      sessionsCompleted={data.sessionsCompleted}
-      mirrorsCompleted={data.mirrorsCompleted}
-    />
-  );
-}
-
-/**
- * GatedTabBar — hides For You / Off-App / Rituals tabs until the user has
- * completed at least 1 session AND 1 mirror (the "foundation"). Always shows
- * Today, Micro, Library. Quick-path users (4-question onboarding) see all tabs
- * immediately because their 4Q calibration acts as the baseline.
- */
-const GATED_TAB_IDS: PracticeTab[] = ["foryou", "rituals"];
-function GatedTabBar({ tab, setTab }: { tab: PracticeTab; setTab: (t: PracticeTab) => void }) {
-  const { data } = usePersonalizationReadiness();
-  const { data: path } = useOnboardingPath();
-  const unlocked = path === "quick" || data.ready;
-  const visible = TABS.filter((t) => unlocked || !GATED_TAB_IDS.includes(t.id));
+function PracticeTabBar({ tab, setTab }: { tab: PracticeTab; setTab: (t: PracticeTab) => void }) {
   return (
     <div className="flex items-center justify-center gap-1 overflow-x-auto scrollbar-hide -mx-1 px-1">
-      {visible.map((t) => {
+      {TABS.map((t) => {
         const active = tab === t.id;
         return (
           <button

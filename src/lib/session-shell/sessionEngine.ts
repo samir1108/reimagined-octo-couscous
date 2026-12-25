@@ -18,7 +18,43 @@ export interface SentenceEngineInput {
   preferredFramework?: string | null;
   /** What the Personal Twin concluded. Null/absent leaves the decision unchanged. */
   brain?: BrainHint | null;
+  /**
+   * 0..N day-stable rotation across the reader's developmental domains. The
+   * brain's default is "work the weakest dimension", which keeps landing on
+   * observation for most Twins; the rotation keeps the sitting varied while
+   * staying inside the domains the Twin actually speaks. 0 = no rotation.
+   */
+  brainRotation?: number;
+  /**
+   * One of the four classical yogic paths. When set (and the brain is not
+   * asking for rest), it steers the arc through the frameworks that path
+   * speaks — so the composer draws from Karma/Bhakti/Jnana/Raja, not only
+   * observation.
+   */
+  yogaPath?: "karma" | "bhakti" | "jnana" | "raja" | null;
 }
+
+/** Framework tags each yogic path can speak through. */
+const YOGA_PATH_TAGS: Record<"karma" | "bhakti" | "jnana" | "raja", string[]> = {
+  karma: ["purpose", "integration", "relationship", "meaning", "work", "action"],
+  bhakti: ["devotion", "relationship", "surrender", "gratitude", "faith", "prayer"],
+  jnana: ["inquiry", "self", "truth", "meaning", "who am i", "identity"],
+  raja: ["breath", "focus", "body", "awareness", "sleep", "attention"],
+};
+
+/** Rotation order across the developmental domains the frameworks can speak. */
+const BRAIN_DOMAIN_ORDER = [
+  "awareness",
+  "body",
+  "breath",
+  "relationship",
+  "purpose",
+  "integration",
+  "focus",
+  "self",
+  "truth",
+  "sleep",
+];
 
 export interface SessionDecision {
   framework: SessionFramework;
@@ -126,19 +162,48 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
   // mode, preference and language, so it never overrides "I cannot sleep" — it
   // fills the gap where the decider would otherwise fall back to gate/energy.
   const brain = input.brain ?? null;
+  const resting = Boolean(brain && (brain.action === "rest" || brain.action === "nothing" || brain.action === "silence"));
+  if (!framework && input.yogaPath && !resting) {
+    const tags = YOGA_PATH_TAGS[input.yogaPath] ?? [];
+    const matches = SESSION_FRAMEWORKS.filter(
+      (f) => !f.groundingOnly && (f.tags ?? []).some((tag) => tags.includes(tag)),
+    );
+    const match =
+      (requestedMode ? matches.find((f) => f.mode === requestedMode) : undefined) ??
+      (!requestedMode ? matches.find((f) => f.mode === "sequence") ?? matches[0] : undefined);
+    if (match) {
+      framework = match;
+      reasons.push(`yoga path ${input.yogaPath} → ${match.id}`);
+    }
+  }
+
   if (!framework && brain) {
     if (brain.action === "rest" || brain.action === "nothing" || brain.action === "silence") {
       framework = byId("sleep_release") ?? byId("evening_unwind");
       if (framework) reasons.push(`brain:${brain.action} → ${framework.id}`);
     } else if (brain.action === "practice" && brain.weakestDomain) {
-      const matches = SESSION_FRAMEWORKS.filter(
-        (f) => !f.groundingOnly && (f.tags ?? []).includes(brain.weakestDomain as string),
+      // The brain's default is "work the weakest dimension", which keeps
+      // landing on the same arc (usually observation) for most Twins. A
+      // day-stable rotation moves through the domains the Twin can speak so
+      // the sitting stays personal without becoming a single broken record.
+      const rotation = Math.max(0, Math.trunc(input.brainRotation ?? 0));
+      const baseIdx = BRAIN_DOMAIN_ORDER.indexOf(brain.weakestDomain);
+      const pickDomain =
+        rotation > 0 && baseIdx >= 0
+          ? BRAIN_DOMAIN_ORDER[(baseIdx + rotation) % BRAIN_DOMAIN_ORDER.length]
+          : brain.weakestDomain;
+      const rotated = SESSION_FRAMEWORKS.filter(
+        (f) => !f.groundingOnly && (f.tags ?? []).includes(pickDomain as string),
       );
+      const pool =
+        rotated.length > 0
+          ? rotated
+          : SESSION_FRAMEWORKS.filter((f) => !f.groundingOnly && (f.tags ?? []).includes(brain.weakestDomain as string));
       // Explicit mode wins: a reader who asked for a sequence must not get a
       // micro arc just because the tag match came first in the expanded list.
       const match =
-        (requestedMode ? matches.find((f) => f.mode === requestedMode) : undefined) ??
-        (!requestedMode ? matches.find((f) => f.mode === "sequence") ?? matches[0] : undefined);
+        (requestedMode ? pool.find((f) => f.mode === requestedMode) : undefined) ??
+        (!requestedMode ? pool.find((f) => f.mode === "sequence") ?? pool[0] : undefined);
       if (match) {
         framework = match;
         reasons.push(`brain: weakest ${brain.weakest} → ${match.id}`);

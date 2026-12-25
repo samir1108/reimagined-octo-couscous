@@ -15,10 +15,10 @@ import type { WidgetEngine } from "@/lib/session-shell/widgets/types";
 
 describe("engine completion inventory", () => {
   it("declares every engine in the type union", () => {
-    // 23 engines in WidgetEngine, 23 keys here. A new engine that ships without
+    // 24 engines in WidgetEngine, 24 keys here. A new engine that ships without
     // a completion mode fails this test rather than silently running ungated.
-    expect(ALL_ENGINES).toHaveLength(23);
-    expect(new Set(ALL_ENGINES).size).toBe(23);
+    expect(ALL_ENGINES).toHaveLength(24);
+    expect(new Set(ALL_ENGINES).size).toBe(24);
   });
 
   it("covers every engine the catalog actually uses", () => {

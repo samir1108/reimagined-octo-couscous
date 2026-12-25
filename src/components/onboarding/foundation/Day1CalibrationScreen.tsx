@@ -4,10 +4,9 @@ import { DAY_1_CALIBRATION } from "@/data/onboarding/day1Calibration";
 
 interface Props {
   onNext: () => void;
-  onSkip?: () => void;
 }
 
-export default function Day1CalibrationScreen({ onNext, onSkip }: Props) {
+export default function Day1CalibrationScreen({ onNext }: Props) {
   return (
     <motion.div
       key={DAY_1_CALIBRATION.title}
@@ -50,14 +49,6 @@ export default function Day1CalibrationScreen({ onNext, onSkip }: Props) {
             {DAY_1_CALIBRATION.cta}
             <ChevronRight className="h-4 w-4" />
           </motion.button>
-          {onSkip && (
-            <button
-              onClick={onSkip}
-              className="mt-4 w-full text-xs text-muted-foreground hover:text-foreground transition underline underline-offset-4"
-            >
-              {DAY_1_CALIBRATION.skipLabel}
-            </button>
-          )}
         </div>
       </div>
     </motion.div>

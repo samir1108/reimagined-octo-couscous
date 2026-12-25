@@ -47,11 +47,30 @@ export function useCreditTransactions() {
 export function useCreateOrder() {
   return useMutation({
     mutationFn: async (amountPaise: number) => {
-      const { data, error } = await supabase.functions.invoke("razorpay-order", {
-        body: { amount: amountPaise },
+      // Merged edge router: `payments` handles both order + verify actions.
+      const { data, error } = await supabase.functions.invoke("payments", {
+        body: { action: "razorpay-order", amount: amountPaise },
       });
-      if (error) throw error;
-      return data;
+      if (error) throw new Error((error as { message?: string }).message || "Could not start the payment");
+      const payload = data as {
+        error?: string;
+        key_id?: string;
+        order_id?: string;
+        amount?: number;
+        currency?: string;
+        order?: { id?: string; amount?: number; currency?: string };
+      } | null;
+      if (!payload || payload.error) throw new Error(payload?.error || "Could not start the payment");
+      const orderId = payload.order_id ?? payload.order?.id;
+      const keyId = payload.key_id;
+      if (!orderId || !keyId) throw new Error("Payment provider did not return an order. Please try again.");
+      return {
+        ...payload,
+        key_id: keyId,
+        order_id: orderId,
+        amount: payload.amount ?? payload.order?.amount ?? amountPaise,
+        currency: payload.currency ?? payload.order?.currency ?? "INR",
+      };
     },
   });
 }
@@ -65,11 +84,15 @@ export function useVerifyPayment() {
       razorpay_signature: string;
       amount_paise: number;
     }) => {
-      const { data, error } = await supabase.functions.invoke("razorpay-verify", {
-        body: params,
+      const { data, error } = await supabase.functions.invoke("payments", {
+        body: { action: "razorpay-verify", ...params },
       });
-      if (error) throw error;
-      return data;
+      if (error) throw new Error((error as { message?: string }).message || "Payment verification failed");
+      const payload = data as { error?: string; verified?: boolean } | null;
+      if (!payload || payload.error || payload.verified === false) {
+        throw new Error(payload?.error || "Payment could not be verified");
+      }
+      return payload as { credits_added?: number } & Record<string, unknown>;
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["user-credits"] });

@@ -40,7 +40,7 @@ const dailyFlow = [
 ];
 
 const HowItWorksSection = () => (
-  <section id="how-it-works" className="py-32 px-6 relative overflow-hidden">
+  <section id="how-it-works" className="py-16 md:py-28 px-4 sm:px-6 relative overflow-hidden">
     {/* Background image */}
     <div className="absolute inset-0 opacity-10">
       <img src={cosmicEye} alt="" className="w-full h-full object-cover" />

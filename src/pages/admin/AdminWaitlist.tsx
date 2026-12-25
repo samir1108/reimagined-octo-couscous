@@ -86,15 +86,15 @@ export default function AdminWaitlist() {
           <p>No waitlist signups yet</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-border bg-card overflow-hidden">
-          <div className="grid grid-cols-12 gap-2 px-4 py-3 text-[10px] uppercase tracking-wider text-muted-foreground border-b border-border bg-muted/20">
+        <div className="rounded-xl border border-border bg-card overflow-x-auto">
+          <div className="grid grid-cols-12 gap-2 min-w-[680px] px-4 py-3 text-[10px] uppercase tracking-wider text-muted-foreground border-b border-border bg-muted/20">
             <span className="col-span-5">Email</span>
             <span className="col-span-3">Source</span>
             <span className="col-span-3">Date</span>
             <span className="col-span-1"></span>
           </div>
           {emails.map((e) => (
-            <div key={e.id} className="grid grid-cols-12 gap-2 px-4 py-3 text-sm border-b border-border/30 items-center hover:bg-muted/10">
+            <div key={e.id} className="grid grid-cols-12 gap-2 min-w-[680px] px-4 py-3 text-sm border-b border-border/30 items-center hover:bg-muted/10">
               <span className="col-span-5 text-foreground font-mono text-xs truncate">{e.email}</span>
               <span className="col-span-3">
                 <Badge variant="outline" className="text-[10px]">{e.source}</Badge>

@@ -1,33 +1,29 @@
 /**
- * WhySatYugScreen — "Why this app" cinematic intro (Gate 0)
+ * WhySatYugScreen — "Why this app" opening (Gate 0)
  * ─────────────────────────────────
- * Four full-bleed background-image slides that answer, for a 2026 user,
- * the only question that matters before any practice: why this app?
+ * Four typographic slides that answer, for a 2026 reader, the only question
+ * that matters before any practice: why this app?
  *
  *   1. The 2026 condition   — every app fights for your attention
  *   2. What they installed  — conditioning is assembled, so it can be taken apart
  *   3. What this app is     — a mirror, not a habit tracker
- *   4. What happens next    — the promise of the eleven sittings
+ *   4. What happens next    — what the first sittings are for
  *
- * Style follows PhilosophyPrologue: eyebrow label, display headline with one
- * amber highlight, body copy, italic close, particles, progress dots, Skip,
- * tap-to-advance, auto-advance scaled to reading time.
+ * No images: atmosphere is carried by gradients, typography and motion.
+ * Every slide has an explicit Continue control — no tap-anywhere shortcut,
+ * no auto-advance, no skip.
  */
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useImagePreload } from "@/hooks/useImagePreload";
-import cosmicCage from "@/assets/cosmic-cage.jpg";
-import cosmicNebula from "@/assets/cosmic-nebula.jpg";
-import cosmicMirror from "@/assets/cosmic-mirror.jpg";
-import cosmicJourneyMap from "@/assets/cosmic-journey-map.jpg";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface Slide {
-  eyebrow?: string;
+  eyebrow: string;
   preLine?: string;
   headline: { text: string; highlight?: string }[];
-  body?: { text: string; bold?: string[] }[];
-  italic?: string;
-  bg: string;
+  body: { text: string; bold?: string[] }[];
+  italic: string;
+  tone: [string, string];
 }
 
 const SLIDES: Slide[] = [
@@ -44,7 +40,7 @@ const SLIDES: Slide[] = [
       { text: "You didn't choose this battlefield. You were born into it." },
     ],
     italic: "The question was never how to focus harder.\nIt's who is choosing where your mind goes.",
-    bg: cosmicCage,
+    tone: ["#1b1206", "#0a0806"],
   },
   {
     eyebrow: "WHAT THEY INSTALLED",
@@ -59,7 +55,7 @@ const SLIDES: Slide[] = [
       { text: "None of it is your nature — it was assembled: by feeds, by fear, by repetition.", bold: ["assembled"] },
     ],
     italic: "And what was assembled can be taken apart.",
-    bg: cosmicNebula,
+    tone: ["#140f1e", "#07060a"],
   },
   {
     eyebrow: "WHAT THIS APP IS",
@@ -69,25 +65,25 @@ const SLIDES: Slide[] = [
       { text: "another habit tracker." },
     ],
     body: [
-      { text: "No streaks to feed. No scores to chase. No notifications to fight." },
+      { text: "No chains to feed. No scores to chase. No notifications to fight." },
       { text: "This is a mirror — it shows you what is actually running the show.", bold: ["a mirror"] },
     ],
     italic: "You don't need to become someone better.\nYou need to see who you already are.",
-    bg: cosmicMirror,
+    tone: ["#0d1614", "#060908"],
   },
   {
     eyebrow: "WHAT HAPPENS NEXT",
     headline: [
-      { text: "Eleven sittings.", highlight: "Eleven sittings" },
+      { text: "A few honest sittings.", highlight: "A few honest sittings." },
       { text: "Then you'll see yourself." },
     ],
     body: [
-      { text: "Eleven short sessions about everything a 2026 human should be told —", bold: ["Eleven short sessions"] },
+      { text: "Short sessions about everything a 2026 human should be told —", bold: ["Short sessions"] },
       { text: "attention, fear, desire, identity, money, death, freedom." },
       { text: "Answer lightly. The questions do the work." },
     ],
     italic: "Shall we begin?",
-    bg: cosmicJourneyMap,
+    tone: ["#1a1408", "#080604"],
   },
 ];
 
@@ -100,184 +96,137 @@ export default function WhySatYugScreen({ onComplete }: Props) {
   const slide = SLIDES[i];
   const isLast = i === SLIDES.length - 1;
 
-  useImagePreload(SLIDES.map((s) => s.bg), i);
-
   const next = () => (isLast ? onComplete() : setI(i + 1));
-
-  // Auto-advance based on reading time (≈3.5 words/sec, clamped 4–9s)
-  useEffect(() => {
-    if (isLast) return;
-    const text = [
-      slide.eyebrow ?? "",
-      slide.preLine ?? "",
-      slide.headline.map((h) => h.text).join(" "),
-      slide.body?.map((b) => b.text).join(" ") ?? "",
-      slide.italic ?? "",
-    ].join(" ");
-    const words = text.trim().split(/\s+/).filter(Boolean).length;
-    const ms = Math.min(9000, Math.max(4000, Math.round((words / 3.5) * 1000) + 1200));
-    const timer = setTimeout(() => {
-      setI((prev) => (prev === SLIDES.length - 1 ? prev : prev + 1));
-    }, ms);
-    return () => clearTimeout(timer);
-  }, [i, isLast, slide]);
+  const back = () => {
+    if (i > 0) setI(i - 1);
+  };
 
   return (
-    <div
-      className="fixed inset-0 z-[200] bg-black overflow-hidden cursor-pointer select-none"
-      onClick={next}
-    >
+    <div className="fixed inset-0 z-[200] overflow-hidden bg-black select-none">
       <AnimatePresence mode="wait">
         <motion.div
           key={i}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0"
         >
-          {/* Ken Burns background */}
-          <motion.div
-            className="absolute inset-0 bg-center bg-cover"
-            style={{ backgroundImage: `url(${slide.bg})` }}
-            initial={{ scale: 1.02 }}
-            animate={{ scale: 1.14 }}
-            transition={{ duration: 11, ease: "linear" }}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(ellipse 85% 60% at 50% 8%, ${slide.tone[0]} 0%, ${slide.tone[1]} 58%, #000 100%)`,
+            }}
           />
-          {/* Vignette + readability overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/55 to-black/90" />
-          <div className="absolute inset-0 bg-black/30" />
+          <motion.div
+            aria-hidden
+            className="absolute left-1/2 top-[18%] h-[60vmin] w-[60vmin] -translate-x-1/2 rounded-full bg-amber-400/10 blur-[120px]"
+            animate={{ scale: [1, 1.14, 1], opacity: [0.55, 0.9, 0.55] }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            aria-hidden
+            className="absolute -bottom-[20vmin] right-[-10vmin] h-[52vmin] w-[52vmin] rounded-full bg-amber-200/[0.06] blur-[110px]"
+            animate={{ scale: [1.08, 1, 1.08], opacity: [0.4, 0.75, 0.4] }}
+            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          />
 
-          {/* Floating particles */}
-          {Array.from({ length: 18 }).map((_, n) => (
-            <motion.div
-              key={n}
-              className="absolute w-0.5 h-0.5 rounded-full bg-amber-200/40"
-              style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-              animate={{ opacity: [0, 0.7, 0], y: [0, -30] }}
-              transition={{
-                duration: 4 + Math.random() * 3,
-                repeat: Infinity,
-                delay: Math.random() * 4,
-                ease: "easeOut",
-              }}
-            />
-          ))}
+          <div className="relative z-10 flex h-full flex-col px-6 py-8 md:px-10 md:py-10">
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                onClick={back}
+                disabled={i === 0}
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 text-xs uppercase tracking-[0.22em] text-white/60 transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-25"
+                aria-label="Previous slide"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back
+              </button>
+              <div className="flex items-center gap-2" aria-label={`Slide ${i + 1} of ${SLIDES.length}`}>
+                {SLIDES.map((_, n) => (
+                  <div
+                    key={n}
+                    className={`h-1 rounded-full transition-all duration-500 ${
+                      n === i ? "w-8 bg-amber-400/80" : n < i ? "w-2 bg-amber-400/40" : "w-2 bg-white/15"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
 
-          {/* Content */}
-          <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 md:px-10 text-center">
-            <div className="max-w-2xl w-full">
-              {slide.eyebrow && (
+            <div className="flex flex-1 flex-col items-center justify-center text-center">
+              <div className="w-full max-w-2xl">
                 <motion.p
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.8 }}
-                  className="text-amber-400/80 text-xs md:text-sm tracking-[0.4em] uppercase font-display mb-8"
+                  transition={{ delay: 0.2, duration: 0.7 }}
+                  className="mb-8 font-display text-xs uppercase tracking-[0.4em] text-amber-400/80 md:text-sm"
                 >
                   {slide.eyebrow}
                 </motion.p>
-              )}
 
-              {slide.preLine && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
+                {slide.preLine && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3, duration: 0.7 }}
+                    className="mb-6 font-display text-base text-white/55 md:text-lg"
+                  >
+                    {slide.preLine}
+                  </motion.p>
+                )}
+
+                <motion.h1
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.8 }}
-                  className="text-white/55 text-base md:text-lg font-display mb-6"
+                  transition={{ delay: 0.45, duration: 0.9 }}
+                  className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-white md:text-6xl"
                 >
-                  {slide.preLine}
-                </motion.p>
-              )}
+                  {slide.headline.map((line, idx) => (
+                    <span key={idx} className="block">
+                      {line.highlight ? renderWithHighlight(line.text, line.highlight) : line.text}
+                    </span>
+                  ))}
+                </motion.h1>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.55, duration: 1 }}
-                className="text-white text-4xl md:text-6xl font-display font-bold leading-[1.12] tracking-tight"
-              >
-                {slide.headline.map((line, idx) => (
-                  <span key={idx} className="block">
-                    {line.highlight ? renderWithHighlight(line.text, line.highlight) : line.text}
-                  </span>
-                ))}
-              </motion.h1>
-
-              {slide.body && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.0, duration: 0.9 }}
-                  className="mt-8 space-y-3 text-white/65 text-base md:text-lg leading-relaxed font-body"
+                  transition={{ delay: 0.75, duration: 0.8 }}
+                  className="mt-8 space-y-3 font-body text-base leading-relaxed text-white/65 md:text-lg"
                 >
                   {slide.body.map((p, idx) => (
                     <p key={idx}>{renderWithBold(p.text, p.bold)}</p>
                   ))}
                 </motion.div>
-              )}
 
-              {slide.italic && (
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 1.6, duration: 1 }}
-                  className="mt-8 text-amber-300/75 italic text-base md:text-lg leading-relaxed font-display whitespace-pre-line"
+                  transition={{ delay: 1.1, duration: 0.9 }}
+                  className="mt-8 whitespace-pre-line font-display text-base italic leading-relaxed text-amber-300/75 md:text-lg"
                 >
                   {slide.italic}
                 </motion.p>
-              )}
-
-              {isLast && (
-                <motion.button
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 2.2, duration: 0.8 }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onComplete();
-                  }}
-                  className="mt-10 px-10 py-3.5 rounded-full bg-amber-400 text-black font-display tracking-wide text-base hover:bg-amber-300 transition-colors shadow-[0_0_40px_hsl(43_96%_56%/0.35)]"
-                >
-                  Begin →
-                </motion.button>
-              )}
+              </div>
             </div>
 
-            {/* Progress dots */}
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2">
-              {SLIDES.map((_, n) => (
-                <div
-                  key={n}
-                  className={`h-1 rounded-full transition-all duration-500 ${
-                    n === i ? "w-8 bg-amber-400/80" : n < i ? "w-2 bg-amber-400/40" : "w-2 bg-white/15"
-                  }`}
-                />
-              ))}
+            <div className="flex items-center justify-center pb-[env(safe-area-inset-bottom)]">
+              <motion.button
+                type="button"
+                onClick={next}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-amber-400 px-9 py-3 font-display text-base tracking-wide text-black shadow-[0_0_40px_hsl(43_96%_56%/0.35)] transition-colors hover:bg-amber-300"
+              >
+                {isLast ? "Begin" : "Continue"}
+                <ArrowRight className="h-4 w-4" />
+              </motion.button>
             </div>
           </div>
         </motion.div>
       </AnimatePresence>
-
-      {!isLast && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onComplete();
-          }}
-          className="absolute bottom-8 right-6 md:right-10 z-20 text-white/50 hover:text-amber-300 text-sm font-display tracking-wider transition-colors"
-        >
-          Skip →
-        </button>
-      )}
-
-      {/* Tap hint */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: [0, 0.4, 0] }}
-        transition={{ duration: 3, delay: 2, repeat: Infinity, repeatDelay: 4 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30 text-xs font-display tracking-[0.3em] uppercase pointer-events-none hidden md:block"
-      >
-        tap to continue
-      </motion.p>
     </div>
   );
 }
@@ -319,6 +268,6 @@ function renderWithBold(text: string, bolds?: string[]) {
     parts = next;
   }
   return parts.map((p, i) =>
-    typeof p === "string" ? <span key={i}>{p}</span> : <strong key={i} className="text-white font-semibold">{p.b}</strong>
+    typeof p === "string" ? <span key={i}>{p}</span> : <strong key={i} className="font-semibold text-white">{p.b}</strong>
   );
 }

@@ -155,8 +155,8 @@ export default function AdminCosts() {
           <div className="rounded-xl border border-border bg-card p-5">
             <h3 className="text-sm font-medium text-muted-foreground mb-4">Cost by Edge Function</h3>
             {data.function_costs?.length ? (
-              <div className="space-y-2">
-                <div className="grid grid-cols-6 gap-2 text-[10px] text-muted-foreground uppercase tracking-wider pb-2 border-b border-border">
+              <div className="space-y-2 overflow-x-auto">
+                <div className="grid grid-cols-6 gap-2 min-w-[560px] text-[10px] text-muted-foreground uppercase tracking-wider pb-2 border-b border-border">
                   <span className="col-span-2">Function</span>
                   <span className="text-right">Calls</span>
                   <span className="text-right">Tokens</span>
@@ -164,7 +164,7 @@ export default function AdminCosts() {
                   <span className="text-right">Charged</span>
                 </div>
                 {data.function_costs.map((f) => (
-                  <div key={f.function_name} className="grid grid-cols-6 gap-2 text-sm py-1.5 border-b border-border/30">
+                  <div key={f.function_name} className="grid grid-cols-6 gap-2 min-w-[560px] text-sm py-1.5 border-b border-border/30">
                     <span className="col-span-2 text-foreground font-mono text-xs truncate">{f.function_name}</span>
                     <span className="text-right text-muted-foreground">{f.calls}</span>
                     <span className="text-right text-muted-foreground">{formatTokens(f.tokens)}</span>
@@ -220,8 +220,8 @@ export default function AdminCosts() {
               <h3 className="text-sm font-medium text-muted-foreground">Top Spending Users</h3>
             </div>
             {data.top_users?.length ? (
-              <div className="space-y-2">
-                <div className="grid grid-cols-7 gap-2 text-[10px] text-muted-foreground uppercase tracking-wider pb-2 border-b border-border">
+              <div className="space-y-2 overflow-x-auto">
+                <div className="grid grid-cols-7 gap-2 min-w-[640px] text-[10px] text-muted-foreground uppercase tracking-wider pb-2 border-b border-border">
                   <span className="col-span-2">User</span>
                   <span className="text-right">Calls</span>
                   <span className="text-right">Tokens</span>
@@ -230,7 +230,7 @@ export default function AdminCosts() {
                   <span className="text-right">Balance</span>
                 </div>
                 {data.top_users.map((u, i) => (
-                  <div key={u.user_id} className="grid grid-cols-7 gap-2 text-sm py-1.5 border-b border-border/30">
+                  <div key={u.user_id} className="grid grid-cols-7 gap-2 min-w-[640px] text-sm py-1.5 border-b border-border/30">
                     <span className="col-span-2 text-foreground text-xs truncate">
                       <span className="text-muted-foreground mr-1">{i + 1}.</span>
                       {u.display_name || u.user_id.slice(0, 8)}

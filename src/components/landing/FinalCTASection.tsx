@@ -13,7 +13,7 @@ const fadeUp = {
 const FinalCTASection = () => {
   const navigate = useNavigate();
   return (
-    <section id="cta" className="py-32 px-6 relative">
+    <section id="cta" className="py-16 md:py-28 px-4 sm:px-6 relative">
       <div
         className="absolute inset-0"
         style={{

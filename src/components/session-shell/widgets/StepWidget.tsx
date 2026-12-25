@@ -63,6 +63,7 @@ import { GuidedPracticeWidget, type GuidedPhase } from "./GuidedPracticeWidget";
 import { AmbientToneWidget } from "./AmbientToneWidget";
 import { ChatObservationWidget } from "./ChatObservationWidget";
 import { GenericStepWidget } from "./GenericStepWidget";
+import { V2WidgetBridge } from "./V2WidgetBridge";
 import { parseWidgetSpec } from "@/lib/session-shell/widgets/spec";
 import {
   isSealable,
@@ -273,6 +274,7 @@ export function StepWidget({
     finish,
     registerSeal,
     onReadyChange: setSealReady,
+    requestSkip: skip,
   });
 
   // Kit engines already render their own molecule frame, so the shell must not
@@ -387,6 +389,7 @@ function renderEngine({
   finish,
   registerSeal,
   onReadyChange,
+  requestSkip,
 }: {
   engine: WidgetEngine;
   config: Config;
@@ -399,6 +402,7 @@ function renderEngine({
   finish: (data: Record<string, unknown>, summary: string) => void;
   registerSeal?: (complete: (() => void) | null) => void;
   onReadyChange?: (ready: boolean) => void;
+  requestSkip: () => void;
 }): ReactNode {
   // Flagship rich experiences replace their generic engine renderers.
   // Keyed on CORE catalog ids (the live 300): legacy rows route to core
@@ -768,6 +772,15 @@ function renderEngine({
           carrierHz={num(config, "carrierHz", 200)}
           beatHz={num(config, "beatHz", 10)}
           onComplete={(payload) => finish(payload, `${definition.label} · ${payload.listenedSeconds}s`)}
+        />
+      );
+
+    case "v2":
+      return (
+        <V2WidgetBridge
+          v2Id={text(config, "v2Id", definition.id.replace(/^v2:/, ""))}
+          onComplete={(data, summary) => finish(data, summary)}
+          onSkip={requestSkip}
         />
       );
 

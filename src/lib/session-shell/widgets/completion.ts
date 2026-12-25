@@ -147,6 +147,10 @@ export const ENGINE_COMPLETION: Record<WidgetEngine, EngineCompletion> = {
     mode: "own",
     requirement: "Finish the practice.",
   },
+  v2: {
+    mode: "own",
+    requirement: "The practice completes itself when you mark it.",
+  },
 };
 
 /** Every engine, so a new one cannot ship without a declared completion. */

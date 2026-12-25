@@ -7,6 +7,9 @@ import { appEntryMachine } from "@/machines/appEntryMachine";
 import FoundationOnboarding, { type FoundationResult } from "@/components/onboarding/foundation/FoundationOnboarding";
 import WhySatYugScreen from "@/components/onboarding/WhySatYugScreen";
 import ConditioningSwipe from "@/components/onboarding/ConditioningSwipe";
+import StartingMirror from "@/components/onboarding/StartingMirror";
+import type { StartingMirrorProfile } from "@/lib/onboarding/startingMirror";
+import type { ConditioningResult } from "@/lib/onboarding/conditioningQuestions";
 import CinematicIntro from "@/components/CinematicIntro";
 import FirstSessionWithGuru from "@/components/onboarding/FirstSessionWithGuru";
 import AppLayout from "@/components/AppLayout";
@@ -29,7 +32,19 @@ interface FirstSessionContext {
   bandName: string;
 }
 
-type OnboardingStage = "why" | "light_six" | "foundation";
+type OnboardingStage = "why" | "light_six" | "foundation" | "mirror";
+
+function readConditioningResult(userId: string): ConditioningResult | null {
+  try {
+    const raw = localStorage.getItem(`conditioning_result_${userId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<ConditioningResult> | null;
+    if (!parsed || typeof parsed.avgBand !== "number") return null;
+    return { answers: parsed.answers ?? {}, avgBand: parsed.avgBand, headline: parsed.headline ?? "" };
+  } catch {
+    return null;
+  }
+}
 
 function readFirstSessionDone(userId: string): boolean {
   try { return localStorage.getItem(`first_session_done_${userId}`) === "1"; }
@@ -45,8 +60,10 @@ export default function AppEntry() {
   const [firstSessionCtx, setFirstSessionCtx] = useState<FirstSessionContext | null>(null);
   const [firstSessionDone, setFirstSessionDone] = useState<boolean>(false);
   const [introDone, setIntroDone] = useState<boolean>(false);
-  // Gate 0 (Why SatYug) → Gate 1 (The Light Six) → Foundation → First Eleven
+  // Gate 0 (Why SatYug) → Gate 1 (The Light Six) → Foundation → Starting Mirror
   const [onboardingStage, setOnboardingStage] = useState<OnboardingStage>("why");
+  const [conditioningResult, setConditioningResult] = useState<ConditioningResult | null>(null);
+  const [foundationResult, setFoundationResult] = useState<FoundationResult | null>(null);
   const awardKarmaEvent = useAwardKarmaEvent();
 
   // Award karma for opening the app — throttled server-side (once / 6h).
@@ -206,22 +223,25 @@ export default function AppEntry() {
       return (
         <ConditioningSwipe
           onComplete={(result) => {
+            setConditioningResult(result);
             try {
               localStorage.setItem(`conditioning_result_${uid}`, JSON.stringify({ ...result, at: Date.now() }));
             } catch { /* ignore */ }
             setOnboardingStage("foundation");
           }}
-          onSkip={() => setOnboardingStage("foundation")}
         />
       );
     }
 
-    const persistFoundation = async (result: FoundationResult) => {
+    const persistFoundation = async (result: FoundationResult, mirror: StartingMirrorProfile | null) => {
       try {
         localStorage.setItem(
           `foundation_result_${uid}`,
           JSON.stringify({ ...result, at: Date.now() })
         );
+        if (mirror) {
+          localStorage.setItem(`starting_mirror_${uid}`, JSON.stringify({ ...mirror, at: Date.now() }));
+        }
         localStorage.setItem(`first_session_done_${uid}`, "1");
       } catch { /* ignore */ }
       try {
@@ -250,6 +270,7 @@ export default function AppEntry() {
               re_think_theme: result.analysis.reThinkTheme,
               active_loop_families: result.analysis.loops,
               suggested_paths: result.paths.secondary,
+              starting_mirror: mirror,
             },
           },
           { onConflict: "user_id" }
@@ -259,13 +280,33 @@ export default function AppEntry() {
       }
     };
 
+    if (onboardingStage === "mirror" && foundationResult) {
+      return (
+        <StartingMirror
+          result={{
+            answers: foundationResult.answers,
+            analysis: foundationResult.analysis,
+            rhythm: foundationResult.rhythm,
+          }}
+          conditioning={conditioningResult ?? readConditioningResult(uid)}
+          onBack={() => setOnboardingStage("foundation")}
+          onFinish={async (profile, opts) => {
+            await persistFoundation(foundationResult, profile);
+            send({ type: "ONBOARDING_COMPLETE" });
+            if (opts.openMap) navigate("/app/consciousness-map", { replace: true });
+            else if (opts.firstSessionId) navigate(`/app/session/${opts.firstSessionId}`, { replace: true });
+            else navigate("/app", { replace: true });
+          }}
+        />
+      );
+    }
+
     return (
       <FoundationOnboarding
         userId={uid}
-        onComplete={async (result: FoundationResult) => {
-          await persistFoundation(result);
-          send({ type: "ONBOARDING_COMPLETE" });
-          navigate("/app", { replace: true });
+        onComplete={(result: FoundationResult) => {
+          setFoundationResult(result);
+          setOnboardingStage("mirror");
         }}
       />
     );

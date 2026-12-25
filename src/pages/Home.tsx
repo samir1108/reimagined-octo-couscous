@@ -43,6 +43,7 @@ import HomeLedger from "@/components/home/HomeLedger";
 import TodayThemeSheet from "@/components/home/TodayThemeSheet";
 import TodayThemeCard from "@/components/home/TodayThemeCard";
 import TwinLine from "@/components/home/TwinLine";
+import PwaInstallCard from "@/components/pwa/PwaInstallCard";
 import PureConsciousnessMeditation from "@/components/home/PureConsciousnessMeditation";
 import SessionOrbStage from "@/components/home/SessionOrbStage";
 import LastSessionResultCard from "@/components/home/LastSessionResultCard";
@@ -402,6 +403,9 @@ export default function Home() {
 
             {/* ─── THE TWIN'S OWN LINE (only when it has earned one) ─── */}
             <TwinLine />
+
+            {/* ─── PWA INSTALL CARD (only when not installed as an app) ─── */}
+            <PwaInstallCard />
 
             {/* ─── RESUME STRIP (unfinished generated session) ─── */}
             {activeGenSessionId && (

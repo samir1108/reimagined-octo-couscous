@@ -24,7 +24,8 @@ interface Props {
     maybeLoopIds: string[];      // sometimes
     freeText: string;            // anything else?
   }) => void;
-  onSkip: () => void;
+  /** Legacy prop retained for compatibility; no skip UI is rendered. */
+  onSkip?: () => void;
 }
 
 // 12 most universal loops — touches everyone, no jargon
@@ -61,7 +62,7 @@ function buildDeck() {
   return found.slice(0, 12);
 }
 
-export default function LoopSwipeScreen({ name, onComplete, onSkip }: Props) {
+export default function LoopSwipeScreen({ name, onComplete }: Props) {
   const deck = useMemo(buildDeck, []);
   const [index, setIndex] = useState(0);
   const [yes, setYes] = useState<string[]>([]);
@@ -130,12 +131,9 @@ export default function LoopSwipeScreen({ name, onComplete, onSkip }: Props) {
           />
 
           <div className="flex items-center justify-between gap-3">
-            <button
-              onClick={() => onComplete({ activeLoopIds: yes, maybeLoopIds: maybe, freeText: "" })}
-              className="text-xs font-display tracking-wider uppercase text-white/30 hover:text-white/60 transition-colors"
-            >
-              Skip
-            </button>
+            <span className="text-xs font-body text-white/35">
+              Even one honest line is enough.
+            </span>
             <button
               onClick={() => onComplete({ activeLoopIds: yes, maybeLoopIds: maybe, freeText: freeText.trim() })}
               className="px-6 py-3 rounded-full text-sm font-display tracking-wide bg-amber-400 text-black hover:bg-amber-300 shadow-lg shadow-amber-500/20 transition-all"
@@ -260,14 +258,9 @@ export default function LoopSwipeScreen({ name, onComplete, onSkip }: Props) {
             ✅
           </button>
         </div>
-        <div className="text-center">
-          <button
-            onClick={onSkip}
-            className="text-[11px] font-display tracking-wider uppercase text-white/30 hover:text-white/60 transition-colors"
-          >
-            Skip this step
-          </button>
-        </div>
+        <p className="text-center text-[11px] font-display tracking-wider uppercase text-white/25">
+          Answer from today — no wrong answers
+        </p>
       </div>
     </motion.div>
   );

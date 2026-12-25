@@ -7,24 +7,39 @@ import {
   type WidgetFamily,
 } from "@/lib/session-shell/widgets/types";
 import { STEP_WIDGETS, searchStepWidgets } from "@/lib/session-shell/widgets/catalog";
+import { listV2BridgeDefinitions } from "@/lib/session-shell/widgets/v2Bridge";
 import { StepWidget } from "./StepWidget";
 import { toast } from "sonner";
+
+const V2_WIDGETS = listV2BridgeDefinitions();
+const ALL_WIDGETS = [...STEP_WIDGETS, ...V2_WIDGETS];
+
+function searchAll(query: string) {
+  const q = query.trim().toLowerCase();
+  if (!q) return ALL_WIDGETS;
+  const v1 = new Set(searchStepWidgets(query).map((w) => w.id));
+  return ALL_WIDGETS.filter(
+    (widget) =>
+      v1.has(widget.id) ||
+      `${widget.label} ${widget.description} ${widget.id} ${widget.tags.join(" ")}`.toLowerCase().includes(q),
+  );
+}
 
 interface StepWidgetLibraryProps {
   onLaunch?: (definition: StepWidgetDefinition) => void;
   className?: string;
 }
 
-const FAMILIES = Array.from(new Set(STEP_WIDGETS.map((widget) => widget.family))) as WidgetFamily[];
+const FAMILIES = Array.from(new Set(ALL_WIDGETS.map((widget) => widget.family))) as WidgetFamily[];
 
 export function StepWidgetLibrary({ onLaunch, className }: StepWidgetLibraryProps) {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState<WidgetFamily | "all">("all");
   const [maxMinutes, setMaxMinutes] = useState<number | "all">("all");
-  const [selectedId, setSelectedId] = useState<string | null>(STEP_WIDGETS[0]?.id ?? null);
+  const [selectedId, setSelectedId] = useState<string | null>(ALL_WIDGETS[0]?.id ?? null);
 
   const results = useMemo(() => {
-    const base = query.trim() ? searchStepWidgets(query) : STEP_WIDGETS;
+    const base = query.trim() ? searchAll(query) : ALL_WIDGETS;
     return base.filter((widget) => {
       if (family !== "all" && widget.family !== family) return false;
       if (maxMinutes !== "all" && widget.durationSeconds > maxMinutes * 60) return false;
@@ -34,9 +49,9 @@ export function StepWidgetLibrary({ onLaunch, className }: StepWidgetLibraryProp
 
   const selected =
     results.find((widget) => widget.id === selectedId) ??
-    STEP_WIDGETS.find((widget) => widget.id === selectedId) ??
+    ALL_WIDGETS.find((widget) => widget.id === selectedId) ??
     results[0] ??
-    STEP_WIDGETS[0];
+    ALL_WIDGETS[0];
 
   return (
     <div className={`flex flex-col gap-4 ${className ?? ""}`}>
@@ -44,7 +59,7 @@ export function StepWidgetLibrary({ onLaunch, className }: StepWidgetLibraryProp
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Step Widget Library</p>
-            <h2 className="mt-1 font-serif text-xl">{STEP_WIDGETS.length} practices, one contract</h2>
+            <h2 className="mt-1 font-serif text-xl">{ALL_WIDGETS.length} practices, one contract</h2>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
@@ -113,6 +128,11 @@ export function StepWidgetLibrary({ onLaunch, className }: StepWidgetLibraryProp
                   <span className="flex items-center gap-2">
                     <span className={`h-1.5 w-1.5 rounded-full ${meta.accent}`} />
                     <span className="truncate text-sm font-medium">{widget.label}</span>
+                    {widget.engine === "v2" && (
+                      <span className="shrink-0 rounded-full border border-primary/25 bg-primary/5 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-primary/80">
+                        new
+                      </span>
+                    )}
                     <span className="ml-auto shrink-0 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                       {Math.max(1, Math.round(widget.durationSeconds / 60))}m
                     </span>

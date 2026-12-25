@@ -73,6 +73,26 @@ const EmbeddedLandingHtml = () => {
           }
         });
 
+        // Mobile safety overrides for the embedded story sections: keep every
+        // section inside the viewport, make media fluid and let code/tables scroll.
+        if (!document.getElementById("cos-mobile-overrides")) {
+          const mobileCss = document.createElement("style");
+          mobileCss.id = "cos-mobile-overrides";
+          mobileCss.textContent = `@media (max-width: 700px) {
+            [id^="cos-"] { overflow-x: clip; max-width: 100%; }
+            [id^="cos-"] img, [id^="cos-"] video { max-width: 100% !important; height: auto !important; }
+            [id^="cos-"] pre { white-space: pre-wrap !important; word-break: break-word; overflow-x: auto; }
+            [id^="cos-"] table { display: block; width: 100%; overflow-x: auto; }
+            [id^="cos-"] h1, [id^="cos-"] h2 { overflow-wrap: anywhere; }
+            [id^="cos-"] .row, [id^="cos-"] .top { min-width: 0; }
+            #cos-how, #cos-screens, #cos-flow, #cos-who, #cos-spiral, #cos-model, #cos-engines, #cos-lenses, #cos-deep, #cos-lab, #cos-research, #cos-trust, #cos-orgs, #cos-origin, #cos-voices, #cos-founders, #cos-roadmap, #cos-faq {
+              padding-left: 16px !important;
+              padding-right: 16px !important;
+            }
+          }`;
+          document.head.appendChild(mobileCss);
+        }
+
         // Inject body content.
         container.innerHTML = doc.body.innerHTML;
 

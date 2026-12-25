@@ -120,7 +120,7 @@ export function PreJourneyCommitment({
         </label>
         <div className="space-y-3">
           {/* Hour 1-12 grid */}
-          <div className="grid grid-cols-6 gap-2">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {Array.from({ length: 12 }, (_, i) => i + 1).map(h => {
               const active = hour12 === h;
               return (

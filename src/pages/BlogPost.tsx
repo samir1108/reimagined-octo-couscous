@@ -1,6 +1,7 @@
 import { Link, useParams, Navigate, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2, Sparkles } from "lucide-react";
+import { startGenerativeSession } from "@/lib/session-shell/api";
 import ReactMarkdown from "react-markdown";
 import Seo, { SITE_URL } from "@/components/seo/Seo";
 import { loadBlogPosts, type BlogPost as BlogPostT } from "@/data/blogPosts";
@@ -12,6 +13,7 @@ const BlogPost = () => {
   const { slug = "" } = useParams();
   const navigate = useNavigate();
   const [allPosts, setAllPosts] = useState<BlogPostT[] | null>(null);
+  const [starting, setStarting] = useState(false);
 
   useEffect(() => {
     loadBlogPosts().then(setAllPosts);
@@ -27,6 +29,24 @@ const BlogPost = () => {
   const related = allPosts.filter(p => p.slug !== slug && p.pillar === post.pillar).slice(0, 4);
   const wordCount = post.content.split(/\s+/).length;
   const readMin = Math.max(3, Math.round(wordCount / 220));
+
+  const startWithThis = async () => {
+    if (starting) return;
+    setStarting(true);
+    try {
+      // The blog graph inside the composer turns this article into a sitting:
+      // concepts → domains → library universe → engines → widget families.
+      const { sessionId } = await startGenerativeSession({
+        intent: `${post.title}. ${post.keyword}`.slice(0, 240),
+        timeBudgetMin: 10,
+      });
+      navigate(`/app/session/${sessionId}`);
+    } catch {
+      navigate("/auth");
+    } finally {
+      setStarting(false);
+    }
+  };
 
   const jsonLd = [
     {
@@ -165,6 +185,26 @@ const BlogPost = () => {
               />
             </aside>
           )}
+
+          <section className="mt-12 rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-500/[0.08] to-transparent p-5 sm:p-6">
+            <p className="text-[10px] uppercase tracking-[0.24em] text-amber-300/80">Practice this thread</p>
+            <h3 className="mt-1.5 font-display text-lg sm:text-xl text-foreground">
+              Sit with this essay for ten minutes
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              A sitting is composed from this article's concepts — the same thread, turned into one short practice
+              in the app.
+            </p>
+            <button
+              type="button"
+              onClick={() => void startWithThis()}
+              disabled={starting}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-amber-400/15 px-5 py-2.5 text-sm font-medium text-amber-100 transition hover:bg-amber-400/25 disabled:opacity-60"
+            >
+              {starting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+              {starting ? "Composing your sitting…" : "Begin a sitting on this"}
+            </button>
+          </section>
 
           <footer className="mt-12 pt-6 border-t border-border flex items-center justify-between text-sm">
             <Link to="/blog" className="text-muted-foreground hover:text-foreground">← All essays</Link>

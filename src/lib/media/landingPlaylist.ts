@@ -1,9 +1,18 @@
 // Landing/auth background film playlist. One film plays, then the next, then repeats.
+import f01 from "@/components/ambient/F01.mp4";
+import la03 from "@/components/ambient/LA03.mp4";
+import la04 from "@/components/ambient/LA04.mp4";
+import la05 from "@/components/ambient/LA05.mp4";
+import la06 from "@/components/ambient/LA06.mp4";
+import la07 from "@/components/ambient/LA07.mp4";
+
 export const LANDING_VIDEOS = [
-  "/LA01.mp4",
-  "/LA03.mp4",
-  "/LA0.mp4",
-  "/yesb.mp4",
+  f01,
+  la03,
+  la04,
+  la05,
+  la06,
+  la07,
 ] as const;
 
 let cursor = 0;

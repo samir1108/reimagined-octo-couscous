@@ -97,7 +97,7 @@ const PILLARS: Pillar[] = [
 
 const WhyHOPESection = () => {
   return (
-    <section className="py-24 md:py-32 px-5 md:px-6 relative">
+    <section className="py-24 md:py-32 px-5 md:px-4 sm:px-6 relative">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div

@@ -24,7 +24,7 @@ export interface DailyAnchors {
 interface Props {
   name: string;
   onNext: (narrative: string, anchors: DailyAnchors) => void;
-  onSkip: () => void;
+  onSkip?: () => void;
 }
 
 const ANCHORS: { key: keyof DailyAnchors; label: string; emoji: string; default: string; hint: string }[] = [
@@ -46,7 +46,7 @@ const PROMPTS = [
 const MIN_CHARS = 80;
 const TARGET_CHARS = 280;
 
-export default function DailyRoutineNarrative({ name, onNext, onSkip }: Props) {
+export default function DailyRoutineNarrative({ name, onNext }: Props) {
   const [text, setText] = useState("");
   const [anchors, setAnchors] = useState<DailyAnchors>(() =>
     ANCHORS.reduce((acc, a) => ({ ...acc, [a.key]: a.default }), {} as DailyAnchors)
@@ -179,14 +179,8 @@ export default function DailyRoutineNarrative({ name, onNext, onSkip }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="flex items-center justify-between gap-3"
+          className="flex items-center justify-end gap-3"
         >
-          <button
-            onClick={onSkip}
-            className="text-xs font-display tracking-wider uppercase text-white/30 hover:text-white/60 transition-colors"
-          >
-            Skip for now
-          </button>
           <button
             onClick={() => ready && onNext(text.trim(), anchors)}
             disabled={!ready}

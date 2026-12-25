@@ -11,6 +11,7 @@
  */
 
 import { getStepWidget, STEP_WIDGETS } from "@/lib/session-shell/widgets/catalog";
+import { v2WidgetIdsForEngines } from "@/lib/session-shell/widgets/v2Bridge";
 import type { WidgetEngine } from "@/lib/session-shell/widgets/types";
 import { pick, pickFresh, seedString } from "./seededRandom";
 import { selectWidgetForContext } from "./selection";
@@ -95,6 +96,14 @@ function defineEngine(def: EngineDef): StepEngine {
       const seconds = fitSeconds(ctx.seconds, widget?.durationSeconds ?? 0);
       const last = ctx.index === ctx.total - 1;
 
+      // Blog knowledge: when a concept matched, the opening and closing lines
+      // carry the thread this sitting is grounded in (every engine benefits).
+      const baseWhy = last ? `${pick(lines.why, seed)} It closes the sitting.` : pick(lines.why, seed);
+      const whyForYou =
+        ctx.knowledgeNote && (ctx.index === 0 || last)
+          ? `${baseWhy} ${ctx.knowledgeNote}`.slice(0, 200)
+          : baseWhy;
+
       return {
         engine: def.id,
         widgetId,
@@ -103,7 +112,7 @@ function defineEngine(def: EngineDef): StepEngine {
         title: pick(lines.title, seed),
         script: [...lines.script],
         prompt: pick(lines.prompt, seed),
-        whyForYou: last ? `${pick(lines.why, seed)} It closes the sitting.` : pick(lines.why, seed),
+        whyForYou,
         seconds,
         intensity: effort,
         keystone: ctx.total <= 3 ? ctx.index === ctx.total - 1 : undefined,
@@ -129,7 +138,8 @@ function withCatalog(curated: readonly string[], engines: readonly WidgetEngine[
   const extra = STEP_WIDGETS.filter(
     (widget) => engines.includes(widget.engine) && !seen.has(widget.id),
   ).map((widget) => widget.id);
-  return [...curated, ...extra];
+  const v2 = v2WidgetIdsForEngines(engines).filter((id) => !seen.has(id));
+  return [...curated, ...extra, ...v2];
 }
 
 const OBSERVATION = defineEngine({

@@ -118,7 +118,7 @@ export default function LibraryTab() {
             onBack={() => setSelectedMaster(null)}
             onTalk={(g) => {
               setSelectedMaster(null);
-              navigate("/app/temple", { state: { guruId: g.id, action: "talk" } });
+              navigate(`/app/guide?guruId=${encodeURIComponent(g.id)}`);
             }}
           />
         )}

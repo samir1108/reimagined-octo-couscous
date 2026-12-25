@@ -36,7 +36,7 @@ const securityFeatures = [
 
 export default function SecuritySection() {
   return (
-    <section className="py-24 px-6 relative overflow-hidden">
+    <section className="py-24 px-4 sm:px-6 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/3 to-background pointer-events-none" />
       
       <div className="max-w-6xl mx-auto relative z-10">

@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, ArrowLeft, Volume2, VolumeX } from "lucide-react";
+import { Mail, Lock, User, ArrowLeft } from "lucide-react";
 import BrandLotus from "@/components/BrandLotus";
 import { BrandName } from "@/components/BrandName";
 import { supabase } from "@/lib/supabase";
@@ -15,20 +15,8 @@ const AuthScreen = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [checkingSession, setCheckingSession] = useState(true);
-  const [muted, setMuted] = useState(true);
-  const [audioMuted, setAudioMuted] = useState(true);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const { src: videoSrc, handleEnded } = useLandingVideoPlaylist();
   const navigate = useNavigate();
-
-  const enableAudio = useCallback(() => {
-    const a = audioRef.current;
-    if (!a) return;
-    a.muted = false;
-    a.volume = 0.3;
-    a.play().catch(() => {});
-  }, []);
 
   useEffect(() => {
     const FOUNDER_EMAIL = "samirsourav7@gmail.com";
@@ -53,39 +41,6 @@ const AuthScreen = () => {
 
     return () => subscription.unsubscribe();
   }, [navigate]);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = muted;
-    const p = v.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        v.muted = true;
-        setMuted(true);
-        v.play().catch(() => {});
-      });
-    }
-  }, [muted, videoSrc]);
-
-  useEffect(() => {
-    const a = audioRef.current;
-    if (!a) return;
-    a.muted = audioMuted;
-    a.volume = 0.3;
-    a.loop = true;
-    const p = a.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        a.muted = true;
-        setAudioMuted(true);
-        a.play().catch(() => {});
-        window.addEventListener("pointerdown", enableAudio, { once: true });
-        window.addEventListener("touchstart", enableAudio, { once: true });
-        window.addEventListener("keydown", enableAudio, { once: true });
-      });
-    }
-  }, [audioMuted, enableAudio]);
 
   if (checkingSession) {
     return (
@@ -137,57 +92,17 @@ const AuthScreen = () => {
     <div className="fixed inset-0 overflow-hidden bg-background">
       {/* Full-screen background film — plays each film full length, then the next, then repeats */}
       <video
-        ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
         autoPlay
         playsInline
-        muted={muted}
+        muted
         src={videoSrc}
         onEnded={handleEnded}
-      />
-
-      {/* Background ambient audio */}
-      <audio
-        ref={audioRef}
-        src="/ambient-auth.mp3"
-        autoPlay
-        loop
-        preload="auto"
       />
 
       {/* Readability overlays */}
       <div className="absolute inset-0 bg-black/55" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black/85" />
-
-      {/* Video mute / unmute */}
-      <button
-        onClick={() => setMuted((m) => !m)}
-        className="absolute top-6 right-6 z-20 p-3 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 hover:bg-black/70 transition-colors"
-        aria-label={muted ? "Unmute video" : "Mute video"}
-      >
-        {muted ? (
-          <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" />
-          </svg>
-        ) : (
-          <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" />
-          </svg>
-        )}
-      </button>
-
-      {/* Audio mute / unmute */}
-      <button
-        onClick={() => setAudioMuted((m) => !m)}
-        className="absolute top-6 right-14 z-20 p-3 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 hover:bg-black/70 transition-colors"
-        aria-label={audioMuted ? "Unmute audio" : "Mute audio"}
-      >
-        {audioMuted ? (
-          <VolumeX className="w-5 h-5 text-white" />
-        ) : (
-          <Volume2 className="w-5 h-5 text-white" />
-        )}
-      </button>
 
       {/* Centered auth card */}
       <div className="relative z-10 flex min-h-[100dvh] items-center justify-center px-4 py-12">
@@ -206,7 +121,7 @@ const AuthScreen = () => {
           </div>
 
           {/* Card */}
-          <div className="premium-sheen rounded-[1.75rem] border border-white/12 bg-black/45 p-8 shadow-[var(--elev-4)] backdrop-blur-2xl">
+          <div className="premium-sheen rounded-[1.75rem] border border-white/12 bg-black/45 p-6 sm:p-8 shadow-[var(--elev-4)] backdrop-blur-2xl">
             <h2 className="font-editorial text-3xl lg:text-4xl font-medium tracking-[-0.02em] text-white text-center mb-2">
               {isSignUp ? "Begin Your Journey" : "Welcome Back"}
             </h2>

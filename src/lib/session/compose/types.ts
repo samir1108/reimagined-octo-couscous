@@ -9,6 +9,8 @@
  * The AI only ever rewrites this copy. It cannot invent the shape.
  */
 
+import type { WidgetFamily } from "@/lib/session-shell/widgets/types";
+
 /** The job a slot does in the arc. Order matters: arrive opens, integrate closes. */
 export type SlotRole =
   | "arrive"
@@ -68,6 +70,12 @@ export interface SlotContext {
   avoid: string[];
   /** Deterministic seed for this sitting. */
   seed: string;
+  /** Composition engines preferred by the blog knowledge graph, when matched. */
+  preferredEngines?: readonly StepEngineId[];
+  /** Widget families preferred by the blog knowledge graph, when matched. */
+  preferredFamilies?: readonly WidgetFamily[];
+  /** Short knowledge note appended to whyForYou copy (first/last step). */
+  knowledgeNote?: string | null;
 }
 
 /** One authored step. Nothing here needs an LLM to be useful. */
@@ -141,6 +149,12 @@ export interface SessionInput {
   seed?: string;
   /** Library session ids already used recently, so today is not yesterday. */
   exclude?: string[];
+  /** Blog-derived knowledge (concepts → engine/family preferences + note). */
+  knowledge?: {
+    engines?: readonly StepEngineId[];
+    families?: readonly WidgetFamily[];
+    note?: string | null;
+  } | null;
 }
 
 /**

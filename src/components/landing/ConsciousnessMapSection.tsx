@@ -73,7 +73,7 @@ const ConsciousnessMapSection = () => {
   const [activeBand, setActiveBand] = useState<number | null>(null);
 
   return (
-    <section id="consciousness-map" className="py-32 px-6 relative overflow-hidden">
+    <section id="consciousness-map" className="py-16 md:py-28 px-4 sm:px-6 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 opacity-[0.07]">
         <img src={cosmicMandala} alt="" className="w-full h-full object-cover" />

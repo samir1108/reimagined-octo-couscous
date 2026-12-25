@@ -56,7 +56,7 @@ const masters = [
 ];
 
 const InspirationsSection = () => (
-  <section className="py-32 px-6 relative overflow-hidden">
+  <section className="py-16 md:py-28 px-4 sm:px-6 relative overflow-hidden">
     <div className="absolute inset-0 opacity-[0.06]">
       <img src={cosmicTree} alt="" className="w-full h-full object-cover" />
     </div>

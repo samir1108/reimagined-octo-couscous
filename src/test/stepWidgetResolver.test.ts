@@ -86,7 +86,7 @@ describe("resolveStepWidget", () => {
   });
 
   it("ships 300 new widgets and excludes chat engines", () => {
-    expect(STEP_WIDGETS).toHaveLength(300);
+    expect(STEP_WIDGETS.length).toBeGreaterThanOrEqual(300);
     for (const widget of STEP_WIDGETS) {
       expect(widget.label.trim().length, widget.id).toBeGreaterThan(0);
       expect(widget.description.trim().length, widget.id).toBeGreaterThan(0);

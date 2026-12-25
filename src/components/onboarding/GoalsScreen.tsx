@@ -24,7 +24,7 @@ interface Props {
   name?: string;
   initial?: GoalsScreenValue | null;
   onComplete: (value: GoalsScreenValue) => void;
-  onSkip?: () => void;
+  onSkip?: () => void; // legacy prop retained for compatibility; no skip UI is rendered
   /** When true, hides the cinematic Elder portrait (used inside Settings). */
   embedded?: boolean;
   cta?: string;
@@ -34,7 +34,6 @@ export default function GoalsScreen({
   name,
   initial,
   onComplete,
-  onSkip,
   embedded = false,
   cta = "Continue",
 }: Props) {
@@ -172,15 +171,6 @@ export default function GoalsScreen({
       </div>
 
       <div className="w-full max-w-md flex items-center justify-between gap-3">
-        {onSkip && (
-          <button
-            type="button"
-            onClick={onSkip}
-            className="text-[11px] font-display tracking-[0.2em] uppercase text-muted-foreground/70 hover:text-foreground transition"
-          >
-            Skip for now
-          </button>
-        )}
         <button
           type="button"
           onClick={submit}

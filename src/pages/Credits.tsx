@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Coins, Zap, History, ArrowRight, Sparkles, FlaskConical } from "lucide-react";
 import { Button } from "@/design-system";
 import { useCredits, useCreditTransactions, useCreateOrder, useVerifyPayment } from "@/hooks/useCredits";
+import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { CREDIT_PACKS, getPaymentUI, isDev } from "@/lib/paymentConfig";
 import CostLedger from "@/components/credits/CostLedger";
@@ -68,8 +69,12 @@ export default function Credits() {
       const rzp = new window.Razorpay(options);
       rzp.on("payment.failed", () => setPurchasing(null));
       rzp.open();
-    } catch {
+    } catch (err) {
       setPurchasing(null);
+      toast({
+        title: "Could not open payment",
+        description: (err as Error)?.message || "Check your connection and try again.",
+      });
     }
   };
 

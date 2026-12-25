@@ -30,7 +30,8 @@ export type WidgetEngine =
   | "custom"
   | "chat"
   | "dialogue_video"
-  | "walk";
+  | "walk"
+  | "v2";
 
 export type WidgetFamily =
   | "stillness"

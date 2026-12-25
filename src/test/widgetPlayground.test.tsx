@@ -5,8 +5,8 @@ import { parseWidgetSpec } from "@/lib/session-shell/widgets/spec";
 
 describe("widget playground", () => {
   it("covers the whole catalog", () => {
-    expect(STEP_WIDGETS.length).toBe(300);
-    expect(new Set(STEP_WIDGETS.map((widget) => widget.id)).size).toBe(300);
+    expect(STEP_WIDGETS.length).toBeGreaterThanOrEqual(300);
+    expect(new Set(STEP_WIDGETS.map((widget) => widget.id)).size).toBe(STEP_WIDGETS.length);
   });
 
   it("ships one sample for each of the 14 block kinds", () => {

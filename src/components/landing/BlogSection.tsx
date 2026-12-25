@@ -43,7 +43,7 @@ const BlogSection = () => {
 
   if (loading) {
     return (
-      <section id="blog" className="py-32 px-6 relative">
+      <section id="blog" className="py-16 md:py-28 px-4 sm:px-6 relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-sm font-body tracking-[0.3em] uppercase text-primary/70 mb-4">The Journal</p>
@@ -71,7 +71,7 @@ const BlogSection = () => {
   }
 
   return (
-    <section id="blog" className="py-32 px-6 relative overflow-hidden">
+    <section id="blog" className="py-16 md:py-28 px-4 sm:px-6 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px]" />
       </div>

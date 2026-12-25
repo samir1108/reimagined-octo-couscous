@@ -1545,3 +1545,60 @@ html.light ::-webkit-scrollbar-thumb:hover {
     opacity: 1;
   }
 }
+
+/* -- Mobile responsiveness safety layer ------------------------------------
+   PWA / phone pass: prevent decorative blobs from creating horizontal scroll,
+   keep media fluid, and stop iOS from zooming form fields on focus. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+#root {
+  min-width: 0;
+}
+img,
+video {
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* -- App-wide ambient background (main background for every app screen) ----
+   When the ambient engine is live, root surfaces go transparent so the
+   procedural atmosphere shows through; cards keep their own surfaces. */
+html[data-app-ambient="on"] .app-theme-backdrop {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-app-ambient="on"] .app-theme-backdrop::before {
+  display: none !important;
+}
+html[data-app-ambient="on"] .bg-background.min-h-screen,
+html[data-app-ambient="on"] .bg-background.min-h-dvh,
+html[data-app-ambient="on"] .bg-background[class*="min-h-"] {
+  background-color: transparent !important;
+}

@@ -8,6 +8,7 @@
  */
 
 import type { SessionPlan } from "@/lib/session-shell/types";
+import { getDomainByCode } from "@/lib/session/universe/taxonomy";
 import type { HelpedAnswer, OutcomeRecord } from "./outcomeLedger";
 
 /** Narrow slice of the Supabase client this store needs. */
@@ -152,6 +153,16 @@ export function sittingOutcomeTarget(
   const meta = plan?._meta;
   const theme = typeof meta?.genomeTheme === "string" ? meta.genomeTheme : "";
   const loopId = theme.startsWith("loop:") && theme.length > 5 ? theme.slice(5) : null;
+
+  // A Conscious Session Universe sitting is attributed to its universe domain
+  // (`universe:<domain>`) so H-Level breadth can be rebuilt from the ledger.
+  const consciousId = typeof meta?.consciousSessionId === "string" ? meta.consciousSessionId : "";
+  if (consciousId) {
+    const code = consciousId.split("-")[1] ?? "";
+    const domain = getDomainByCode(code)?.id;
+    if (domain) return { practiceId: `universe:${domain}`, loopId };
+  }
+
   const concept =
     typeof meta?.prescription?.concept === "string" && meta.prescription.concept.trim()
       ? meta.prescription.concept.trim()

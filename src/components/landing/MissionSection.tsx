@@ -21,7 +21,7 @@ const domains = [
 ];
 
 const MissionSection = () => (
-  <section id="mission" className="py-32 px-6 relative">
+  <section id="mission" className="py-16 md:py-28 px-4 sm:px-6 relative">
     <div className="max-w-5xl mx-auto text-center">
       <motion.div
         className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 mb-8"

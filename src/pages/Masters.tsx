@@ -93,15 +93,15 @@ export default function Masters() {
   }, [searchParams, selectedMaster]);
 
   const handleTalk = (guru: Guru) => {
-    navigate("/app/temple", { state: { guruId: guru.id, action: "talk" } });
+    navigate(`/app/guide?guruId=${encodeURIComponent(guru.id)}`);
   };
 
   const handlePractice = (guru: Guru) => {
-    navigate("/app/temple", { state: { guruId: guru.id, action: "practice" } });
+    navigate(`/app/guide?guruId=${encodeURIComponent(guru.id)}&intent=practice`);
   };
 
   const handlePrograms = (guru: Guru) => {
-    navigate("/app/temple", { state: { guruId: guru.id, action: "programs" } });
+    navigate(`/app/programs?guru=${encodeURIComponent(guru.id)}`);
   };
 
   const categoryMap = useMemo(

@@ -207,6 +207,20 @@ export interface SessionPlanMeta {
   genomeId?: string | null;
   /** `${theme.kind}:${theme.id}` of the genome's theme. */
   genomeTheme?: string | null;
+  /** Variant id of the 100,000-session Conscious Session Universe, when one was used. */
+  consciousSessionId?: string | null;
+  /** 118 Ways stream: one Way from Shiva's 112 or Foundation Six. */
+  wayId?: string | null;
+  wayTitle?: string | null;
+  wayStream?: string | null;
+  wayFamily?: string | null;
+  mirrorPrompt?: string | null;
+  carryLine?: string | null;
+  observationBaselineSeconds?: number | null;
+  /** Blog-derived knowledge concepts matched for this sitting (when any). */
+  knowledgeConcepts?: string[] | null;
+  /** Article slugs linked to those concepts (provenance + suggested reading). */
+  knowledgeArticles?: string[] | null;
   languageRefinedBy?: string;
   archetype?: string;
   archetypeReason?: string;

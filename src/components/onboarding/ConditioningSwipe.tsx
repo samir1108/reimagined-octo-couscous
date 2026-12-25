@@ -19,10 +19,9 @@ import {
 
 interface Props {
   onComplete: (result: ConditioningResult) => void;
-  onSkip: () => void;
 }
 
-export default function ConditioningSwipe({ onComplete, onSkip }: Props) {
+export default function ConditioningSwipe({ onComplete }: Props) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [reveal, setReveal] = useState<ConditioningResult | null>(null);
@@ -178,12 +177,9 @@ export default function ConditioningSwipe({ onComplete, onSkip }: Props) {
             />
           ))}
         </div>
-        <button
-          onClick={onSkip}
-          className="text-[11px] font-display tracking-wider uppercase text-white/30 hover:text-white/60 transition-colors"
-        >
-          Skip this step
-        </button>
+        <p className="text-[11px] font-display tracking-wider uppercase text-white/25">
+          Choose what is true today — there are no wrong answers
+        </p>
       </div>
     </motion.div>
   );

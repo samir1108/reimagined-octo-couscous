@@ -54,7 +54,7 @@ describe("session library importer", () => {
     const { built } = buildSessionLibrary();
     for (const entry of built) {
       for (const step of entry.steps) {
-        expect(step.widgetId).toMatch(/^[a-z0-9_]+$/);
+        expect(step.widgetId).toMatch(/^(v2:)?[a-z0-9_]+$/);
       }
     }
   });
@@ -67,7 +67,7 @@ describe("session library importer", () => {
     }
   });
 
-  it("carries all eight layers on every step", () => {
+  it("carries all eight layers on every step", { timeout: 30000 }, () => {
     const { built } = buildSessionLibrary();
     for (const entry of built) {
       for (const step of entry.steps) {

@@ -7,12 +7,16 @@ import {
   widgetChoiceFamilies,
 } from "@/lib/session-shell/widgets/choice";
 import { resolveStepWidget } from "@/lib/session-shell/stepWidgets";
+import { STEP_WIDGETS } from "@/lib/session-shell/widgets/catalog";
+import { WIDGETS as V2_WIDGETS } from "@/lib/session-shell/widgets-v2/catalog";
 import type { SessionStep } from "@/lib/session-shell/types";
+
+const TOTAL = STEP_WIDGETS.length + V2_WIDGETS.length;
 
 describe("widget chooser data", () => {
   it("offers every curated widget and nothing else", () => {
-    expect(listWidgetChoices()).toHaveLength(300);
-    expect(new Set(listWidgetChoices().map((w) => w.id)).size).toBe(300);
+    expect(listWidgetChoices()).toHaveLength(TOTAL);
+    expect(new Set(listWidgetChoices().map((w) => w.id)).size).toBe(TOTAL);
   });
 
   it("groups every widget into a real family and engine", () => {
@@ -29,7 +33,7 @@ describe("widget chooser data", () => {
     const devoted = filterWidgetChoices({ family: "devotion" });
     expect(devoted.length).toBeGreaterThan(0);
     expect(devoted.every((w) => w.family === "devotion")).toBe(true);
-    expect(filterWidgetChoices({ family: "all" })).toHaveLength(300);
+    expect(filterWidgetChoices({ family: "all" })).toHaveLength(TOTAL);
 
     for (const family of widgetChoiceFamilies()) {
       expect(filterWidgetChoices({ family })).toHaveLength(

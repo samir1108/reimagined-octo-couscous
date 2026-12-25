@@ -1,6 +1,6 @@
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { Home, Flame, BookOpen, PenLine, BarChart3, Moon, Sun, LogOut, Volume2, VolumeX, Settings, ChevronLeft, ChevronRight, Building2, Users, Library as LibraryIcon, X } from "lucide-react";
+import { Home, Flame, BookOpen, PenLine, BarChart3, Settings, ChevronLeft, ChevronRight, Building2, Users, Library as LibraryIcon } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useTheme } from "@/contexts/ThemeContext";
 import { applyDesignTokens } from "@/design-system/tokens/apply";
@@ -14,7 +14,9 @@ import { useJourneyNudge } from "@/hooks/useJourneyNudge";
 import BrandLotus from "@/components/BrandLotus";
 import { BrandName } from "@/components/BrandName";
 import NotificationBell from "@/components/NotificationBell";
-import { SacredExitButton } from "@/components/SacredExitButton";
+import GlobalAmbientBackground from "@/components/ambient/GlobalAmbientBackground";
+import AmbientControl, { AppearanceToggle } from "@/components/ambient/AmbientControl";
+import { AppAmbientProvider } from "@/contexts/AppAmbientContext";
 import { SessionOrchestratorProvider } from "@/contexts/SessionOrchestratorContext";
 import { CinematicSessionProvider } from "@/contexts/CinematicSessionContext";
 import { PracticeRunControllerProvider, usePracticeRunController } from "@/contexts/PracticeRunControllerContext";
@@ -58,92 +60,6 @@ const IMMERSIVE_ROUTE_PREFIXES = [
 
 function isImmersiveRoute(pathname: string) {
   return IMMERSIVE_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
-}
-
-// --- Top Bar Controls (theme + mode)
-function ThemeModeToggle() {
-  const { mode, setMode } = useTheme();
-  const { playSound } = useSound();
-  const nextMode = mode === "dark" ? "light" : "dark";
-
-  return (
-    <motion.button
-      type="button"
-      onClick={() => { playSound("toggle"); setMode(nextMode); }}
-      className="glass-1 flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-      whileTap={{ scale: 0.92 }}
-      aria-label={`Switch to ${nextMode} mode`}
-      aria-pressed={mode === "dark"}
-      title={`Switch to ${nextMode} mode`}
-    >
-      {mode === "dark" ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
-    </motion.button>
-  );
-}
-
-function TopBarControls() {
-  const { soundEnabled, toggleSound } = useSound();
-
-  return (
-    <div className="flex items-center gap-1.5">
-      {/* Sound toggle */}
-      <motion.button
-        onClick={() => { toggleSound(); }}
-        className="flex h-9 w-9 items-center justify-center rounded-lg glass-1 text-muted-foreground transition-colors hover:text-foreground"
-        whileTap={{ scale: 0.9 }}
-        whileHover={{ scale: 1.05 }}
-        title={soundEnabled ? "Mute sounds" : "Enable sounds"}
-      >
-        {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-      </motion.button>
-
-      <ThemeModeToggle />
-    </div>
-  );
-}
-
-// --- Close App Controls
-// Closes the installed/app window when the platform allows it. Browsers refuse
-// to close windows they did not open, so we fall back to leaving the app
-// surface (/app) for the public landing page instead of doing nothing.
-function closeAppWindow() {
-  try {
-    window.close();
-  } catch {
-    /* ignore */
-  }
-  window.setTimeout(() => {
-    if (!window.closed && window.location.pathname !== "/") {
-      window.location.assign("/");
-    }
-  }, 150);
-}
-
-function CloseAppButton({ size = "sm" }: { size?: "sm" | "md" }) {
-  const { playSound } = useSound();
-  const dimension = size === "md" ? "h-10 w-10" : "h-9 w-9";
-
-  return (
-    <Tooltip delayDuration={0}>
-      <TooltipTrigger asChild>
-        <motion.button
-          type="button"
-          onClick={() => {
-            try { playSound("navigate"); } catch { /* ignore */ }
-            closeAppWindow();
-          }}
-          className={`flex ${dimension} items-center justify-center rounded-lg glass-1 text-muted-foreground transition-colors hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60`}
-          whileTap={{ scale: 0.9 }}
-          whileHover={{ scale: 1.05 }}
-          aria-label="Close app"
-          title="Close app"
-        >
-          <X className="h-4 w-4" aria-hidden />
-        </motion.button>
-      </TooltipTrigger>
-      <TooltipContent className="font-body text-xs">Close</TooltipContent>
-    </Tooltip>
-  );
 }
 
 // --- Floating Glass Navigation (All Screens)
@@ -221,11 +137,6 @@ function DesktopHeader() {
   const navigate = useNavigate();
   const { playSound } = useSound();
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    navigate("/");
-  };
-
   return (
     <motion.header
       className="fixed top-0 left-0 right-0 z-50 glass-2 border-b border-border/15 shadow-[0_1px_0_hsl(var(--gold-300)/0.06)]"
@@ -234,7 +145,7 @@ function DesktopHeader() {
       exit={{ y: -60, opacity: 0 }}
       transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="flex items-center justify-between h-14 px-6 max-w-[1600px] mx-auto">
+      <div className="flex items-center justify-between h-14 px-4 sm:px-6 max-w-[1600px] mx-auto">
         {/* Logo */}
         <div className="flex items-center gap-2.5">
           <BrandLotus size={26} />
@@ -248,12 +159,11 @@ function DesktopHeader() {
           <BreadcrumbBack />
         </div>
 
-        {/* Right controls */}
+        {/* Right controls — ambient, appearance, notifications, settings */}
         <div className="flex items-center gap-1.5">
-          {/* Temple shortcut removed per design - reachable from the bottom tab bar */}
+          <AmbientControl />
+          <AppearanceToggle />
           <NotificationBell />
-          <SacredExitButton variant="icon" />
-          <TopBarControls />
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               <motion.button
@@ -270,19 +180,6 @@ function DesktopHeader() {
             </TooltipTrigger>
             <TooltipContent className="font-body text-xs">Settings</TooltipContent>
           </Tooltip>
-          <Tooltip delayDuration={0}>
-            <TooltipTrigger asChild>
-              <motion.button
-                onClick={handleSignOut}
-                className="flex h-9 w-9 items-center justify-center rounded-lg glass-1 text-muted-foreground transition-colors hover:text-destructive"
-                whileTap={{ scale: 0.9 }}
-              >
-                <LogOut className="h-4 w-4" />
-              </motion.button>
-            </TooltipTrigger>
-            <TooltipContent className="font-body text-xs">Sign Out</TooltipContent>
-          </Tooltip>
-          <CloseAppButton />
         </div>
       </div>
     </motion.header>
@@ -380,7 +277,9 @@ export default function AppLayout() {
     <SessionOrchestratorProvider>
       <CinematicSessionProvider>
         <PracticeRunControllerProvider>
-          <AppLayoutInner />
+          <AppAmbientProvider>
+            <AppLayoutInner />
+          </AppAmbientProvider>
           <PracticeRunMoreMenu />
           <PracticeRunFullScreen />
         </PracticeRunControllerProvider>
@@ -430,6 +329,7 @@ function AppLayoutInner() {
     return (
       <div className="app-theme-backdrop min-h-dvh bg-background" onDoubleClick={handleDoubleTap}>
         <ConsciousnessBusListener />
+        <GlobalAmbientBackground />
         <AnimatePresence>
           {!immersive && (
             <motion.header
@@ -448,8 +348,8 @@ function AppLayoutInner() {
                 </span>
               </div>
               <div className="flex items-center gap-1 ml-auto">
-                <NotificationBell />
-                <ThemeModeToggle />
+                <AmbientControl size="md" />
+                <AppearanceToggle size="md" />
                 <motion.button
                   onClick={() => {
                     navigate('/app/settings');
@@ -460,7 +360,6 @@ function AppLayoutInner() {
                 >
                   <Settings className="h-4 w-4" />
                 </motion.button>
-                <CloseAppButton size="md" />
               </div>
             </motion.header>
           )}
@@ -499,14 +398,15 @@ function AppLayoutInner() {
   return (
     <div className="app-theme-backdrop min-h-dvh bg-background" onDoubleClick={handleDoubleTap}>
       <ConsciousnessBusListener />
+      <GlobalAmbientBackground />
       <AnimatePresence>
         {!immersive && <DesktopHeader key="desktop-header" />}
       </AnimatePresence>
       <main
         className={
           immersive
-            ? "relative z-10 mx-auto w-full max-w-[1600px] px-8 pt-6 pb-8"
-            : "relative z-10 mx-auto mt-[calc(3.5rem+env(safe-area-inset-top))] w-full max-w-[1600px] px-8 pt-6 pb-32"
+            ? "relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 pt-6 pb-8"
+            : "relative z-10 mx-auto mt-[calc(3.5rem+env(safe-area-inset-top))] w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 pt-6 pb-32"
         }
       >
         <SpiralStepBanner />

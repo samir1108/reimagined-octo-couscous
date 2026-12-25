@@ -55,7 +55,7 @@ const milestones = [
 ];
 
 const FounderJourneySection = () => (
-  <section className="py-32 px-6 relative">
+  <section className="py-16 md:py-28 px-4 sm:px-6 relative">
     <div className="max-w-4xl mx-auto">
       <motion.div
         className="flex items-center justify-center gap-2 mb-4"

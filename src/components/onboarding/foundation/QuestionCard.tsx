@@ -9,14 +9,12 @@ interface Props {
   total: number;
   value: string | number | string[] | undefined;
   canBack: boolean;
-  canFinishEarly?: boolean;
   onAnswer: (v: string | number | string[]) => void;
   onNext: () => void;
   onBack: () => void;
-  onFinishEarly?: () => void;
 }
 
-export default function QuestionCard({ question: q, index, total, value, canBack, canFinishEarly, onAnswer, onNext, onBack, onFinishEarly }: Props) {
+export default function QuestionCard({ question: q, index, total, value, canBack, onAnswer, onNext, onBack }: Props) {
   const [text, setText] = useState<string>(typeof value === "string" ? value : "");
   useEffect(() => {
     setText(typeof value === "string" ? value : "");
@@ -115,7 +113,7 @@ export default function QuestionCard({ question: q, index, total, value, canBack
                   <button
                     key={opt.id}
                     onClick={() => {
-                      const curr = Array.isArray(value) ? value : [];
+                      const curr = Array.isArray(value) ? value.filter((v) => v !== "__not_sure__") : [];
                       if (active) {
                         onAnswer(curr.filter((v) => v !== opt.id));
                       } else if (!disabled) {
@@ -181,12 +179,13 @@ export default function QuestionCard({ question: q, index, total, value, canBack
           {index === total - 1 ? "See what I see" : "Next"}
           <ChevronRight className="h-4 w-4" />
         </motion.button>
-        {canFinishEarly && onFinishEarly && index < total - 1 && (
+        {q.kind === "choice" && (
           <button
-            onClick={onFinishEarly}
-            className="text-[11.5px] tracking-wide text-muted-foreground/80 hover:text-foreground transition mt-1"
+            type="button"
+            onClick={() => onAnswer(q.multi ? ["__not_sure__"] : "__not_sure__")}
+            className="text-[11.5px] tracking-wide text-muted-foreground/70 hover:text-foreground transition mt-1"
           >
-            Skip ahead — show my reading now
+            Not sure yet
           </button>
         )}
       </div>

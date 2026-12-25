@@ -10,7 +10,7 @@
  * - Supabase / AI API traffic: never cached.
  */
 
-const VERSION = "v3";
+const VERSION = "v5";
 const SHELL_CACHE = `consciousos-shell-${VERSION}`;
 const ASSET_CACHE = `consciousos-assets-${VERSION}`;
 
@@ -63,6 +63,11 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // The ambient engine is a standalone document that gets framed. Let the
+  // browser handle it directly: caching its navigation under "/" would poison
+  // the app shell, and offline it has nothing useful to fall back to.
+  if (url.pathname === "/ambient-atmospheres.html") return;
+
   if (request.mode === "navigate") {
     event.respondWith(networkFirstShell(request));
     return;
@@ -75,7 +80,7 @@ self.addEventListener("fetch", (event) => {
 
 async function networkFirstShell(request) {
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-store" });
     if (response.ok) {
       const cache = await caches.open(SHELL_CACHE);
       cache.put("/", response.clone());

@@ -188,7 +188,7 @@ const InsideTheAppSection = () => {
   }, [dataset, query]);
 
   return (
-    <section className="py-32 px-6 relative overflow-hidden" id="inside-the-app">
+    <section className="relative overflow-hidden px-4 py-16 sm:px-6 md:py-28" id="inside-the-app">
       {/* Ambient glow */}
       <div className="pointer-events-none absolute inset-0 opacity-60">
         <div className="absolute top-20 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />

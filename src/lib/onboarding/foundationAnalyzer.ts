@@ -45,16 +45,16 @@ const FAMILY_LABELS: Record<string, string> = {
 
 const BAND_LABELS: Record<number, string> = {
   0: "Sleeper",
-  1: "Stirring",
-  2: "Questioner",
-  3: "Seeker",
-  4: "Observer",
-  5: "Alchemist",
-  6: "Navigator",
-  7: "Architect",
-  8: "Channel",
-  9: "Source",
-  10: "Witness",
+  1: "Stirrer",
+  2: "Seeker",
+  3: "Beginner",
+  4: "Witness-in-Training",
+  5: "Settled Observer",
+  6: "Equanimous",
+  7: "Devotee of the Real",
+  8: "Householder Sage",
+  9: "Translucent",
+  10: "Dissolved",
 };
 
 export function analyzeFoundation(answers: FoundationAnswers): FoundationAnalysis {
@@ -112,7 +112,7 @@ export function analyzeFoundation(answers: FoundationAnswers): FoundationAnalysi
   const band = bandSamples.length
     ? Math.max(0, Math.min(10, Number((bandSamples.reduce((a, b) => a + b, 0) / bandSamples.length).toFixed(1))))
     : 1;
-  const bandLabel = BAND_LABELS[Math.round(band)] ?? "Seeker";
+  const bandLabel = BAND_LABELS[Math.round(band)] ?? "Sleeper";
 
   const brain = (Object.entries(brainScores).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "head") as Brain;
 

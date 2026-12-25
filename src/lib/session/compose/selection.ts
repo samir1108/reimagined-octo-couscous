@@ -12,9 +12,29 @@
  */
 
 import { getStepWidget } from "@/lib/session-shell/widgets/catalog";
-import type { StepWidgetDefinition, WidgetFamily } from "@/lib/session-shell/widgets/types";
+import type { StepWidgetDefinition, WidgetEngine, WidgetFamily } from "@/lib/session-shell/widgets/types";
 import { pick } from "./seededRandom";
-import type { SlotContext } from "./types";
+import type { SlotContext, StepEngineId } from "./types";
+
+/**
+ * Composer engine → catalog widget engines. Used when the blog knowledge graph
+ * prefers an engine for this sitting: the matching widgets get a selection
+ * bonus in every one of the twelve engines.
+ */
+export const STEP_ENGINE_WIDGET_ENGINES: Record<StepEngineId, readonly WidgetEngine[]> = {
+  observation: ["observation"],
+  inquiry: ["inquiry"],
+  reflection: ["reflection", "writing"],
+  exploration: ["visualization", "observation", "selection"],
+  mapping: ["body_map", "checklist", "selection"],
+  simulation: ["visualization", "selection", "emotion"],
+  practice: ["timer", "jap", "breath", "checklist", "guided", "intention"],
+  dialogue: ["writing", "reflection", "selection", "emotion"],
+  learning: ["writing", "reflection", "observation"],
+  integration: ["reflection", "writing", "intention", "checklist"],
+  body: ["body_map", "breath", "guided"],
+  emotion: ["emotion", "body_map", "writing"],
+};
 
 /** Widgets that ground the body and the senses; safe for crisis/rest sittings. */
 export const GROUNDING_IDS = new Set<string>([
@@ -65,17 +85,59 @@ const SEMANTIC_RULES: SemanticRule[] = [
 ];
 
 const SLEEP_INTENT = /\b(sleep|insomnia|bedtime|bed|can't sleep|cant sleep|awake)\b|\bnight\b.*\b(rest|sleep|wind)\b/;
-const CALM_FAMILIES: WidgetFamily[] = ["stillness", "breath", "body", "nature"];
-const ACTIVE_FAMILIES: WidgetFamily[] = ["energy", "movement", "challenge", "focus"];
+const CALM_FAMILIES = new Set<WidgetFamily>(["stillness", "breath", "body", "nature"]);
+const ACTIVE_FAMILIES = new Set<WidgetFamily>(["energy", "movement", "challenge", "focus"]);
+const SLEEP_ID = /(sleep|rest|unload|stillness|wind)/i;
 
-/** How well a widget fits the sitting it is being considered for. Higher is better. */
-export function scoreWidgetForContext(widget: StepWidgetDefinition | undefined, ctx: SlotContext): number {
-  if (!widget) return -100;
-  let score = 0;
-  const tags = new Set(widget.tags.map((tag) => tag.toLowerCase()));
+/** Lowercased tag sets, built once per widget (selection runs on every slot). */
+const TAG_CACHE = new Map<string, Set<string>>();
+function tagSet(widget: StepWidgetDefinition): Set<string> {
+  let tags = TAG_CACHE.get(widget.id);
+  if (!tags) {
+    tags = new Set(widget.tags.map((tag) => tag.toLowerCase()));
+    TAG_CACHE.set(widget.id, tags);
+  }
+  return tags;
+}
+
+/** Context-derived constants evaluated once per selection, not once per widget. */
+interface Pre {
+  gate: string;
+  energy: string;
+  weights: Partial<Record<WidgetFamily, number>>;
+  sleepIntent: boolean;
+  preferredFamilies: Set<WidgetFamily>;
+  preferredEngines: Set<WidgetEngine>;
+}
+
+function precompute(ctx: SlotContext): Pre {
+  const preferredFamilies = new Set<WidgetFamily>(ctx.preferredFamilies ?? []);
+  const preferredEngines = new Set<WidgetEngine>();
+  for (const engine of ctx.preferredEngines ?? []) {
+    for (const widgetEngine of STEP_ENGINE_WIDGET_ENGINES[engine] ?? []) preferredEngines.add(widgetEngine);
+  }
   const gate = String(ctx.gate ?? "").toLowerCase();
   const energy = String(ctx.energy ?? "").toLowerCase();
   const intent = `${ctx.objective ?? ""} ${ctx.universe ?? ""}`.toLowerCase();
+  const weights: Partial<Record<WidgetFamily, number>> = {};
+  for (const rule of SEMANTIC_RULES) {
+    if (!rule.match.test(intent)) continue;
+    for (const family of rule.families) weights[family] = (weights[family] ?? 0) + rule.weight;
+  }
+  const sleepIntent = SLEEP_INTENT.test(intent);
+  if (sleepIntent) {
+    weights.sleep = (weights.sleep ?? 0) + 4;
+    weights.energy = (weights.energy ?? 0) - 3;
+    weights.challenge = (weights.challenge ?? 0) - 3;
+  }
+  return { gate, energy, weights, sleepIntent, preferredFamilies, preferredEngines };
+}
+
+function score(widget: StepWidgetDefinition | undefined, ctx: SlotContext, pre: Pre): number {
+  if (!widget) return -100;
+  let score = 0;
+  const tags = tagSet(widget);
+  const { gate, energy } = pre;
 
   // Intensity agreement: gentle sittings should not receive demanding widgets.
   if (widget.intensity > ctx.intensity) score -= (widget.intensity - ctx.intensity) * 5;
@@ -106,16 +168,16 @@ export function scoreWidgetForContext(widget: StepWidgetDefinition | undefined, 
     if (tags.has(energy)) score += 3;
     if (energy === "low") {
       if (widget.intensity > 2) score -= 4;
-      if (CALM_FAMILIES.includes(widget.family)) score += 1;
+      if (CALM_FAMILIES.has(widget.family)) score += 1;
     } else if (energy === "high") {
-      if (ACTIVE_FAMILIES.includes(widget.family)) score += 2;
+      if (ACTIVE_FAMILIES.has(widget.family)) score += 2;
       if (widget.engine === "breath_hold") score += 1;
     }
   }
 
   // Role rhythm: openings settle, closings integrate, expression relates.
   if (ctx.role === "arrive" || ctx.role === "settle") {
-    if (CALM_FAMILIES.includes(widget.family)) score += 1.5;
+    if (CALM_FAMILIES.has(widget.family)) score += 1.5;
     if (widget.intensity > 2) score -= 2;
   } else if (ctx.role === "integrate") {
     if (widget.family === "integration" || widget.family === "relational" || widget.family === "mind") score += 1.5;
@@ -127,21 +189,29 @@ export function scoreWidgetForContext(widget: StepWidgetDefinition | undefined, 
   if (ctx.groundingOnly) {
     if (GROUNDING_IDS.has(widget.id)) score += 6;
     if (widget.family === "challenge" || widget.family === "energy") score -= 6;
-    if (["body", "breath", "stillness"].includes(widget.family)) score += 2;
-    if (widget.engine === "breath_hold") score -= 10;
+    if (widget.family === "body" || widget.family === "breath" || widget.family === "stillness") score += 2;
+    if (widget.engine === "breath_hold" || tags.has("breath_hold")) score -= 10;
   }
 
   // Intent / universe affinity — the words the reader actually used.
-  for (const rule of SEMANTIC_RULES) {
-    if (rule.match.test(intent) && rule.families.includes(widget.family)) score += rule.weight;
-  }
-  if (SLEEP_INTENT.test(intent)) {
-    if (widget.family === "sleep") score += 4;
-    if (/(sleep|rest|unload|stillness|wind)/i.test(widget.id)) score += 2;
-    if (widget.family === "energy" || widget.family === "challenge") score -= 3;
-  }
+  score += pre.weights[widget.family] ?? 0;
+  if (pre.sleepIntent && SLEEP_ID.test(widget.id)) score += 2;
+
+  // Blog knowledge affinity (when a blog concept matched): the concept's
+  // session domains pick preferred widget families + engines for every engine.
+  if (pre.preferredFamilies.has(widget.family)) score += 2.2;
+  const engineAffinity =
+    widget.engine === "v2"
+      ? ([...tags].find((tag) => tag.startsWith("engine:"))?.slice(7) as WidgetEngine | undefined)
+      : widget.engine;
+  if (engineAffinity && pre.preferredEngines.has(engineAffinity)) score += 2.0;
 
   return score;
+}
+
+/** How well a widget fits the sitting it is being considered for. Higher is better. */
+export function scoreWidgetForContext(widget: StepWidgetDefinition | undefined, ctx: SlotContext): number {
+  return score(widget, ctx, precompute(ctx));
 }
 
 /**
@@ -163,13 +233,22 @@ export function selectWidgetForContext(pool: readonly string[], ctx: SlotContext
 
   if (ctx.groundingOnly) {
     const calm = usable.filter(
-      (c) => (c.widget?.intensity ?? 3) <= 2 && c.widget?.family !== "challenge" && c.widget?.family !== "energy",
+      (c) =>
+        (c.widget?.intensity ?? 3) <= 2 &&
+        c.widget?.family !== "challenge" &&
+        c.widget?.family !== "energy" &&
+        !c.widget?.tags.includes("breath_hold"),
     );
     if (calm.length > 0) usable = calm;
   }
 
-  const scored = usable.map((c) => ({ id: c.id, score: scoreWidgetForContext(c.widget, ctx) }));
-  const best = Math.max(...scored.map((s) => s.score));
+  const pre = precompute(ctx);
+  let best = -Infinity;
+  const scored = usable.map((c) => {
+    const value = score(c.widget, ctx, pre);
+    if (value > best) best = value;
+    return { id: c.id, score: value };
+  });
   const band = 1.5;
   const top = scored.filter((s) => s.score >= best - band).map((s) => s.id);
   return pick(top.length > 0 ? top : usable.map((c) => c.id), seed);

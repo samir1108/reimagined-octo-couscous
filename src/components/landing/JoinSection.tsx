@@ -47,7 +47,7 @@ const JoinSection = () => {
   const navigate = useNavigate();
   return (
     <section id="join" className="py-20 md:py-28 bg-gradient-midday/30 scroll-mt-28" aria-labelledby="join-heading">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <motion.div
           className="text-center max-w-3xl mx-auto mb-16"
           variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0}

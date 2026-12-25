@@ -130,11 +130,7 @@ export default function QuickOnboarding({ userId, onComplete }: QuickOnboardingP
 
   if (step === "dayplan") {
     return (
-      <DayPlanOnboarding
-        userId={userId}
-        onComplete={() => setStep("dialogue")}
-        onSkip={() => setStep("dialogue")}
-      />
+      <DayPlanOnboarding userId={userId} onComplete={() => setStep("dialogue")} />
     );
   }
 

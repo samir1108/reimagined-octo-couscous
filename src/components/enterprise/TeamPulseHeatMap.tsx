@@ -73,7 +73,7 @@ export default function TeamPulseHeatMap({
       </div>
 
       {/* Band distribution */}
-      <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {(["thriving", "steady", "strained", "struggling"] as const).map((band) => {
           const item = dist.find((d) => d.band === band);
           const count = item?.member_count ?? 0;

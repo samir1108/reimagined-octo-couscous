@@ -153,7 +153,7 @@ export default function PhilosophyPrologue({ onComplete }: Props) {
   }, [i, isLast, slide]);
 
 
-  // Tap anywhere to advance (except on Skip)
+  // Tap anywhere to advance
   return (
     <div
       className="fixed inset-0 z-[200] bg-black overflow-hidden cursor-pointer select-none"
@@ -290,18 +290,6 @@ export default function PhilosophyPrologue({ onComplete }: Props) {
           </div>
         </motion.div>
       </AnimatePresence>
-
-      {!isLast && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onComplete();
-          }}
-          className="absolute bottom-8 right-6 md:right-10 z-20 text-white/50 hover:text-amber-300 text-sm font-display tracking-wider transition-colors"
-        >
-          Skip →
-        </button>
-      )}
 
       {/* Tap hint */}
       <motion.p

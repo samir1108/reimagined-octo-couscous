@@ -6,6 +6,7 @@ import { PRACTICE_EXTRAS_KEY, type PracticeExtras } from "@/components/onboardin
 import { Button } from "@/design-system";
 import { supabase } from "@/lib/supabase";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useAppAmbient, themeIdForMode } from "@/contexts/AppAmbientContext";
 import { useSound } from "@/contexts/SoundContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
@@ -30,6 +31,7 @@ import { SupportSettingsCard } from "@/components/settings/SupportSettingsCard";
 import GoalsSettingsCard from "@/components/settings/GoalsSettingsCard";
 import LifeSettingsCard from "@/components/life/LifeSettingsCard";
 import FoundationCourseSettings from "@/components/settings/FoundationCourseSettings";
+import AmbientSettingsCard from "@/components/settings/AmbientSettingsCard";
 import TeamChatSettings from "@/components/settings/TeamChatSettings";
 import { NudgeSettingsCard } from "@/components/settings/NudgeSettingsCard";
 import { useCredits } from "@/hooks/useCredits";
@@ -184,6 +186,7 @@ function PracticeExtrasToggles() {
 export default function Settings() {
   const navigate = useNavigate();
   const { mode, setMode } = useTheme();
+  const { setThemeId } = useAppAmbient();
   const { soundEnabled, toggleSound } = useSound();
   const { data } = useSettingsProfile();
   const profile = (data as { profile?: { theme_preference?: string | null } } | null | undefined)?.profile;
@@ -295,6 +298,9 @@ export default function Settings() {
         )}
       </motion.div>
 
+      {/* AMBIENT — living world behind every screen */}
+      <AmbientSettingsCard />
+
       {/* Foundation Course card removed — it's mandatory, no need to surface in settings */}
 
       {/* Goals — engine prioritization */}
@@ -383,7 +389,11 @@ export default function Settings() {
 
         <SettingsToggle
           enabled={mode === "dark"}
-          onToggle={() => setMode(mode === "dark" ? "light" : "dark")}
+          onToggle={() => {
+            const next = mode === "dark" ? "light" : "dark";
+            setMode(next);
+            setThemeId(themeIdForMode(next));
+          }}
           icon={mode === "dark" ? Moon : Sun}
           label="Dark Mode"
         />

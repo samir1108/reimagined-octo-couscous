@@ -122,7 +122,7 @@ export default function BandGuidebookModal({ open, band, onClose, onSelectBand }
               <p className="text-[10px] font-display tracking-[0.22em] uppercase text-muted-foreground/70 mb-3 text-center">
                 Explore other bands
               </p>
-              <div className="grid grid-cols-11 gap-1">
+              <div className="grid grid-cols-6 gap-1 sm:grid-cols-11">
                 {BAND_GUIDEBOOK.map((b) => (
                   <button
                     key={b.band}

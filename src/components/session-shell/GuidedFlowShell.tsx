@@ -22,8 +22,10 @@ import { toast } from "sonner";
 import {
   ArrowRight, Clock, SkipForward, X, Sparkles,
   BookOpen, Wind, PencilLine, HandHeart, MessageCircle, Activity, Flame, Eye, Heart,
-  Volume2, VolumeX, Ban, Hand, Feather, Compass, Maximize2, Minimize2,
+  Volume2, VolumeX, Ban, Hand, Feather, Compass, Maximize2, Minimize2, Waves,
 } from "lucide-react";
+import { ambientSession, useAmbientSessionOverride } from "@/lib/session-shell/ambientSession";
+import { useAppAmbient } from "@/contexts/AppAmbientContext";
 import DisplayOrb from "@/components/shared/DisplayOrb";
 import SessionOrbStage from "@/components/home/SessionOrbStage";
 import { useImmersiveSession } from "@/hooks/useImmersiveSession";
@@ -39,8 +41,7 @@ import { orb } from "@/lib/session-shell/orb";
 import type { StepWidgetDefinition } from "@/lib/session-shell/widgets/types";
 import { SessionCompleteScreen } from "./SessionCompleteScreen";
 import { SessionProgressRail } from "./SessionProgressRail";
-import SessionAmbient from "./SessionAmbient";
-import { SessionPresence, sceneForFamily } from "./SessionPresence";
+import { SessionPresence } from "./SessionPresence";
 import { StepWidget } from "./widgets/StepWidget";
 import { resolveStepWidget, type ResolvedStepWidget } from "@/lib/session-shell/stepWidgets";
 import { CouncilHeader } from "./CouncilHeader";
@@ -549,6 +550,12 @@ export function GuidedFlowShell() {
     return () => orb.reset();
   }, [currentSlot]);
 
+  // The session can turn the ambient background off for the duration of the
+  // sitting; reset the override when the sitting ends.
+  useEffect(() => {
+    return () => ambientSession.reset();
+  }, []);
+
   useEffect(() => {
     if (paused) orb.pause();
     else orb.resume();
@@ -896,12 +903,7 @@ export function GuidedFlowShell() {
   if (isAgenda) {
     const totalMin = plan.steps.reduce((a, s) => a + s.est_minutes, 0);
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col bg-background text-foreground">
-        <SessionAmbient
-          sceneOverride={sceneForFamily(liveStep?.family, plan._meta?.ambient?.preset ?? "forest")}
-          volumeOverride={plan._meta?.ambient?.volume ?? null}
-          mutedOverride={plan._meta?.ambient?.muted ?? null}
-        />
+      <div className="fixed inset-0 z-[60] flex flex-col bg-background/75 text-foreground backdrop-blur-[2px]">
         <CinematicStage kind={liveStep?.kind} slot={currentSlot} />
         <SessionOrbStage
           open={revealAgenda}
@@ -929,7 +931,8 @@ export function GuidedFlowShell() {
             >
               Change
             </Button>
-            <AgendaMuteButton />
+          <AmbientSessionToggle />
+          <AgendaMuteButton />
             <Button
               size="sm"
               variant="ghost"
@@ -993,8 +996,7 @@ export function GuidedFlowShell() {
 
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-background text-foreground">
-      <SessionAmbient />
+    <div className="fixed inset-0 z-[60] flex flex-col bg-background/75 text-foreground backdrop-blur-[2px]">
       <CinematicStage kind={liveStep?.kind} slot={currentSlot} paused={paused} />
 
       {/* Threshold title card — the cut between scenes */}
@@ -1032,7 +1034,8 @@ export function GuidedFlowShell() {
                 : null
             }
           />
-          <AgendaMuteButton />
+          <AmbientSessionToggle />
+            <AgendaMuteButton />
           <Button
             size="sm"
             variant="ghost"
@@ -1421,6 +1424,29 @@ function AgendaMuteButton() {
       className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-all hover:bg-muted/40 hover:text-foreground"
     >
       {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+    </button>
+  );
+}
+
+function AmbientSessionToggle() {
+  const { settings } = useAppAmbient();
+  const override = useAmbientSessionOverride();
+  const enabled = ambientSession.effective(settings.enabled);
+  const title = enabled
+    ? "Turn ambient background off for this sitting"
+    : "Turn ambient background on for this sitting";
+  return (
+    <button
+      onClick={() => ambientSession.toggle(settings.enabled)}
+      title={title}
+      aria-label={title}
+      aria-pressed={enabled}
+      aria-description={override === null ? "Follows the global ambient setting" : "Forced for this sitting only"}
+      className={`flex h-8 w-8 items-center justify-center rounded-full transition-all hover:bg-muted/40 hover:text-foreground ${
+        enabled ? "text-primary" : "text-muted-foreground"
+      }`}
+    >
+      <Waves className="w-4 h-4" />
     </button>
   );
 }

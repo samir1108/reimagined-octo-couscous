@@ -58,7 +58,6 @@ interface Props {
   userId: string;
   name: string;
   onComplete: (answers: LifestyleAnswers) => void;
-  onSkip?: () => void;
 }
 
 type Choice = { value: string; label: string; Icon: React.ComponentType<any>; hint?: string };
@@ -197,7 +196,7 @@ const POPULAR_COUNTRIES = [
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────
-export default function LifestylePersonalization({ userId, name, onComplete, onSkip }: Props) {
+export default function LifestylePersonalization({ userId, name, onComplete }: Props) {
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Partial<LifestyleAnswers>>(() => {
     try {
@@ -404,23 +403,6 @@ export default function LifestylePersonalization({ userId, name, onComplete, onS
                 {saving ? "Saving…" : isLast ? "Meet the Elder" : "Next"}
                 {!saving && (isLast ? <Check className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />)}
               </motion.button>
-              {!saving && q.type !== "extras" && (
-                <button
-                  onClick={() => {
-                    // Clear any partial answer so defaults take over
-                    setAnswers((a) => {
-                      const next = { ...a };
-                      delete (next as any)[q.id];
-                      persistDraft(next);
-                      return next;
-                    });
-                    if (isLast) finish(); else setIdx((i) => i + 1);
-                  }}
-                  className="text-[11px] text-muted-foreground/80 hover:text-foreground transition pt-1"
-                >
-                  Skip this question — you can set it later in <span className="text-foreground/80">Settings</span>
-                </button>
-              )}
             </div>
           </motion.div>
         </AnimatePresence>
@@ -467,7 +449,7 @@ function ExtrasPicker({ extras, onChange }: { extras: PracticeExtras; onChange: 
         );
       })}
       <p className="text-center text-[10px] text-muted-foreground/70 pt-1">
-        Skip with Next — change anytime in Settings.
+        You can change these anytime in Settings.
       </p>
     </div>
   );

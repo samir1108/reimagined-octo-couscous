@@ -258,7 +258,7 @@ export default function Library() {
   }, []);
 
   const handleTalk = (guru: Guru) => {
-    navigate("/app/temple", { state: { guruId: guru.id, action: "talk" } });
+    navigate(`/app/guide?guruId=${encodeURIComponent(guru.id)}`);
   };
 
   // Every program runs through the orb session system: one tap composes a
@@ -408,102 +408,122 @@ export default function Library() {
   return (
       <div className="max-w-3xl mx-auto pb-12 lg:max-w-5xl">
       {/* Heading */}
-      <div className="pt-4 mb-3">
-        <h1 className="font-display text-xl sm:text-2xl font-semibold">Inner Library</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">
-          Programs, practices, mirrors, micro-practices & games — built for your journey.
+      <div className="pt-4 mb-6">
+        <div className="flex items-baseline justify-between gap-4 mb-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">Inner Library</h1>
+          <span className="text-[11px] text-muted-foreground/70 font-body hidden sm:block">
+            {ALL_PROGRAMS_V3.length + SENSORIAL_MANIFESTS.length + ALL_ATOMS.length + MIRROR_CHECKPOINTS.length} practices
+          </span>
+        </div>
+        <p className="text-sm text-muted-foreground font-body max-w-xl">
+          Programs, practices, mirrors, micro-practices &amp; games — built for your journey.
         </p>
-        <div className="mb-3">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3">
+          {[
+            { label: "Universe", path: "/app/universe" },
+            { label: "Consciousness Map", path: "/app/consciousness-map" },
+            { label: "Dream log", path: "/app/dreams" },
+            { label: "Wisdom", path: "/app/wisdom" },
+          ].map((link) => (
+            <button
+              key={link.path}
+              type="button"
+              onClick={() => navigate(link.path)}
+              className="text-[11px] text-muted-foreground/80 hover:text-primary transition-colors"
+            >
+              {link.label} →
+            </button>
+          ))}
+        </div>
+        <div className="mt-4">
           <button
             onClick={() => setSearchOpen(true)}
-            className="w-full max-w-md flex items-center gap-2 px-4 py-2.5 rounded-full bg-muted/40 hover:bg-muted/60 border border-border/50 hover:border-primary/40 text-left text-xs text-muted-foreground transition-colors"
+            className="w-full max-w-lg flex items-center gap-3 px-5 py-3 rounded-2xl bg-muted/30 hover:bg-muted/50 border border-border/40 hover:border-primary/40 text-left text-sm text-muted-foreground transition-all duration-200 group"
           >
-            <Search className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Tell me what you're feeling or stuck on…</span>
-            <span className="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-primary/15 text-primary shrink-0">Ask</span>
+            <Search className="w-4 h-4 shrink-0 group-hover:text-primary transition-colors" />
+            <span className="truncate flex-1">Tell me what you're feeling or stuck on…</span>
+            <span className="text-[10px] px-2.5 py-1 rounded-full bg-primary/15 text-primary shrink-0 font-medium">Ask</span>
           </button>
         </div>
       </div>
-      <div className="sticky top-0 z-30 -mx-5 px-5 md:-mx-8 md:px-8 py-2 mb-5 bg-background/80 backdrop-blur-md border-b border-border/30">
-        <div role="tablist" aria-label="Library shelves" className="inline-flex max-w-full overflow-x-auto rounded-full border border-border/50 bg-muted/30 p-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+      <div className="sticky top-0 z-30 -mx-5 px-5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-3 mb-6 bg-background/80 backdrop-blur-md border-b border-border/30">
+        <div role="tablist" aria-label="Library shelves" className="inline-flex max-w-full overflow-x-auto gap-1 rounded-2xl border border-border/40 bg-muted/20 p-1.5 [&>button]:shrink-0 [&>button]:whitespace-nowrap scrollbar-hide">
           <button
             type="button"
             role="tab"
             aria-selected={tab === "programs"}
             onClick={() => selectTab("programs")}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
               tab === "programs"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
             Programs
-            <span className="text-[10px] opacity-70">· {ALL_PROGRAMS_V3.length}</span>
+            <span className={`text-[10px] ${tab === "programs" ? "opacity-80" : "opacity-50"}`}>{ALL_PROGRAMS_V3.length}</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={tab === "practices"}
             onClick={() => selectTab("practices")}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
               tab === "practices"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
             }`}
           >
             <Flame className="w-3.5 h-3.5" />
             Practices
-            <span className="text-[10px] opacity-70">· {SENSORIAL_MANIFESTS.length}</span>
+            <span className={`text-[10px] ${tab === "practices" ? "opacity-80" : "opacity-50"}`}>{SENSORIAL_MANIFESTS.length}</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={tab === "assessments"}
             onClick={() => selectTab("assessments")}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
               tab === "assessments"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
             Mirrors
-            <span className="text-[10px] opacity-70">· {MIRROR_CHECKPOINTS.length}</span>
+            <span className={`text-[10px] ${tab === "assessments" ? "opacity-80" : "opacity-50"}`}>{MIRROR_CHECKPOINTS.length}</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={tab === "micro"}
             onClick={() => selectTab("micro")}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
               tab === "micro"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
             Micro
-            <span className="text-[10px] opacity-70">· {MICRO_PRACTICE_COUNT}</span>
+            <span className={`text-[10px] ${tab === "micro" ? "opacity-80" : "opacity-50"}`}>{MICRO_PRACTICE_COUNT}</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={tab === "games"}
             onClick={() => selectTab("games")}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
               tab === "games"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
             }`}
           >
             <Gamepad2 className="w-3.5 h-3.5" />
             Games
-            <span className="text-[10px] opacity-70">· {FLAGSHIP_GAMES.length}</span>
+            <span className={`text-[10px] ${tab === "games" ? "opacity-80" : "opacity-50"}`}>{FLAGSHIP_GAMES.length}</span>
           </button>
         </div>
-      </div>
-
 
       {/* Programs tab — divided into systems, filterable by system + level */}
       {tab === "programs" && (
@@ -590,25 +610,29 @@ export default function Library() {
                       aria-label={`Begin ${p.title} in the orb session`}
                       className="w-full text-left disabled:opacity-60"
                     >
-                      <Card className="p-4 hover:border-primary/40 transition-colors group">
+                      <Card className="p-4 hover:border-primary/40 transition-all duration-200 group hover:shadow-md hover:shadow-primary/5">
                         <div className="flex items-center justify-between gap-3">
                           <div className="min-w-0 flex-1">
-                            <div className="font-display text-base font-semibold truncate">{p.title}</div>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">{p.subtitle}</p>
-                            <div className="text-[10px] text-muted-foreground mt-1 capitalize">
-                              {p.category} · {p.difficulty}
+                            <div className="font-display text-base font-semibold truncate group-hover:text-primary transition-colors">{p.title}</div>
+                            <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5 leading-relaxed">{p.subtitle}</p>
+                            <div className="text-[10px] text-muted-foreground/70 mt-1.5 capitalize flex items-center gap-1.5">
+                              <span className="px-1.5 py-0.5 rounded-md bg-muted/50">{p.category}</span>
+                              <span>·</span>
+                              <span>{p.difficulty}</span>
                             </div>
                           </div>
-                          <Badge variant="secondary" className="shrink-0 text-[10px]">
-                            {startingProgramId === p.id ? (
-                              <span className="inline-flex items-center gap-1">
-                                <Loader2 className="h-3 w-3 animate-spin" /> Beginning…
-                              </span>
-                            ) : (
-                              `${p.totalSessions} sessions`
-                            )}
-                          </Badge>
-                          <ChevronRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-primary transition-colors shrink-0" />
+                          <div className="flex flex-col items-end gap-1 shrink-0">
+                            <Badge variant="secondary" className="text-[10px]">
+                              {startingProgramId === p.id ? (
+                                <span className="inline-flex items-center gap-1">
+                                  <Loader2 className="h-3 w-3 animate-spin" /> Beginning…
+                                </span>
+                              ) : (
+                                `${p.totalSessions} sessions`
+                              )}
+                            </Badge>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition-colors shrink-0" />
                         </div>
                       </Card>
                     </motion.button>
@@ -1107,6 +1131,7 @@ export default function Library() {
 
       {searchOpen && <LibrarySearchModal onClose={() => setSearchOpen(false)} />}
 
+    </div>
     </div>
   );
 }
