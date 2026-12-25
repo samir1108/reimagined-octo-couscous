@@ -186,10 +186,14 @@ export function WidgetHost({
       </div>
 
       {justCompleted && (
-        <div className="relative mt-3 flex items-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2">
+        <motion.div
+          initial={reduceMotion ? undefined : { opacity: 0, y: 6 }}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          className="relative mt-3 flex items-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2"
+        >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
           <p className="text-[12px] text-emerald-300/90">Practiced — carried into the next step.</p>
-        </div>
+        </motion.div>
       )}
 
       <div className="relative mt-2 space-y-2" aria-live="polite">
