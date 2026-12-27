@@ -22,7 +22,8 @@ export type WidgetFamily =
   | "integration"
   | "creative"
   | "meta"
-  | "signals";
+  | "signals"
+  | "consciousness";
 
 export type WidgetSlot = "arrive" | "attune" | "work" | "release" | "integrate" | "seal";
 
@@ -103,4 +104,5 @@ export const FAMILY_META: Record<WidgetFamily, { label: string; blurb: string; a
   creative: { label: "Creative", blurb: "Make something the mind cannot argue with.", accent: "bg-purple-400/70" },
   meta: { label: "Session", blurb: "Shape the container itself.", accent: "bg-slate-400/70" },
   signals: { label: "Signals", blurb: "What the body already knows.", accent: "bg-blue-400/70" },
+  consciousness: { label: "Consciousness", blurb: "The observer noticing the noticing.", accent: "bg-pink-300/70" },
 };

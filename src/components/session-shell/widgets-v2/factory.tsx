@@ -17,16 +17,21 @@ import {
   estimatePulseFromMic,
   type HardwareNeed,
 } from "@/lib/session-shell/widgets-v2/hardware";
+import { clearWidgetDraft } from "@/lib/session-shell/widgets-v2/drafts";
 import type { WidgetProps } from "@/lib/session-shell/widgets-v2/types";
 import {
+  BodyMapSVG,
+  ChipRow,
   CounterPad,
   MeditationClock,
   OptionGrid,
   SectionLabel,
   ScaleRow,
   MultiLine,
+  WaveformMeter,
   useRecordedVoice,
 } from "./primitives";
+import { useWidgetDraft } from "./useWidgetDraft";
 
 export type WidgetImpl = (props: WidgetProps) => JSX.Element;
 
@@ -58,6 +63,8 @@ export interface ScaleConfig {
   payloadKey?: string;
   label?: string;
   suffix?: string;
+  /** "taps" (buttons) or "dial" (slider) */
+  skin?: "taps" | "dial";
 }
 
 export interface SelectConfig {
@@ -67,6 +74,8 @@ export interface SelectConfig {
   payloadKey?: string;
   label?: string;
   note?: string;
+  /** "cards" (default grid) or "chips" (pill row) */
+  skin?: "cards" | "chips";
 }
 
 export interface MultiConfig {
@@ -75,6 +84,8 @@ export interface MultiConfig {
   payloadKey?: string;
   minFilled?: number;
   label?: string;
+  /** "lines" (textareas) or "cards" (outlined boxes) */
+  skin?: "lines" | "cards";
 }
 
 export interface WriteConfig {
@@ -86,6 +97,8 @@ export interface WriteConfig {
   allowEmpty?: boolean;
   sealLabel?: string;
   note?: string;
+  /** "journal" | "letter" | "telegram" | "poem" | "card" */
+  skin?: "journal" | "letter" | "telegram" | "poem" | "card";
 }
 
 export interface TimerConfig {
@@ -93,6 +106,8 @@ export interface TimerConfig {
   mode?: "clock" | "countdown";
   label?: string;
   note?: string;
+  /** "ring" (default) | "candle" | "tide" | "horizon" */
+  skin?: "ring" | "candle" | "tide" | "horizon";
 }
 
 export interface CounterConfig {
@@ -100,6 +115,8 @@ export interface CounterConfig {
   target?: number;
   label?: string;
   note?: string;
+  /** "mala" (default) | "bead" | "stack" */
+  skin?: "mala" | "bead" | "stack";
 }
 
 export interface BodyMapConfig {
@@ -109,6 +126,8 @@ export interface BodyMapConfig {
   intensity?: boolean;
   label?: string;
   note?: string;
+  /** "silhouette" (default) | "heatmap" */
+  skin?: "silhouette" | "heatmap";
 }
 
 export interface RitualConfig {
@@ -116,6 +135,8 @@ export interface RitualConfig {
   steps: string[];
   stepCues?: string[];
   payloadKey?: string;
+  /** "stepper" (default) | "timeline" */
+  skin?: "stepper" | "timeline";
 }
 
 export interface GalleryConfig {
@@ -125,6 +146,8 @@ export interface GalleryConfig {
   payloadKey?: string;
   columns?: 2 | 3;
   note?: string;
+  /** "cards" (default) | "deck" | "grid" */
+  skin?: "cards" | "deck" | "grid";
 }
 
 export interface SignalConfig {
@@ -132,12 +155,16 @@ export interface SignalConfig {
   kind: "pulse" | "hrv" | "breath-rate" | "voice-calm" | "sleep" | "screen-time" | "trace";
   needs: HardwareNeed[];
   label?: string;
+  /** "gauge" (default) | "meter" */
+  skin?: "gauge" | "meter";
 }
 
 export interface VoiceConfig {
   renderer: "voice";
   label?: string;
   minSeconds?: number;
+  /** "recorder" (default) | "waveform" */
+  skin?: "recorder" | "waveform";
 }
 
 export interface MusicConfig {
@@ -145,6 +172,8 @@ export interface MusicConfig {
   options: { id: string; label: string; detail?: string }[];
   payloadKey?: string;
   note?: string;
+  /** "cards" (default) or "waves" (chips + waveform) */
+  skin?: "cards" | "waves";
 }
 
 export interface PlanConfig {
@@ -153,6 +182,8 @@ export interface PlanConfig {
   payloadKey?: string;
   label?: string;
   note?: string;
+  /** "cards" (default) or "ladder" (numbered rungs) */
+  skin?: "cards" | "ladder";
 }
 
 export interface InsightConfig {
@@ -161,12 +192,16 @@ export interface InsightConfig {
   placeholder?: string;
   payloadKey?: string;
   note?: string;
+  /** "card" (default) | "quote" */
+  skin?: "card" | "quote";
 }
 
 export interface SummaryConfig {
   renderer: "summary";
   label?: string;
   note?: string;
+  /** "card" (default) | "dashboard" */
+  skin?: "card" | "dashboard";
 }
 
 export interface MetaConfig {
@@ -176,6 +211,8 @@ export interface MetaConfig {
   label?: string;
   note?: string;
   columns?: 2 | 3;
+  /** "cards" (default) | "chips" */
+  skin?: "cards" | "chips";
 }
 
 export interface ChecklistConfig {
@@ -185,6 +222,8 @@ export interface ChecklistConfig {
   payloadKey?: string;
   label?: string;
   note?: string;
+  /** "list" (default) | "grid" */
+  skin?: "list" | "grid";
 }
 
 export type WidgetFactorySpec =
@@ -206,7 +245,7 @@ export type WidgetFactorySpec =
   | MetaConfig
   | ChecklistConfig;
 
-function useSealButton(onSeal: () => void, disabled: boolean, label: string) {
+function sealButton(onSeal: () => void, disabled: boolean, label: string) {
   return (
     <div className="flex justify-end">
       <PrimarySeal onClick={onSeal} disabled={disabled} label={label} />
@@ -215,21 +254,48 @@ function useSealButton(onSeal: () => void, disabled: boolean, label: string) {
 }
 
 function ScaleRenderer({ emit, compact, config, def }: WidgetProps & { config: ScaleConfig }) {
-  const [value, setValue] = useState<number | null>(null);
+  const [value, setValue] = useWidgetDraft<number | null>(def.id, null);
+  const min = config.min ?? 0;
+  const max = config.max ?? 10;
   return (
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "How much is true?"}</SectionLabel>
-      <ScaleRow
-        value={value}
-        onChange={setValue}
-        min={config.min ?? 0}
-        max={config.max ?? 10}
-        low={config.low}
-        high={config.high}
-      />
+      {config.skin === "dial" ? (
+        <div className="space-y-2 rounded-2xl border border-border/35 bg-card/40 px-4 py-4">
+          <p className="text-center font-display text-4xl tabular-nums text-primary">
+            {value === null ? "—" : value}
+          </p>
+          <input
+            type="range"
+            min={min}
+            max={max}
+            step={1}
+            value={value ?? min}
+            aria-label={config.label ?? "Scale value"}
+            onChange={(event) => setValue(Number(event.target.value))}
+            className="w-full accent-primary"
+          />
+          <div className="flex justify-between text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
+            <span>{config.low ?? "low"}</span>
+            <span>{config.high ?? "high"}</span>
+          </div>
+        </div>
+      ) : (
+        <ScaleRow
+          value={value}
+          onChange={setValue}
+          min={min}
+          max={max}
+          low={config.low}
+          high={config.high}
+        />
+      )}
       <p className="text-[11px] leading-relaxed text-muted-foreground">{def.description}</p>
-      {useSealButton(
-        () => emit("complete", { [config.payloadKey ?? "value"]: value }),
+      {sealButton(
+        () => {
+          clearWidgetDraft(def.id);
+          emit("complete", { [config.payloadKey ?? "value"]: value });
+        },
         value === null,
         "Mark it",
       )}
@@ -238,26 +304,60 @@ function ScaleRenderer({ emit, compact, config, def }: WidgetProps & { config: S
 }
 
 function SelectRenderer({ emit, config, def }: WidgetProps & { config: SelectConfig }) {
-  const [picked, setPicked] = useState<string | null>(null);
+  const options = config.options ?? [{ id: "a", label: "A" }, { id: "b", label: "B" }];
+  const [picked, setPicked] = useWidgetDraft<string | null>(def.id, null);
   return (
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "What is true?"}</SectionLabel>
-      <OptionGrid options={config.options} value={picked} onChange={setPicked} columns={config.columns ?? 2} />
+      {config.skin === "chips" ? (
+        <ChipRow options={options} value={picked} onChange={setPicked} ariaLabel={config.label ?? "Choose"} />
+      ) : (
+        <OptionGrid options={options} value={picked} onChange={setPicked} columns={config.columns ?? 2} />
+      )}
       {config.note && <p className="text-[11px] text-muted-foreground">{config.note}</p>}
-      {useSealButton(() => emit("complete", { [config.payloadKey ?? "choice"]: picked }), !picked, "Seal it")}
+      {sealButton(
+        () => {
+          clearWidgetDraft(def.id);
+          emit("complete", { [config.payloadKey ?? "choice"]: picked });
+        },
+        !picked,
+        "Seal it",
+      )}
     </div>
   );
 }
 
-function MultiRenderer({ emit, config }: WidgetProps & { config: MultiConfig }) {
-  const [items, setItems] = useState(config.placeholders.map(() => ""));
+function MultiRenderer({ emit, config, def }: WidgetProps & { config: MultiConfig }) {
+  const [items, setItems] = useWidgetDraft<string[]>(def.id, (config.placeholders ?? ["", "", ""]).map(() => ""));
   const filled = items.filter((item) => item.trim()).length;
+  const cards = config.skin === "cards";
+  const placeholders = config.placeholders ?? ["", "", ""];
   return (
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "One line each"}</SectionLabel>
-      <MultiLine items={items} onChange={setItems} placeholders={config.placeholders} />
-      {useSealButton(
-        () => emit("complete", { [config.payloadKey ?? "items"]: items }),
+      {cards ? (
+        <div className="space-y-2">
+          {placeholders.map((placeholder, index) => (
+            <div key={index} className="rounded-2xl border border-border/35 bg-card/40 p-3">
+              <p className="mb-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">Line {index + 1}</p>
+              <textarea
+                value={items[index] ?? ""}
+                onChange={(event) => setItems((prev) => prev.map((item, i) => (i === index ? event.target.value : item)))}
+                placeholder={placeholder}
+                rows={2}
+                className="w-full resize-none bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/60"
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <MultiLine items={items} onChange={setItems} placeholders={placeholders} />
+      )}
+      {sealButton(
+        () => {
+          clearWidgetDraft(def.id);
+          emit("complete", { [config.payloadKey ?? "items"]: items });
+        },
         filled < (config.minFilled ?? 1),
         "Keep these",
       )}
@@ -265,37 +365,99 @@ function MultiRenderer({ emit, config }: WidgetProps & { config: MultiConfig }) 
   );
 }
 
+const WRITE_SKINS: Record<string, { wrap: string; label?: string }> = {
+  journal: {
+    wrap: "rounded-3xl border border-amber-200/20 bg-[linear-gradient(180deg,rgba(251,191,36,0.07),rgba(251,191,36,0.02))] p-4 font-serif",
+    label: "Journal page",
+  },
+  letter: {
+    wrap: "rounded-3xl border border-rose-200/20 bg-[linear-gradient(180deg,rgba(254,205,211,0.08),rgba(254,205,211,0.02))] p-5 font-serif shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
+    label: "Letter",
+  },
+  telegram: {
+    wrap: "rounded-2xl border border-emerald-200/15 bg-[linear-gradient(180deg,rgba(52,211,153,0.07),rgba(52,211,153,0.02))] p-3",
+    label: "Note",
+  },
+  poem: {
+    wrap: "rounded-3xl border border-sky-200/20 bg-[radial-gradient(circle_at_50%_0%,rgba(125,211,252,0.10),transparent_70%)] p-6 text-center font-serif",
+    label: "Poem",
+  },
+  card: { wrap: "rounded-3xl border border-border/35 bg-card/40 p-3", label: undefined },
+};
+
 function WriteRenderer({ emit, compact, config, def }: WidgetProps & { config: WriteConfig }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useWidgetDraft<string>(def.id, "");
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const skin = WRITE_SKINS[config.skin ?? "card"] ?? WRITE_SKINS.card;
   return (
     <div className="space-y-2">
-      <TextArea
-        value={text}
-        onChange={setText}
-        placeholder={config.placeholder ?? "Write what is true, without editing."}
-        minHeight={config.minHeight ?? 120}
-        label={config.label ?? "Response"}
-      />
+      <div className={cn("space-y-2", skin.wrap)}>
+        {skin.label && (
+          <p className="text-[9px] uppercase tracking-[0.24em] text-muted-foreground/70">{skin.label}</p>
+        )}
+        <TextArea
+          value={text}
+          onChange={setText}
+          placeholder={config.placeholder ?? "Write what is true, without editing."}
+          minHeight={config.minHeight ?? 120}
+          label={config.label ?? "Response"}
+        />
+      </div>
       {config.note && <p className="text-[11px] leading-relaxed text-muted-foreground">{config.note}</p>}
-      {useSealButton(
-        () => emit("complete", { [config.payloadKey ?? "text"]: text.trim() }),
-        !config.allowEmpty && !text.trim(),
-        config.sealLabel ?? "Keep this",
-      )}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] tabular-nums text-muted-foreground">
+          {words} {words === 1 ? "word" : "words"} · saved automatically
+        </span>
+        <PrimarySeal
+          onClick={() => {
+            clearWidgetDraft(def.id);
+            emit("complete", { [config.payloadKey ?? "text"]: text.trim() });
+          }}
+          disabled={!config.allowEmpty && !text.trim()}
+          label={config.sealLabel ?? "Keep this"}
+        />
+      </div>
     </div>
   );
 }
 
 function TimerRenderer({ emit, compact, config, def }: WidgetProps & { config: TimerConfig }) {
+  const skin = config.skin ?? "ring";
+  const accent =
+    skin === "candle" ? "text-amber-300" : skin === "tide" ? "text-sky-300" : skin === "horizon" ? "text-rose-300" : "text-primary";
   return (
     <div className="space-y-3">
       {config.note && <p className="text-[12px] leading-relaxed text-muted-foreground">{config.note}</p>}
-      <MeditationClock seconds={Math.max(60, def.seconds)} compact={compact} onComplete={() => emit("complete", { seconds: def.seconds })} />
+      <div className={cn("rounded-3xl border border-border/35 p-3", skin === "candle" && "bg-amber-500/5", skin === "tide" && "bg-sky-500/5", skin === "horizon" && "bg-rose-500/5")}>
+        <MeditationClock seconds={Math.max(60, def.seconds)} compact={compact} onComplete={() => emit("complete", { seconds: def.seconds })} />
+      </div>
+      {skin !== "ring" && (
+        <p className={cn("text-center text-[10px] uppercase tracking-[0.24em]", accent)}>{skin}</p>
+      )}
     </div>
   );
 }
 
 function CounterRenderer({ emit, config }: WidgetProps & { config: CounterConfig }) {
+  const skin = config.skin ?? "mala";
+  if (skin === "bead") {
+    return (
+      <div className="space-y-3">
+        {config.note && <p className="text-[12px] text-muted-foreground">{config.note}</p>}
+        <CounterPad target={config.target ?? 108} label={config.label ?? "count"} onComplete={(count) => emit("complete", { count })} />
+        <p className="text-center text-[10px] uppercase tracking-[0.24em] text-muted-foreground">bead by bead</p>
+      </div>
+    );
+  }
+  if (skin === "stack") {
+    return (
+      <div className="space-y-3">
+        {config.note && <p className="text-[12px] text-muted-foreground">{config.note}</p>}
+        <CounterPad target={config.target ?? 108} label={config.label ?? "count"} onComplete={(count) => emit("complete", { count })} />
+        <p className="text-center text-[10px] uppercase tracking-[0.24em] text-muted-foreground">stack the count</p>
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
       {config.note && <p className="text-[12px] text-muted-foreground">{config.note}</p>}
@@ -308,14 +470,65 @@ const DEFAULT_REGIONS = ["crown", "face", "neck", "chest", "belly", "hands", "le
 
 function BodyMapRenderer({ emit, config, def }: WidgetProps & { config: BodyMapConfig }) {
   const regions = config.regions ?? DEFAULT_REGIONS;
-  const [region, setRegion] = useState<string | null>(null);
-  const [note, setNote] = useState("");
-  const [intensity, setIntensity] = useState<number | null>(null);
+  const [draft, setDraft] = useWidgetDraft<{
+    region: string | null;
+    note: string;
+    intensity: number | null;
+  }>(def.id, { region: null, note: "", intensity: null });
+  const { region, note, intensity } = draft;
+  const setRegion = (value: string) => setDraft((prev) => ({ ...prev, region: value }));
+  const setNote = (value: string) => setDraft((prev) => ({ ...prev, note: value }));
+  const setIntensity = (value: number) => setDraft((prev) => ({ ...prev, intensity: value }));
   const ready = region !== null && (!config.intensity || intensity !== null);
+  if (config.skin === "heatmap") {
+    return (
+      <div className="space-y-3">
+        <SectionLabel>{config.label ?? "Where does it live?"}</SectionLabel>
+        <div className="grid grid-cols-3 gap-2" role="group" aria-label={config.label ?? "Regions"}>
+          {regions.map((item) => {
+            const on = region === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setRegion(item)}
+                aria-pressed={on}
+                className={cn(
+                  "rounded-2xl border px-2 py-3 text-[11px] capitalize transition",
+                  on ? "border-primary/60 bg-primary/25 text-primary" : "border-border/35 text-foreground/75 hover:border-primary/30",
+                )}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
+        {config.intensity && (
+          <>
+            <SectionLabel>How much?</SectionLabel>
+            <ScaleRow value={intensity} onChange={setIntensity} low="quiet" high="loud" />
+          </>
+        )}
+        <TextField value={note} onChange={setNote} placeholder="A note about the region (optional)" label="Region note" />
+        {sealButton(
+          () => {
+            clearWidgetDraft(def.id);
+            emit("complete", {
+              [config.payloadKey ?? "region"]: region,
+              note: note.trim(),
+              ...(config.intensity ? { intensity } : {}),
+            });
+          },
+          !ready,
+          "Seal the map",
+        )}
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "Where does it live?"}</SectionLabel>
-      <OptionGrid options={regions.map((r) => ({ id: r, label: r }))} value={region} onChange={setRegion} columns={3} />
+      <BodyMapSVG regions={regions} value={region} onChange={setRegion} />
       {config.intensity && (
         <>
           <SectionLabel>How much?</SectionLabel>
@@ -323,13 +536,15 @@ function BodyMapRenderer({ emit, config, def }: WidgetProps & { config: BodyMapC
         </>
       )}
       <TextField value={note} onChange={setNote} placeholder="A note about the region (optional)" label="Region note" />
-      {useSealButton(
-        () =>
+      {sealButton(
+        () => {
+          clearWidgetDraft(def.id);
           emit("complete", {
             [config.payloadKey ?? "region"]: region,
             note: note.trim(),
             ...(config.intensity ? { intensity } : {}),
-          }),
+          });
+        },
         !ready,
         "Seal the map",
       )}
@@ -337,20 +552,81 @@ function BodyMapRenderer({ emit, config, def }: WidgetProps & { config: BodyMapC
   );
 }
 
-function RitualRenderer({ emit, config }: WidgetProps & { config: RitualConfig }) {
-  const [index, setIndex] = useState(0);
-  const step = config.steps[index];
-  const last = index === config.steps.length - 1;
+function RitualRenderer({ emit, def, config }: WidgetProps & { config: RitualConfig }) {
+  const steps = config.steps ?? ["Begin", "Rest", "Seal"];
+  const [index, setIndex] = useWidgetDraft<number>(def.id, 0);
+  const step = steps[index];
+  const last = index === steps.length - 1;
+  if (config.skin === "timeline") {
+    return (
+      <div className="space-y-3">
+        <SectionLabel>Step {index + 1} of {steps.length}</SectionLabel>
+        <ol className="space-y-2" aria-label="Ritual steps">
+          {steps.map((s, i) => {
+            const done = i < index;
+            const current = i === index;
+            return (
+              <li
+                key={s}
+                className={cn(
+                  "flex items-start gap-3 rounded-2xl border px-3 py-2.5 text-left text-sm transition",
+                  current ? "border-primary/50 bg-primary/10" : done ? "border-emerald-400/30 bg-emerald-400/5" : "border-border/35 text-foreground/70",
+                )}
+              >
+                <span
+                  className={cn(
+                    "mt-0.5 grid h-5 w-5 place-items-center rounded-full border text-[10px] tabular-nums",
+                    current ? "border-primary/60 text-primary" : done ? "border-emerald-400/60 text-emerald-300" : "border-border/50 text-muted-foreground",
+                  )}
+                >
+                  {done ? "✓" : i + 1}
+                </span>
+                <span className="flex-1">
+                  <span className="block text-foreground/90">{s}</span>
+                  {config.stepCues?.[i] && <span className="mt-0.5 block text-[11px] text-muted-foreground">{config.stepCues[i]}</span>}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="flex justify-center">
+          <PrimarySeal
+            onClick={() => {
+              if (last) {
+                clearWidgetDraft(def.id);
+                emit("complete", { [config.payloadKey ?? "steps"]: steps.length });
+              } else {
+                setIndex((value) => value + 1);
+              }
+            }}
+            label={last ? "Seal" : "Continue"}
+          />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="space-y-4 text-center">
-      <SectionLabel>Step {index + 1} of {config.steps.length}</SectionLabel>
+      <SectionLabel>Step {index + 1} of {steps.length}</SectionLabel>
+      <div className="flex items-center justify-center gap-1.5" aria-hidden>
+        {steps.map((_, dot) => (
+          <span
+            key={dot}
+            className={cn("h-1.5 rounded-full transition-all", dot === index ? "w-5 bg-primary/70" : "w-1.5 bg-border/60")}
+          />
+        ))}
+      </div>
       <p className="font-display text-xl text-foreground">{step}</p>
       {config.stepCues?.[index] && <p className="text-sm text-muted-foreground">{config.stepCues[index]}</p>}
       <div className="flex justify-center">
         <PrimarySeal
           onClick={() => {
-            if (last) emit("complete", { [config.payloadKey ?? "steps"]: config.steps.length });
-            else setIndex((value) => value + 1);
+            if (last) {
+              clearWidgetDraft(def.id);
+              emit("complete", { [config.payloadKey ?? "steps"]: steps.length });
+            } else {
+              setIndex((value) => value + 1);
+            }
           }}
           label={last ? "Seal" : "Continue"}
         />
@@ -360,12 +636,41 @@ function RitualRenderer({ emit, config }: WidgetProps & { config: RitualConfig }
 }
 
 function GalleryRenderer({ emit, config, def }: WidgetProps & { config: GalleryConfig }) {
-  const [picked, setPicked] = useState<string | null>(null);
-  const [freeLine, setFreeLine] = useState("");
+  const [draft, setDraft] = useWidgetDraft<{ picked: string | null; freeLine: string }>(def.id, {
+    picked: null,
+    freeLine: "",
+  });
+  const { picked, freeLine } = draft;
+  const setPicked = (value: string) => setDraft((prev) => ({ ...prev, picked: value }));
+  const setFreeLine = (value: string) => setDraft((prev) => ({ ...prev, freeLine: value }));
+  const options = config.options ?? [{ id: "a", label: "A" }, { id: "b", label: "B" }];
   return (
     <div className="space-y-3">
       <SectionLabel>{config.note ?? "Choose the pattern"}</SectionLabel>
-      <OptionGrid options={config.options} value={picked} onChange={setPicked} columns={config.columns ?? 2} />
+      {config.skin === "deck" ? (
+        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={config.note ?? "Choose the pattern"}>
+          {options.map((option) => {
+            const on = picked === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setPicked(option.id)}
+                aria-pressed={on}
+                className={cn(
+                  "min-w-[120px] shrink-0 rounded-2xl border px-3 py-3 text-left transition",
+                  on ? "border-primary/50 bg-primary/10" : "border-border/35 hover:border-primary/30",
+                )}
+              >
+                <span className="block text-sm text-foreground/90">{option.label}</span>
+                {option.detail && <span className="mt-0.5 block text-[11px] text-muted-foreground">{option.detail}</span>}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <OptionGrid options={options} value={picked} onChange={setPicked} columns={config.skin === "grid" ? 3 : (config.columns ?? 2)} />
+      )}
       {config.freeText && (
         <TextField
           value={freeLine}
@@ -374,12 +679,14 @@ function GalleryRenderer({ emit, config, def }: WidgetProps & { config: GalleryC
           label={config.freeText.label ?? "A line"}
         />
       )}
-      {useSealButton(
-        () =>
+      {sealButton(
+        () => {
+          clearWidgetDraft(def.id);
           emit("complete", {
             [config.payloadKey ?? "choice"]: picked,
             ...(config.freeText ? { free: freeLine.trim() } : {}),
-          }),
+          });
+        },
         !picked,
         "Seal it",
       )}
@@ -425,6 +732,11 @@ function SignalRenderer({ emit, config, def }: WidgetProps & { config: SignalCon
       {states.map((state) => (
         <EvidenceLine key={state.need} text={state.available ? `${state.need}: available` : `${state.need}: not available — ${state.fallback}`} />
       ))}
+      {config.skin === "meter" && (
+        <div className="h-2 overflow-hidden rounded-full bg-border/30" role="meter" aria-label="Signal strength" aria-valuemin={0} aria-valuemax={100} aria-valuenow={result ? 60 : 15}>
+          <div className="h-full rounded-full bg-primary/60 transition-all" style={{ width: result ? "60%" : "15%" }} />
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="ghost" onClick={() => void use()} disabled={busy} className="rounded-full">
           {busy ? "Reading…" : "Try to read it"}
@@ -440,13 +752,15 @@ function SignalRenderer({ emit, config, def }: WidgetProps & { config: SignalCon
 
 function VoiceRenderer({ emit, config, def }: WidgetProps & { config: VoiceConfig }) {
   const { recording, seconds, error, start, stop } = useRecordedVoice();
-  const [text, setText] = useState("");
+  const [text, setText] = useWidgetDraft<string>(def.id, "");
+  const waveform = config.skin === "waveform";
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3">
         <Button variant="ghost" onClick={() => (recording ? stop() : void start())} className="rounded-full">
           {recording ? "Stop recording" : "Record a note"}
         </Button>
+        <WaveformMeter active={recording} bars={waveform ? 22 : 14} />
         <span className="text-[11px] tabular-nums text-muted-foreground">
           {recording ? `${seconds}s` : seconds ? `${seconds}s recorded` : (config.label ?? "or write it below")}
         </span>
@@ -457,6 +771,7 @@ function VoiceRenderer({ emit, config, def }: WidgetProps & { config: VoiceConfi
         <PrimarySeal
           onClick={() => {
             if (recording) stop();
+            clearWidgetDraft(def.id);
             emit("complete", { seconds, text });
           }}
           disabled={!text.trim() && seconds === 0}
@@ -467,30 +782,60 @@ function VoiceRenderer({ emit, config, def }: WidgetProps & { config: VoiceConfi
   );
 }
 
-function MusicRenderer({ emit, config }: WidgetProps & { config: MusicConfig }) {
-  const [picked, setPicked] = useState<string | null>(null);
+function MusicRenderer({ emit, config, def }: WidgetProps & { config: MusicConfig }) {
+  const options = config.options ?? [{ id: "a", label: "A" }, { id: "b", label: "B" }];
+  const [picked, setPicked] = useWidgetDraft<string | null>(def.id, null);
+  if (config.skin === "waves") {
+    return (
+      <div className="space-y-3">
+        <SectionLabel>Choose a layer</SectionLabel>
+        <WaveformMeter active={Boolean(picked)} bars={22} />
+        <ChipRow options={options} value={picked} onChange={setPicked} ariaLabel="Choose a layer" />
+        {config.note && <p className="text-[11px] text-muted-foreground">{config.note}</p>}
+        <div className="flex justify-end">
+          <PrimarySeal
+            onClick={() => {
+              clearWidgetDraft(def.id);
+              emit("complete", { [config.payloadKey ?? "layer"]: picked });
+            }}
+            disabled={!picked}
+            label="Let it play"
+          />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
       <SectionLabel>Choose a layer</SectionLabel>
-      <OptionGrid options={config.options} value={picked} onChange={setPicked} />
+      <OptionGrid options={options} value={picked} onChange={setPicked} />
       {config.note && <p className="text-[11px] text-muted-foreground">{config.note}</p>}
       <div className="flex justify-end">
-        <PrimarySeal onClick={() => emit("complete", { [config.payloadKey ?? "layer"]: picked })} disabled={!picked} label="Let it play" />
+        <PrimarySeal
+          onClick={() => {
+            clearWidgetDraft(def.id);
+            emit("complete", { [config.payloadKey ?? "layer"]: picked });
+          }}
+          disabled={!picked}
+          label="Let it play"
+        />
       </div>
     </div>
   );
 }
 
-function PlanRenderer({ emit, config }: WidgetProps & { config: PlanConfig }) {
-  const [checked, setChecked] = useState<string[]>([]);
+function PlanRenderer({ emit, config, def }: WidgetProps & { config: PlanConfig }) {
+  const rungs = config.rungs ?? ["First", "Then", "Finally"];
+  const [checked, setChecked] = useWidgetDraft<string[]>(def.id, []);
   const toggle = (id: string) => setChecked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   return (
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "Pick the rung"}</SectionLabel>
       <div className="space-y-2">
-        {config.rungs.map((rung) => {
+        {rungs.map((rung, index) => {
           const id = rung;
           const on = checked.includes(id);
+          const ladder = config.skin === "ladder";
           return (
             <button
               key={rung}
@@ -498,35 +843,80 @@ function PlanRenderer({ emit, config }: WidgetProps & { config: PlanConfig }) {
               onClick={() => toggle(id)}
               aria-pressed={on}
               className={cn(
-                "flex w-full items-start gap-2 rounded-2xl border px-3 py-2.5 text-left text-sm transition",
+                "flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left text-sm transition",
+                ladder ? "justify-between" : "items-start",
                 on ? "border-primary/45 bg-primary/10 text-foreground" : "border-border/35 text-foreground/80",
               )}
             >
-              <span className={cn("mt-0.5 grid h-4 w-4 place-items-center rounded border text-[10px]", on ? "border-primary/60 text-primary" : "border-border/50")}>
-                {on ? "✓" : ""}
+              <span className="flex items-center gap-2">
+                {ladder ? (
+                  <span className={cn("grid h-7 w-7 place-items-center rounded-full border text-[11px] tabular-nums", on ? "border-primary/60 bg-primary/15 text-primary" : "border-border/50 text-muted-foreground")}>
+                    {index + 1}
+                  </span>
+                ) : (
+                  <span className={cn("mt-0.5 grid h-4 w-4 place-items-center rounded border text-[10px]", on ? "border-primary/60 text-primary" : "border-border/50")}>
+                    {on ? "✓" : ""}
+                  </span>
+                )}
+                <span className="text-[13px]">{rung}</span>
               </span>
-              {rung}
+              {ladder && <span className={cn("text-[10px] uppercase tracking-[0.16em]", on ? "text-primary" : "text-muted-foreground/70")}>{on ? "sealed" : "not yet"}</span>}
             </button>
           );
         })}
       </div>
       {config.note && <p className="text-[11px] text-muted-foreground">{config.note}</p>}
       <div className="flex justify-end">
-        <PrimarySeal onClick={() => emit("complete", { [config.payloadKey ?? "rungs"]: checked })} disabled={checked.length === 0} label="Carry this" />
+        <PrimarySeal
+          onClick={() => {
+            clearWidgetDraft(def.id);
+            emit("complete", { [config.payloadKey ?? "rungs"]: checked });
+          }}
+          disabled={checked.length === 0}
+          label="Carry this"
+        />
       </div>
     </div>
   );
 }
 
-function InsightRenderer({ emit, config }: WidgetProps & { config: InsightConfig }) {
-  const [text, setText] = useState("");
+function InsightRenderer({ emit, config, def }: WidgetProps & { config: InsightConfig }) {
+  const [text, setText] = useWidgetDraft<string>(def.id, "");
+  if (config.skin === "quote") {
+    return (
+      <div className="space-y-3">
+        <div className="rounded-3xl border border-border/35 bg-card/40 p-5 text-center">
+          <p className="font-serif text-lg leading-relaxed text-foreground/90">{config.label ?? "One honest line"}</p>
+        </div>
+        <TextArea value={text} onChange={setText} minHeight={88} placeholder={config.placeholder ?? "Name the one line you do not want to lose."} label="The line" />
+        {config.note && <p className="text-[11px] text-muted-foreground">{config.note}</p>}
+        <div className="flex justify-end">
+          <PrimarySeal
+            onClick={() => {
+              clearWidgetDraft(def.id);
+              emit("complete", { [config.payloadKey ?? "insight"]: text.trim() });
+            }}
+            disabled={!text.trim()}
+            label="Seal the line"
+          />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "One honest line"}</SectionLabel>
       <TextArea value={text} onChange={setText} minHeight={88} placeholder={config.placeholder ?? "Name the one line you do not want to lose."} label="The line" />
       {config.note && <p className="text-[11px] text-muted-foreground">{config.note}</p>}
       <div className="flex justify-end">
-        <PrimarySeal onClick={() => emit("complete", { [config.payloadKey ?? "insight"]: text.trim() })} disabled={!text.trim()} label="Seal the line" />
+        <PrimarySeal
+          onClick={() => {
+            clearWidgetDraft(def.id);
+            emit("complete", { [config.payloadKey ?? "insight"]: text.trim() });
+          }}
+          disabled={!text.trim()}
+          label="Seal the line"
+        />
       </div>
     </div>
   );
@@ -534,13 +924,18 @@ function InsightRenderer({ emit, config }: WidgetProps & { config: InsightConfig
 
 function SummaryRenderer({ emit, events = [], config }: WidgetProps & { config: SummaryConfig }) {
   const steps = new Set(events.filter((e) => e.type === "complete").map((e) => e.widgetId));
+  const insights = events.filter((e) => e.type === "complete" && e.payload && typeof e.payload.text === "string").length;
+  const skipped = new Set(events.filter((e) => e.type === "skip").map((e) => e.widgetId)).size;
+  const minutes = events.length ? Math.max(1, Math.round(((Math.max(...events.map((e) => e.at)) - Math.min(...events.map((e) => e.at))) / 1000) / 60)) : 0;
+  const dashboard = config.skin === "dashboard";
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-2 text-center">
+      <div className={cn("grid gap-2 text-center", dashboard ? "grid-cols-4" : "grid-cols-3")}>
         {[
           ["Steps", String(steps.size)],
-          ["Insights", String(events.filter((e) => e.type === "complete" && e.payload && typeof e.payload.text === "string").length)],
-          ["Skipped", String(new Set(events.filter((e) => e.type === "skip").map((e) => e.widgetId)).size)],
+          ["Minutes", String(minutes)],
+          ["Insights", String(insights)],
+          ...(dashboard ? [["Skipped", String(skipped)]] : []),
         ].map(([label, value]) => (
           <div key={label} className="rounded-2xl border border-border/35 px-2 py-3">
             <p className="text-lg tabular-nums text-foreground/90">{value}</p>
@@ -550,52 +945,75 @@ function SummaryRenderer({ emit, events = [], config }: WidgetProps & { config: 
       </div>
       <p className="text-[12px] leading-relaxed text-muted-foreground">{config.note ?? "The sitting, in plain language. Carry one line out."}</p>
       <div className="flex justify-end">
-        <PrimarySeal onClick={() => emit("complete", { steps: steps.size, insights: steps.size })} label="Close the sitting" />
+        <PrimarySeal onClick={() => emit("complete", { steps: steps.size, insights, skipped, minutes })} label="Close the sitting" />
       </div>
     </div>
   );
 }
 
-function MetaRenderer({ emit, config }: WidgetProps & { config: MetaConfig }) {
-  const [picked, setPicked] = useState<string | null>(null);
+function MetaRenderer({ emit, config, def }: WidgetProps & { config: MetaConfig }) {
+  const options = config.options ?? [{ id: "a", label: "A" }, { id: "b", label: "B" }];
+  const [picked, setPicked] = useWidgetDraft<string | null>(def.id, null);
   return (
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "Shape the sitting"}</SectionLabel>
-      <OptionGrid options={config.options} value={picked} onChange={setPicked} columns={config.columns ?? 2} />
+      {config.skin === "chips" ? (
+        <ChipRow options={options} value={picked} onChange={setPicked} ariaLabel={config.label ?? "Shape the sitting"} />
+      ) : (
+        <OptionGrid options={options} value={picked} onChange={setPicked} columns={config.columns ?? 2} />
+      )}
       {config.note && <p className="text-[11px] text-muted-foreground">{config.note}</p>}
       <div className="flex justify-end">
-        <PrimarySeal onClick={() => emit("complete", { [config.payloadKey ?? "choice"]: picked })} disabled={!picked} label="Keep it" />
+        <PrimarySeal
+          onClick={() => {
+            clearWidgetDraft(def.id);
+            emit("complete", { [config.payloadKey ?? "choice"]: picked });
+          }}
+          disabled={!picked}
+          label="Keep it"
+        />
       </div>
     </div>
   );
 }
 
-function ChecklistRenderer({ emit, config }: WidgetProps & { config: ChecklistConfig }) {
-  const [checks, setChecks] = useState<Record<string, boolean>>({});
-  const required = (config.required ?? [0]).map((index) => config.items[index]);
+function ChecklistRenderer({ emit, config, def }: WidgetProps & { config: ChecklistConfig }) {
+  const [checks, setChecks] = useWidgetDraft<Record<string, boolean>>(def.id, {});
+  const items = config.items ?? ["Step one", "Step two", "Step three"];
+  const required = (config.required ?? [0]).map((index) => items[index]);
   const ready = required.every((item) => checks[item]);
+  const grid = config.skin === "grid";
   return (
     <div className="space-y-2">
       {config.note && <p className="text-[12px] text-muted-foreground">{config.note}</p>}
-      {config.items.map((item) => (
-        <button
-          key={item}
-          type="button"
-          onClick={() => setChecks((prev) => ({ ...prev, [item]: !prev[item] }))}
-          aria-pressed={Boolean(checks[item])}
-          className={cn(
-            "flex w-full items-start gap-3 rounded-2xl border px-3 py-2.5 text-left text-[13px] transition",
-            checks[item] ? "border-primary/45 bg-primary/10 text-foreground" : "border-border/35 text-foreground/80",
-          )}
-        >
-          <span className={cn("mt-0.5 grid h-4 w-4 place-items-center rounded border text-[10px]", checks[item] ? "border-primary/60 text-primary" : "border-border/50")}>
-            {checks[item] ? "✓" : ""}
-          </span>
-          {item}
-        </button>
-      ))}
+      <div className={cn(grid ? "grid grid-cols-2 gap-2" : "space-y-2")}>
+        {items.map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setChecks((prev) => ({ ...prev, [item]: !prev[item] }))}
+            aria-pressed={Boolean(checks[item])}
+            className={cn(
+              "flex w-full items-start gap-3 rounded-2xl border px-3 py-2.5 text-left text-[13px] transition",
+              checks[item] ? "border-primary/45 bg-primary/10 text-foreground" : "border-border/35 text-foreground/80",
+            )}
+          >
+            <span className={cn("mt-0.5 grid h-4 w-4 place-items-center rounded border text-[10px]", checks[item] ? "border-primary/60 text-primary" : "border-border/50")}>
+              {checks[item] ? "✓" : ""}
+            </span>
+            {item}
+          </button>
+        ))}
+      </div>
       <div className="flex justify-end">
-        <PrimarySeal onClick={() => emit("complete", { checks })} disabled={!ready} label="Enter the sitting" />
+        <PrimarySeal
+          onClick={() => {
+            clearWidgetDraft(def.id);
+            emit("complete", { checks });
+          }}
+          disabled={!ready}
+          label="Enter the sitting"
+        />
       </div>
     </div>
   );

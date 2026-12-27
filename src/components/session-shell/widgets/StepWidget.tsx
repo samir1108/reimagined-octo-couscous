@@ -5,7 +5,7 @@ import { SealDock } from "./SealDock";
 import { trackWidget } from "@/lib/session-shell/widgets/telemetry";
 import { applyVariant } from "@/lib/session-shell/widgets/variants";
 import { summarizeTelemetry } from "@/lib/session-shell/widgets/telemetry";
-import { copyFor, saveCarry } from "@/lib/session-shell/widgets/copy";
+import { copyFor, copyVariantIndex, saveCarry } from "@/lib/session-shell/widgets/copy";
 import { Reveal, SilenceBeat } from "@/components/session-shell/kit/atoms";
 import { saveLifecycle } from "@/lib/session-shell/widgets/lifecycle";
 import { KitGuided, KitObservation, KitSelection, KitWriting } from "@/components/session-shell/kit/molecules";
@@ -154,7 +154,7 @@ export function StepWidget({
   );
   const config = applied.config;
   const variant = applied.variant;
-  const copy = copyFor(definition);
+  const copy = copyFor(definition, undefined, undefined, copyVariantIndex(definition.id));
   const [intro, setIntro] = useState(true);
   useEffect(() => {
     setIntro(true);
@@ -247,7 +247,7 @@ export function StepWidget({
     });
   }
 
-  function skip() {
+  function skip(reason?: string) {
     if (!settledRef.current) {
       settledRef.current = true;
       trackWidget({
@@ -256,6 +256,7 @@ export function StepWidget({
         kind: "skipped",
         variant,
         activeMs: Date.now() - startedRef.current,
+        skipReason: reason,
       });
       saveLifecycle(definition.id, "abandoned");
     }

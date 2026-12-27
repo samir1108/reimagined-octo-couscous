@@ -74,6 +74,7 @@ const FAMILY_MAP: Record<WidgetFamily, SessionFamily> = {
   creative: "energy",
   meta: "integration",
   signals: "energy",
+  consciousness: "mind",
 };
 
 export function v2ToDefinition(def: WidgetDef): StepWidgetDefinition {

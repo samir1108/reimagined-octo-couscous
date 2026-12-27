@@ -42,6 +42,12 @@ export default function Credits() {
       if (!loaded) throw new Error("Failed to load payment SDK");
 
       const orderData = await createOrder.mutateAsync(amountPaise);
+      if (orderData.payment_mode === "test") {
+        toast({
+          title: "Razorpay Test Mode",
+          description: "This payment uses test credentials. No real charge will be made.",
+        });
+      }
 
       const options = {
         key: orderData.key_id,

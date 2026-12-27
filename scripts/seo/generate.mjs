@@ -38,7 +38,7 @@ const dist = resolve(root, "dist");
 const SITE = (
   process.env.VITE_SITE_URL ||
   process.env.SITE_URL ||
-  "https://consciousos.app"
+  "https://www.conscious-os.com"
 ).replace(/\/+$/, "");
 const OG_IMAGE = `${SITE}/og-image.png`;
 const LOGO = `${SITE}/pwa-icon-512.png`;

@@ -8,6 +8,8 @@ import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client
 import { indexedDBPersister } from "@/lib/queryPersister";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import FirstRunLanguageGate from "@/components/language/FirstRunLanguageGate";
@@ -462,6 +464,12 @@ const App = () => (
           <Sonner />
           <InstallPWA />
           <BrowserRouter>
+            {import.meta.env.PROD && (
+              <>
+                <Analytics />
+                <SpeedInsights />
+              </>
+            )}
             <RoutePageViews />
             <LanguageProvider>
             <FirstRunLanguageGate>

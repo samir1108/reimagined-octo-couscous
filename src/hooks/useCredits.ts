@@ -55,6 +55,7 @@ export function useCreateOrder() {
       const payload = data as {
         error?: string;
         key_id?: string;
+        payment_mode?: "test" | "live";
         order_id?: string;
         amount?: number;
         currency?: string;

@@ -13,7 +13,7 @@ import { V2WidgetBridge } from "@/components/session-shell/widgets/V2WidgetBridg
 import { getV2BridgeDefinition } from "@/lib/session-shell/widgets/v2Bridge";
 
 describe("v2 widgets inside the session shell", () => {
-  it("renders a v2 widget through the v1 StepWidget and completes", () => {
+  it("renders a v2 widget through the v1 StepWidget and completes", async () => {
     const onComplete = vi.fn();
     const definition = getV2BridgeDefinition("mood_wheel");
     expect(definition).not.toBeNull();
@@ -22,7 +22,8 @@ describe("v2 widgets inside the session shell", () => {
     render(<StepWidget definition={definition} onComplete={onComplete} />);
 
     // The v2 widget is interactive inside the v1 shell: pick a feeling, seal it.
-    fireEvent.click(screen.getByRole("button", { name: "calm" }));
+    const calm = await screen.findByRole("button", { name: "calm" });
+    fireEvent.click(calm);
     fireEvent.click(screen.getByRole("button", { name: /name it/i }));
 
     expect(onComplete).toHaveBeenCalledTimes(1);

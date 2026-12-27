@@ -45,6 +45,16 @@ describe("widgets v2 catalog", () => {
     expect(searchWidgets("breath").every((widget) => widget.id.includes("breath") || widget.family === "breath" || widget.description.toLowerCase().includes("breath"))).toBe(true);
   });
 
+  it("adds a consciousness family of bespoke and generated widgets", () => {
+    expect(Object.keys(FAMILY_META)).toContain("consciousness");
+    const widgets = widgetsByFamily("consciousness");
+    expect(widgets.length).toBeGreaterThanOrEqual(14);
+    expect(widgets.map((widget) => widget.id)).toContain("cosmic_breath");
+    for (const def of widgets) {
+      expect(WIDGET_REGISTRY[def.id], def.id).toBeTruthy();
+    }
+  });
+
   it("keeps aftercare ids resolvable", () => {
     for (const widget of WIDGETS) {
       for (const id of widget.aftercare ?? []) {

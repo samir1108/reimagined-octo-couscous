@@ -6,13 +6,16 @@
 // configured multiplier (75%) into user_credits + credit_transactions.
 
 import { withMiddleware, successResponse, failureResponse } from "../_shared/middleware.ts";
-import { calculateCredits, generateReceipt, validateAmount } from "../_shared/payment-config.ts";
+import {
+  calculateCredits,
+  generateReceipt,
+  getPaymentModeForUser,
+  getRazorpayCredentials,
+  validateAmount,
+} from "../_shared/payment-config.ts";
 
-const KEY_ID = Deno.env.get("RAZORPAY_KEY_ID") ?? "";
-const KEY_SECRET = Deno.env.get("RAZORPAY_KEY_SECRET") ?? "";
-
-function razorpayAuth(): string {
-  return `Basic ${btoa(`${KEY_ID}:${KEY_SECRET}`)}`;
+function razorpayAuth(keyId: string, keySecret: string): string {
+  return `Basic ${btoa(`${keyId}:${keySecret}`)}`;
 }
 
 async function hmacHex(message: string, secret: string): Promise<string> {
@@ -36,28 +39,35 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-async function razorpayOrder(userId: string, body: Record<string, unknown>) {
+async function razorpayOrder(
+  userId: string,
+  email: string | null | undefined,
+  emailVerified: boolean,
+  body: Record<string, unknown>,
+) {
+  const mode = getPaymentModeForUser(email, emailVerified);
+  const { keyId, keySecret } = getRazorpayCredentials(mode);
   const amount = Math.round(Number(body.amount ?? 0));
-  const validation = validateAmount(amount);
+  const validation = validateAmount(amount, mode);
   if (!validation.valid) return failureResponse(validation.error ?? "Invalid amount", 400);
-  if (!KEY_ID || !KEY_SECRET) {
+  if (!keyId || !keySecret) {
     return failureResponse("Payments are not configured yet. Please try again later.", 503);
   }
 
   const currency = typeof body.currency === "string" ? body.currency : "INR";
-  const receipt = generateReceipt(userId);
+  const receipt = generateReceipt(userId, mode);
 
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: {
-      Authorization: razorpayAuth(),
+      Authorization: razorpayAuth(keyId, keySecret),
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
       amount,
       currency,
       receipt,
-      notes: { user_id: userId },
+      notes: { user_id: userId, payment_mode: mode },
     }),
   });
 
@@ -70,7 +80,8 @@ async function razorpayOrder(userId: string, body: Record<string, unknown>) {
   const order = await res.json();
   // Shape the client expects (Credits.tsx): key_id, amount, currency, order_id.
   return successResponse({
-    key_id: KEY_ID,
+    key_id: keyId,
+    payment_mode: mode === "development" ? "test" : "live",
     order_id: order.id,
     amount: order.amount,
     currency: order.currency ?? currency,
@@ -79,7 +90,15 @@ async function razorpayOrder(userId: string, body: Record<string, unknown>) {
   });
 }
 
-async function razorpayVerify(admin: any, userId: string, body: Record<string, unknown>) {
+async function razorpayVerify(
+  admin: any,
+  userId: string,
+  email: string | null | undefined,
+  emailVerified: boolean,
+  body: Record<string, unknown>,
+) {
+  const mode = getPaymentModeForUser(email, emailVerified);
+  const { keyId, keySecret } = getRazorpayCredentials(mode);
   const orderId = String(body.razorpay_order_id ?? body.orderId ?? body.order_id ?? "");
   const paymentId = String(body.razorpay_payment_id ?? body.paymentId ?? body.payment_id ?? "");
   const signature = String(body.razorpay_signature ?? body.signature ?? "");
@@ -88,12 +107,12 @@ async function razorpayVerify(admin: any, userId: string, body: Record<string, u
   if (!orderId || !paymentId || !signature) {
     return failureResponse("missing verification params", 400);
   }
-  if (!KEY_ID || !KEY_SECRET) {
+  if (!keyId || !keySecret) {
     return failureResponse("Payments are not configured yet. Please try again later.", 503);
   }
 
   // 1) Verify the Razorpay signature: HMAC-SHA256(order_id + "|" + payment_id, secret).
-  const expected = await hmacHex(`${orderId}|${paymentId}`, KEY_SECRET);
+  const expected = await hmacHex(`${orderId}|${paymentId}`, keySecret);
   if (!timingSafeEqual(expected.toLowerCase(), signature.toLowerCase())) {
     return failureResponse("Invalid payment signature", 400);
   }
@@ -114,15 +133,18 @@ async function razorpayVerify(admin: any, userId: string, body: Record<string, u
 
   // 3) Confirm the amount and ownership from Razorpay itself.
   const orderRes = await fetch(`https://api.razorpay.com/v1/orders/${encodeURIComponent(orderId)}`, {
-    headers: { Authorization: razorpayAuth() },
+    headers: { Authorization: razorpayAuth(keyId, keySecret) },
   });
   if (!orderRes.ok) {
     return failureResponse("Could not verify the order with Razorpay", 502);
   }
   const order = await orderRes.json();
   const owner = order?.notes?.user_id;
-  if (owner && owner !== userId) {
+  if (owner !== userId) {
     return failureResponse("This order belongs to another account", 403);
+  }
+  if (order?.notes?.payment_mode && order.notes.payment_mode !== mode) {
+    return failureResponse("This order was created in a different payment mode", 400);
   }
   const amount = Number(order?.amount);
   if (!Number.isFinite(amount) || amount <= 0) {
@@ -136,7 +158,7 @@ async function razorpayVerify(admin: any, userId: string, body: Record<string, u
   }
 
   // 4) Grant credits (75% of payment, per payment-config) idempotently.
-  const creditsPaise = calculateCredits(amount);
+  const creditsPaise = calculateCredits(amount, mode);
   const { data: row } = await admin
     .from("user_credits")
     .select("balance_paise, total_purchased_paise")
@@ -198,10 +220,21 @@ Deno.serve(
     const body = await req.json().catch(() => ({}));
     const action = String(body.action ?? "razorpay-order");
     if (action === "razorpay-order") {
-      return razorpayOrder(context.user.id, body);
+      return razorpayOrder(
+        context.user.id,
+        context.user.email,
+        Boolean(context.user.email_confirmed_at),
+        body,
+      );
     }
     if (action === "razorpay-verify") {
-      return razorpayVerify(context.admin, context.user.id, body);
+      return razorpayVerify(
+        context.admin,
+        context.user.id,
+        context.user.email,
+        Boolean(context.user.email_confirmed_at),
+        body,
+      );
     }
     return failureResponse(`Unknown action: ${action}`, 400);
   }),

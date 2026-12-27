@@ -13,14 +13,47 @@
 export type PaymentMode = "development" | "production";
 
 // ━━━━━━━━━━━━━━━━ SINGLE TOGGLE ━━━━━━━━━━━━━━━━
-// Reads PAYMENT_MODE from env (set in ConsciousOS Cloud secrets to "production"
-// when going live with real Razorpay keys). Falls back to "development".
+// PAYMENT_MODE remains a local/default setting. Production payment requests
+// select test mode only for the explicitly configured test account.
 const _envMode = (typeof Deno !== "undefined" ? Deno.env.get("PAYMENT_MODE") : undefined) as PaymentMode | undefined;
-export const PAYMENT_MODE: PaymentMode = _envMode === "production" ? "production" : "development";
+export const PAYMENT_MODE: PaymentMode = _envMode === "development" || _envMode === "test" ? "development" : "production";
 if (PAYMENT_MODE === "development") {
-  console.warn("[payment-config] Running in DEVELOPMENT mode — set PAYMENT_MODE=production secret before launch.");
+  console.warn("[payment-config] Running with the development payment default.");
 }
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+function getSecret(name: string): string {
+  return typeof Deno !== "undefined" ? Deno.env.get(name)?.trim() ?? "" : "";
+}
+
+export function isTestPaymentUser(
+  email: string | null | undefined,
+  testEmail: string | undefined,
+  emailVerified: boolean,
+): boolean {
+  const normalizedTestEmail = testEmail?.trim().toLowerCase() ?? "";
+  const normalizedEmail = email?.trim().toLowerCase() ?? "";
+  return emailVerified && normalizedTestEmail !== "" && normalizedEmail === normalizedTestEmail;
+}
+
+export function getPaymentModeForUser(
+  email: string | null | undefined,
+  emailVerified: boolean,
+): PaymentMode {
+  return isTestPaymentUser(email, getSecret("RAZORPAY_TEST_EMAIL"), emailVerified) ? "development" : "production";
+}
+
+export function getRazorpayCredentials(mode: PaymentMode) {
+  return mode === "development"
+    ? {
+        keyId: getSecret("RAZORPAY_TEST_KEY_ID"),
+        keySecret: getSecret("RAZORPAY_TEST_KEY_SECRET"),
+      }
+    : {
+        keyId: getSecret("RAZORPAY_KEY_ID"),
+        keySecret: getSecret("RAZORPAY_KEY_SECRET"),
+      };
+}
 
 export const PAYMENT_CONFIG = {
   development: {
@@ -49,16 +82,16 @@ export const PAYMENT_CONFIG = {
   },
 } as const;
 
-export function getConfig() {
-  return PAYMENT_CONFIG[PAYMENT_MODE];
+export function getConfig(mode: PaymentMode = PAYMENT_MODE) {
+  return PAYMENT_CONFIG[mode];
 }
 
-export function isDev(): boolean {
-  return PAYMENT_MODE === "development";
+export function isDev(mode: PaymentMode = PAYMENT_MODE): boolean {
+  return mode === "development";
 }
 
-export function isProd(): boolean {
-  return PAYMENT_MODE === "production";
+export function isProd(mode: PaymentMode = PAYMENT_MODE): boolean {
+  return mode === "production";
 }
 
 /**
@@ -77,8 +110,8 @@ export const CREDIT_PACKS = [
  * In dev mode, any amount ≥ min is allowed for testing flexibility.
  * In prod mode, ONLY predefined pack amounts are accepted (prevents manipulation).
  */
-export function validateAmount(amountPaise: number): { valid: boolean; error?: string } {
-  const config = getConfig();
+export function validateAmount(amountPaise: number, mode: PaymentMode = PAYMENT_MODE): { valid: boolean; error?: string } {
+  const config = getConfig(mode);
 
   if (amountPaise < config.minAmountPaise) {
     return { valid: false, error: `Minimum amount is ₹${config.minAmountPaise / 100}` };
@@ -87,7 +120,7 @@ export function validateAmount(amountPaise: number): { valid: boolean; error?: s
     return { valid: false, error: `Maximum amount is ₹${config.maxAmountPaise / 100}` };
   }
 
-  if (isProd()) {
+  if (isProd(mode)) {
     const validPack = CREDIT_PACKS.some(p => p.amountPaise === amountPaise);
     if (!validPack) {
       return { valid: false, error: "Invalid pack amount" };
@@ -100,15 +133,15 @@ export function validateAmount(amountPaise: number): { valid: boolean; error?: s
 /**
  * Calculate credits from payment amount
  */
-export function calculateCredits(amountPaise: number): number {
-  return Math.floor(amountPaise * getConfig().creditMultiplier);
+export function calculateCredits(amountPaise: number, mode: PaymentMode = PAYMENT_MODE): number {
+  return Math.floor(amountPaise * getConfig(mode).creditMultiplier);
 }
 
 /**
  * Generate idempotency-safe receipt ID
  */
-export function generateReceipt(userId: string): string {
-  const config = getConfig();
+export function generateReceipt(userId: string, mode: PaymentMode = PAYMENT_MODE): string {
+  const config = getConfig(mode);
   const timestamp = Date.now();
   const userFragment = userId.substring(0, 8);
   return `${config.receiptPrefix}_${userFragment}_${timestamp}`;

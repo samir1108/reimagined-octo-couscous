@@ -144,8 +144,14 @@ Set with `supabase secrets set NAME=value`.
 
 | Secret | Used for |
 | --- | --- |
-| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Checkout + verification |
-| `PAYMENT_MODE` | `test` or `live` |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Live checkout + verification |
+| `RAZORPAY_TEST_EMAIL` | The one authenticated account allowed to use test mode |
+| `RAZORPAY_TEST_KEY_ID`, `RAZORPAY_TEST_KEY_SECRET` | Test checkout + verification for that account |
+| `PAYMENT_MODE` | Default payment mode; use `production` for production deployments |
+
+Set these secrets on the Supabase Edge Functions project (not in Vite or the
+browser). Test credentials are never used for other accounts, and a missing
+test key pair causes test-mode order creation to fail closed.
 
 **Scheduled jobs:**
 

@@ -14,6 +14,8 @@ export interface WidgetCopy {
   meaning: string;
   carry: string;
   safety?: string;
+  /** Optional authored variants. Index 0 is the default. */
+  variants?: WidgetCopy[];
 }
 
 export const COPY_RULES = {
@@ -2886,19 +2888,37 @@ export function generatedCopy(definition: StepWidgetDefinition): WidgetCopy {
   };
 }
 
+export function copyVariantIndex(definitionId: string): number {
+  const now = new Date();
+  const hour = now.getHours();
+  const bucket = hour < 6 ? 0 : hour < 12 ? 1 : hour < 18 ? 2 : 0;
+  const seed = hash(definitionId + ":" + now.toDateString());
+  return (bucket + (seed % 2)) % 3;
+}
+
 export function copyFor(
   definitionOrId: StepWidgetDefinition | string,
   label?: string,
   description?: string,
+  variantIndex?: number,
 ): WidgetCopy {
   if (typeof definitionOrId === "string") {
     const authored = WIDGET_COPY[definitionOrId];
-    if (authored) return authored;
+    if (authored) {
+      const index = variantIndex ?? copyVariantIndex(definitionOrId);
+      const variant = authored.variants?.[index];
+      return variant ? { ...authored, ...variant } : authored;
+    }
     return fallbackCopy(label ?? definitionOrId, description ?? "");
   }
   const authored = WIDGET_COPY[definitionOrId.id];
   const generated = generatedCopy(definitionOrId);
-  return authored ? { ...generated, ...authored } : generated;
+  if (authored) {
+    const index = variantIndex ?? copyVariantIndex(definitionOrId.id);
+    const variant = authored.variants?.[index];
+    return variant ? { ...generated, ...authored, ...variant } : { ...generated, ...authored };
+  }
+  return generated;
 }
 
 /* ── Continuity: the last carry line ───────────────────────────────────── */

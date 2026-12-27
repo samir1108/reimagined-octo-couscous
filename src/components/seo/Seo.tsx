@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 
-const FALLBACK_SITE_URL = "https://consciousos.app";
+const FALLBACK_SITE_URL = "https://www.conscious-os.com";
 
 /**
  * Canonical origin. VITE_SITE_URL wins; otherwise use the live host, except on

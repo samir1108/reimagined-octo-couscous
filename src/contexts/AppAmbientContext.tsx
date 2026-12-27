@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useMemo, useState, useCallback, t
 
 export const APP_AMBIENT_STORAGE_KEY = "app-ambient-v2";
 /** `v` busts stale HTTP caches when the 51-world engine changes. */
-export const ENGINE_SRC = "/ambient-atmospheres.html?ui=0&embed=1&autostart=1&v=4";
+export const ENGINE_SRC = "/ambient-atmospheres.html?ui=0&embed=1&autostart=1&v=14";
 
 export type AmbientTheme = "auto" | "light" | "dark";
 
@@ -31,6 +31,16 @@ export const AMBIENT_SCENES = [
   "train", "balloons", "vinyl", "meteors", "garden", "coral", "chimes", "sunflowers", "fireworks", "globe",
   "cloudsea", "mushrooms", "kites", "lighthouse", "canyon", "auroralake", "onsen", "harbor", "windmills",
   "puddle", "teahouse",
+  "prism", "comet", "tidepool", "emberfield", "starfall",
+  "crystal", "dusk", "voidpulse", "rainbow", "moonlake",
+  "gardenlight", "neoncity", "deepreef", "sandstorm", "borealis",
+  "frost", "emberfall", "stardust", "twilight", "emberlake",
+  "vaikunth", "vrindavan", "kailash", "shivacosmic", "brahmacreation",
+  "vishnu", "ramayodhya", "hanuman", "saraswati", "lakshmi", "ganesha", "devi", "muladhara", "svadhisthana", "manipura",
+  "anahata", "vishuddha", "ajna", "sahasrara", "kundalini", "sriyantra", "mandala", "tantratemple", "fiveelements", "blackhole", "whitehole", "nebuladream", "milkywayocean", "saturn", "supernova", "planetary", "cosmicvoid", "wormhole", "ancientuniverse", "celestialobs", "infiniteuniverse",
+  "fractalforest", "liquiduniverse", "rainbowdimension", "kaleidoscope", "crystaldreams",
+  "neonjungle", "fractaltemple", "floatingislands", "dreamarchitecture", "colorocean",
+  "infiniteflower", "dimensionshift", "nalanda", "takshashila", "gurukulforest",
 ] as const;
 
 export const AMBIENT_THEMES: { id: AmbientTheme; name: string }[] = [

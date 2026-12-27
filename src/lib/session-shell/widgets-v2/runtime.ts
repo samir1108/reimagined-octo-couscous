@@ -141,9 +141,19 @@ export type { WidgetEventType };
 const RING_LIMIT = 500;
 const ring: WidgetEvent[] = [];
 
+type TelemetryListener = (event: WidgetEvent) => void;
+const listeners = new Set<TelemetryListener>();
+
 export function recordWidgetEvent(event: WidgetEvent): void {
   ring.push(event);
   if (ring.length > RING_LIMIT) ring.shift();
+  for (const listener of listeners) {
+    try {
+      listener(event);
+    } catch {
+      // A broken sink must never break a sitting.
+    }
+  }
 }
 
 export function telemetrySnapshot(): WidgetEvent[] {
@@ -157,4 +167,19 @@ export function telemetryByWidget(events?: WidgetEvent[], widgetId?: string): Wi
 
 export function resetTelemetry(): void {
   ring.length = 0;
+}
+
+/** Listen to the live event stream (e.g. a network sink). Returns an unsubscribe fn. */
+export function subscribeTelemetry(listener: TelemetryListener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+/** Take everything buffered so far and empty the ring — ready to be sent in one batch. */
+export function drainTelemetry(): WidgetEvent[] {
+  const events = [...ring];
+  ring.length = 0;
+  return events;
 }

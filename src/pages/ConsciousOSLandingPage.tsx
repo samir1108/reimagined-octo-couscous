@@ -1,5 +1,6 @@
 import HeroSection from "@/components/landing/HeroSection";
 import EmbeddedLandingHtml from "@/components/landing/EmbeddedLandingHtml";
+import BlogSection from "@/components/landing/BlogSection";
 import JoinSection from "@/components/landing/JoinSection";
 import PricingSection from "@/components/landing/PricingSection";
 import LandingFooter from "@/components/landing/LandingFooter";
@@ -21,6 +22,7 @@ export default function ConsciousOSLandingPage() {
       <main>
         <HeroSection />
         <EmbeddedLandingHtml />
+        <BlogSection />
         <PricingSection />
         <JoinSection />
       </main>

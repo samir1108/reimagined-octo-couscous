@@ -178,7 +178,7 @@ export function TextField({
 
 export function PrimarySeal({ onClick, disabled = false, label = "Seal it" }: { onClick: () => void; disabled?: boolean; label?: string }) {
   return (
-    <Button onClick={onClick} disabled={disabled} className={cn(RADIUS.full, "px-6")}>
+    <Button data-seal="true" onClick={onClick} disabled={disabled} className={cn(RADIUS.full, "px-6")}>
       {label}
     </Button>
   );

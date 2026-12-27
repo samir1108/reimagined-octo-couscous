@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 
-const SITE = (process.env.VITE_SITE_URL || process.env.SITE_URL || "https://consciousos.app").replace(/\/+$/, "");
+const SITE = (process.env.VITE_SITE_URL || process.env.SITE_URL || "https://www.conscious-os.com").replace(/\/+$/, "");
 const today = new Date().toISOString().slice(0, 10);
 
 /**

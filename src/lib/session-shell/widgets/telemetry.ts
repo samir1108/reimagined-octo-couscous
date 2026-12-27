@@ -19,6 +19,7 @@ export interface WidgetTelemetryEvent {
   pausedMs?: number;
   durationSec?: number;
   qualityScore?: number;
+  skipReason?: string;
   specTitle?: string;
 }
 

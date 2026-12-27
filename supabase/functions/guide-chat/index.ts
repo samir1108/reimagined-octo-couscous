@@ -130,7 +130,8 @@ serve(withMiddleware(async (req, context) => {
     // â”€â”€â”€ MAINSPRING: pull canonical user state snapshot (cached 60s) â”€â”€â”€
     // Non-blocking; gives us spiritual DNA, dimension scores, active program,
     // weak dimensions in one call without re-querying raw tables.
-    let snapshotPreamble = "";    try {
+    let snapshotPreamble = "";
+    try {
       const snapResp = await fetch(`${supabaseUrl}/functions/v1/user-state-snapshot`, {
         method: "POST",
         headers: {
@@ -159,6 +160,7 @@ serve(withMiddleware(async (req, context) => {
       console.error("[guide-chat] snapshot fetch failed (non-blocking)", e);
     }
     // Memory: recent session summaries for continuity
+    let recentContext = "";
     try {
       const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
 
