@@ -45,7 +45,7 @@ import TodayThemeCard from "@/components/home/TodayThemeCard";
 import TwinLine from "@/components/home/TwinLine";
 import PwaInstallCard from "@/components/pwa/PwaInstallCard";
 import PureConsciousnessMeditation from "@/components/home/PureConsciousnessMeditation";
-import SessionOrbStage from "@/components/home/SessionOrbStage";
+import RunningProgramCard from "@/components/home/RunningProgramCard";
 import LastSessionResultCard from "@/components/home/LastSessionResultCard";
 import { clearLastSessionResult, loadTodaysSessionResult } from "@/lib/lastSessionResult";
 import type { DayItemStartRequest } from "@/lib/dayPlan";
@@ -420,6 +420,8 @@ export default function Home() {
                 Continue your session
               </motion.button>
             )}
+
+            <RunningProgramCard />
 
             {/* ─── THE ORB ─── */}
             <motion.div

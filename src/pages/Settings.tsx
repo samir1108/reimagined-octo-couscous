@@ -243,9 +243,12 @@ export default function Settings() {
 
   const handleSignOut = async () => {
     send({ type: "SIGN_OUT" });
-    await supabase.auth.signOut();
-    send({ type: "SIGN_OUT_COMPLETE" });
-    navigate("/");
+    try {
+      await supabase.auth.signOut();
+    } finally {
+      send({ type: "SIGN_OUT_COMPLETE" });
+      navigate("/auth", { replace: true });
+    }
   };
 
   const { isPaused, pauseDays } = state.context;
