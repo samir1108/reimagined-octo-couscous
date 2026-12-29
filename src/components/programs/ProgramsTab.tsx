@@ -7,15 +7,15 @@ import ProgramDetail from "./ProgramDetail";
 import { useActiveEnrollment, useLeaveProgram } from "@/hooks/usePrograms";
 import ActiveProgramView from "./ActiveProgramView";
 import { getProgramById } from "@/data/programs";
-import { Play, LogOut, ChevronDown, ChevronUp } from "lucide-react";
+import { Play, LogOut } from "lucide-react";
 import V2ProgramsSection from "./V2ProgramsSection";
 import AudienceSpectrumSection from "./AudienceSpectrumSection";
+
 
 export default function ProgramsTab() {
   const [selectedCategory, setSelectedCategory] = useState<ProgramCategory | "all">("all");
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
   const [showActiveView, setShowActiveView] = useState(false);
-  const [showClassic, setShowClassic] = useState(false);
 
   const { data: activeEnrollment } = useActiveEnrollment();
   const leaveProgram = useLeaveProgram();
@@ -94,74 +94,53 @@ export default function ProgramsTab() {
         </motion.div>
       )}
 
-      {/* Classic programs (nested) */}
-      <div className="glass-card rounded-2xl p-4 space-y-3">
+      {/* Category Filter */}
+      <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
         <button
-          onClick={() => setShowClassic((v) => !v)}
-          className="w-full flex items-center justify-between text-left"
+          onClick={() => setSelectedCategory("all")}
+          className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-display transition-all ${
+            selectedCategory === "all"
+              ? "bg-primary/15 text-primary border border-primary/20"
+              : "glass-subtle text-muted-foreground hover:text-foreground"
+          }`}
         >
-          <span className="text-sm font-display font-semibold text-foreground">Classic programs</span>
-          {showClassic ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
+          All
         </button>
-        <AnimatePresence initial={false}>
-          {showClassic && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="space-y-4 overflow-hidden"
-            >
-              {/* Category Filter */}
-              <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
-                <button
-                  onClick={() => setSelectedCategory("all")}
-                  className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-display transition-all ${
-                    selectedCategory === "all"
-                      ? "bg-primary/15 text-primary border border-primary/20"
-                      : "glass-subtle text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  All
-                </button>
-                {PROGRAM_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-display transition-all ${
-                      selectedCategory === cat.id
-                        ? "bg-primary/15 text-primary border border-primary/20"
-                        : "glass-subtle text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Programs Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {programs.map((program) => (
-                  <ProgramCard
-                    key={program.id}
-                    program={program}
-                    onClick={() => setSelectedProgram(program)}
-                  />
-                ))}
-              </div>
-
-              {programs.length === 0 && (
-                <div className="glass-card rounded-2xl p-8 text-center">
-                  <span className="text-3xl mb-2 block">🔮</span>
-                  <p className="text-sm font-display text-foreground mb-1">Coming Soon</p>
-                  <p className="text-xs text-muted-foreground font-body">
-                    Full content programs for this category are being crafted.
-                  </p>
-                </div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {PROGRAM_CATEGORIES.map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => setSelectedCategory(cat.id)}
+            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-display transition-all ${
+              selectedCategory === cat.id
+                ? "bg-primary/15 text-primary border border-primary/20"
+                : "glass-subtle text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
       </div>
+
+      {/* Programs Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {programs.map((program) => (
+          <ProgramCard
+            key={program.id}
+            program={program}
+            onClick={() => setSelectedProgram(program)}
+          />
+        ))}
+      </div>
+
+      {programs.length === 0 && (
+        <div className="glass-card rounded-2xl p-8 text-center">
+          <span className="text-3xl mb-2 block">🔮</span>
+          <p className="text-sm font-display text-foreground mb-1">Coming Soon</p>
+          <p className="text-xs text-muted-foreground font-body">
+            Full content programs for this category are being crafted.
+          </p>
+        </div>
+      )}
 
       {/* Active Program Full-Screen View */}
       <AnimatePresence>

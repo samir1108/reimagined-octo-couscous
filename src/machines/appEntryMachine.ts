@@ -80,13 +80,11 @@ export const appEntryMachine = setup({
           actions: assign({ onboarded: true }),
         },
         AUTH_LOST: 'unauthenticated',
-        AUTH_NOT_FOUND: 'unauthenticated',
       },
     },
     ready: {
       on: {
         AUTH_LOST: 'unauthenticated',
-        AUTH_NOT_FOUND: 'unauthenticated',
         AUTH_FOUND: {
           // Stay in ready, just update context
           actions: assign({

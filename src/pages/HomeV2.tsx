@@ -418,7 +418,7 @@ export default function Home() {
       .slice(0, 5)
       .map((s, i) => ({
         id: `theme-${i}`,
-        label: s.summary?.slice(0, 30) + "…" || "Recent exploration",
+        label: s.summary?.slice(0, 30) + "â€¦" || "Recent exploration",
         category: "theme" as const,
         explorationStatus: "explored" as const,
         relationships: [],
@@ -465,7 +465,7 @@ export default function Home() {
         activeGuru?.name ? `Master for today: ${activeGuru.name}` : null,
         activeGuru?.path ? `Path: ${activeGuru.path}` : null,
       ].filter(Boolean).join(" | ");
-      const aiContext = `JOURNEY_SESSION: Begin a guided session with continuity. Greet warmly as ${activeGuru?.name || "the guide"} and propose what to explore today. Context — ${ctx}`;
+      const aiContext = `JOURNEY_SESSION: Begin a guided session with continuity. Greet warmly as ${activeGuru?.name || "the guide"} and propose what to explore today. Context â€” ${ctx}`;
       try {
         sessionStorage.setItem("journeySession:aiContext", aiContext);
         sessionStorage.setItem("journeySession:ts", String(Date.now()));

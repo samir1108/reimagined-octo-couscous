@@ -851,7 +851,7 @@ export async function startGenerativeSession(args: {
         },
       });
 
-      // Contract score is telemetry Ã¢â‚¬” the composer's plan still ships.
+      // Contract score is telemetry Ã¢â‚¬â€ the composer's plan still ships.
       const guard = isCrisisPlan
         ? { plan: built, quality: Number(meta.contentQuality ?? 0), errors: [] as string[] }
         : guardPlan(built, args.timeBudgetMin ?? 8, gate);
@@ -1387,7 +1387,7 @@ export async function completeGenerativeSession(args: {
   completedSteps: CompletedStepRecord[];
   skippedSteps?: CompletedStepRecord[];
   totalSeconds: number;
-  /** The plan being completed Ã¢â‚¬” used to attribute outcomes to ingredients. */
+  /** The plan being completed Ã¢â‚¬â€ used to attribute outcomes to ingredients. */
   plan?: SessionPlan | null;
 }): Promise<SessionCompleteResult> {
   // A spine can exist for any composed session, not only the edge composer's.
@@ -1567,7 +1567,7 @@ export async function completeGenerativeSession(args: {
 }
 
 /**
- * Sankalpa T5 Ã¢â‚¬” score a session_spine after the user closes the session.
+ * Sankalpa T5 Ã¢â‚¬â€ score a session_spine after the user closes the session.
  * `spineId` is what compose-session-v3 returned as sessionId when the flag is on.
  * Safe to call fire-and-forget; logs and swallows failures so the UI never breaks.
  */

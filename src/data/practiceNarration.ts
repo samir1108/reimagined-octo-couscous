@@ -705,7 +705,7 @@ export const PRACTICE_NARRATION: Record<string, NarrationStep[]> = {
     },
     {
       "title": "Step 1",
-      "line": "Stand at one end of a quiet space — 10 to 20 steps long.",
+      "line": "Stand at one end of a quiet space â 10 to 20 steps long.",
       "seconds": 94,
       "breath": "still",
       "url": "/__l5e/assets-v1/f0be4985-cebd-4d5c-bea4-9c5b479cc408/walking-meditation-1.mp3"
@@ -777,7 +777,7 @@ export const PRACTICE_NARRATION: Record<string, NarrationStep[]> = {
     },
     {
       "title": "Step 3",
-      "line": "At the top of the inhale, hold the breath — soft, not tight — for as long as is comfortable.",
+      "line": "At the top of the inhale, hold the breath â soft, not tight â for as long as is comfortable.",
       "seconds": 64,
       "breath": "still",
       "url": "/__l5e/assets-v1/fee2f8b1-fef3-491d-8d6c-86a9278b6a0e/kumbhaka-3.mp3"
@@ -842,7 +842,7 @@ export const PRACTICE_NARRATION: Record<string, NarrationStep[]> = {
     },
     {
       "title": "Step 4",
-      "line": "Now exhale slowly and completely through the mouth — long, soft.",
+      "line": "Now exhale slowly and completely through the mouth â long, soft.",
       "seconds": 14,
       "breath": "still",
       "url": "/__l5e/assets-v1/a27c03ba-5bcb-46c2-8f6a-58b8f1750f90/the-sigh-4.mp3"

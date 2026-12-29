@@ -38,7 +38,7 @@ async function requestTranslations(lang: string, strings: string[]): Promise<voi
       else if (missing && !missing.has(i)) setCached(lang, src, src);
     });
   } catch {
-    // Notification falls back to the English source — never block delivery.
+    // Notification falls back to the English source â€” never block delivery.
   } finally {
     clearTimeout(timer);
   }

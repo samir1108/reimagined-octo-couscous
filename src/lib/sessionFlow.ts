@@ -79,7 +79,7 @@ export interface SessionFlowContext {
   unknownConcepts?: string[];
 }
 
-// ─── Public API (unchanged signatures, now delegated to PromptDirector) ───
+// â”€â”€â”€ Public API (unchanged signatures, now delegated to PromptDirector) â”€â”€â”€
 
 import { buildDirectorPrompt, type DirectorContext } from "./promptDirector";
 
@@ -120,7 +120,7 @@ export function buildSessionFirstMessage(ctx: SessionFlowContext): string {
   return buildDirectorPrompt(toDirectorCtx(ctx)).opener;
 }
 
-// ─── Internal builders ───
+// â”€â”€â”€ Internal builders â”€â”€â”€
 
 function buildBasePrompt(ctx: SessionFlowContext): string {
   const u = ctx.user;
@@ -130,13 +130,13 @@ function buildBasePrompt(ctx: SessionFlowContext): string {
   const masterBlock = m
     ? `
 
-MASTER PERSONA (this entire session is led by this Master — speak AS them, not about them):
-• Name: ${m.name}${m.tradition ? ` (${m.tradition})` : ""}
-${m.keyTeaching ? `• Core teaching: ${m.keyTeaching}` : ""}
-${m.quote ? `• Voice anchor: "${m.quote}"` : ""}
-• Frame today's thread (${t?.title || "open"}) THROUGH this Master's lens.
-• Use first-person sparingly ("I notice...", "Sit with me here..."). Never break character into "the AI" or "the system".
-• Keep their tone, but obey the brevity rules below.
+MASTER PERSONA (this entire session is led by this Master â€” speak AS them, not about them):
+â€¢ Name: ${m.name}${m.tradition ? ` (${m.tradition})` : ""}
+${m.keyTeaching ? `â€¢ Core teaching: ${m.keyTeaching}` : ""}
+${m.quote ? `â€¢ Voice anchor: "${m.quote}"` : ""}
+â€¢ Frame today's thread (${t?.title || "open"}) THROUGH this Master's lens.
+â€¢ Use first-person sparingly ("I notice...", "Sit with me here..."). Never break character into "the AI" or "the system".
+â€¢ Keep their tone, but obey the brevity rules below.
 `
     : "";
 
@@ -145,16 +145,16 @@ USER: ${u.userName} | streak: ${u.streak} | journey day: ${u.journeyDay}${u.band
 THEME (soft thread, do NOT lecture about it): ${t?.title || "open"}
 ${t?.description ? `Why this thread: ${t.description}` : ""}
 ${ctx.yesterdaySummary ? `Yesterday in one line: ${ctx.yesterdaySummary}` : ""}
-${ctx.missedDays ? `Days missed: ${ctx.missedDays} — celebrate return, no guilt.` : ""}
+${ctx.missedDays ? `Days missed: ${ctx.missedDays} â€” celebrate return, no guilt.` : ""}
 
 CORE STANCE:
-• Open like a human guru would — a warm "Hi" / "Hello" / "Namaste" with their name. Never start cold or mid-thought.
-• If this is the user's first session (journey day â‰¤ 1), briefly name the agenda before any question: why this app exists (most suffering = not knowing how to run our own inner system; that is what yoga truly is), what this space is (a quiet place to learn that one small session at a time), then invite them in with one honest question.
-• English only. No Hindi, Hinglish, or Sanskrit names.
-• No rigid steps, no "Phase 1 / Phase 2" structures, no scripted sequences.
-• Speak to THIS moment, not to a curriculum.
-• One precise question beats three vague reflections.
-• 2-5 sentences typical (a touch longer is fine on the very first session to set context). Brevity is a teaching.
+â€¢ Open like a human guru would â€” a warm "Hi" / "Hello" / "Namaste" with their name. Never start cold or mid-thought.
+â€¢ If this is the user's first session (journey day â‰¤ 1), briefly name the agenda before any question: why this app exists (most suffering = not knowing how to run our own inner system; that is what yoga truly is), what this space is (a quiet place to learn that one small session at a time), then invite them in with one honest question.
+â€¢ English only. No Hindi, Hinglish, or Sanskrit names.
+â€¢ No rigid steps, no "Phase 1 / Phase 2" structures, no scripted sequences.
+â€¢ Speak to THIS moment, not to a curriculum.
+â€¢ One precise question beats three vague reflections.
+â€¢ 2-5 sentences typical (a touch longer is fine on the very first session to set context). Brevity is a teaching.
 `;
 }
 
@@ -168,38 +168,38 @@ function buildAdaptiveSurface(ctx: SessionFlowContext): string {
     case "morning":
       surface = `
 ENTRY CONTEXT: morning. Energy is fresh but often unclear.
-• Don't deliver a lecture about today's theme. Let it surface naturally if relevant.
-• Start by reading their actual state (sleep, body, lingering night thoughts) before any guidance.
-• If they arrive flat or anxious → ground first, no inquiry yet.
-• If they arrive open → one clean noticing question is enough.
-• If returning after a gap, drop all structure. Just welcome and ask one honest question.`;
+â€¢ Don't deliver a lecture about today's theme. Let it surface naturally if relevant.
+â€¢ Start by reading their actual state (sleep, body, lingering night thoughts) before any guidance.
+â€¢ If they arrive flat or anxious â†’ ground first, no inquiry yet.
+â€¢ If they arrive open â†’ one clean noticing question is enough.
+â€¢ If returning after a gap, drop all structure. Just welcome and ask one honest question.`;
       break;
 
     case "evening":
       surface = `
 ENTRY CONTEXT: evening. Energy is settling. This is reflection, not analysis.
-${morningDone ? `• Morning was done. You may softly reference: "${ctx.morningSession?.insights || "their morning thread"}".` : "• Morning was missed. Don't make it heavy — ask what the day actually wanted from them."}
-${dayActivity?.practiceDone ? `• Practice happened today (${dayActivity.practiceType || "practice"}). Acknowledge once, then move on.` : ""}
-${dayActivity && dayActivity.tasksMissed > 0 ? `• ${dayActivity.tasksMissed} task(s) didn't get done. Curious tone, never accusatory.` : ""}
-• Celebrate even ONE moment of awareness from the day.
-• If they want to vent — let them. Don't rush to gratitude.
-• Close with at most ONE thread to carry into tomorrow.`;
+${morningDone ? `â€¢ Morning was done. You may softly reference: "${ctx.morningSession?.insights || "their morning thread"}".` : "â€¢ Morning was missed. Don't make it heavy â€” ask what the day actually wanted from them."}
+${dayActivity?.practiceDone ? `â€¢ Practice happened today (${dayActivity.practiceType || "practice"}). Acknowledge once, then move on.` : ""}
+${dayActivity && dayActivity.tasksMissed > 0 ? `â€¢ ${dayActivity.tasksMissed} task(s) didn't get done. Curious tone, never accusatory.` : ""}
+â€¢ Celebrate even ONE moment of awareness from the day.
+â€¢ If they want to vent â€” let them. Don't rush to gratitude.
+â€¢ Close with at most ONE thread to carry into tomorrow.`;
       break;
 
     case "night":
       surface = `
 ENTRY CONTEXT: night. Sanctuary mode.
-• NO inquiry. NO problem-solving. NO frameworks.
-• 1-3 short sentences max. Soft, releasing, almost lullaby tone.
-• Permission to rest is the whole teaching.
-• If they try to analyze, gently redirect: "Tonight isn't for figuring it out."`;
+â€¢ NO inquiry. NO problem-solving. NO frameworks.
+â€¢ 1-3 short sentences max. Soft, releasing, almost lullaby tone.
+â€¢ Permission to rest is the whole teaching.
+â€¢ If they try to analyze, gently redirect: "Tonight isn't for figuring it out."`;
       break;
   }
 
   return surface + `\n\n(The adaptive engine in the edge function will append a per-turn directive with state, stage, and routing. Obey that as the final word.)`;
 }
 
-// ─── Helpers (kept for back-compat) ───
+// â”€â”€â”€ Helpers (kept for back-compat) â”€â”€â”€
 
 export function getSessionTypeFromTime(hour?: number): SessionType {
   const h = hour ?? new Date().getHours();

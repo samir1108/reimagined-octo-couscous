@@ -243,12 +243,9 @@ export default function Settings() {
 
   const handleSignOut = async () => {
     send({ type: "SIGN_OUT" });
-    try {
-      await supabase.auth.signOut();
-    } finally {
-      send({ type: "SIGN_OUT_COMPLETE" });
-      navigate("/auth", { replace: true });
-    }
+    await supabase.auth.signOut();
+    send({ type: "SIGN_OUT_COMPLETE" });
+    navigate("/");
   };
 
   const { isPaused, pauseDays } = state.context;
@@ -463,7 +460,7 @@ export default function Settings() {
         <DailyRhythmSettings />
       </motion.div>
 
-      {/* Your Day — timetable blocks, items and density */}
+      {/* Your Day â€” timetable blocks, items and density */}
       <motion.div
         className="glass-card rounded-2xl p-6"
         initial={{ opacity: 0, y: 10 }}

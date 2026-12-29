@@ -284,7 +284,7 @@ export default function GuideHome({
         )}
       </motion.section>
 
-      {/* ── Your path ─────────────────────────────────────────── */}
+      {/* â”€â”€ Your path â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {(program || onOpenMasters) && (
         <motion.section
           initial={{ opacity: 0, y: 16 }}

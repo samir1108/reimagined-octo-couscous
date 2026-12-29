@@ -34,7 +34,6 @@ const INTERACTION_ENGINE: Record<WidgetInteraction, WidgetEngine[]> = {
   voice: ["writing"],
   select: ["selection"],
   multi: ["checklist"],
-  checklist: ["checklist"],
   inquiry: ["inquiry"],
   ritual: ["guided"],
   music: ["ambient", "audio"],

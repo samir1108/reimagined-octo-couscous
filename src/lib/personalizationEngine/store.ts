@@ -15,7 +15,7 @@ async function userId(): Promise<string | null> {
   return data.user?.id ?? null;
 }
 
-// ── Open Threads ──────────────────────────────────────────────────────────────
+// â”€â”€ Open Threads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function listOpenThreads(status?: ThreadStatus): Promise<OpenThread[]> {
   const u = await userId();
@@ -112,7 +112,7 @@ function rowToThread(r: any): OpenThread {
   };
 }
 
-// ── User Goals ────────────────────────────────────────────────────────────────
+// â”€â”€ User Goals â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function listUserGoals(status?: GoalStatus): Promise<UserGoal[]> {
   const u = await userId();
@@ -164,7 +164,7 @@ function rowToGoal(r: any): UserGoal {
   };
 }
 
-// ── Session Observations ──────────────────────────────────────────────────────
+// â”€â”€ Session Observations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function recordObservation(input: {
   sessionId?: string | null;
@@ -218,7 +218,7 @@ function rowToObs(r: any): SessionObservation {
   };
 }
 
-// ── Living Experiments ────────────────────────────────────────────────────────
+// â”€â”€ Living Experiments â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function createExperiment(input: {
   threadId?: string | null;
@@ -278,7 +278,7 @@ function rowToExp(r: any): LivingExperiment {
   };
 }
 
-// ── Session Feedback ──────────────────────────────────────────────────────────
+// â”€â”€ Session Feedback â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function recordFeedback(input: {
   sessionId?: string | null;
@@ -310,7 +310,7 @@ export async function recordFeedback(input: {
   };
 }
 
-// ── Personalization Events (audit) ────────────────────────────────────────────
+// â”€â”€ Personalization Events (audit) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function logPersonalizationEvent(kind: string, payload: Record<string, unknown> = {}): Promise<void> {
   const u = await userId();

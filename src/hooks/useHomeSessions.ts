@@ -152,7 +152,7 @@ export function useHomeSessions({
       navigate(`/app/session/${sessionId}`);
       return;
     } catch (e: unknown) {
-      // Credits redirects are handled by triggerInsufficientCredits — don't
+      // Credits redirects are handled by triggerInsufficientCredits â€” don't
       // bypass them with a local session.
       if ((e as Error)?.message === "insufficient_credits") throw e;
       console.warn("[useHomeSessions] session composition failed:", e);

@@ -1,11 +1,11 @@
 ﻿/**
- * useAppGuide — the voice session behind the App Guide screen.
+ * useAppGuide â€” the voice session behind the App Guide screen.
  *
  * Owns nothing visual. Given the orb, it produces: what to say, what is being
  * said, whether the mic is open, and a transcript of the exchange.
  *
- * Speech goes through the shared `tts-speak` path (Deepgram Aura → ElevenLabs
- * → browser) and listening goes through `stt-listen` (Deepgram Nova-3 →
+ * Speech goes through the shared `tts-speak` path (Deepgram Aura â†’ ElevenLabs
+ * â†’ browser) and listening goes through `stt-listen` (Deepgram Nova-3 â†’
  * browser). Both already degrade silently, so this hook only sequences them.
  */
 import { useCallback, useEffect, useRef, useState } from "react";

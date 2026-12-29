@@ -25,7 +25,7 @@ import { GlobalPresenceOrb } from "@/components/orb";
 import AppPreloader from "@/components/AppPreloader";
 import { resolveScreenPlaceholder } from "@/lib/ui/screenPlaceholder";
 
-// Eager — only the landing entry (public "/") pays first-paint cost.
+// Eager â€” only the landing entry (public "/") pays first-paint cost.
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
@@ -34,7 +34,7 @@ import Gates from "./pages/Gates";
 const AppEntry = lazy(() => import("./pages/AppEntry"));
 const Home = lazy(() => import("./pages/Home"));
 
-// Lazy — code-split routes. We prefetch them all in the background after first
+// Lazy â€” code-split routes. We prefetch them all in the background after first
 // paint so navigation feels instant and the Suspense fallback is never shown.
 const lazyImporters = {
   HopeLanding:               () => import("./pages/hope/HopeLanding"),
@@ -341,7 +341,7 @@ const Launch                    = lazy(() => import("./pages/Launch"));
  * Stage 1 (after 2s idle): only the handful of routes a freshly-landed user
  *   is most likely to navigate to next.
  * Stage 2 (after first user interaction): everything else (admin, enterprise,
- *   blog, charts, etc.) — no longer competes with initial paint.
+ *   blog, charts, etc.) â€” no longer competes with initial paint.
  */
 if (typeof window !== "undefined") {
   const idle = (cb: () => void) =>
@@ -364,8 +364,8 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: 2,
-      staleTime: 1000 * 60 * 5, // 5 min — data stays fresh
-      gcTime: 1000 * 60 * 60 * 24, // 24h — keep in cache for persistence
+      staleTime: 1000 * 60 * 5, // 5 min â€” data stays fresh
+      gcTime: 1000 * 60 * 60 * 24, // 24h â€” keep in cache for persistence
       refetchOnWindowFocus: false,
     },
   },
@@ -385,7 +385,7 @@ function RouteFallback() {
     <AppPreloader
       screen={screen}
       width={width}
-      label={`Opening ${label}…`}
+      label={`Opening ${label}â€¦`}
       className="min-h-[100dvh]"
     />
   );
@@ -487,14 +487,14 @@ const App = () => (
                   <Route path="/knowledge/:category/:slug" element={<KnowledgeEssay />} />
                   <Route path="/loops" element={<Loops />} />
                   <Route path="/loops/:slug" element={<LoopDetail />} />
-{/* Cinematic Journey — mounted OUTSIDE AppLayout so no navbar/bottom-bar chrome leaks through */}
+{/* Cinematic Journey â€” mounted OUTSIDE AppLayout so no navbar/bottom-bar chrome leaks through */}
                    <Route path="/app/cinematic-journey" element={<CinematicJourney />} />
                    <Route path="/app/orb" element={<OversoulOrbPage />} />
                    <Route path="/app/ops" element={<OpsDashboard />} />
                     <Route path="/hope-preview" element={<HopeLanding />} />
                   <Route path="/launch" element={<Launch />} />
                   <Route path="/experience/intro" element={<ExperienceIntro />} />
-                  {/* Scroll-driven product tour — mounted outside AppLayout so no chrome leaks in */}
+                  {/* Scroll-driven product tour â€” mounted outside AppLayout so no chrome leaks in */}
                   <Route path="/app-intro" element={<AppIntro />} />
                   <Route path="/experience" element={<Showroom />} />
                   <Route path="/experience/paths" element={<ExperiencePaths />} />
