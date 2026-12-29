@@ -1,14 +1,14 @@
 ﻿/**
- * App Guide â€” the spoken map of SATYUG.
+ * App Guide — the spoken map of SATYUG.
  *
  * One entry per concept a new user actually asks about: sessions, loops,
  * V-Level, H-Level, life domains, yoga, the orb, and the four spaces.
  *
  * Copy rules (they matter for voice):
- *   â€¢ `spoken` lines are short, plain, uninterrupted prose â€” they are fed to
+ *   • `spoken` lines are short, plain, uninterrupted prose — they are fed to
  *     Deepgram TTS one beat at a time. No markdown, no emoji, no parentheses.
- *   â€¢ `detail` is the on-screen long form and may use markdown.
- *   â€¢ `aliases` carry the Hinglish and English phrasings users type or say.
+ *   • `detail` is the on-screen long form and may use markdown.
+ *   • `aliases` carry the Hinglish and English phrasings users type or say.
  */
 
 export interface GuideTopic {
@@ -53,7 +53,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "When a session ends, it records what happened, and the next session starts from that, not from a template.",
     ],
     detail:
-      "Every session is assembled from **atoms** â€” prompts, instruction, silence, teaching â€” sequenced into an **archetype** (morning awakening, deep inquiry, shadow integration). The **Composer** picks the sequence from your V-Level, active loops, recent history and current energy.\n\nWhat you see is one uninterrupted flow. What runs underneath is adaptive: the session shell can lengthen a silence, soften a prompt, or end early if your state drops.",
+      "Every session is assembled from **atoms** — prompts, instruction, silence, teaching — sequenced into an **archetype** (morning awakening, deep inquiry, shadow integration). The **Composer** picks the sequence from your V-Level, active loops, recent history and current energy.\n\nWhat you see is one uninterrupted flow. What runs underneath is adaptive: the session shell can lengthen a silence, soften a prompt, or end early if your state drops.",
     followUps: ["orb", "practice", "v-level"],
     action: { label: "Open Practice", to: "/app/practice" },
     accentHue: 42,
@@ -112,7 +112,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "It is built from four primary dimensions, thought, emotion, body and spirit, using a geometric mean. So one strong dimension cannot carry the others.",
     ],
     detail:
-      "**Range:** 0.0 â€“ 10.0. The integer part is the **Band** (11 bands, 0â€“10). The fraction places you in a micro phase: entering, deepening, mastery.\n\n**Primary dimensions:** Thought, Emotion, Body, Spirit. They combine through a geometric mean â€” imbalance is punished harder than weakness.\n\n**Integration dimensions:** Action and Connection act as a multiplier of roughly 0.9 to 1.1. Insight that never reaches behaviour or relationship is discounted.\n\n**Calibration:** your first 30 days are capped at Band 1. This prevents self-report inflation and gives the system real behavioural signal first.",
+      "**Range:** 0.0 “ 10.0. The integer part is the **Band** (11 bands, 0“10). The fraction places you in a micro phase: entering, deepening, mastery.\n\n**Primary dimensions:** Thought, Emotion, Body, Spirit. They combine through a geometric mean — imbalance is punished harder than weakness.\n\n**Integration dimensions:** Action and Connection act as a multiplier of roughly 0.9 to 1.1. Insight that never reaches behaviour or relationship is discounted.\n\n**Calibration:** your first 30 days are capped at Band 1. This prevents self-report inflation and gives the system real behavioural signal first.",
     followUps: ["h-level", "sessions", "rhythm"],
     accentHue: 265,
   },
@@ -166,7 +166,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "Sessions are weighted toward your domains, so practice lands where life actually hurts.",
     ],
     detail:
-      "The app tracks twelve loop domains: **Relationships, Money, Body, Work, Identity, Family, Sexuality, Time, Health, Solitude, Performance, Meaning.**\n\nLoops are rarely isolated. A money loop and a body loop often share one root, usually scarcity or unworthiness. The Mirror Engine looks for that shared root.\n\nSession weighting also uses six practical domains â€” relationships, work and career, finance, health, creativity, spirituality â€” so the practice you get matches the life you are living.",
+      "The app tracks twelve loop domains: **Relationships, Money, Body, Work, Identity, Family, Sexuality, Time, Health, Solitude, Performance, Meaning.**\n\nLoops are rarely isolated. A money loop and a body loop often share one root, usually scarcity or unworthiness. The Mirror Engine looks for that shared root.\n\nSession weighting also uses six practical domains — relationships, work and career, finance, health, creativity, spirituality — so the practice you get matches the life you are living.",
     followUps: ["loops", "mirror", "sessions"],
     accentHue: 330,
   },
@@ -196,7 +196,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "The four paths are action, devotion, knowledge and the royal path. Most people are a mix, and the app watches that mix.",
     ],
     detail:
-      "**Eight limbs:** Yama (ethics), Niyama (observances), Asana (posture), Pranayama (breath), Pratyahara (sense withdrawal), Dharana (concentration), Dhyana (meditation), Samadhi (absorption).\n\n**Four paths:** Karma Yoga (action without attachment), Bhakti Yoga (devotion), Jnana Yoga (knowledge), Raja Yoga (the eight-limb path).\n\nThe app sequences the limbs honestly. Advanced techniques stay locked until ethics, body and attention have something to stand on. That is not gatekeeping â€” it is safety.",
+      "**Eight limbs:** Yama (ethics), Niyama (observances), Asana (posture), Pranayama (breath), Pratyahara (sense withdrawal), Dharana (concentration), Dhyana (meditation), Samadhi (absorption).\n\n**Four paths:** Karma Yoga (action without attachment), Bhakti Yoga (devotion), Jnana Yoga (knowledge), Raja Yoga (the eight-limb path).\n\nThe app sequences the limbs honestly. Advanced techniques stay locked until ethics, body and attention have something to stand on. That is not gatekeeping — it is safety.",
     followUps: ["practice", "v-level", "witness"],
     accentHue: 28,
   },
@@ -221,7 +221,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "Follow its breath if you lose the thread. That is what it is for.",
     ],
     detail:
-      "Gestures:\n\n- **Tap** â€” begin, or activate the current step.\n- **Hold** â€” open the deeper action (threshold, longer sit).\n- **Double tap** â€” repeat or re-center.\n- **Triple tap** â€” the secondary action on that screen.\n\nOn this guide screen the orb also listens. Tap to hear the tour, hold to ask a question, triple tap to stop the voice.",
+      "Gestures:\n\n- **Tap** — begin, or activate the current step.\n- **Hold** — open the deeper action (threshold, longer sit).\n- **Double tap** — repeat or re-center.\n- **Triple tap** — the secondary action on that screen.\n\nOn this guide screen the orb also listens. Tap to hear the tour, hold to ask a question, triple tap to stop the voice.",
     followUps: ["sessions", "practice", "temple"],
     accentHue: 44,
   },
@@ -247,7 +247,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "Transformation compounds here, not in inspiration.",
     ],
     detail:
-      "The twelve skills each carry their own ladder: Observe up to level seven, Inquiry to six, the rest to five. Each level has a readiness sign â€” a behavioural proof, not a feeling.\n\nPractice sessions are where the model meets the body: structured, timed, and scored on quality rather than duration.",
+      "The twelve skills each carry their own ladder: Observe up to level seven, Inquiry to six, the rest to five. Each level has a readiness sign — a behavioural proof, not a feeling.\n\nPractice sessions are where the model meets the body: structured, timed, and scored on quality rather than duration.",
     followUps: ["sessions", "yoga", "h-level"],
     action: { label: "Open Practice", to: "/app/practice" },
     accentHue: 150,
@@ -324,7 +324,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "It exists because not every moment needs to be optimized.",
     ],
     detail:
-      "The Temple hosts the master personas â€” Krishna, Buddha, Ramana and many more â€” each with a lineage voice rather than a generic assistant tone.\n\nNothing is measured here. That is deliberate: a space in the app that cannot be failed.",
+      "The Temple hosts the master personas — Krishna, Buddha, Ramana and many more — each with a lineage voice rather than a generic assistant tone.\n\nNothing is measured here. That is deliberate: a space in the app that cannot be failed.",
     followUps: ["orb", "yoga", "guide-space"],
     accentHue: 276,
   },
@@ -423,7 +423,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "That is what daily practice is doing, mechanically.",
     ],
     detail:
-      "Samskara â†’ vasana (the pull) â†’ behaviour â†’ deeper samskara. The loop feeds itself.\n\nThe intervention is boring on purpose: small, repeated, embodied sessions. Insight names the groove. Practice cuts the new one.",
+      "Samskara → vasana (the pull) → behaviour → deeper samskara. The loop feeds itself.\n\nThe intervention is boring on purpose: small, repeated, embodied sessions. Insight names the groove. Practice cuts the new one.",
     followUps: ["loops", "practice", "witness"],
     accentHue: 350,
   },
@@ -449,7 +449,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "Start with three seconds. Notice one thought, and do not follow it.",
     ],
     detail:
-      "Observation ladder: thought â†’ emotion â†’ body â†’ breath â†’ the observer itself.\n\nThe first honest win is not silence. It is catching a thought one second earlier than last week.\n\nThis is Sakshi Bhav â€” witness consciousness â€” treated as a trainable capacity, not a mystical accident.",
+      "Observation ladder: thought → emotion → body → breath → the observer itself.\n\nThe first honest win is not silence. It is catching a thought one second earlier than last week.\n\nThis is Sakshi Bhav — witness consciousness — treated as a trainable capacity, not a mystical accident.",
     followUps: ["practice", "samskara", "v-level"],
     action: { label: "Open Observation", to: "/app/observer" },
     accentHue: 200,

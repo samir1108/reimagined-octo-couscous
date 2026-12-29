@@ -1,5 +1,5 @@
 ﻿/**
- * App Guide â€” learn the app by talking to the orb.
+ * App Guide — learn the app by talking to the orb.
  *
  * The orb is the shared R3F surface; every action also has a DOM control, so
  * the same screen works with a mouse, a keyboard and a voice. Deepgram carries
@@ -130,7 +130,7 @@ export default function AppGuide() {
             App guide
           </p>
           <p className="truncate font-body text-[0.7rem] text-muted-foreground">
-            Orb voice Â· {isIntro ? "first look" : tourLabel}
+            Orb voice · {isIntro ? "first look" : tourLabel}
           </p>
         </div>
 
@@ -206,7 +206,7 @@ export default function AppGuide() {
               {guide.currentTopic ? guide.currentTopic.title : "Ask about this app"}
             </h1>
             <p className="mt-1 font-body text-[0.8rem] text-muted-foreground">
-              {guide.currentTopic ? guide.currentTopic.summary : "Sessions, loops, levels, domains, yoga â€” spoken, not skimmed."}
+              {guide.currentTopic ? guide.currentTopic.summary : "Sessions, loops, levels, domains, yoga — spoken, not skimmed."}
             </p>
           </div>
 
@@ -247,7 +247,7 @@ export default function AppGuide() {
             className="inline-flex items-center gap-2 rounded-full border border-border/40 px-4 py-3 font-body text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
           >
             <Mic className="h-3.5 w-3.5" aria-hidden />
-            {guide.phase === "listening" ? "Listeningâ€¦" : "Ask by voice"}
+            {guide.phase === "listening" ? "Listening…" : "Ask by voice"}
           </button>
           <button
             type="button"
@@ -304,7 +304,7 @@ export default function AppGuide() {
             <input
               value={input}
               onChange={(event) => setInput(event.target.value)}
-              placeholder="Type a questionâ€¦"
+              placeholder="Type a question…"
               aria-label="Ask the guide a question"
               className="min-w-0 flex-1 rounded-xl border border-border/40 bg-background/70 px-3 py-2.5 font-body text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             />

@@ -7,22 +7,41 @@ const w = (
   name: string,
   family: WidgetFamily,
   interaction: WidgetInteraction,
-  description: string,
-  slots: WidgetSlot[],
-  intensity: 1 | 2 | 3,
-  minutes: number,
+  description: string | WidgetSlot[],
+  slots: WidgetSlot[] | 1 | 2 | 3,
+  intensity: 1 | 2 | 3 | number,
+  minutes: number | undefined,
   extra: Partial<Draft> = {},
-): Draft => ({
-  id,
-  name,
-  family,
-  interaction,
-  description,
-  slots,
-  intensity,
-  seconds: Math.round(minutes * 60),
-  ...extra,
-});
+): Draft => {
+  // Several generated catalog families use a compact legacy shape:
+  // w(id, name, family, interaction, slots, intensity, minutes).
+  // Normalize that shape instead of letting malformed entries reach the bridge.
+  const legacy = Array.isArray(description);
+  const normalizedDescription = legacy
+    ? `${name}: a ${interaction} practice.`
+    : description;
+  const normalizedSlots = legacy
+    ? description as WidgetSlot[]
+    : slots as WidgetSlot[];
+  const normalizedIntensity = legacy
+    ? slots as 1 | 2 | 3
+    : intensity as 1 | 2 | 3;
+  const normalizedMinutes = legacy
+    ? (typeof intensity === "number" ? intensity : 5)
+    : (minutes ?? 5);
+
+  return {
+    id,
+    name,
+    family,
+    interaction,
+    description: normalizedDescription,
+    slots: normalizedSlots,
+    intensity: normalizedIntensity,
+    seconds: Math.round(normalizedMinutes * 60),
+    ...extra,
+  };
+};
 
 // All 206 widgets are built — the hand-crafted renderers in
 // implementations.tsx plus the config-driven entries in generatedWidgets.tsx.
@@ -1881,7 +1900,7 @@ const BUILT_SET = new Set([
 ]);
 
 const rows: Draft[] = [
-  // â”€â”€ Arrival â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Arrival ───────────────────────────────────────────────────────────────
   w("safety_gate", "Safety Gate", "arrival", "safety", "Check the room, the body, and the support you have before going inward.", ["arrive"], 1, 1, { aftercare: ["mood_wheel"] }),
   w("mood_wheel", "Mood Check", "arrival", "wheel", "Name the weather without explaining it.", ["arrive", "integrate"], 1, 1),
   w("energy_slider", "Energy Level", "arrival", "scale", "Mark how much fuel is actually in the tank.", ["arrive"], 1, 1),
@@ -1895,7 +1914,7 @@ const rows: Draft[] = [
   w("intention_setter", "Intention", "arrival", "write", "One sentence for why this sitting exists.", ["arrive"], 1, 2),
   w("dedication_card", "Dedication", "arrival", "select", "Offer the practice to someone or something larger.", ["arrive"], 1, 1),
 
-  // â”€â”€ Breath â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Breath ────────────────────────────────────────────────────────────────
   w("breath_orb", "Breath Orb", "breath", "breath", "Follow one pace until the body believes it is safe.", ["attune", "work"], 1, 5),
   w("breath_hold", "Breath Hold", "breath", "breath", "Short holds with full rest between rounds.", ["work"], 2, 5, { aftercare: ["mood_delta"] }),
   w("breath_counter", "Breath Count", "breath", "counter", "Count ten breaths, then begin again at one.", ["attune"], 1, 5),
@@ -1909,7 +1928,7 @@ const rows: Draft[] = [
   w("co2_tolerance", "CO2 Tolerance", "breath", "breath", "Measure comfortable retention, never force.", ["work"], 2, 4),
   w("retention_timer", "Retention Timer", "breath", "timer", "One hold, with an easy exit.", ["work"], 2, 3),
 
-  // â”€â”€ Attention â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Attention ─────────────────────────────────────────────────────────────
   w("meditation_timer", "Meditation Timer", "attention", "timer", "One bell, one posture, no agenda.", ["work"], 2, 10),
   w("interval_bell", "Interval Bell", "attention", "timer", "A bell every few minutes to call attention home.", ["work"], 1, 10),
   w("anchor_picker", "Anchor", "attention", "select", "Breath, sound, sensation, or open space.", ["attune"], 1, 1),
@@ -1921,11 +1940,11 @@ const rows: Draft[] = [
   w("sound_field", "Sound Field", "attention", "voice", "Open to the farthest sound, then the nearest.", ["work"], 1, 5),
   w("silence_meter", "Silence Meter", "attention", "signal", "Watch the room quiet down around you.", ["work"], 1, 5, { requires: ["mic"] }),
   w("thought_labeler", "Thought Labeler", "attention", "select", "Planning, memory, worry, judgement, or fantasy.", ["work"], 2, 5),
-  w("attention_shift", "Attention Shift", "attention", "timer", "Breath, sound, body, space â€” one at a time.", ["work"], 2, 6),
+  w("attention_shift", "Attention Shift", "attention", "timer", "Breath, sound, body, space — one at a time.", ["work"], 2, 6),
   w("body_anchor", "Body Anchor", "attention", "body-map", "Choose one contact point and stay with it.", ["attune"], 1, 4),
   w("wandering_check", "Wandering Check", "attention", "select", "Where did the mind go, and with what tone?", ["integrate"], 1, 1),
 
-  // â”€â”€ Body â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Body ──────────────────────────────────────────────────────────────────
   w("body_scan", "Body Scan", "body", "body-map", "Move attention through regions; skip anywhere you prefer.", ["work", "release"], 2, 8),
   w("region_zoom", "Region Zoom", "body", "body-map", "Stay with the region that speaks first.", ["work"], 2, 5),
   w("progressive_relax", "Progressive Relax", "body", "timer", "Tense for five, release for ten.", ["release"], 1, 8),
@@ -1943,7 +1962,7 @@ const rows: Draft[] = [
   w("step_counter", "Steps", "body", "counter", "Count steps or let the device count them.", ["work"], 1, 10, { requires: ["wearable"] }),
   w("dance_flow", "Dance", "body", "music", "Move without choreography for three songs.", ["release"], 2, 9),
 
-  // â”€â”€ Emotion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Emotion ───────────────────────────────────────────────────────────────
   w("emotion_wheel", "Emotion Wheel", "emotion", "wheel", "Name what is here before explaining it.", ["arrive", "release"], 2, 2),
   w("intensity_slider", "Intensity", "emotion", "scale", "How loud is it right now?", ["arrive", "release", "integrate"], 1, 1),
   w("trigger_map", "Trigger Map", "emotion", "body-map", "Where did the charge begin?", ["work"], 2, 4),
@@ -1961,7 +1980,7 @@ const rows: Draft[] = [
   w("fear_ladder", "Fear Ladder", "emotion", "plan", "List the rungs, then pick the lowest.", ["work"], 2, 8),
   w("self_compassion", "Self-Compassion", "emotion", "write", "Speak to yourself as you would to a friend.", ["release", "integrate"], 1, 5),
 
-  // â”€â”€ Inquiry â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Inquiry ───────────────────────────────────────────────────────────────
   w("self_inquiry", "Self-Inquiry", "inquiry", "inquiry", "Who is aware of this?", ["work"], 3, 8),
   w("belief_audit", "Belief Audit", "inquiry", "write", "What must be true for this story to hold?", ["work"], 2, 8),
   w("evidence_scale", "Evidence Scale", "inquiry", "scale", "How much evidence actually supports it?", ["work"], 2, 4),
@@ -1977,7 +1996,7 @@ const rows: Draft[] = [
   w("assumption_flip", "Assumption Flip", "inquiry", "write", "Assume the opposite for one minute.", ["work"], 2, 4),
   w("future_self_interview", "Future Self", "inquiry", "write", "Ask the version of you who already integrated this.", ["integrate"], 1, 6),
 
-  // â”€â”€ Journal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Journal ───────────────────────────────────────────────────────────────
   w("free_write", "Free Write", "journal", "write", "Five minutes, no editing, no audience.", ["release", "integrate"], 1, 5),
   w("prompt_write", "Prompted Write", "journal", "write", "One question, one honest paragraph.", ["work", "integrate"], 1, 5),
   w("one_line", "One Line", "journal", "write", "One sentence that tells the truth.", ["integrate"], 1, 1),
@@ -1993,7 +2012,7 @@ const rows: Draft[] = [
   w("photo_capture", "Photo", "journal", "gallery", "Capture what this moment looks like.", ["integrate"], 1, 2, { requires: ["camera"] }),
   w("video_selfie", "Video Selfie", "journal", "voice", "Say one line to tomorrow's you.", ["integrate"], 1, 3, { requires: ["camera", "mic"] }),
 
-  // â”€â”€ Wisdom â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Wisdom ────────────────────────────────────────────────────────────────
   w("scripture_reader", "Reading", "wisdom", "gallery", "Read slowly; stop at the line that catches you.", ["work"], 1, 5),
   w("line_hold", "Line Hold", "wisdom", "ritual", "Stay with one line for ten breaths.", ["work"], 1, 4),
   w("commentary_pane", "Commentary", "wisdom", "gallery", "A second voice on the same verse.", ["work"], 1, 6),
@@ -2005,7 +2024,7 @@ const rows: Draft[] = [
   w("lineage_story", "Lineage Story", "wisdom", "gallery", "How this practice travelled to you.", ["work"], 1, 6),
   w("glossary", "Glossary", "wisdom", "gallery", "The word you keep skipping.", ["work"], 1, 2),
 
-  // â”€â”€ Devotion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Devotion ──────────────────────────────────────────────────────────────
   w("jap_counter", "Japa", "devotion", "counter", "Repeat until the count disappears.", ["work"], 1, 8),
   w("mantra_player", "Mantra", "devotion", "music", "Let the recording carry the repetition.", ["attune", "work"], 1, 8),
   w("arati_flame", "Arati", "devotion", "ritual", "Offer light and watch it steady.", ["seal"], 1, 3),
@@ -2019,7 +2038,7 @@ const rows: Draft[] = [
   w("puja_steps", "Puja", "devotion", "multi", "A short sequence of offerings.", ["work"], 1, 8),
   w("blessing_send", "Blessing", "devotion", "select", "Send it to someone who needs it.", ["seal"], 1, 2),
 
-  // â”€â”€ Sound â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Sound ─────────────────────────────────────────────────────────────────
   w("ambient_mixer", "Ambient Mixer", "sound", "music", "Layer rain, drone, and room tone.", ["attune"], 1, 10),
   w("binaural_pad", "Binaural Pad", "sound", "music", "Headphones on; one tone per ear.", ["work"], 1, 10, { requires: ["mic"] }),
   w("chakra_tones", "Chakra Tones", "sound", "gallery", "One tone, one centre.", ["work"], 1, 7),
@@ -2031,7 +2050,7 @@ const rows: Draft[] = [
   w("silence_timer", "Silence", "sound", "timer", "No input. Just the room.", ["work"], 1, 5),
   w("voice_memo", "Voice Memo", "sound", "voice", "Capture the tone, not the words.", ["integrate"], 1, 2, { requires: ["mic"] }),
 
-  // â”€â”€ Relational â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Relational ────────────────────────────────────────────────────────────
   w("dyad_prompt", "Dyad", "relational", "select", "Take turns; one speaks, one listens.", ["work"], 2, 10),
   w("active_listening", "Active Listening", "relational", "timer", "Reflect back before replying.", ["work"], 2, 6),
   w("repair_sentence", "Repair", "relational", "write", "Own it, name the impact, ask what helps.", ["release"], 2, 5),
@@ -2043,7 +2062,7 @@ const rows: Draft[] = [
   w("consent_card", "Consent", "relational", "multi", "What is welcome, what is not, what is unsure.", ["arrive"], 1, 2),
   w("co_session_invite", "Co-Session", "relational", "meta", "Invite one person into a shared sitting.", ["arrive"], 1, 1, { requires: ["network"] }),
 
-  // â”€â”€ Behavior â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Behavior ──────────────────────────────────────────────────────────────
   w("micro_act", "Micro Act", "behavior", "plan", "One small true act, done now.", ["seal", "work"], 1, 2),
   w("commitment_contract", "Commitment", "behavior", "write", "Write the when, where, and how.", ["seal"], 1, 3),
   w("implementation_intention", "If-Then", "behavior", "plan", "If X happens, I will Y.", ["seal"], 1, 3),
@@ -2057,7 +2076,7 @@ const rows: Draft[] = [
   w("friction_mapper", "Friction Map", "behavior", "multi", "Remove one step between you and the act.", ["work"], 1, 4),
   w("environment_design", "Environment", "behavior", "plan", "Change the room, change the default.", ["work"], 1, 4),
 
-  // â”€â”€ Integration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Integration ───────────────────────────────────────────────────────────
   w("insight_card", "Insight", "integration", "write", "One sentence to close the loop.", ["integrate", "seal"], 1, 2),
   w("carry_forward", "Carry Forward", "integration", "write", "One thing to bring into the next hour.", ["integrate"], 1, 2),
   w("next_step", "Next Step", "integration", "plan", "The smallest next action.", ["integrate"], 1, 2),
@@ -2071,7 +2090,7 @@ const rows: Draft[] = [
   w("practice_prescription", "Prescription", "integration", "plan", "What to practice before the next sitting.", ["seal"], 1, 3),
   w("return_ticket", "Return Ticket", "integration", "meta", "Book the next sitting before you leave.", ["seal"], 1, 1),
 
-  // â”€â”€ Creative â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Creative ──────────────────────────────────────────────────────────────
   w("sand_mandala", "Sand Mandala", "creative", "gallery", "Build it slowly; sweep it at the end.", ["work", "release"], 1, 10),
   w("raga_builder", "Raga Builder", "creative", "music", "Choose a scale and let it loop.", ["work"], 1, 8),
   w("kolam_draw", "Kolam", "creative", "gallery", "One continuous line, no planning.", ["attune"], 1, 5),
@@ -2083,7 +2102,7 @@ const rows: Draft[] = [
   w("altar_scene", "Altar Scene", "creative", "gallery", "Compose a scene to return to.", ["seal"], 1, 4),
   w("rhythm_pad", "Rhythm Pad", "creative", "music", "Tap a slow pulse and breathe with it.", ["attune"], 1, 4),
 
-  // â”€â”€ Session meta â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Session meta ──────────────────────────────────────────────────────────
   w("agenda_map", "Agenda", "meta", "meta", "See the arc before you enter it.", ["arrive"], 1, 1),
   w("duration_chooser", "Duration", "meta", "meta", "Change the container, not the practice.", ["arrive"], 1, 1),
   w("ambient_picker", "Ambient", "meta", "gallery", "Choose the world behind the sitting.", ["arrive", "attune"], 1, 1),
@@ -2095,7 +2114,7 @@ const rows: Draft[] = [
   w("session_replay", "Replay", "meta", "summary", "Walk the arc again, without the content.", ["integrate"], 1, 2),
   w("companion_mode", "Companion Mode", "meta", "select", "Quiet, reflective, or challenging.", ["arrive"], 1, 1),
 
-  // â”€â”€ Signals â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Signals ───────────────────────────────────────────────────────────────
   w("pulse_check", "Pulse Check", "signals", "signal", "A rough pulse before and after.", ["arrive", "integrate"], 1, 1, { requires: ["camera"] }),
   w("hrv_link", "HRV Link", "signals", "signal", "Read the strap if it is connected.", ["integrate"], 1, 1, { requires: ["wearable"] }),
   w("breath_rate_mic", "Breath Rate", "signals", "signal", "Estimate pace from the microphone.", ["attune"], 1, 2, { requires: ["mic"] }),

@@ -19,7 +19,7 @@ function parseSeconds(duration: string): number {
 }
 
 /**
- * PRACTICE RITUAL â€” makes the lineage practice actionable inside Guide.
+ * PRACTICE RITUAL — makes the lineage practice actionable inside Guide.
  * A quiet countdown, the master's portrait, and the practice's own steps.
  * No new backend; it is a doorway from the summary into the body.
  */

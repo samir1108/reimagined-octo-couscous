@@ -44,7 +44,7 @@ export function OversoulOrbPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="text-center p-8">
-        <div className="text-6xl mb-4">Ã°Å¸ÂªÂ</div>
+        <div className="text-6xl mb-4">🪐</div>
         <h1 className="text-3xl font-bold mb-4">Oversoul Orb</h1>
         <p className="text-muted-foreground mb-8">The Orb experience is coming soon.</p>
       </div>

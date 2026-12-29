@@ -463,7 +463,7 @@ export default function Settings() {
         <DailyRhythmSettings />
       </motion.div>
 
-      {/* Your Day â€” timetable blocks, items and density */}
+      {/* Your Day — timetable blocks, items and density */}
       <motion.div
         className="glass-card rounded-2xl p-6"
         initial={{ opacity: 0, y: 10 }}

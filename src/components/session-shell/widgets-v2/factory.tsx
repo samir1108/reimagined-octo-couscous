@@ -226,6 +226,24 @@ export interface ChecklistConfig {
   skin?: "list" | "grid";
 }
 
+export interface SafetyConfig {
+  renderer: "safety";
+  note?: string;
+  skin?: "cards";
+}
+
+export interface BreathConfig {
+  renderer: "breath";
+  note?: string;
+  skin?: "calm" | "box";
+}
+
+export interface WheelConfig {
+  renderer: "wheel";
+  note?: string;
+  skin?: "radial" | "cards";
+}
+
 export type WidgetFactorySpec =
   | ScaleConfig
   | SelectConfig
@@ -243,7 +261,10 @@ export type WidgetFactorySpec =
   | InsightConfig
   | SummaryConfig
   | MetaConfig
-  | ChecklistConfig;
+  | ChecklistConfig
+  | SafetyConfig
+  | BreathConfig
+  | WheelConfig;
 
 function sealButton(onSeal: () => void, disabled: boolean, label: string) {
   return (
@@ -1089,6 +1110,55 @@ export function buildRenderer(config: WidgetFactorySpec) {
     case "checklist":
       return function ChecklistShell(props: WidgetProps) {
         return <ChecklistRenderer {...props} config={config} />;
+      };
+    case "safety":
+      return function SafetyShell(props: WidgetProps) {
+        return (
+          <ChecklistRenderer
+            {...props}
+            config={{
+              renderer: "checklist",
+              items: ["I am in a safe enough setting", "I can stop at any time", "I have support nearby"],
+              required: [0, 1],
+              note: config.note,
+              skin: "grid",
+            }}
+          />
+        );
+      };
+    case "breath":
+      return function BreathShell(props: WidgetProps) {
+        return (
+          <TimerRenderer
+            {...props}
+            config={{
+              renderer: "timer",
+              mode: "countdown",
+              note: config.note,
+              skin: config.skin === "box" ? "horizon" : "ring",
+            }}
+          />
+        );
+      };
+    case "wheel":
+      return function WheelShell(props: WidgetProps) {
+        return (
+          <GalleryRenderer
+            {...props}
+            config={{
+              renderer: "gallery",
+              label: "Name what is present",
+              options: [
+                { id: "one", label: "One" },
+                { id: "few", label: "A few" },
+                { id: "many", label: "Many" },
+              ],
+              columns: 2,
+              note: config.note,
+              skin: "grid",
+            }}
+          />
+        );
       };
   }
 }

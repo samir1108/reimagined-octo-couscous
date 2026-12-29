@@ -128,7 +128,7 @@ export function buildExplorationDirective(input: DirectiveInput): string {
     blocks.push(
       [
         `LINEAGE PRACTICE (do not introduce before the close of the session):`,
-        `${practice.name} â€” ${practice.duration}. ${practice.description}`,
+        `${practice.name} — ${practice.duration}. ${practice.description}`,
         `If and only if the final phase has landed, you may offer it as one possibility in a single sentence, e.g. "If you'd like to carry this further, ${practice.masterName} used a practice called ${practice.name}."`,
         `Never require it. The summary screen will also offer it to the user.`,
       ].join("\n"),

@@ -34,11 +34,11 @@ export function WisdomReadStep() {
       }
     >
       <blockquote className="relative py-4 text-center">
-        <span className="absolute -top-2 left-0 font-serif text-6xl leading-none text-primary/20">â€œ</span>
+        <span className="absolute -top-2 left-0 font-serif text-6xl leading-none text-primary/20">✨</span>
         <p className="font-serif text-2xl leading-relaxed sm:text-3xl">
           {currentStep.prompt}
         </p>
-        <span className="absolute -bottom-6 right-0 font-serif text-6xl leading-none text-primary/20">â€</span>
+        <span className="absolute -bottom-6 right-0 font-serif text-6xl leading-none text-primary/20">”</span>
       </blockquote>
       {rereads > 0 ? (
         <p className="mt-2 text-center text-xs text-muted-foreground">

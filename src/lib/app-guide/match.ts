@@ -1,5 +1,5 @@
 ﻿/**
- * App Guide â€” intent matching.
+ * App Guide — intent matching.
  *
  * Pure functions, no React. A spoken question is normalized, command words are
  * stripped, and every topic is scored on alias phrases plus token overlap with

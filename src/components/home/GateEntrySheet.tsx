@@ -182,9 +182,14 @@ export function GateEntrySheet({
                 className={cn(
                   "relative p-3 rounded-xl border-2 transition-all",
                   focusType === option.value
-                    ? `border-[${gateColor}] bg-[${gateColor}]10`
+                    ? "border-2"
                     : "border-border/40 bg-muted/20 hover:border-border/60",
                 )}
+                style={
+                  focusType === option.value
+                    ? { borderColor: gateColor, backgroundColor: `${gateColor.replace(/\)$/, " / 0.06)")}` }
+                    : undefined
+                }
               >
                 <div className="flex items-center justify-center mb-1">
                   {option.icon}
@@ -210,9 +215,14 @@ export function GateEntrySheet({
                 className={cn(
                   "px-4 py-2 rounded-xl border-2 text-sm font-medium transition-all",
                   durationMin === d
-                    ? `border-[${gateColor}] bg-[${gateColor}]10 text-[${gateColor}]`
+                    ? "border-2"
                     : "border-border/40 bg-muted/20 text-foreground hover:border-border/60",
                 )}
+                style={
+                  durationMin === d
+                    ? { borderColor: gateColor, backgroundColor: `${gateColor.replace(/\)$/, " / 0.06)")}`, color: gateColor }
+                    : undefined
+                }
               >
                 {d} min
               </button>
@@ -252,9 +262,14 @@ export function GateEntrySheet({
                     className={cn(
                       "p-3 rounded-xl border-2 text-left transition-all",
                       energy === option.value
-                        ? `border-[${gateColor}] bg-[${gateColor}]10`
+                        ? "border-2"
                         : "border-border/40 bg-muted/20 hover:border-border/60",
                     )}
+                    style={
+                      energy === option.value
+                        ? { borderColor: gateColor, backgroundColor: `${gateColor.replace(/\)$/, " / 0.06)")}` }
+                        : undefined
+                    }
                   >
                     <div className="font-medium capitalize">{option.label}</div>
                     <div className="text-xs text-muted-foreground/70 mt-0.5">{option.description}</div>
@@ -278,9 +293,14 @@ export function GateEntrySheet({
                     className={cn(
                       "p-3 rounded-xl border-2 text-left transition-all",
                       guideStyle === option.value
-                        ? `border-[${gateColor}] bg-[${gateColor}]10`
+                        ? "border-2"
                         : "border-border/40 bg-muted/20 hover:border-border/60",
                     )}
+                    style={
+                      guideStyle === option.value
+                        ? { borderColor: gateColor, backgroundColor: `${gateColor.replace(/\)$/, " / 0.06)")}` }
+                        : undefined
+                    }
                   >
                     <div className="font-medium capitalize">{option.label}</div>
                     <div className="text-xs text-muted-foreground/70 mt-0.5">{option.description}</div>
@@ -300,8 +320,7 @@ export function GateEntrySheet({
                 placeholder="What would you like to explore or cultivate?"
                 rows={3}
                 className={cn(
-                  "w-full p-3 rounded-xl border bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:border-transparent resize-none",
-                  `focus:ring-[${gateColor}]`
+                  "w-full p-3 rounded-xl border bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:border-transparent resize-none"
                 )}
                 maxLength={500}
               />
