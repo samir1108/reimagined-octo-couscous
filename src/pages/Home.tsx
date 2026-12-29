@@ -47,6 +47,7 @@ import PwaInstallCard from "@/components/pwa/PwaInstallCard";
 import PureConsciousnessMeditation from "@/components/home/PureConsciousnessMeditation";
 import RunningProgramCard from "@/components/home/RunningProgramCard";
 import LastSessionResultCard from "@/components/home/LastSessionResultCard";
+import SessionOrbStage from "@/components/home/SessionOrbStage";
 import { clearLastSessionResult, loadTodaysSessionResult } from "@/lib/lastSessionResult";
 import type { DayItemStartRequest } from "@/lib/dayPlan";
 import { CountUp } from "@/design-system";
