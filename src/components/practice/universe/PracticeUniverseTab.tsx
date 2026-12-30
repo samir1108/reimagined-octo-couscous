@@ -16,9 +16,9 @@ import { adaptPractice } from "@/lib/practice/universe/adaptive";
 import { searchPractices } from "@/lib/practice/universe/search";
 import { buildTodayModel } from "@/lib/practice/universe/today";
 import { readFavorites, writeFavorites } from "@/lib/practice/universe/favorites";
+import { recordPracticeCompletion } from "@/lib/practice/universe/record";
 import type {
   PracticeEvidenceEntryV3,
-  PracticeEvidenceV3,
   PracticeLevel,
   PracticeSpec,
   PracticeType,
@@ -65,6 +65,10 @@ export function PracticeUniverseTab() {
   const [activePracticeId, setActivePracticeId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(SEARCH_PAGE_SIZE);
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => readFavorites());
+  const [completionNotice, setCompletionNotice] = useState<{
+    message: string;
+    nextPracticeId: string | null;
+  } | null>(null);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
@@ -230,27 +234,25 @@ export function PracticeUniverseTab() {
 
   const handleComplete = (result: PracticeSessionResult) => {
     if (!activePractice) return;
-    const previous = evidence.entries[result.practiceId];
-    const entry: PracticeEvidenceEntryV3 = {
-      practiceId: activePractice.id,
-      domainId: activePractice.domainId,
-      level: activePractice.level,
-      completedAt: new Date().toISOString(),
+    const recorded = recordPracticeCompletion({
+      evidence,
+      practice: activePractice,
       selfReport: result.selfReport,
       confidence: result.confidence,
-      attempts: (previous?.attempts ?? 0) + 1,
-      observations: result.observations > 0 ? result.observations : undefined,
-      note: result.note || undefined,
-      integration: result.integration || undefined,
+      integration: result.integration,
+      note: result.note,
+      observations: result.observations,
       durationSec: result.durationSec,
-      source: "practice",
-    };
-    const next: PracticeEvidenceV3 = {
-      version: 3,
-      updatedAt: new Date().toISOString(),
-      entries: { ...evidence.entries, [result.practiceId]: entry },
-    };
-    saveEvidence(next);
+    });
+    saveEvidence(recorded.evidence);
+    const nextId = recorded.nextPractice?.id ?? recorded.nextSession?.practice.id ?? null;
+    const nextName = recorded.nextPractice?.name ?? recorded.nextSession?.practice.name ?? null;
+    setCompletionNotice({
+      message: recorded.unlockedLevel
+        ? `"${activePractice.name}" sealed — Level ${recorded.unlockedLevel} unlocked.${nextName ? ` Next: ${nextName}.` : ""}`
+        : `"${activePractice.name}" sealed.${nextName ? ` Next: ${nextName}.` : ""}`,
+      nextPracticeId: nextId,
+    });
     setActivePracticeId(null);
     clearPracticeParam();
   };
@@ -325,6 +327,35 @@ export function PracticeUniverseTab() {
           </div>
         </div>
       </section>
+
+      {completionNotice && (
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3">
+          <p className="text-xs text-foreground/90">{completionNotice.message}</p>
+          <div className="flex items-center gap-2">
+            {completionNotice.nextPracticeId && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (completionNotice.nextPracticeId) {
+                    setActivePracticeId(completionNotice.nextPracticeId);
+                  }
+                }}
+                className="rounded-full border border-primary/40 bg-primary/15 px-3 py-1.5 text-xs text-primary transition-colors hover:bg-primary/25"
+              >
+                Open next
+              </button>
+            )}
+            <button
+              type="button"
+              aria-label="Dismiss completion notice"
+              onClick={() => setCompletionNotice(null)}
+              className="rounded-full p-1 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </section>
+      )}
 
       {todayPrimary && (
         <section className="rounded-2xl border border-primary/25 bg-card/40 p-4 sm:p-5">
