@@ -7,9 +7,16 @@ import {
   type PracticeFamilyId,
 } from "@/lib/practice/universe/taxonomy";
 import { usePracticeUniverse } from "@/hooks/usePracticeUniverse";
+import { getUniversePracticeById } from "@/lib/practice/universe/library";
+import { adaptPractice } from "@/lib/practice/universe/adaptive";
+import type {
+  PracticeEvidenceEntryV3,
+  PracticeEvidenceV3,
+} from "@/lib/practice/universe/types";
 import { DomainCard } from "./DomainCard";
 import { DomainDetail } from "./DomainDetail";
 import { FamilyPills } from "./FamilyPills";
+import { PracticeSessionModal, type PracticeSessionResult } from "./PracticeSessionModal";
 
 type EnergyState = "low" | "medium" | "high";
 
@@ -27,10 +34,11 @@ const FAMILY_DOMAIN_COUNTS: Record<string, number> = Object.fromEntries(
 );
 
 export function PracticeUniverseTab() {
-  const { evidence, stats, progressionByDomain, rhythm } = usePracticeUniverse();
+  const { evidence, stats, progressionByDomain, rhythm, saveEvidence } = usePracticeUniverse();
   const [familyId, setFamilyId] = useState<PracticeFamilyId>(TAXONOMY_FAMILIES[0].id);
   const [energy, setEnergy] = useState<EnergyState>("medium");
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
+  const [activePracticeId, setActivePracticeId] = useState<string | null>(null);
 
   const family = TAXONOMY_FAMILIES.find((entry) => entry.id === familyId) ?? TAXONOMY_FAMILIES[0];
   const familyDomains = useMemo(
@@ -52,6 +60,43 @@ export function PracticeUniverseTab() {
   const selectedProgression = selectedDomainId
     ? progressionByDomain.get(selectedDomainId) ?? null
     : null;
+
+  const activePractice = activePracticeId
+    ? getUniversePracticeById(activePracticeId) ?? null
+    : null;
+  const activeDomain = activePractice
+    ? TAXONOMY_DOMAINS.find((domain) => domain.id === activePractice.domainId) ?? null
+    : null;
+  const activeAdaptation =
+    activePractice !== null
+      ? adaptPractice(activePractice, evidence.entries[activePractice.id], { energy })
+      : null;
+
+  const handleComplete = (result: PracticeSessionResult) => {
+    if (!activePractice) return;
+    const previous = evidence.entries[result.practiceId];
+    const entry: PracticeEvidenceEntryV3 = {
+      practiceId: activePractice.id,
+      domainId: activePractice.domainId,
+      level: activePractice.level,
+      completedAt: new Date().toISOString(),
+      selfReport: result.selfReport,
+      confidence: result.confidence,
+      attempts: (previous?.attempts ?? 0) + 1,
+      observations: result.observations > 0 ? result.observations : undefined,
+      note: result.note || undefined,
+      integration: result.integration || undefined,
+      durationSec: result.durationSec,
+      source: "practice",
+    };
+    const next: PracticeEvidenceV3 = {
+      version: 3,
+      updatedAt: new Date().toISOString(),
+      entries: { ...evidence.entries, [result.practiceId]: entry },
+    };
+    saveEvidence(next);
+    setActivePracticeId(null);
+  };
 
   return (
     <div className="space-y-5 pb-10">
@@ -131,6 +176,7 @@ export function PracticeUniverseTab() {
           evidence={evidence}
           familyName={family.name}
           onBack={() => setSelectedDomainId(null)}
+          onSelectPractice={setActivePracticeId}
         />
       ) : (
         <>
@@ -176,6 +222,16 @@ export function PracticeUniverseTab() {
         self-reported or observed — never a clinical diagnosis or validated psychological
         measurement.
       </section>
+
+      {activePractice && activeDomain && activeAdaptation && (
+        <PracticeSessionModal
+          practice={activePractice}
+          domain={activeDomain}
+          adaptation={activeAdaptation}
+          onClose={() => setActivePracticeId(null)}
+          onComplete={handleComplete}
+        />
+      )}
     </div>
   );
 }
