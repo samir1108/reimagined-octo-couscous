@@ -27,7 +27,7 @@ const FAMILY_DOMAIN_COUNTS: Record<string, number> = Object.fromEntries(
 );
 
 export function PracticeUniverseTab() {
-  const { stats, progressionByDomain, rhythm } = usePracticeUniverse();
+  const { evidence, stats, progressionByDomain, rhythm } = usePracticeUniverse();
   const [familyId, setFamilyId] = useState<PracticeFamilyId>(TAXONOMY_FAMILIES[0].id);
   const [energy, setEnergy] = useState<EnergyState>("medium");
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
@@ -128,6 +128,7 @@ export function PracticeUniverseTab() {
         <DomainDetail
           domain={selectedDomain}
           progression={selectedProgression}
+          evidence={evidence}
           familyName={family.name}
           onBack={() => setSelectedDomainId(null)}
         />

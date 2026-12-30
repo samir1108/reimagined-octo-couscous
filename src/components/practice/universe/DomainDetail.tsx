@@ -1,18 +1,39 @@
-import { ChevronLeft } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check, ChevronDown, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getLevelDef } from "@/lib/practice/universe/levels";
+import { getLevelPractices } from "@/lib/practice/universe/library";
 import type { DomainProgression } from "@/lib/practice/universe/progression";
 import type { PracticeTaxonomyDomain } from "@/lib/practice/universe/taxonomy";
+import type { PracticeEvidenceV3, PracticeLevel } from "@/lib/practice/universe/types";
 
 interface DomainDetailProps {
   domain: PracticeTaxonomyDomain;
   progression: DomainProgression;
+  evidence: PracticeEvidenceV3;
   familyName: string;
   onBack: () => void;
+  onSelectPractice?: (practiceId: string) => void;
 }
 
-export function DomainDetail({ domain, progression, familyName, onBack }: DomainDetailProps) {
+export function DomainDetail({
+  domain,
+  progression,
+  evidence,
+  familyName,
+  onBack,
+  onSelectPractice,
+}: DomainDetailProps) {
   const currentLevelDef = getLevelDef(progression.currentLevel);
+  const [openLevel, setOpenLevel] = useState<PracticeLevel | null>(progression.currentLevel);
+
+  const levelPractices = useMemo(() => {
+    const map = new Map<PracticeLevel, ReturnType<typeof getLevelPractices>>();
+    for (const level of progression.levels) {
+      map.set(level.level, getLevelPractices(domain.id, level.level));
+    }
+    return map;
+  }, [domain.id, progression.levels]);
 
   return (
     <div className="space-y-4">
@@ -63,7 +84,14 @@ export function DomainDetail({ domain, progression, familyName, onBack }: Domain
           <Stat label="Completed" value={`${progression.completed}/${progression.total}`} />
           <Stat label="Status" value={progression.status.replace("_", " ")} />
           <Stat label="Mastered levels" value={`${progression.masteredLevels.length}/6`} />
-          <Stat label="Next level" value={progression.currentLevel === "L5" ? "Final" : `L${Number(progression.currentLevel[1]) + 1}`} />
+          <Stat
+            label="Next level"
+            value={
+              progression.currentLevel === "L5"
+                ? "Final"
+                : `L${Number(progression.currentLevel[1]) + 1}`
+            }
+          />
         </div>
 
         <p className="mt-3 rounded-xl border border-border/30 bg-background/30 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
@@ -74,49 +102,136 @@ export function DomainDetail({ domain, progression, familyName, onBack }: Domain
       <div className="space-y-3">
         {progression.levels.map((level) => {
           const def = getLevelDef(level.level);
+          const expanded = openLevel === level.level;
+          const specs = levelPractices.get(level.level) ?? [];
+
           return (
             <section
               key={level.level}
-              className="rounded-2xl border border-border/40 bg-card/30 p-4"
+              className={cn(
+                "rounded-2xl border bg-card/30",
+                level.unlocked ? "border-border/40" : "border-border/25",
+              )}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => setOpenLevel(expanded ? null : level.level)}
+                className="flex w-full items-start justify-between gap-3 p-4 text-left"
+              >
+                <div className="min-w-0">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-primary/70">
                     {level.level} · {def.name}
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">{def.capability}</p>
+                  <p className="mt-1 text-[10px] text-muted-foreground/70">
+                    {level.completed}/{level.total} practices · {level.percent}%
+                  </p>
                 </div>
-                <span
-                  className={cn(
-                    "rounded-full border px-2 py-0.5 text-[10px]",
-                    level.criteriaMet
-                      ? "border-primary/30 bg-primary/10 text-primary"
-                      : level.unlocked
-                        ? "border-border/40 text-muted-foreground"
-                        : "border-border/30 text-muted-foreground/50",
+                <div className="flex shrink-0 items-center gap-2">
+                  <span
+                    className={cn(
+                      "rounded-full border px-2 py-0.5 text-[10px]",
+                      level.criteriaMet
+                        ? "border-primary/30 bg-primary/10 text-primary"
+                        : level.unlocked
+                          ? "border-border/40 text-muted-foreground"
+                          : "border-border/30 text-muted-foreground/50",
+                    )}
+                  >
+                    {level.criteriaMet ? "Complete" : level.unlocked ? "Unlocked" : "Locked"}
+                  </span>
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 text-muted-foreground transition-transform",
+                      expanded && "rotate-180",
+                    )}
+                  />
+                </div>
+              </button>
+
+              {expanded && (
+                <div className="space-y-3 border-t border-border/30 px-4 pb-4 pt-3">
+                  <ul className="grid gap-1.5 sm:grid-cols-3">
+                    {level.criteria.map((criterion) => (
+                      <li
+                        key={criterion.id}
+                        className={cn(
+                          "flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px]",
+                          criterion.met
+                            ? "border-primary/25 bg-primary/10 text-primary"
+                            : "border-border/30 text-muted-foreground",
+                        )}
+                      >
+                        <Check
+                          className={cn("h-3 w-3 shrink-0", !criterion.met && "opacity-30")}
+                        />
+                        <span className="min-w-0 flex-1 truncate">{criterion.label}</span>
+                        <span className="font-mono">{criterion.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {!level.unlocked && (
+                    <p className="text-[11px] text-muted-foreground/80">
+                      Locked — meet the previous level's criteria to begin these practices.
+                    </p>
                   )}
-                >
-                  {level.criteriaMet ? "Complete" : level.unlocked ? "Unlocked" : "Locked"}
-                </span>
-              </div>
 
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-border/40">
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${level.percent}%` }}
-                />
-              </div>
-
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-[10px] text-muted-foreground">
-                <span>
-                  {level.completed}/{level.total} practices
-                </span>
-                {level.unlocked ? (
-                  <span>{level.nextPracticeId ? "Ready to continue" : "All practices complete"}</span>
-                ) : (
-                  <span>Unlocked after meeting the {level.level} gate</span>
-                )}
-              </div>
+                  <ol className="space-y-1.5">
+                    {specs.map((spec, index) => {
+                      const done = Boolean(evidence.entries[spec.id]);
+                      const isNext = progression.nextPractice?.id === spec.id;
+                      return (
+                        <li key={spec.id}>
+                          <button
+                            type="button"
+                            disabled={!level.unlocked}
+                            onClick={() => onSelectPractice?.(spec.id)}
+                            className={cn(
+                              "flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-xs transition-colors",
+                              isNext
+                                ? "border-primary/50 bg-primary/10"
+                                : "border-border/30 bg-background/20",
+                              level.unlocked
+                                ? onSelectPractice
+                                  ? "hover:border-primary/35 hover:bg-background/40"
+                                  : ""
+                                : "opacity-50",
+                            )}
+                          >
+                            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-current text-[9px]">
+                              {done ? <Check className="h-2.5 w-2.5" /> : index + 1}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span
+                                className={cn(
+                                  "block truncate",
+                                  done ? "text-muted-foreground" : "text-foreground",
+                                )}
+                              >
+                                {spec.name}
+                              </span>
+                              <span className="text-[10px] text-muted-foreground/70">
+                                {Math.max(1, Math.round(spec.durationSec / 60))} min ·{" "}
+                                {spec.practiceType}
+                              </span>
+                            </span>
+                            {isNext && (
+                              <span className="shrink-0 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[9px] text-primary">
+                                Next
+                              </span>
+                            )}
+                            {done && !isNext && (
+                              <span className="shrink-0 text-[9px] text-primary/70">Done</span>
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              )}
             </section>
           );
         })}
