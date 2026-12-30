@@ -7,6 +7,17 @@ import { getLevelDef } from "@/lib/practice/universe/levels";
 import type { SessionAdaptation } from "@/lib/practice/universe/adaptive";
 import type { PracticeTaxonomyDomain } from "@/lib/practice/universe/taxonomy";
 import type { PracticeSpec } from "@/lib/practice/universe/types";
+import {
+  BODY_REGIONS,
+  BodyScanSequence,
+  BreathPacer,
+  FocusTimeline,
+  MOVEMENT_STEPS,
+  MovementFlow,
+  SENSE_ITEMS,
+  SensesScan,
+  WritingPrompt,
+} from "./widgets";
 
 export interface PracticeSessionResult {
   practiceId: string;
@@ -43,10 +54,6 @@ const INTEGRATION_OPTIONS = [
   "During a difficult moment",
   "In an evening review",
 ];
-
-const BODY_REGIONS = ["Feet", "Legs", "Hips", "Belly", "Chest", "Shoulders", "Jaw", "Face", "Hands"];
-const MOVEMENT_STEPS = ["Settle and arrive", "Move gently", "Stay with the sensation", "Rest and notice"];
-const SENSE_ITEMS = ["See", "Hear", "Touch", "Smell", "Taste"];
 
 function formatTime(totalSeconds: number): string {
   const safe = Math.max(0, totalSeconds);
@@ -306,113 +313,50 @@ export function PracticeSessionModal({
               </div>
 
               {practice.widget === "focus" && (
-                <div className="flex flex-col items-center rounded-2xl border border-border/40 bg-background/40 px-4 py-8 text-center">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-primary/70">Focus</p>
-                  <motion.div
-                    animate={{ scale: [1, 1.08, 1], opacity: [0.7, 1, 0.7] }}
-                    transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-                    className="my-6 h-24 w-24 rounded-full bg-primary/30 shadow-[0_0_45px_hsl(var(--primary)/0.45)] ring-1 ring-primary/40"
-                  />
-                  <p className="text-sm text-muted-foreground">
-                    Observe the light. When attention wanders, notice it without judgment.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setDistractions((value) => value + 1)}
-                    className="mt-5 rounded-full border border-primary/30 px-4 py-2 text-xs text-primary transition-colors hover:bg-primary/10"
-                  >
-                    I got distracted · {distractions}
-                  </button>
-                </div>
+                <FocusTimeline
+                  elapsedSeconds={elapsed}
+                  totalSeconds={adaptation.durationSec}
+                  distractions={distractions}
+                  onDistraction={() => setDistractions((value) => value + 1)}
+                />
               )}
 
               {practice.widget === "breath" && (
-                <div className="flex flex-col items-center rounded-2xl border border-border/40 bg-background/40 px-4 py-8 text-center">
-                  <motion.div
-                    animate={{ scale: [1, 1.35, 1.35, 1] }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                    className="my-6 h-24 w-24 rounded-full border border-primary/40 bg-primary/15"
-                  />
-                  <p className="text-sm text-muted-foreground">
-                    Let the circle guide the breath. No need to strain.
-                  </p>
-                </div>
+                <BreathPacer
+                  elapsedSeconds={elapsed}
+                  totalSeconds={adaptation.durationSec}
+                  paused={paused}
+                />
               )}
 
               {practice.widget === "body" && (
-                <div className="rounded-2xl border border-border/40 bg-background/40 p-4">
-                  <p className="mb-3 text-xs text-muted-foreground">
-                    Tap each body region you can feel right now.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {BODY_REGIONS.map((region) => (
-                      <button
-                        key={region}
-                        type="button"
-                        onClick={() => toggle(regions, setRegions, region)}
-                        className={cn(
-                          "rounded-full border px-3 py-1.5 text-xs transition-colors",
-                          regions.includes(region)
-                            ? "border-primary/60 bg-primary/20 text-primary"
-                            : "border-border/40 text-muted-foreground hover:text-foreground",
-                        )}
-                      >
-                        {region}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <BodyScanSequence
+                  elapsedSeconds={elapsed}
+                  totalSeconds={adaptation.durationSec}
+                  regions={BODY_REGIONS}
+                  selected={regions}
+                  onToggle={(region) => toggle(regions, setRegions, region)}
+                />
               )}
 
               {practice.widget === "movement" && (
-                <div className="rounded-2xl border border-border/40 bg-background/40 p-4">
-                  <p className="mb-3 text-xs text-muted-foreground">Move gently and mark each step.</p>
-                  <div className="space-y-2">
-                    {MOVEMENT_STEPS.map((step) => (
-                      <button
-                        key={step}
-                        type="button"
-                        onClick={() => toggle(movementSteps, setMovementSteps, step)}
-                        className={cn(
-                          "flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors",
-                          movementSteps.includes(step)
-                            ? "border-primary/50 bg-primary/10 text-foreground"
-                            : "border-border/40 text-muted-foreground",
-                        )}
-                      >
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full border border-current">
-                          {movementSteps.includes(step) && <Check className="h-3 w-3" />}
-                        </span>
-                        {step}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <MovementFlow
+                  elapsedSeconds={elapsed}
+                  totalSeconds={adaptation.durationSec}
+                  steps={MOVEMENT_STEPS}
+                  selected={movementSteps}
+                  onToggle={(step) => toggle(movementSteps, setMovementSteps, step)}
+                />
               )}
 
               {practice.widget === "observation" && (
-                <div className="rounded-2xl border border-border/40 bg-background/40 p-4">
-                  <p className="mb-3 text-xs text-muted-foreground">
-                    Use your senses. Mark what you noticed.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {SENSE_ITEMS.map((sense) => (
-                      <button
-                        key={sense}
-                        type="button"
-                        onClick={() => toggle(senses, setSenses, sense)}
-                        className={cn(
-                          "rounded-full border px-3 py-1.5 text-xs transition-colors",
-                          senses.includes(sense)
-                            ? "border-primary/60 bg-primary/20 text-primary"
-                            : "border-border/40 text-muted-foreground hover:text-foreground",
-                        )}
-                      >
-                        {sense}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <SensesScan
+                  elapsedSeconds={elapsed}
+                  totalSeconds={adaptation.durationSec}
+                  senses={SENSE_ITEMS}
+                  selected={senses}
+                  onToggle={(sense) => toggle(senses, setSenses, sense)}
+                />
               )}
 
               {practice.widget !== "focus" &&
@@ -420,18 +364,11 @@ export function PracticeSessionModal({
                 practice.widget !== "body" &&
                 practice.widget !== "movement" &&
                 practice.widget !== "observation" && (
-                  <div className="rounded-2xl border border-border/40 bg-background/40 p-4">
-                    <p className="text-xs text-muted-foreground">
-                      {widgetPrompt(practice.widget)}
-                    </p>
-                    <textarea
-                      value={practiceNote}
-                      onChange={(event) => setPracticeNote(event.target.value)}
-                      rows={4}
-                      placeholder="Your observation..."
-                      className="mt-3 w-full resize-none rounded-xl border border-border/40 bg-background/60 p-3 text-sm text-foreground outline-none focus:border-primary/50"
-                    />
-                  </div>
+                  <WritingPrompt
+                    prompt={widgetPrompt(practice.widget)}
+                    value={practiceNote}
+                    onChange={setPracticeNote}
+                  />
                 )}
 
               <div className="flex items-center justify-between gap-2">
