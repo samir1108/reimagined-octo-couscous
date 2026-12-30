@@ -5,6 +5,7 @@ import { getTaxonomyDomain } from "./taxonomy";
 
 export const EVIDENCE_V3_STORAGE_KEY = "consciousos:practice-universe:evidence:v3";
 export const LEGACY_EVIDENCE_V1_STORAGE_KEY = "consciousos:practice-universe:evidence:v1";
+export const PRACTICE_EVIDENCE_EVENT = "practice-evidence-updated";
 
 const LEVELS: readonly PracticeLevel[] = ["L0", "L1", "L2", "L3", "L4", "L5"];
 const MAX_TEXT_LENGTH = 2000;
@@ -192,6 +193,9 @@ export function writeEvidenceV3(store: PracticeEvidenceV3): void {
       EVIDENCE_V3_STORAGE_KEY,
       JSON.stringify({ ...safe, updatedAt: new Date().toISOString() }),
     );
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(PRACTICE_EVIDENCE_EVENT));
+    }
   } catch {
     // Evidence is helpful, never a hard dependency.
   }
