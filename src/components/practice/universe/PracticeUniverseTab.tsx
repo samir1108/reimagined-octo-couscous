@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
+import { useSearchParams } from "react-router-dom";
+import { Lock, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   TAXONOMY_DOMAINS,
@@ -9,9 +11,12 @@ import {
 import { usePracticeUniverse } from "@/hooks/usePracticeUniverse";
 import { getUniversePracticeById } from "@/lib/practice/universe/library";
 import { adaptPractice } from "@/lib/practice/universe/adaptive";
+import { searchPractices } from "@/lib/practice/universe/search";
 import type {
   PracticeEvidenceEntryV3,
   PracticeEvidenceV3,
+  PracticeLevel,
+  PracticeType,
 } from "@/lib/practice/universe/types";
 import { DomainCard } from "./DomainCard";
 import { DomainDetail } from "./DomainDetail";
@@ -26,6 +31,20 @@ const ENERGY_OPTIONS: { id: EnergyState; label: string; hint: string }[] = [
   { id: "high", label: "Deep", hint: "Full practice" },
 ];
 
+const PRACTICE_TYPES: PracticeType[] = [
+  "guided",
+  "interactive",
+  "independent",
+  "inquiry",
+  "contemplation",
+  "movement",
+  "writing",
+  "reflection",
+];
+
+const MAX_MINUTE_OPTIONS = [3, 5, 10, 15, 45];
+const SEARCH_PAGE_SIZE = 30;
+
 const FAMILY_DOMAIN_COUNTS: Record<string, number> = Object.fromEntries(
   TAXONOMY_FAMILIES.map((family) => [
     family.id,
@@ -39,6 +58,34 @@ export function PracticeUniverseTab() {
   const [energy, setEnergy] = useState<EnergyState>("medium");
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
   const [activePracticeId, setActivePracticeId] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState(SEARCH_PAGE_SIZE);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get("q") ?? "";
+  const filterFamily = searchParams.get("family") ?? "";
+  const filterLevel = searchParams.get("level") ?? "";
+  const filterType = searchParams.get("type") ?? "";
+  const filterMax = searchParams.get("max") ?? "";
+  const searchActive = Boolean(
+    query.trim() || filterFamily || filterLevel || filterType || filterMax,
+  );
+
+  useEffect(() => {
+    setVisibleCount(SEARCH_PAGE_SIZE);
+  }, [query, filterFamily, filterLevel, filterType, filterMax]);
+
+  const updateSearchParam = (key: string, value: string | null) => {
+    const next = new URLSearchParams(searchParams);
+    if (!value) next.delete(key);
+    else next.set(key, value);
+    setSearchParams(next, { replace: true });
+  };
+
+  const clearSearch = () => {
+    const next = new URLSearchParams(searchParams);
+    for (const key of ["q", "family", "level", "type", "max"]) next.delete(key);
+    setSearchParams(next, { replace: true });
+  };
 
   const family = TAXONOMY_FAMILIES.find((entry) => entry.id === familyId) ?? TAXONOMY_FAMILIES[0];
   const familyDomains = useMemo(
@@ -53,6 +100,20 @@ export function PracticeUniverseTab() {
       ),
     [familyDomains, progressionByDomain],
   );
+
+  const searchResult = useMemo(() => {
+    if (!searchActive) return null;
+    return searchPractices(
+      query,
+      {
+        familyId: filterFamily || null,
+        level: (filterLevel || null) as PracticeLevel | null,
+        practiceType: (filterType || null) as PracticeType | null,
+        maxMinutes: filterMax ? Number(filterMax) : null,
+      },
+      visibleCount,
+    );
+  }, [searchActive, query, filterFamily, filterLevel, filterType, filterMax, visibleCount]);
 
   const selectedDomain = selectedDomainId
     ? TAXONOMY_DOMAINS.find((domain) => domain.id === selectedDomainId) ?? null
@@ -169,7 +230,164 @@ export function PracticeUniverseTab() {
         </div>
       </section>
 
-      {selectedDomain && selectedProgression ? (
+      <section className="rounded-2xl border border-border/40 bg-card/35 p-4">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+          <input
+            value={query}
+            onChange={(event) => updateSearchParam("q", event.target.value)}
+            placeholder="Search practices, domains, qualities..."
+            className="w-full rounded-xl border border-border/40 bg-background/50 py-2.5 pl-9 pr-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50"
+          />
+          {query && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => updateSearchParam("q", "")}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <SearchSelect
+            ariaLabel="Filter by family"
+            value={filterFamily}
+            onChange={(value) => updateSearchParam("family", value)}
+          >
+            <option value="">All families</option>
+            {TAXONOMY_FAMILIES.map((entry) => (
+              <option key={entry.id} value={entry.id}>
+                {entry.shortName}
+              </option>
+            ))}
+          </SearchSelect>
+          <SearchSelect
+            ariaLabel="Filter by level"
+            value={filterLevel}
+            onChange={(value) => updateSearchParam("level", value)}
+          >
+            <option value="">Any level</option>
+            {(["L0", "L1", "L2", "L3", "L4", "L5"] as PracticeLevel[]).map((level) => (
+              <option key={level} value={level}>
+                {level}
+              </option>
+            ))}
+          </SearchSelect>
+          <SearchSelect
+            ariaLabel="Filter by practice type"
+            value={filterType}
+            onChange={(value) => updateSearchParam("type", value)}
+          >
+            <option value="">Any type</option>
+            {PRACTICE_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
+          </SearchSelect>
+          <SearchSelect
+            ariaLabel="Filter by length"
+            value={filterMax}
+            onChange={(value) => updateSearchParam("max", value)}
+          >
+            <option value="">Any length</option>
+            {MAX_MINUTE_OPTIONS.map((minutes) => (
+              <option key={minutes} value={String(minutes)}>
+                Up to {minutes} min
+              </option>
+            ))}
+          </SearchSelect>
+          {searchActive && (
+            <button
+              type="button"
+              onClick={clearSearch}
+              className="ml-auto text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      </section>
+
+      {searchActive && searchResult ? (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-primary/70">
+              Search results
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {searchResult.total} practices
+              {searchResult.total > 0 ? ` · showing ${searchResult.hits.length}` : ""}
+            </p>
+          </div>
+
+          {searchResult.total === 0 ? (
+            <div className="rounded-2xl border border-border/30 bg-card/30 p-6 text-center text-sm text-muted-foreground">
+              No practice matches that search.
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {searchResult.hits.map((hit) => {
+                const progression = progressionByDomain.get(hit.practice.domainId);
+                const levelProgress = progression?.levels.find(
+                  (level) => level.level === hit.practice.level,
+                );
+                const locked = levelProgress ? !levelProgress.unlocked : false;
+                const isNext = progression?.nextPractice?.id === hit.practice.id;
+                return (
+                  <button
+                    key={hit.practice.id}
+                    type="button"
+                    disabled={locked}
+                    onClick={() => setActivePracticeId(hit.practice.id)}
+                    className={cn(
+                      "flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-xs transition-colors",
+                      locked
+                        ? "border-border/25 opacity-55"
+                        : "border-border/40 bg-card/35 hover:border-primary/40 hover:bg-card/55",
+                    )}
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/40 bg-background/40 text-base">
+                      <span aria-hidden>{hit.emoji}</span>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-display text-sm text-foreground">
+                        {hit.practice.name}
+                      </span>
+                      <span className="text-[10px] text-muted-foreground">
+                        {hit.practice.level} ·{" "}
+                        {Math.max(1, Math.round(hit.practice.durationSec / 60))} min ·{" "}
+                        {hit.practice.practiceType} · {hit.domainName}
+                      </span>
+                    </span>
+                    {locked && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/40 px-2 py-0.5 text-[9px] text-muted-foreground">
+                        <Lock className="h-2.5 w-2.5" /> Locked
+                      </span>
+                    )}
+                    {!locked && isNext && (
+                      <span className="shrink-0 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[9px] text-primary">
+                        Next
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+              {searchResult.hits.length < searchResult.total && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((value) => value + SEARCH_PAGE_SIZE)}
+                  className="w-full rounded-xl border border-border/40 bg-background/30 px-3 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Show more ({searchResult.total - searchResult.hits.length} remaining)
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      ) : selectedDomain && selectedProgression ? (
         <DomainDetail
           domain={selectedDomain}
           progression={selectedProgression}
@@ -233,6 +451,29 @@ export function PracticeUniverseTab() {
         />
       )}
     </div>
+  );
+}
+
+function SearchSelect({
+  value,
+  onChange,
+  ariaLabel,
+  children,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  ariaLabel: string;
+  children: ReactNode;
+}) {
+  return (
+    <select
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      aria-label={ariaLabel}
+      className="rounded-full border border-border/40 bg-background/40 px-3 py-1.5 text-xs text-foreground outline-none transition-colors focus:border-primary/50"
+    >
+      {children}
+    </select>
   );
 }
 
