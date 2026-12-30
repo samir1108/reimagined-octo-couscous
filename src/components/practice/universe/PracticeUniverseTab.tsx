@@ -8,6 +8,7 @@ import {
 } from "@/lib/practice/universe/taxonomy";
 import { usePracticeUniverse } from "@/hooks/usePracticeUniverse";
 import { DomainCard } from "./DomainCard";
+import { DomainDetail } from "./DomainDetail";
 import { FamilyPills } from "./FamilyPills";
 
 type EnergyState = "low" | "medium" | "high";
@@ -29,6 +30,7 @@ export function PracticeUniverseTab() {
   const { stats, progressionByDomain, rhythm } = usePracticeUniverse();
   const [familyId, setFamilyId] = useState<PracticeFamilyId>(TAXONOMY_FAMILIES[0].id);
   const [energy, setEnergy] = useState<EnergyState>("medium");
+  const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
 
   const family = TAXONOMY_FAMILIES.find((entry) => entry.id === familyId) ?? TAXONOMY_FAMILIES[0];
   const familyDomains = useMemo(
@@ -43,6 +45,13 @@ export function PracticeUniverseTab() {
       ),
     [familyDomains, progressionByDomain],
   );
+
+  const selectedDomain = selectedDomainId
+    ? TAXONOMY_DOMAINS.find((domain) => domain.id === selectedDomainId) ?? null
+    : null;
+  const selectedProgression = selectedDomainId
+    ? progressionByDomain.get(selectedDomainId) ?? null
+    : null;
 
   return (
     <div className="space-y-5 pb-10">
@@ -83,7 +92,10 @@ export function PracticeUniverseTab() {
               families={TAXONOMY_FAMILIES}
               activeFamilyId={familyId}
               counts={FAMILY_DOMAIN_COUNTS}
-              onSelect={setFamilyId}
+              onSelect={(nextFamilyId) => {
+                setFamilyId(nextFamilyId);
+                setSelectedDomainId(null);
+              }}
             />
           </div>
 
@@ -112,38 +124,50 @@ export function PracticeUniverseTab() {
         </div>
       </section>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.28em] text-primary/70">
-            {family.name} · {familyDomains.length} domains · {familyPractices.toLocaleString()}{" "}
-            practices
-          </p>
-          <h2 className="mt-0.5 font-display text-lg font-semibold text-foreground">
-            Choose a {family.name} domain
-          </h2>
-        </div>
-      </div>
+      {selectedDomain && selectedProgression ? (
+        <DomainDetail
+          domain={selectedDomain}
+          progression={selectedProgression}
+          familyName={family.name}
+          onBack={() => setSelectedDomainId(null)}
+        />
+      ) : (
+        <>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.28em] text-primary/70">
+                {family.name} · {familyDomains.length} domains ·{" "}
+                {familyPractices.toLocaleString()} practices
+              </p>
+              <h2 className="mt-0.5 font-display text-lg font-semibold text-foreground">
+                Choose a {family.name} domain
+              </h2>
+            </div>
+          </div>
 
-      <motion.div
-        key={familyId}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="grid gap-3 sm:grid-cols-2"
-      >
-        {familyDomains.map((domain, index) => {
-          const progression = progressionByDomain.get(domain.id);
-          if (!progression) return null;
-          return (
-            <DomainCard
-              key={domain.id}
-              domain={domain}
-              progression={progression}
-              index={index}
-            />
-          );
-        })}
-      </motion.div>
+          <motion.div
+            key={familyId}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="grid gap-3 sm:grid-cols-2"
+          >
+            {familyDomains.map((domain, index) => {
+              const progression = progressionByDomain.get(domain.id);
+              if (!progression) return null;
+              return (
+                <DomainCard
+                  key={domain.id}
+                  domain={domain}
+                  progression={progression}
+                  index={index}
+                  onSelect={setSelectedDomainId}
+                />
+              );
+            })}
+          </motion.div>
+        </>
+      )}
 
       <section className="rounded-2xl border border-border/30 bg-background/20 px-4 py-3 text-[10px] leading-relaxed text-muted-foreground/75">
         {stats.practices.toLocaleString()} structured practices across {stats.domains} domains and{" "}

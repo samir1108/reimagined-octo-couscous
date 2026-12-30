@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { getLevelDef } from "@/lib/practice/universe/levels";
-import type { DomainProgression } from "@/lib/practice/universe/progression";
+import type {
+  DomainLevelProgress,
+  DomainProgression,
+} from "@/lib/practice/universe/progression";
 import type { PracticeTaxonomyDomain } from "@/lib/practice/universe/taxonomy";
 
 interface DomainCardProps {
@@ -9,6 +12,13 @@ interface DomainCardProps {
   progression: DomainProgression;
   index: number;
   onSelect?: (domainId: string) => void;
+}
+
+function levelPipClass(level: DomainLevelProgress): string {
+  if (level.criteriaMet) return "bg-primary";
+  if (level.completed > 0) return "bg-primary/55";
+  if (level.unlocked) return "bg-border/70";
+  return "bg-border/25";
 }
 
 export function DomainCard({ domain, progression, index, onSelect }: DomainCardProps) {
@@ -29,7 +39,7 @@ export function DomainCard({ domain, progression, index, onSelect }: DomainCardP
           </span>
           <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-[0.24em] text-primary/70">
-              Domain {domain.number}
+              Domain {domain.number} · {levelName}
             </p>
             <h3 className="mt-0.5 font-display text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
               {domain.name}
@@ -37,7 +47,7 @@ export function DomainCard({ domain, progression, index, onSelect }: DomainCardP
           </div>
         </div>
         <span
-          title={levelName}
+          title={`Level ${progression.currentLevel} · ${levelName}`}
           className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[10px] text-primary"
         >
           {progression.currentLevel}
@@ -62,6 +72,16 @@ export function DomainCard({ domain, progression, index, onSelect }: DomainCardP
         <span className="truncate text-primary/85">
           {progression.nextPractice ? `Next: ${progression.nextPractice.name}` : "Mastered"}
         </span>
+      </div>
+
+      <div className="mt-2 flex items-center gap-1" aria-hidden>
+        {progression.levels.map((level) => (
+          <span
+            key={level.level}
+            title={`${level.level} ${level.name} · ${level.completed}/${level.total}${level.unlocked ? "" : " · locked"}`}
+            className={cn("h-1 flex-1 rounded-full transition-colors", levelPipClass(level))}
+          />
+        ))}
       </div>
     </motion.button>
   );
