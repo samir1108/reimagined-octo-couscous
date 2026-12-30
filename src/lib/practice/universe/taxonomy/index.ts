@@ -1,4 +1,5 @@
 import { TAXONOMY_DOMAINS_1, TAXONOMY_FAMILIES_1 } from "./part1";
+import { TAXONOMY_DOMAINS_2, TAXONOMY_FAMILIES_2 } from "./part2";
 import type { PracticeFamilyId, PracticeTaxonomyDomain, PracticeTaxonomyFamily } from "./types";
 
 export type {
@@ -7,9 +8,15 @@ export type {
   PracticeTaxonomyFamily,
 } from "./types";
 
-export const TAXONOMY_FAMILIES: PracticeTaxonomyFamily[] = [...TAXONOMY_FAMILIES_1];
+export const TAXONOMY_FAMILIES: PracticeTaxonomyFamily[] = [
+  ...TAXONOMY_FAMILIES_1,
+  ...TAXONOMY_FAMILIES_2,
+];
 
-export const TAXONOMY_DOMAINS: PracticeTaxonomyDomain[] = [...TAXONOMY_DOMAINS_1];
+export const TAXONOMY_DOMAINS: PracticeTaxonomyDomain[] = [
+  ...TAXONOMY_DOMAINS_1,
+  ...TAXONOMY_DOMAINS_2,
+];
 
 const FAMILY_BY_ID = new Map(TAXONOMY_FAMILIES.map((family) => [family.id, family]));
 const DOMAIN_BY_ID = new Map(TAXONOMY_DOMAINS.map((domain) => [domain.id, domain]));

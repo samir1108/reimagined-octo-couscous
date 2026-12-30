@@ -15,9 +15,20 @@ const EXPECTED_FAMILY_COUNTS: Record<string, number> = {
   "brain-cognitive": 15,
   "body-biological": 15,
   "social-relationship": 12,
+  "life-intelligence": 13,
+  "energy-nature-sensory": 10,
+  "ethical-human": 10,
+  "creative-expressive": 10,
+  "existential-philosophical": 15,
+  "advanced-integration": 10,
 };
 
 describe("practice taxonomy", () => {
+  it("has the full 12 families and 160 domains", () => {
+    expect(TAXONOMY_FAMILIES.length).toBe(12);
+    expect(TAXONOMY_DOMAINS.length).toBe(160);
+  });
+
   it("has unique family ids and valid domain ranges", () => {
     const ids = TAXONOMY_FAMILIES.map((family) => family.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -25,6 +36,7 @@ describe("practice taxonomy", () => {
       expect(family.name.length).toBeGreaterThan(0);
       expect(family.objective.length).toBeGreaterThan(0);
       expect(family.emoji.length).toBeGreaterThan(0);
+      expect(taxonomyDomainsForFamily(family.id).length).toBeGreaterThan(0);
     }
   });
 
