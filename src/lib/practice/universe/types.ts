@@ -103,3 +103,36 @@ export interface PracticeEvidenceV3 {
   updatedAt: string;
   entries: Record<string, PracticeEvidenceEntryV3>;
 }
+
+export type PracticeType =
+  | "guided"
+  | "interactive"
+  | "independent"
+  | "inquiry"
+  | "contemplation"
+  | "movement"
+  | "writing"
+  | "reflection";
+
+export type PracticeDifficulty = 1 | 2 | 3 | 4 | 5;
+
+export interface PracticeSpec {
+  id: string;
+  domainId: string;
+  level: PracticeLevel;
+  name: string;
+  category: string;
+  difficulty: PracticeDifficulty;
+  durationSec: number;
+  practiceType: PracticeType;
+  objective: string;
+  instructions: string[];
+  inputs: string[];
+  outputs: string[];
+  progression: {
+    nextLevel: PracticeLevel | null;
+    unlockCondition: string;
+  };
+  widget: PracticeWidgetKind;
+  tags?: string[];
+}
