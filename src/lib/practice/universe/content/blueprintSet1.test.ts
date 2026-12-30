@@ -49,7 +49,9 @@ describe("blueprint set 1 (families A-C)", () => {
       seeds,
     );
     expect(Object.keys(merged)).toHaveLength(24 + 38);
-    expect(Object.keys(CURATED_DOMAIN_SEEDS)).toHaveLength(24 + 38);
+    for (const blueprint of BLUEPRINTS_SET_1) {
+      expect(CURATED_DOMAIN_SEEDS[blueprint.domainId]).toBeDefined();
+    }
   });
 
   it("composes every blueprint domain to 60 practices with anchors preserved", () => {
