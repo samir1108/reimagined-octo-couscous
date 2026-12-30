@@ -1,0 +1,3493 @@
+{
+  "generatedAt": "2026-12-30T10:35:45.735Z",
+  "totals": {
+    "families": 10,
+    "domains": 100,
+    "practices": 3000
+  },
+  "targets": {
+    "minFamilies": 12,
+    "minDomains": 160,
+    "minPracticesPerLevel": 10,
+    "minTotalPractices": 9600
+  },
+  "meetsTargets": false,
+  "perLevel": {
+    "L0": 500,
+    "L1": 500,
+    "L2": 500,
+    "L3": 500,
+    "L4": 500,
+    "L5": 500
+  },
+  "perFamily": [
+    {
+      "id": "awareness-consciousness",
+      "name": "Awareness & Consciousness Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "mind-thought",
+      "name": "Mind & Thought Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "emotion-heart",
+      "name": "Emotion & Heart Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "energy-vitality",
+      "name": "Energy & Vitality Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "self-identity",
+      "name": "Self & Identity Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "brain-cognitive",
+      "name": "Brain & Cognitive Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "body-biological",
+      "name": "Body & Biological Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "social-relationship",
+      "name": "Social & Relationship Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "work-purpose",
+      "name": "Work, Purpose & Life Intelligence",
+      "domains": 10,
+      "practices": 300
+    },
+    {
+      "id": "wisdom-spiritual",
+      "name": "Wisdom & Spiritual Intelligence",
+      "domains": 10,
+      "practices": 300
+    }
+  ],
+  "issues": {
+    "duplicateTitles": [],
+    "levelsBelowMinimum": [
+      {
+        "domainId": "awareness-consciousness_001",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_001",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_001",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_001",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_001",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_001",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_002",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_002",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_002",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_002",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_002",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_002",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_003",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_003",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_003",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_003",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_003",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_003",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_004",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_004",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_004",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_004",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_004",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_004",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_005",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_005",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_005",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_005",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_005",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_005",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_006",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_006",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_006",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_006",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_006",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_006",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_007",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_007",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_007",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_007",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_007",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_007",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_008",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_008",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_008",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_008",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_008",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_008",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_009",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_009",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_009",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_009",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_009",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_009",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_010",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_010",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_010",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_010",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_010",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "awareness-consciousness_010",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_011",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_011",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_011",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_011",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_011",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_011",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_012",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_012",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_012",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_012",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_012",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_012",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_013",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_013",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_013",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_013",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_013",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_013",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_014",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_014",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_014",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_014",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_014",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_014",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_015",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_015",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_015",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_015",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_015",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_015",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_016",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_016",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_016",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_016",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_016",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_016",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_017",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_017",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_017",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_017",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_017",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_017",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_018",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_018",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_018",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_018",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_018",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_018",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_019",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_019",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_019",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_019",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_019",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_019",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_020",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_020",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_020",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_020",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_020",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "mind-thought_020",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_021",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_021",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_021",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_021",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_021",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_021",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_022",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_022",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_022",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_022",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_022",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_022",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_023",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_023",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_023",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_023",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_023",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_023",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_024",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_024",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_024",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_024",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_024",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_024",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_025",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_025",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_025",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_025",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_025",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_025",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_026",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_026",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_026",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_026",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_026",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_026",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_027",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_027",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_027",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_027",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_027",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_027",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_028",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_028",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_028",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_028",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_028",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_028",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_029",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_029",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_029",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_029",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_029",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_029",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_030",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_030",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_030",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_030",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_030",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "emotion-heart_030",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_031",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_031",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_031",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_031",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_031",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_031",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_032",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_032",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_032",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_032",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_032",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_032",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_033",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_033",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_033",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_033",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_033",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_033",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_034",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_034",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_034",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_034",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_034",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_034",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_035",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_035",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_035",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_035",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_035",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_035",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_036",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_036",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_036",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_036",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_036",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_036",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_037",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_037",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_037",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_037",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_037",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_037",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_038",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_038",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_038",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_038",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_038",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_038",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_039",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_039",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_039",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_039",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_039",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_039",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_040",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_040",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_040",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_040",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_040",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "energy-vitality_040",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_041",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_041",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_041",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_041",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_041",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_041",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_042",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_042",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_042",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_042",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_042",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_042",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_043",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_043",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_043",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_043",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_043",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_043",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_044",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_044",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_044",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_044",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_044",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_044",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_045",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_045",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_045",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_045",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_045",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_045",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_046",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_046",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_046",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_046",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_046",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_046",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_047",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_047",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_047",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_047",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_047",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_047",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_048",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_048",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_048",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_048",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_048",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_048",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_049",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_049",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_049",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_049",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_049",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_049",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_050",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_050",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_050",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_050",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_050",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "self-identity_050",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_051",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_051",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_051",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_051",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_051",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_051",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_052",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_052",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_052",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_052",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_052",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_052",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_053",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_053",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_053",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_053",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_053",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_053",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_054",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_054",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_054",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_054",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_054",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_054",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_055",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_055",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_055",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_055",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_055",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_055",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_056",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_056",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_056",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_056",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_056",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_056",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_057",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_057",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_057",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_057",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_057",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_057",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_058",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_058",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_058",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_058",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_058",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_058",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_059",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_059",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_059",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_059",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_059",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_059",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_060",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_060",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_060",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_060",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_060",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "cognitive_060",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_061",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_061",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_061",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_061",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_061",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_061",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_062",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_062",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_062",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_062",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_062",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_062",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_063",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_063",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_063",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_063",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_063",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_063",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_064",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_064",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_064",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_064",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_064",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_064",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_065",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_065",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_065",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_065",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_065",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_065",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_066",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_066",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_066",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_066",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_066",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_066",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_067",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_067",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_067",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_067",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_067",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_067",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_068",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_068",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_068",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_068",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_068",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_068",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_069",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_069",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_069",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_069",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_069",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_069",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "body_070",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "body_070",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "body_070",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "body_070",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "body_070",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "body_070",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_071",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_071",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_071",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_071",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_071",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_071",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_072",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_072",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_072",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_072",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_072",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_072",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_073",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_073",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_073",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_073",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_073",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_073",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_074",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_074",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_074",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_074",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_074",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_074",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_075",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_075",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_075",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_075",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_075",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_075",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_076",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_076",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_076",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_076",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_076",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_076",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_077",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_077",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_077",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_077",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_077",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_077",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_078",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_078",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_078",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_078",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_078",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_078",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_079",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_079",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_079",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_079",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_079",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_079",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_080",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_080",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_080",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_080",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_080",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "social-relationship_080",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_081",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_081",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_081",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_081",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_081",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_081",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_082",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_082",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_082",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_082",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_082",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_082",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_083",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_083",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_083",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_083",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_083",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_083",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_084",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_084",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_084",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_084",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_084",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_084",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_085",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_085",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_085",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_085",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_085",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_085",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_086",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_086",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_086",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_086",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_086",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_086",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_087",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_087",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_087",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_087",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_087",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_087",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_088",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_088",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_088",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_088",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_088",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_088",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_089",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_089",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_089",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_089",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_089",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_089",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_090",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_090",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_090",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_090",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_090",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "work-purpose_090",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_091",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_091",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_091",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_091",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_091",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_091",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_092",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_092",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_092",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_092",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_092",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_092",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_093",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_093",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_093",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_093",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_093",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_093",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_094",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_094",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_094",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_094",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_094",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_094",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_095",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_095",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_095",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_095",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_095",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_095",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_096",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_096",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_096",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_096",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_096",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_096",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_097",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_097",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_097",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_097",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_097",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_097",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_098",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_098",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_098",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_098",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_098",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_098",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_099",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_099",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_099",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_099",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_099",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_099",
+        "level": "L5",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_100",
+        "level": "L0",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_100",
+        "level": "L1",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_100",
+        "level": "L2",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_100",
+        "level": "L3",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_100",
+        "level": "L4",
+        "count": 5
+      },
+      {
+        "domainId": "wisdom-spiritual_100",
+        "level": "L5",
+        "count": 5
+      }
+    ],
+    "domainsBelowMinimum": [
+      {
+        "domainId": "awareness-consciousness_001",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_002",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_003",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_004",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_005",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_006",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_007",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_008",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_009",
+        "total": 30
+      },
+      {
+        "domainId": "awareness-consciousness_010",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_011",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_012",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_013",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_014",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_015",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_016",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_017",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_018",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_019",
+        "total": 30
+      },
+      {
+        "domainId": "mind-thought_020",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_021",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_022",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_023",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_024",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_025",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_026",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_027",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_028",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_029",
+        "total": 30
+      },
+      {
+        "domainId": "emotion-heart_030",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_031",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_032",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_033",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_034",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_035",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_036",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_037",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_038",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_039",
+        "total": 30
+      },
+      {
+        "domainId": "energy-vitality_040",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_041",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_042",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_043",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_044",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_045",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_046",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_047",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_048",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_049",
+        "total": 30
+      },
+      {
+        "domainId": "self-identity_050",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_051",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_052",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_053",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_054",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_055",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_056",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_057",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_058",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_059",
+        "total": 30
+      },
+      {
+        "domainId": "cognitive_060",
+        "total": 30
+      },
+      {
+        "domainId": "body_061",
+        "total": 30
+      },
+      {
+        "domainId": "body_062",
+        "total": 30
+      },
+      {
+        "domainId": "body_063",
+        "total": 30
+      },
+      {
+        "domainId": "body_064",
+        "total": 30
+      },
+      {
+        "domainId": "body_065",
+        "total": 30
+      },
+      {
+        "domainId": "body_066",
+        "total": 30
+      },
+      {
+        "domainId": "body_067",
+        "total": 30
+      },
+      {
+        "domainId": "body_068",
+        "total": 30
+      },
+      {
+        "domainId": "body_069",
+        "total": 30
+      },
+      {
+        "domainId": "body_070",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_071",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_072",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_073",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_074",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_075",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_076",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_077",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_078",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_079",
+        "total": 30
+      },
+      {
+        "domainId": "social-relationship_080",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_081",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_082",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_083",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_084",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_085",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_086",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_087",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_088",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_089",
+        "total": 30
+      },
+      {
+        "domainId": "work-purpose_090",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_091",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_092",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_093",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_094",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_095",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_096",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_097",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_098",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_099",
+        "total": 30
+      },
+      {
+        "domainId": "wisdom-spiritual_100",
+        "total": 30
+      }
+    ],
+    "duplicateIds": []
+  }
+}
