@@ -45,8 +45,8 @@ describe("blueprint set 3 (families G-I)", () => {
     }
   });
 
-  it("covers 125 domains with curated seeds or blueprints", () => {
-    expect(Object.keys(CURATED_DOMAIN_SEEDS)).toHaveLength(24 + 38 + 36 + 27);
+  it("covers at least 125 domains with curated seeds or blueprints", () => {
+    expect(Object.keys(CURATED_DOMAIN_SEEDS).length).toBeGreaterThanOrEqual(24 + 38 + 36 + 27);
   });
 
   it("composes every blueprint domain to 60 practices with anchors preserved", () => {

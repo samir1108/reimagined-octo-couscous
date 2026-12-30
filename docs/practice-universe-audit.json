@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-30T12:54:41.657Z",
+  "totals": {
+    "families": 12,
+    "domains": 160,
+    "practices": 10320
+  },
+  "targets": {
+    "minFamilies": 12,
+    "minDomains": 160,
+    "minPracticesPerLevel": 10,
+    "minTotalPractices": 9600
+  },
+  "perLevel": {
+    "L0": 1720,
+    "L1": 1720,
+    "L2": 1720,
+    "L3": 1720,
+    "L4": 1720,
+    "L5": 1720
+  },
+  "perFamily": [
+    {
+      "id": "spiritual-yogic",
+      "name": "Spiritual & Yogic Practices",
+      "domains": 20,
+      "practices": 1380
+    },
+    {
+      "id": "consciousness-awareness",
+      "name": "Consciousness & Awareness",
+      "domains": 15,
+      "practices": 960
+    },
+    {
+      "id": "psychological-emotional",
+      "name": "Psychological & Emotional Intelligence",
+      "domains": 15,
+      "practices": 1020
+    },
+    {
+      "id": "brain-cognitive",
+      "name": "Brain & Cognitive Intelligence",
+      "domains": 15,
+      "practices": 990
+    },
+    {
+      "id": "body-biological",
+      "name": "Body & Biological Intelligence",
+      "domains": 15,
+      "practices": 900
+    },
+    {
+      "id": "social-relationship",
+      "name": "Social & Relationship Intelligence",
+      "domains": 12,
+      "practices": 810
+    },
+    {
+      "id": "life-intelligence",
+      "name": "Life Intelligence",
+      "domains": 13,
+      "practices": 930
+    },
+    {
+      "id": "energy-nature-sensory",
+      "name": "Energy, Nature & Sensory Exploration",
+      "domains": 10,
+      "practices": 600
+    },
+    {
+      "id": "ethical-human",
+      "name": "Ethical & Human Development",
+      "domains": 10,
+      "practices": 630
+    },
+    {
+      "id": "creative-expressive",
+      "name": "Creative & Expressive Intelligence",
+      "domains": 10,
+      "practices": 600
+    },
+    {
+      "id": "existential-philosophical",
+      "name": "Existential & Philosophical Exploration",
+      "domains": 15,
+      "practices": 900
+    },
+    {
+      "id": "advanced-integration",
+      "name": "Advanced Integration",
+      "domains": 10,
+      "practices": 600
+    }
+  ],
+  "issues": {
+    "duplicateIds": [],
+    "duplicateTitles": [],
+    "levelsBelowMinimum": [],
+    "domainsBelowMinimum": [],
+    "missingFields": []
+  },
+  "meetsTargets": true
+}
