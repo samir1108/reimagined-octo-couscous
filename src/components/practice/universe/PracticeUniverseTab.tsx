@@ -1,21 +1,26 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
-import { Lock, Search, X } from "lucide-react";
+import { Lock, Search, Star, X } from "lucide-react";
+import { Button } from "@/design-system";
 import { cn } from "@/lib/utils";
 import {
   TAXONOMY_DOMAINS,
   TAXONOMY_FAMILIES,
   type PracticeFamilyId,
+  type PracticeTaxonomyDomain,
 } from "@/lib/practice/universe/taxonomy";
 import { usePracticeUniverse } from "@/hooks/usePracticeUniverse";
 import { getUniversePracticeById } from "@/lib/practice/universe/library";
 import { adaptPractice } from "@/lib/practice/universe/adaptive";
 import { searchPractices } from "@/lib/practice/universe/search";
+import { buildTodayModel } from "@/lib/practice/universe/today";
+import { readFavorites, writeFavorites } from "@/lib/practice/universe/favorites";
 import type {
   PracticeEvidenceEntryV3,
   PracticeEvidenceV3,
   PracticeLevel,
+  PracticeSpec,
   PracticeType,
 } from "@/lib/practice/universe/types";
 import { DomainCard } from "./DomainCard";
@@ -59,6 +64,7 @@ export function PracticeUniverseTab() {
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
   const [activePracticeId, setActivePracticeId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(SEARCH_PAGE_SIZE);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => readFavorites());
 
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
@@ -66,6 +72,8 @@ export function PracticeUniverseTab() {
   const filterLevel = searchParams.get("level") ?? "";
   const filterType = searchParams.get("type") ?? "";
   const filterMax = searchParams.get("max") ?? "";
+  const domainParam = searchParams.get("domain");
+  const practiceParam = searchParams.get("practice");
   const searchActive = Boolean(
     query.trim() || filterFamily || filterLevel || filterType || filterMax,
   );
@@ -73,6 +81,26 @@ export function PracticeUniverseTab() {
   useEffect(() => {
     setVisibleCount(SEARCH_PAGE_SIZE);
   }, [query, filterFamily, filterLevel, filterType, filterMax]);
+
+  useEffect(() => {
+    if (!practiceParam) return;
+    const spec = getUniversePracticeById(practiceParam);
+    if (!spec) return;
+    setActivePracticeId(practiceParam);
+    const domain = TAXONOMY_DOMAINS.find((entry) => entry.id === spec.domainId);
+    if (domain) {
+      setFamilyId(domain.familyId);
+      setSelectedDomainId(domain.id);
+    }
+  }, [practiceParam]);
+
+  useEffect(() => {
+    if (!domainParam) return;
+    const domain = TAXONOMY_DOMAINS.find((entry) => entry.id === domainParam);
+    if (!domain) return;
+    setFamilyId(domain.familyId);
+    setSelectedDomainId(domain.id);
+  }, [domainParam]);
 
   const updateSearchParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(searchParams);
@@ -85,6 +113,28 @@ export function PracticeUniverseTab() {
     const next = new URLSearchParams(searchParams);
     for (const key of ["q", "family", "level", "type", "max"]) next.delete(key);
     setSearchParams(next, { replace: true });
+  };
+
+  const clearPracticeParam = () => {
+    if (!searchParams.get("practice")) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete("practice");
+    setSearchParams(next, { replace: true });
+  };
+
+  const closeSession = () => {
+    setActivePracticeId(null);
+    clearPracticeParam();
+  };
+
+  const toggleFavorite = (practiceId: string) => {
+    setFavoriteIds((previous) => {
+      const next = previous.includes(practiceId)
+        ? previous.filter((id) => id !== practiceId)
+        : [...previous, practiceId];
+      writeFavorites(next);
+      return next;
+    });
   };
 
   const family = TAXONOMY_FAMILIES.find((entry) => entry.id === familyId) ?? TAXONOMY_FAMILIES[0];
@@ -114,6 +164,51 @@ export function PracticeUniverseTab() {
       visibleCount,
     );
   }, [searchActive, query, filterFamily, filterLevel, filterType, filterMax, visibleCount]);
+
+  const continueCandidate = useMemo(() => {
+    const entries = Object.values(evidence.entries);
+    if (entries.length === 0) return null;
+    const latest = entries.reduce((a, b) =>
+      Date.parse(b.completedAt) > Date.parse(a.completedAt) ? b : a,
+    );
+    return progressionByDomain.get(latest.domainId)?.nextPractice?.id ?? null;
+  }, [evidence, progressionByDomain]);
+
+  const todayModel = useMemo(
+    () =>
+      buildTodayModel(evidence, {
+        energy,
+        now: new Date(),
+        continuePracticeId: continueCandidate,
+      }),
+    [evidence, energy, continueCandidate],
+  );
+  const todayPrimary = todayModel.primary;
+  const todayDomain = todayPrimary
+    ? TAXONOMY_DOMAINS.find((domain) => domain.id === todayPrimary.practice.domainId) ?? null
+    : null;
+
+  const recentPractices = useMemo(() => {
+    const items: {
+      entry: PracticeEvidenceEntryV3;
+      spec: PracticeSpec;
+      domain: PracticeTaxonomyDomain | null;
+    }[] = [];
+    const sorted = Object.values(evidence.entries).sort(
+      (a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt),
+    );
+    for (const entry of sorted) {
+      if (items.length >= 4) break;
+      const spec = getUniversePracticeById(entry.practiceId);
+      if (!spec) continue;
+      items.push({
+        entry,
+        spec,
+        domain: TAXONOMY_DOMAINS.find((domain) => domain.id === entry.domainId) ?? null,
+      });
+    }
+    return items;
+  }, [evidence]);
 
   const selectedDomain = selectedDomainId
     ? TAXONOMY_DOMAINS.find((domain) => domain.id === selectedDomainId) ?? null
@@ -157,6 +252,7 @@ export function PracticeUniverseTab() {
     };
     saveEvidence(next);
     setActivePracticeId(null);
+    clearPracticeParam();
   };
 
   return (
@@ -229,6 +325,100 @@ export function PracticeUniverseTab() {
           </div>
         </div>
       </section>
+
+      {todayPrimary && (
+        <section className="rounded-2xl border border-primary/25 bg-card/40 p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-primary/75">
+                Today · {todayModel.timeOfDay}
+              </p>
+              <h2 className="mt-1 font-display text-lg font-semibold text-foreground">
+                {todayModel.headline}
+              </h2>
+              <div className="mt-3 flex items-start gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border/40 bg-background/40 text-lg">
+                  <span aria-hidden>{todayDomain?.emoji}</span>
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-semibold text-foreground">
+                    {todayPrimary.practice.name}
+                  </p>
+                  <p className="text-[10px] text-muted-foreground">
+                    {todayDomain?.name} · {todayPrimary.practice.level} ·{" "}
+                    {todayPrimary.adaptation.minutes} min · {todayPrimary.adaptation.mode}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">{todayPrimary.why}</p>
+            </div>
+            <div className="flex flex-col items-start gap-2 sm:items-end">
+              <div className="flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground">
+                <span className="rounded-full border border-border/40 px-2 py-1">
+                  {todayModel.rhythm.currentStreak}-day streak
+                </span>
+                <span className="rounded-full border border-border/40 px-2 py-1">
+                  {todayModel.dueCount} due
+                </span>
+              </div>
+              <Button onClick={() => setActivePracticeId(todayPrimary.practice.id)}>
+                {todayPrimary.reason === "continue" ? "Continue practice" : "Begin today's practice"}
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {favoriteIds.length > 0 && (
+        <section className="rounded-2xl border border-border/40 bg-card/30 p-4">
+          <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground/70">
+            Favorites
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {favoriteIds.map((id) => {
+              const spec = getUniversePracticeById(id);
+              if (!spec) return null;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActivePracticeId(id)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border/40 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                >
+                  <Star className="h-3 w-3 fill-current text-primary/70" />
+                  {spec.name}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {recentPractices.length > 0 && (
+        <section className="rounded-2xl border border-border/40 bg-card/30 p-4">
+          <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground/70">
+            Recent practices
+          </p>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {recentPractices.map(({ entry, spec, domain }) => (
+              <button
+                key={entry.practiceId}
+                type="button"
+                onClick={() => setActivePracticeId(entry.practiceId)}
+                className="flex items-center gap-2 rounded-xl border border-border/30 bg-background/20 px-3 py-2 text-left transition-colors hover:border-primary/35"
+              >
+                <span aria-hidden>{domain?.emoji}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-xs text-foreground">{spec.name}</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    {domain?.name} · {entry.level}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="rounded-2xl border border-border/40 bg-card/35 p-4">
         <div className="relative">
@@ -336,43 +526,57 @@ export function PracticeUniverseTab() {
                 );
                 const locked = levelProgress ? !levelProgress.unlocked : false;
                 const isNext = progression?.nextPractice?.id === hit.practice.id;
+                const isFavorite = favoriteIds.includes(hit.practice.id);
                 return (
-                  <button
+                  <div
                     key={hit.practice.id}
-                    type="button"
-                    disabled={locked}
-                    onClick={() => setActivePracticeId(hit.practice.id)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-xs transition-colors",
+                      "flex items-center gap-1 rounded-xl border transition-colors",
                       locked
                         ? "border-border/25 opacity-55"
                         : "border-border/40 bg-card/35 hover:border-primary/40 hover:bg-card/55",
                     )}
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/40 bg-background/40 text-base">
-                      <span aria-hidden>{hit.emoji}</span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-display text-sm text-foreground">
-                        {hit.practice.name}
+                    <button
+                      type="button"
+                      disabled={locked}
+                      onClick={() => setActivePracticeId(hit.practice.id)}
+                      className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left text-xs"
+                    >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/40 bg-background/40 text-base">
+                        <span aria-hidden>{hit.emoji}</span>
                       </span>
-                      <span className="text-[10px] text-muted-foreground">
-                        {hit.practice.level} ·{" "}
-                        {Math.max(1, Math.round(hit.practice.durationSec / 60))} min ·{" "}
-                        {hit.practice.practiceType} · {hit.domainName}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-display text-sm text-foreground">
+                          {hit.practice.name}
+                        </span>
+                        <span className="text-[10px] text-muted-foreground">
+                          {hit.practice.level} ·{" "}
+                          {Math.max(1, Math.round(hit.practice.durationSec / 60))} min ·{" "}
+                          {hit.practice.practiceType} · {hit.domainName}
+                        </span>
                       </span>
-                    </span>
-                    {locked && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/40 px-2 py-0.5 text-[9px] text-muted-foreground">
-                        <Lock className="h-2.5 w-2.5" /> Locked
-                      </span>
-                    )}
-                    {!locked && isNext && (
-                      <span className="shrink-0 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[9px] text-primary">
-                        Next
-                      </span>
-                    )}
-                  </button>
+                      {locked && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/40 px-2 py-0.5 text-[9px] text-muted-foreground">
+                          <Lock className="h-2.5 w-2.5" /> Locked
+                        </span>
+                      )}
+                      {!locked && isNext && (
+                        <span className="shrink-0 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[9px] text-primary">
+                          Next
+                        </span>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                      aria-pressed={isFavorite}
+                      onClick={() => toggleFavorite(hit.practice.id)}
+                      className="mr-2 rounded-full p-1.5 text-muted-foreground/60 transition-colors hover:text-primary"
+                    >
+                      <Star className={cn("h-3.5 w-3.5", isFavorite && "fill-current text-primary")} />
+                    </button>
+                  </div>
                 );
               })}
               {searchResult.hits.length < searchResult.total && (
@@ -446,7 +650,7 @@ export function PracticeUniverseTab() {
           practice={activePractice}
           domain={activeDomain}
           adaptation={activeAdaptation}
-          onClose={() => setActivePracticeId(null)}
+          onClose={closeSession}
           onComplete={handleComplete}
         />
       )}
