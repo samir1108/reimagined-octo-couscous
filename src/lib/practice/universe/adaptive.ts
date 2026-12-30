@@ -1,5 +1,6 @@
 import { domainProgression, allDomainProgressions, type DomainProgression } from "./progression";
 import { getUniversePracticeById } from "./library";
+import { dueReviewEntries } from "./rhythm";
 import type {
   PracticeEvidenceEntryV3,
   PracticeEvidenceV3,
@@ -27,36 +28,12 @@ export const SESSION_STAGES = [
   { id: "complete", label: "Complete" },
 ] as const;
 
-export const REVIEW_INTERVAL_DAYS = [1, 3, 7, 14, 30] as const;
-
-export function reviewIntervalDays(attempts: number): number {
-  const index = Math.min(REVIEW_INTERVAL_DAYS.length - 1, Math.max(0, attempts - 1));
-  return REVIEW_INTERVAL_DAYS[index];
-}
-
-export function isDueForReview(entry: PracticeEvidenceEntryV3, now: Date = new Date()): boolean {
-  const last = Date.parse(entry.completedAt);
-  if (!Number.isFinite(last)) return false;
-  const intervalMs = reviewIntervalDays(entry.attempts) * 24 * 60 * 60 * 1000;
-  return now.getTime() - last >= intervalMs;
-}
-
-export function dueReviewEntries(
-  evidence: PracticeEvidenceV3,
-  now: Date = new Date(),
-): { entry: PracticeEvidenceEntryV3; overdueMs: number }[] {
-  const due: { entry: PracticeEvidenceEntryV3; overdueMs: number }[] = [];
-  for (const entry of Object.values(evidence.entries)) {
-    if (!getUniversePracticeById(entry.practiceId)) continue;
-    if (!isDueForReview(entry, now)) continue;
-    const intervalMs = reviewIntervalDays(entry.attempts) * 24 * 60 * 60 * 1000;
-    const overdueMs = now.getTime() - (Date.parse(entry.completedAt) + intervalMs);
-    due.push({ entry, overdueMs });
-  }
-  return due.sort(
-    (a, b) => b.overdueMs - a.overdueMs || a.entry.practiceId.localeCompare(b.entry.practiceId),
-  );
-}
+export {
+  REVIEW_INTERVAL_DAYS,
+  dueReviewEntries,
+  isDueForReview,
+  reviewIntervalDays,
+} from "./rhythm";
 
 export interface AdaptationOptions {
   energy?: EnergyState;
