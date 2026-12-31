@@ -64,8 +64,11 @@ describe("PracticeUniverseLayer", () => {
     expect(familyButton).toBeTruthy();
     fireEvent.click(familyButton!);
 
-    expect(await screen.findByText("Observation")).toBeTruthy();
+    expect((await screen.findAllByText("Observation")).length).toBeGreaterThan(0);
     expect(document.querySelector('a[href="/app/practice?domain=observation"]')).toBeTruthy();
     expect(screen.getByText(/Level L0 · 1\/90/)).toBeTruthy();
+    expect(screen.getByText("Weekly practice report")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Export CSV" })).toBeTruthy();
+    expect(screen.getByText("Practice timeline")).toBeTruthy();
   });
 });

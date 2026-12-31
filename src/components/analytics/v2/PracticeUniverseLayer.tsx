@@ -5,6 +5,11 @@ import { cn } from "@/lib/utils";
 import { usePracticeMirror } from "@/hooks/usePracticeMirror";
 import { PracticeLevelsRadar } from "@/components/analytics/PracticeLevelsRadar";
 import { getUniversePracticeById } from "@/lib/practice/universe/library";
+import {
+  buildPracticeTimeline,
+  buildWeeklyPracticeReport,
+  downloadPracticeEvidence,
+} from "@/lib/practice/universe/report";
 import type { PracticeFamilyId } from "@/lib/practice/universe/taxonomy";
 
 function signalClass(signal: string): string {
@@ -15,7 +20,7 @@ function signalClass(signal: string): string {
 }
 
 export function PracticeUniverseLayer() {
-  const { ready, model, isEmpty } = usePracticeMirror();
+  const { ready, model, isEmpty, evidence } = usePracticeMirror();
   const [familyId, setFamilyId] = useState<PracticeFamilyId | null>(null);
 
   if (!ready) {
@@ -29,6 +34,12 @@ export function PracticeUniverseLayer() {
   if (!model || isEmpty) return <PracticeLevelsRadar />;
 
   const { analytics, momentum } = model;
+  const weeklyReport = buildWeeklyPracticeReport(evidence);
+  const timeline = buildPracticeTimeline(evidence, 12);
+  const topDomainName = weeklyReport.topDomainId
+    ? analytics.domains.find((domain) => domain.domainId === weeklyReport.topDomainId)
+        ?.domainName ?? null
+    : null;
   const activeFamily = familyId
     ? analytics.families.find((family) => family.familyId === familyId) ?? null
     : null;
@@ -174,6 +185,76 @@ export function PracticeUniverseLayer() {
                 </div>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      <section className="glass-card rounded-3xl border border-border/40 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="eyebrow text-muted-foreground/80">Weekly practice report</p>
+            <h3 className="mt-1 font-editorial text-[20px] leading-tight text-foreground">
+              {weeklyReport.practices} practices · {weeklyReport.minutes} min this week
+            </h3>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => downloadPracticeEvidence(evidence, "json")}
+              className="rounded-full border border-border/40 px-3 py-1.5 text-[10px] text-muted-foreground transition hover:text-foreground"
+            >
+              Export JSON
+            </button>
+            <button
+              type="button"
+              onClick={() => downloadPracticeEvidence(evidence, "csv")}
+              className="rounded-full border border-border/40 px-3 py-1.5 text-[10px] text-muted-foreground transition hover:text-foreground"
+            >
+              Export CSV
+            </button>
+          </div>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <Metric label="Active days" value={`${weeklyReport.activeDays}/7`} />
+          <Metric label="Avg self-report" value={`${weeklyReport.averageSelfReport}/10`} />
+          <Metric label="Avg confidence" value={`${weeklyReport.averageConfidence}/10`} />
+          <Metric label="Top domain" value={topDomainName ?? "—"} />
+        </div>
+        {weeklyReport.byFamily.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {weeklyReport.byFamily.map((family) => (
+              <span
+                key={family.familyId}
+                className="rounded-full border border-border/35 px-2.5 py-1 text-[10px] text-muted-foreground"
+              >
+                {family.familyName} · {family.count} · {family.minutes} min
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {timeline.length > 0 && (
+        <section className="glass-card rounded-3xl border border-border/40 p-5">
+          <p className="eyebrow text-muted-foreground/80">Practice timeline</p>
+          <div className="mt-3 space-y-1.5">
+            {timeline.map((event) => (
+              <div
+                key={event.id}
+                className="flex items-center justify-between gap-3 rounded-xl border border-border/30 bg-background/20 px-3 py-2 text-xs"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-foreground">{event.practiceName}</p>
+                  <p className="text-[10px] text-muted-foreground">
+                    {event.domainName} · {event.level} · self {event.selfReport}/10
+                    {event.minutes > 0 ? ` · ${event.minutes} min` : ""}
+                  </p>
+                </div>
+                <span className="shrink-0 text-[10px] text-muted-foreground/70">
+                  {new Date(event.completedAt).toLocaleDateString()}
+                </span>
+              </div>
+            ))}
           </div>
         </section>
       )}
