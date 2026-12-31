@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Moon, Shuffle, Sun, Volume2, VolumeX, Waves } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ChevronLeft, ChevronRight, Moon, Shuffle, Sun, Volume2, VolumeX, Waves, X } from "lucide-react";
 import { useAppAmbient, themeIdForMode } from "@/contexts/AppAmbientContext";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -39,8 +40,30 @@ export default function AmbientControl({ size = "sm" }: SizeProps) {
     useAppAmbient();
   const { mode, setMode } = useTheme();
   const [open, setOpen] = useState(false);
+  const [full, setFull] = useState(false);
+  const fullRef = useRef<HTMLIFrameElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const dim = size === "md" ? "h-10 w-10" : "h-9 w-9";
+
+  const closeFull = () => {
+    try {
+      const win = fullRef.current?.contentWindow as unknown as { ConsciousAmbient?: { scene?: string } } | null;
+      const sc = win?.ConsciousAmbient?.scene;
+      if (sc) setSceneId(sc);
+    } catch {
+      /* ignore cross-origin */
+    }
+    setFull(false);
+  };
+
+  useEffect(() => {
+    if (!full) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeFull();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [full]);
 
   useEffect(() => {
     if (!open) return;
@@ -62,8 +85,8 @@ export default function AmbientControl({ size = "sm" }: SizeProps) {
     <div ref={wrapRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-label="Ambient background"
+        onClick={() => { setOpen(false); setFull(true); }}
+        aria-label="Open ambient view"
         aria-haspopup="dialog"
         aria-expanded={open}
         title="Ambient background"
@@ -214,6 +237,33 @@ export default function AmbientControl({ size = "sm" }: SizeProps) {
           </div>
         </div>
       )}
+      {full &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Ambient view"
+            className="fixed inset-0 z-[200] bg-black"
+          >
+            <iframe
+              ref={fullRef}
+              title="Ambient fullscreen"
+              src={`/ambient-atmospheres.html?v=29&theme=${encodeURIComponent(mode)}#${encodeURIComponent(settings.sceneId)}`}
+              className="absolute inset-0 h-full w-full border-0"
+              allow="autoplay; fullscreen"
+            />
+            <button
+              type="button"
+              onClick={closeFull}
+              aria-label="Close ambient view"
+              title="Close ambient view"
+              className="fixed right-4 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-[220] grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-black/50 text-white shadow-lg backdrop-blur-md transition hover:bg-black/70"
+            >
+              <X className="h-5 w-5" aria-hidden />
+            </button>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
