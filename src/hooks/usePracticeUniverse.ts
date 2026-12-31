@@ -8,6 +8,7 @@ import {
 import { allDomainProgressions } from "@/lib/practice/universe/progression";
 import { rhythmStats } from "@/lib/practice/universe/rhythm";
 import { getUniverseStats } from "@/lib/practice/universe/library";
+import { isPracticeSyncEnabled, syncCurrentUserPracticeEvidence } from "@/lib/practice/universe/sync";
 import type { PracticeEvidenceV3 } from "@/lib/practice/universe/types";
 
 export function usePracticeUniverse() {
@@ -21,6 +22,17 @@ export function usePracticeUniverse() {
 
   const refresh = useCallback(() => {
     setEvidence(readEvidenceV3());
+  }, []);
+
+  useEffect(() => {
+    if (!isPracticeSyncEnabled()) return;
+    let cancelled = false;
+    void syncCurrentUserPracticeEvidence().then((result) => {
+      if (!cancelled && result?.ok) setEvidence(result.merged);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
