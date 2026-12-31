@@ -49,6 +49,17 @@ export function mergeEvidenceStores(
   });
 }
 
+interface EvidenceTableClient {
+  select: (columns: string) => {
+    eq: (column: string, value: string) => Promise<{ data: unknown; error: unknown }>;
+  };
+  upsert: (rows: unknown[], options: { onConflict: string }) => Promise<{ error: unknown }>;
+}
+
+function evidenceTable(): EvidenceTableClient {
+  return (supabase as unknown as { from: (table: string) => EvidenceTableClient }).from(TABLE);
+}
+
 interface PracticeEvidenceRow {
   practice_id: string;
   domain_id: string;
@@ -104,10 +115,7 @@ export async function pullPracticeEvidence(
   userId: string,
 ): Promise<PracticeEvidenceV3 | null> {
   try {
-    const { data, error } = await (supabase as any)
-      .from(TABLE)
-      .select("*")
-      .eq("user_id", userId);
+    const { data, error } = await evidenceTable().select("*").eq("user_id", userId);
     if (error) return null;
     const entries: Record<string, PracticeEvidenceEntryV3> = {};
     for (const row of (data ?? []) as PracticeEvidenceRow[]) {
@@ -127,9 +135,7 @@ export async function pushPracticeEvidence(
   try {
     const rows = Object.values(evidence.entries).map((entry) => entryToRow(userId, entry));
     if (rows.length === 0) return true;
-    const { error } = await (supabase as any)
-      .from(TABLE)
-      .upsert(rows, { onConflict: "user_id,practice_id" });
+    const { error } = await evidenceTable().upsert(rows, { onConflict: "user_id,practice_id" });
     return !error;
   } catch {
     return false;
