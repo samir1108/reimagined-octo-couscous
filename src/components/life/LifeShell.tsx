@@ -9,6 +9,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export const LIFE_SECTIONS = [
   { id: "home", label: "Home", path: "/app/journal" },
+  { id: "ask", label: "Ask", path: "/app/journal/ask" },
+  { id: "letter", label: "Letter", path: "/app/journal/letter" },
   { id: "capture", label: "Capture", path: "/app/journal/capture" },
   { id: "calendar", label: "Calendar", path: "/app/journal/calendar" },
   { id: "diary", label: "My Diary", path: "/app/journal/entries" },

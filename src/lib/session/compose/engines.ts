@@ -99,10 +99,18 @@ function defineEngine(def: EngineDef): StepEngine {
       // Blog knowledge: when a concept matched, the opening and closing lines
       // carry the thread this sitting is grounded in (every engine benefits).
       const baseWhy = last ? `${pick(lines.why, seed)} It closes the sitting.` : pick(lines.why, seed);
-      const whyForYou =
-        ctx.knowledgeNote && (ctx.index === 0 || last)
-          ? `${baseWhy} ${ctx.knowledgeNote}`.slice(0, 200)
-          : baseWhy;
+      // Blog knowledge: note + a citable source on the opening/closing step.
+      const citationTitle = (ctx.index === 0 || last) ? ctx.knowledgeCitations?.[0]?.title ?? null : null;
+      const knowledgePart = ctx.knowledgeNote
+        ? citationTitle
+          ? `${ctx.knowledgeNote} (source: ${citationTitle})`
+          : ctx.knowledgeNote
+        : citationTitle
+          ? `Grounded in the essay "${citationTitle}".`
+          : null;
+      const whyForYou = knowledgePart
+        ? `${baseWhy} ${knowledgePart}`.slice(0, 200)
+        : baseWhy;
 
       return {
         engine: def.id,
@@ -117,7 +125,6 @@ function defineEngine(def: EngineDef): StepEngine {
         intensity: effort,
         keystone: ctx.total <= 3 ? ctx.index === ctx.total - 1 : undefined,
         safety: widget?.note,
-        optional: ctx.role === "choose" && ctx.total > 3 ? undefined : undefined,
       };
     },
   };

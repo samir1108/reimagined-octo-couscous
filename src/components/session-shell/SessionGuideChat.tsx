@@ -18,6 +18,7 @@ import { useAuthReady } from "@/hooks/useAuthReady";
 import { getCurrentTimeSlot } from "@/lib/timeSlots";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { masterShortName } from "./sessionFrame";
+import { buildStepModeDirective, guideModeForStepKind } from "@/lib/guide/sessionModes";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -87,9 +88,16 @@ export function SessionGuideChat({
     "Friend";
   const timeSlot = getCurrentTimeSlot();
   const shortMaster = masterShortName(master?.name);
+  const stepMode = guideModeForStepKind(stepKind);
+  const stepModeDirective = buildStepModeDirective({
+    stepKind,
+    stepTitle: currentStepTitle,
+    stepPrompt: currentStepPrompt,
+  });
 
   const buildContext = () =>
     [
+      stepModeDirective,
       sessionIntent ? `Session intent: ${sessionIntent}` : "",
       themeDescription ? `Today's theme: ${themeDescription}` : "",
       vLevel != null ? `User V-Level: ${vLevel} (calibrate depth & language accordingly)` : "",
@@ -140,7 +148,7 @@ export function SessionGuideChat({
       timeSlot,
       themeName,
       userName,
-      mode: "session-teaching",
+      mode: stepMode,
       aiContext: buildContext(),
       language: language || "en",
       master: master
@@ -193,7 +201,7 @@ export function SessionGuideChat({
       timeSlot,
       themeName,
       userName,
-      mode: variant === "teaching" ? "session-teaching" : "session-companion",
+      mode: stepMode,
       aiContext: buildContext(),
       language: language || "en",
       master: master

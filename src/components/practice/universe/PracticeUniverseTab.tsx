@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { Lock, Search, Star, X } from "lucide-react";
 import { Button } from "@/design-system";
 import { cn } from "@/lib/utils";
+import { familyAccent } from "./familyAccent";
 import {
   TAXONOMY_DOMAINS,
   TAXONOMY_FAMILIES,
@@ -87,6 +88,15 @@ export function PracticeUniverseTab() {
     query.trim() || filterFamily || filterLevel || filterType || filterMax,
   );
 
+  // Debounced search input so typing does not rewrite the URL on every key.
+  const [queryInput, setQueryInput] = useState(query);
+  const contentTopRef = useRef<HTMLDivElement>(null);
+  const listScrollRef = useRef(0);
+
+  useEffect(() => {
+    setQueryInput(query);
+  }, [query]);
+
   useEffect(() => {
     setVisibleCount(SEARCH_PAGE_SIZE);
   }, [query, filterFamily, filterLevel, filterType, filterMax]);
@@ -126,6 +136,37 @@ export function PracticeUniverseTab() {
     setSearchParams(next, { replace: true });
   };
 
+  useEffect(() => {
+    if (queryInput === query) return;
+    const timer = window.setTimeout(() => {
+      const next = new URLSearchParams(searchParams);
+      if (queryInput) next.set("q", queryInput);
+      else next.delete("q");
+      setSearchParams(next, { replace: true });
+    }, 220);
+    return () => window.clearTimeout(timer);
+  }, [queryInput, query, searchParams, setSearchParams]);
+
+  const scrollToContent = () => {
+    const anchor = contentTopRef.current;
+    if (!anchor) return;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" as ScrollBehavior });
+  };
+
+  const handleSelectDomain = (domainId: string | null) => {
+    if (domainId) {
+      if (!selectedDomainId) listScrollRef.current = window.scrollY;
+      setSelectedDomainId(domainId);
+      requestAnimationFrame(scrollToContent);
+    } else {
+      setSelectedDomainId(null);
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: listScrollRef.current, behavior: "instant" as ScrollBehavior });
+      });
+    }
+  };
+
   const clearSearch = () => {
     const next = new URLSearchParams(searchParams);
     for (const key of ["q", "family", "level", "type", "max"]) next.delete(key);
@@ -156,6 +197,7 @@ export function PracticeUniverseTab() {
   };
 
   const family = TAXONOMY_FAMILIES.find((entry) => entry.id === familyId) ?? TAXONOMY_FAMILIES[0];
+  const familyTone = familyAccent(familyId);
   const familyDomains = useMemo(
     () => TAXONOMY_DOMAINS.filter((domain) => domain.familyId === familyId),
     [familyId],
@@ -288,8 +330,14 @@ export function PracticeUniverseTab() {
 
   return (
     <div className="space-y-5 pb-10">
-      <section className="relative overflow-hidden rounded-[30px] border border-primary/25 bg-gradient-to-br from-primary/15 via-card/50 to-background p-5 sm:p-6">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-primary/20 blur-3xl" />
+      <section
+        className="relative overflow-hidden rounded-[30px] border border-primary/25 bg-gradient-to-br from-primary/15 via-card/50 to-background p-5 sm:p-6"
+        style={{ backgroundImage: `linear-gradient(135deg, ${familyTone.soft}, transparent 62%)` }}
+      >
+        <div
+          className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-primary/20 blur-3xl"
+          style={{ background: familyTone.glow }}
+        />
         <div className="relative flex flex-col gap-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -487,16 +535,19 @@ export function PracticeUniverseTab() {
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
           <input
-            value={query}
-            onChange={(event) => updateSearchParam("q", event.target.value)}
+            value={queryInput}
+            onChange={(event) => setQueryInput(event.target.value)}
             placeholder="Search practices, domains, qualities..."
             className="w-full rounded-xl border border-border/40 bg-background/50 py-2.5 pl-9 pr-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50"
           />
-          {query && (
+          {queryInput && (
             <button
               type="button"
               aria-label="Clear search"
-              onClick={() => updateSearchParam("q", "")}
+              onClick={() => {
+                setQueryInput("");
+                updateSearchParam("q", "");
+              }}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" />
@@ -563,6 +614,8 @@ export function PracticeUniverseTab() {
           )}
         </div>
       </section>
+
+      <div ref={contentTopRef} aria-hidden className="h-0" />
 
       {searchActive && searchResult ? (
         <div className="space-y-3">
@@ -667,7 +720,7 @@ export function PracticeUniverseTab() {
           progression={selectedProgression}
           evidence={evidence}
           familyName={family.name}
-          onBack={() => setSelectedDomainId(null)}
+          onBack={() => handleSelectDomain(null)}
           onSelectPractice={setActivePracticeId}
         />
       ) : (
@@ -700,7 +753,7 @@ export function PracticeUniverseTab() {
                   domain={domain}
                   progression={progression}
                   index={index}
-                  onSelect={setSelectedDomainId}
+                  onSelect={handleSelectDomain}
                 />
               );
             })}

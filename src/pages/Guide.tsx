@@ -6,7 +6,7 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMachine } from "@xstate/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Send, Square, Loader2, MessageCircle, Mic, Users, Sparkles } from "lucide-react";
+import { ArrowLeft, Send, Square, Loader2, MessageCircle, Mic, Users, Sparkles, ChevronDown, Bookmark } from "lucide-react";
 import LiveDetectionChips from "@/components/LiveDetectionChips";
 import LoopRevealOverlay, { getSeenLoops, markLoopSeen } from "@/components/LoopRevealOverlay";
 import { useLiveDetection, type DetectedLoop } from "@/hooks/useLiveDetection";
@@ -44,6 +44,21 @@ import SilentSit from "@/components/guide/SilentSit";
 import { Lightbulb, Users2 } from "lucide-react";
 import MasterPicker from "@/components/guide/MasterPicker";
 import { GUIDE_MODES } from "@/lib/guideModes";
+import { resolveGuideMode } from "@/lib/guide/sessionModes";
+import ModeCardPicker from "@/components/guide/ModeCardPicker";
+import ModeFeedback from "@/components/guide/ModeFeedback";
+import GuideExtrasSheet from "@/components/guide/GuideExtrasSheet";
+import GuideActionBar, { GuideFollowUps } from "@/components/guide/GuideActionBar";
+import { findMode, modeIcon } from "@/lib/guide/modeMeta";
+import { recordModeDuration } from "@/lib/guide/modeAnalytics";
+import { buildMirrorContext, buildDailyNudge } from "@/lib/guide/guideExtras";
+import {
+  getInsightRecallLine,
+  loadQuickChat,
+  rememberInsight,
+  saveQuickChat,
+} from "@/lib/guide/guideMemory";
+import { useMirrorIntelligence } from "@/hooks/useMirrorIntelligence";
 import { GuideModeFrameworkSheet } from "@/components/guide/GuideModeFrameworkSheet";
 import { Info } from "lucide-react";
 // NextSessionReady is now delivered as a notification (background); no inline screen.
@@ -160,6 +175,8 @@ export default function Guide() {
   const { data: openThreads = [] } = useOpenThreads("open");
   const updateOpenThread = useUpdateOpenThread();
   const [activeInquiry, setActiveInquiry] = useState<OpenThread | null>(null);
+  const { model: mirrorModel } = useMirrorIntelligence();
+  const mirrorCtx = useMemo(() => buildMirrorContext(mirrorModel), [mirrorModel]);
   const buildAiContext = useCallback((base?: string, userMessage?: string) => {
     const stopWords = new Set(["about", "after", "again", "been", "could", "from", "have", "just", "like", "more", "much", "what", "when", "where", "which", "with", "would", "your"]);
     const terms = [...new Set((userMessage?.toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((term) => !stopWords.has(term)))];
@@ -197,13 +214,15 @@ export default function Guide() {
     const contextParts = [
       base,
       soulCtx,
+      mirrorCtx,
+      getInsightRecallLine(),
       inquiryContext,
       recordContext.length
         ? `Relevant user-shared Life records (use as context, not as proof of a diagnosis):\n${recordContext.join("\n")}`
         : "",
     ].filter(Boolean);
     return contextParts.join("\n\n") || undefined;
-  }, [activeInquiry, lifeEntries, lifeEvents, soulCtx]);
+  }, [activeInquiry, lifeEntries, lifeEvents, soulCtx, mirrorCtx]);
 
   // Session flow orchestrator — structured AI prompts for morning/evening/night
   const streak = engineData?.profile?.streak_current || 0;
@@ -217,6 +236,15 @@ export default function Guide() {
   const bandLevel = engineData?.profile?.overall_band || 0;
   const bandName = engineData?.profile?.journey_phase || "awakening";
   const focusDimension = engineData?.profile?.dominant_path || "awareness";
+  const dailyNudge = useMemo(
+    () =>
+      buildDailyNudge({
+        themeTitle: themeData?.theme?.title,
+        streak: engineData?.profile?.streak_current,
+        bandName,
+      }),
+    [themeData?.theme?.title, engineData?.profile?.streak_current, bandName],
+  );
   const missedDays = 0;
 
   const [userName, setUserName] = useState("");
@@ -242,10 +270,26 @@ export default function Guide() {
   //   3) Active enrolled program guru
   //   4) Daily-rotating fallback so the page is never empty
   const themeGuruName = (engineData as any)?.guruName || (engineData as any)?.todayCard?.guruName;
+  const [v12PreferredMasterId, setV12PreferredMasterId] = useState<string | null>(() => {
+    if (urlGuruId) return urlGuruId;
+    try {
+      return localStorage.getItem("guide.preferredVoice");
+    } catch {
+      return null;
+    }
+  });
+  const [masterSwitchNotice, setMasterSwitchNotice] = useState<string | null>(null);
+  const [masterSwitchPending, setMasterSwitchPending] = useState(false);
+
   const activeMaster = useMemo(() => {
     if (urlGuruId) {
       const byId = GURUS.find((g) => g.id === urlGuruId);
       if (byId) return byId;
+    }
+    // Mid-chat master switches (and the saved preferred voice) win.
+    if (v12PreferredMasterId) {
+      const byPref = GURUS.find((g) => g.id === v12PreferredMasterId);
+      if (byPref) return byPref;
     }
     if (themeGuruName) {
       const byName = GURUS.find(
@@ -260,7 +304,7 @@ export default function Guide() {
     if (!GURUS.length) return null;
     const dayIdx = Math.floor(Date.now() / 86400000) % GURUS.length;
     return GURUS[dayIdx] || GURUS[0];
-  }, [urlGuruId, themeGuruName, activeGuruProgram?.guru_id]);
+  }, [urlGuruId, themeGuruName, activeGuruProgram?.guru_id, v12PreferredMasterId]);
 
   const masterContext = useMemo(() => {
     if (!activeMaster) return null;
@@ -321,7 +365,9 @@ export default function Guide() {
   const blessingShownRef = useRef(false);
   const [quickChatOpen, setQuickChatOpen] = useState(false);
   const [masterPickerOpen, setMasterPickerOpen] = useState(false);
-  const [quickMessages, setQuickMessages] = useState<Array<{ role: "user" | "assistant"; content: string; speakerId?: string | null }>>([]);
+  const [modePickerOpen, setModePickerOpen] = useState(false);
+  const [quickMessages, setQuickMessages] = useState<Array<{ role: "user" | "assistant"; content: string; speakerId?: string | null }>>(() => loadQuickChat());
+  const [extrasOpen, setExtrasOpen] = useState(false);
   const [quickInput, setQuickInput] = useState("");
   const [quickStreaming, setQuickStreaming] = useState(false);
   const continueInquiry = useCallback((thread: OpenThread) => {
@@ -356,14 +402,6 @@ export default function Guide() {
   const [v12EntryId, setV12EntryId] = useState<string | null>(null);
   const [v12Lens, setV12Lens] = useState<GuideMasterLens | null>(null);
   const [v12Practice, setV12Practice] = useState<GuidePracticeBridge | null>(null);
-  const [v12PreferredMasterId, setV12PreferredMasterId] = useState<string | null>(() => {
-    if (urlGuruId) return urlGuruId;
-    try {
-      return localStorage.getItem("guide.preferredVoice");
-    } catch {
-      return null;
-    }
-  });
   const [v12ResumeId, setV12ResumeId] = useState<string | null>(null);
   const [v12Resumed, setV12Resumed] = useState(false);
   const [v12Minutes, setV12Minutes] = useState<number | null>(5);
@@ -1003,7 +1041,36 @@ void startV12Exploration({ text, masterId: v12Program.guruId, programDay: true }
   const currentSessionSpeakerRef = useRef<string | null>(null);
   // Map of session-message index → guest speaker id (null = Elder).
   const [sessionSpeakerMap, setSessionSpeakerMap] = useState<Record<number, string | null>>({});
-  const activeMode = urlMode || "auto";
+  const activeMode = resolveGuideMode(urlMode) || urlMode || "auto";
+  const lastUserQuickText = useMemo(() => {
+    for (let i = quickMessages.length - 1; i >= 0; i--) {
+      if (quickMessages[i].role === "user" && !quickMessages[i].content.startsWith("(silent")) {
+        return quickMessages[i].content;
+      }
+    }
+    return "";
+  }, [quickMessages]);
+
+  useEffect(() => {
+    if (activeMode === "auto") return;
+    const startedAt = Date.now();
+    return () => {
+      recordModeDuration(activeMode, Date.now() - startedAt);
+    };
+  }, [activeMode]);
+
+  useEffect(() => {
+    saveQuickChat(quickMessages);
+  }, [quickMessages]);
+
+  const prevStreamingRef = useRef(false);
+  useEffect(() => {
+    if (prevStreamingRef.current && !quickStreaming) {
+      const last = [...quickMessages].reverse().find((m) => m.role === "assistant" && m.content.trim());
+      if (last) rememberInsight(last.content, activeMode);
+    }
+    prevStreamingRef.current = quickStreaming;
+  }, [quickStreaming, quickMessages, activeMode]);
   const [frameworkSheetOpen, setFrameworkSheetOpen] = useState(false);
   const [aiInitiated, setAiInitiated] = useState(false);
   const sessionStartedRef = useRef(false);
@@ -1296,14 +1363,18 @@ void startV12Exploration({ text, masterId: v12Program.guruId, programDay: true }
     [state.context.isStreaming, state.context.sessionId, send, saveMessage, triggerAIResponse]
   );
 
-  const handleQuickSend = useCallback(async () => {
-    const text = quickInput.trim();
+  const sendQuickText = useCallback(async (rawText: string) => {
+    const text = rawText.trim();
     if (!text || quickStreaming) return;
-
-    setQuickInput("");
     const nextMessages = [...quickMessages, { role: "user" as const, content: text }];
     setQuickMessages(nextMessages);
     setQuickStreaming(true);
+    setMasterSwitchNotice(null);
+    const switchNote =
+      masterSwitchPending && masterContext?.name
+        ? `The user just switched the guiding voice to ${masterContext.name}. Acknowledge the shift gracefully in one short sentence, then continue.`
+        : "";
+    if (masterSwitchPending) setMasterSwitchPending(false);
     // Track for live detection
     trackMessage("user", nextMessages, nextMessages.length);
     // Award karma for chatting + scan for breakthroughs (silent if short)
@@ -1316,7 +1387,7 @@ void startV12Exploration({ text, masterId: v12Program.guruId, programDay: true }
       themeName: themeData?.theme?.title || "general guidance",
       userName,
       mode: activeMode,
-      aiContext: buildAiContext(urlContext, text),
+      aiContext: [buildAiContext(urlContext, text), switchNote].filter(Boolean).join("\n\n") || undefined,
       language: userLanguage,
       master: masterContext,
       onSpeakerChange: (id) => {
@@ -1356,7 +1427,14 @@ void startV12Exploration({ text, masterId: v12Program.guruId, programDay: true }
         consciousFromError(new Error(error), "aiQuiet");
       },
     });
-  }, [quickInput, quickStreaming, quickMessages, streamChat, themeData?.theme?.title, userName, activeMode, handleInsufficientCredits, urlContext, buildAiContext]);
+  }, [quickStreaming, quickMessages, streamChat, themeData?.theme?.title, userName, activeMode, handleInsufficientCredits, urlContext, buildAiContext, masterSwitchPending, masterContext]);
+
+  const handleQuickSend = useCallback(async () => {
+    const text = quickInput.trim();
+    if (!text || quickStreaming) return;
+    setQuickInput("");
+    await sendQuickText(text);
+  }, [quickInput, quickStreaming, sendQuickText]);
 
   // Voice send for quick chat (no session)
   const handleQuickVoiceSend = useCallback(async (text: string): Promise<string> => {
@@ -1808,6 +1886,12 @@ program={v12Program}
           onRevisitDiscovery={handleV12RevisitDiscovery}
           onOpenHistory={() => { /* history opens from the trigger rendered below */ }}
           onQuietSpace={() => setSilentSitOpen(true)}
+          dailyNudge={dailyNudge}
+          onStartNudge={(modeId) => {
+            const params = new URLSearchParams(searchParams);
+            params.set("mode", modeId);
+            navigate(`/app/guide?${params.toString()}`);
+          }}
         />
         {browserOpen && (
           <ExplorationBrowser
@@ -1841,6 +1925,11 @@ program={v12Program}
           onOpenChange={setMasterPickerOpen}
           onPick={(id) => {
             setV12PreferredMasterId(id);
+            const picked = GURUS.find((g) => g.id === id);
+            if (picked) {
+              setMasterSwitchNotice(picked.name);
+              setMasterSwitchPending(true);
+            }
             setMasterPickerOpen(false);
           }}
         />
@@ -1926,35 +2015,96 @@ program={v12Program}
               <Users className="w-3 h-3 mr-1" />
               Masters
             </Button>
-            {/* Mode dropdown — all 25+ GuideModes */}
-            <select
-              value={activeMode}
-              onChange={(e) => {
-                const val = e.target.value;
+            {/* Mode card picker trigger */}
+            <button
+              type="button"
+              onClick={() => setModePickerOpen(true)}
+              className="inline-flex max-w-[46vw] items-center gap-1.5 rounded-full border border-border/30 bg-background/60 px-2.5 py-1.5 font-display text-[11px] text-foreground glass-subtle transition-colors hover:border-primary/40 md:max-w-none md:px-3 md:text-xs"
+              aria-haspopup="dialog"
+            >
+              {(() => {
+                const Icon = activeMode === "auto" ? Sparkles : modeIcon(activeMode);
+                return <Icon className="h-3.5 w-3.5 shrink-0 text-primary" />;
+              })()}
+              <span className="truncate">
+                {activeMode === "auto"
+                  ? `Auto · ${GUIDE_MODES.length} modes`
+                  : findMode(activeMode)?.label || activeMode}
+              </span>
+              <ChevronDown className="h-3 w-3 shrink-0 text-muted-foreground" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setExtrasOpen(true)}
+              aria-label="Your Guide space — saved, journeys, insights, outcomes"
+              title="Your space: journeys, saved, insights, outcomes"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border/30 bg-background/60 px-2.5 py-1.5 font-display text-[11px] text-foreground glass-subtle transition-colors hover:border-primary/40 md:px-3 md:text-xs"
+            >
+              <Bookmark className="h-3.5 w-3.5 text-primary" />
+              <span className="hidden sm:inline">Your space</span>
+            </button>
+            <ModeCardPicker
+              open={modePickerOpen}
+              onOpenChange={setModePickerOpen}
+              activeMode={activeMode}
+              contextText={lastUserQuickText}
+              onSelect={(modeId) => {
                 const params = new URLSearchParams(searchParams);
-                if (val === "auto") params.delete("mode");
-                else params.set("mode", val);
+                if (modeId === "auto") params.delete("mode");
+                else params.set("mode", modeId);
                 navigate(`/app/guide?${params.toString()}`, { replace: true });
               }}
-              className="rounded-full font-display text-[11px] md:text-xs glass-subtle border border-border/30 hover:border-primary/40 px-2.5 md:px-3 py-1.5 bg-background/60 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 max-w-[42vw] md:max-w-none truncate"
-            >
-              <option value="auto">âœ¨ Auto ({GUIDE_MODES.length} modes)</option>
-              {GUIDE_MODES.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.emoji} {m.label}
-                </option>
-              ))}
-            </select>
+            />
+            <GuideExtrasSheet
+              open={extrasOpen}
+              onOpenChange={setExtrasOpen}
+              onStartPrompt={(modeId, prompt) => {
+                const params = new URLSearchParams(searchParams);
+                params.set("mode", modeId);
+                navigate(`/app/guide?${params.toString()}`, { replace: true });
+                setQuickInput(prompt);
+              }}
+            />
             <GuideHistory />
           </div>
         </motion.div>
 
 
-        {/* Spacer where mode selector used to be */}
+        {activeMode !== "auto" && quickMessages.some((m) => m.role === "assistant") && (
+          <div className="flex justify-end px-4 pt-1">
+            <ModeFeedback modeId={activeMode} />
+          </div>
+        )}
+
+        {/* Voice bar — switch the master mid-conversation */}
+        <div className="flex items-center justify-center gap-2 px-4 pt-1">
+          <button
+            type="button"
+            onClick={() => setMasterPickerOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.05] px-3 py-1 text-[10.5px] text-primary/90 transition hover:border-primary/40 hover:bg-primary/10"
+          >
+            {activeMaster?.name ? (
+              <>Speaking with <span className="font-display font-medium">{activeMaster.name}</span></>
+            ) : (
+              "Choose a voice"
+            )}
+            <ChevronDown className="h-3 w-3" />
+          </button>
+          {masterSwitchNotice && (
+            <span className="text-[10.5px] text-muted-foreground/70">switched — say something…</span>
+          )}
+        </div>
 
         {/* Messages area */}
         <ScrollArea className="flex-1 py-2">
           <div className="space-y-5">
+            {masterSwitchNotice && (
+              <div className="flex justify-center">
+                <span className="rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-[10.5px] text-primary">
+                  You are now speaking with {masterSwitchNotice}
+                </span>
+              </div>
+            )}
             {quickMessages.length === 0 && !quickStreaming && (
               <motion.div
                 className="flex flex-col items-center justify-center py-10 md:py-16 text-center px-6"
@@ -2108,6 +2258,27 @@ program={v12Program}
             <div ref={quickMessagesEndRef} />
           </div>
         </ScrollArea>
+
+        {/* Follow-up chips + actions on the latest Guide reply */}
+        {(() => {
+          if (quickStreaming) return null;
+          const lastAssistant = [...quickMessages]
+            .reverse()
+            .find((m) => m.role === "assistant" && m.content.trim());
+          if (!lastAssistant) return null;
+          return (
+            <div className="px-2 pb-1">
+              <GuideFollowUps
+                modeId={activeMode}
+                lastAssistant={lastAssistant.content}
+                onPick={(text) => {
+                  void sendQuickText(text);
+                }}
+              />
+              <GuideActionBar content={lastAssistant.content} modeId={activeMode} />
+            </div>
+          );
+        })()}
 
         {/* Input — always visible */}
         <div className="pt-2 pb-1 md:pt-4 md:pb-2 shrink-0">

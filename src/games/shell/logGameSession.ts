@@ -2,6 +2,7 @@ import { supabase } from "@/lib/supabase";
 import { ingestInput } from "@/lib/intelligence/ingest";
 import { toIntelligenceSignals, type HumanSignal } from "@/lib/intelligence/humanSignal";
 import { mutateTwin } from "@/lib/intelligence/twinStore";
+import { writeHumanSignals } from "@/lib/intelligence/observationStore";
 import { updateTwin } from "@/lib/intelligence/twin";
 import { track } from "@/lib/observability";
 
@@ -75,6 +76,7 @@ export async function logGameSession(payload: GameSessionPayload): Promise<void>
           const { twin: next, moved } = updateTwin(twin, understood, 0.2, at);
           return { next, changed: moved.length > 0 };
         });
+        await writeHumanSignals(supabase, [gameHumanSignal(payload, user.id, at)]);
       }
     } catch {
       /* silent — best-effort enrichment only */

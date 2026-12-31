@@ -21,6 +21,7 @@ import { ingestInput, type RawInput } from "./ingest";
 import type { SignalDomain } from "./signals";
 import { updateTwin, type Twin } from "./twin";
 import { mutateTwin } from "./twinStore";
+import { writeHumanSignals } from "./observationStore";
 
 /**
  * Emotion families are not intelligence domains. A fear-family word is evidence
@@ -177,6 +178,8 @@ export async function ingestJournalEntry(
       const { twin: next, moved } = llmSignals
         ? foldHumanSignals(twin, llmSignals, text, at, 0.25)
         : ingestJournalText(twin, text, at);
+      // Same signals → the universal Observation store (best-effort).
+      await writeHumanSignals(client, llmSignals ?? journalSignals(text, userId, at));
       return { next, changed: moved.length > 0 };
     });
   } catch {

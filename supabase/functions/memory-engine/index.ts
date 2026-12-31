@@ -16,7 +16,9 @@ const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const GROQ_API_KEY = Deno.env.get("GROQ_API_KEY")!;
 const CRON_SECRET = Deno.env.get("CRON_SECRET")!;
 
-async function callGroq(prompt: string): Promise<string | null> {
+import { meterAndCharge } from "../_shared/ai-billing.ts";
+
+async function callGroq(prompt: string): Promise<{ content: string | null; usage: any }> {
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -39,10 +41,10 @@ async function callGroq(prompt: string): Promise<string | null> {
   });
   if (!r.ok) {
     console.error("groq fail", r.status, await r.text());
-    return null;
+    return { content: null, usage: null };
   }
   const j = await r.json();
-  return j?.choices?.[0]?.message?.content?.trim() ?? null;
+  return { content: j?.choices?.[0]?.message?.content?.trim() ?? null, usage: j?.usage ?? null };
 }
 
 async function checkCredits(admin: any, userId: string, minBalance: number) {
@@ -190,8 +192,20 @@ async function synthesizeDaily(admin: any, userId: string, dateStr: string) {
   if (loopsTouched.length) lines.push(`LOOPS_TOUCHED: ${loopsTouched.join(", ")}`);
 
   const prompt = lines.join("\n");
-  const summary = await callGroq(prompt);
+  const groq = await callGroq(prompt);
+  const summary = groq.content;
   if (!summary) return { userId, status: "skip_no_summary" };
+  await meterAndCharge({
+    admin,
+    userId,
+    functionName: "memory-engine:synthesize-daily",
+    model: "llama-3.3-70b-versatile",
+    servedModel: "llama-3.3-70b-versatile",
+    provider: "groq",
+    response: { usage: groq.usage },
+    fallbackInputText: prompt,
+    fallbackOutputText: summary,
+  });
 
   const tagThemes = Array.from(new Set(journals.flatMap((j: any) => j.tags ?? []).filter(Boolean))).slice(0, 6);
   const keyThemes = Array.from(new Set([...loopsTouched, ...tagThemes])).slice(0, 8);

@@ -1,6 +1,9 @@
 import HeroSection from "@/components/landing/HeroSection";
+import OriginStorySection from "@/components/landing/OriginStorySection";
 import EmbeddedLandingHtml from "@/components/landing/EmbeddedLandingHtml";
 import BlogSection from "@/components/landing/BlogSection";
+import ConsultingSection from "@/components/landing/ConsultingSection";
+import { AudiencesSection, CorporateGovernmentSection, MissionSection } from "@/components/landing/TopSections";
 import JoinSection from "@/components/landing/JoinSection";
 import PricingSection from "@/components/landing/PricingSection";
 import LandingFooter from "@/components/landing/LandingFooter";
@@ -21,7 +24,12 @@ export default function ConsciousOSLandingPage() {
       <LandingNavbar />
       <main>
         <HeroSection />
+        <OriginStorySection />
+        <MissionSection />
+        <AudiencesSection />
         <EmbeddedLandingHtml />
+        <ConsultingSection />
+        <CorporateGovernmentSection />
         <BlogSection />
         <PricingSection />
         <JoinSection />

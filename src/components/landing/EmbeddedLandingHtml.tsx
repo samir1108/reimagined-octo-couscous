@@ -17,8 +17,8 @@ const EmbeddedLandingHtml = () => {
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, "text/html");
 
-        // Drop the hero/join sections so React controls hero placement and pricing can sit above join.
-        doc.querySelectorAll("#cos-hero, #cos-join").forEach((n) => n.remove());
+        // Drop the hero/join/origin sections; React renders hero and origin before the journey.
+        doc.querySelectorAll("#cos-hero, #cos-join, #cos-origin").forEach((n) => n.remove());
         // Drop the standalone nav/footer since the React page already has them.
         doc.querySelectorAll("header#cos-nav, footer#cos-foot").forEach((n) => n.remove());
 

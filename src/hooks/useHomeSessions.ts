@@ -165,10 +165,7 @@ export function useHomeSessions({
       description: "Nothing was started. Please retry in a moment.",
       band: profile?.overall_band as number | undefined,
     });
-    // Soft fallback: keep the legacy SessionIntroCard path so user is never stuck
-    if (sutraPlan) setSutraOpen(true);
-    else { setPendingSutraOpen(true); refreshSutra(); }
-  }, [theme, profile?.overall_band, profile?.user_id, userTimeProfile, sutraPlan, refreshSutra, navigate]);
+  }, [theme, profile?.overall_band, profile?.user_id, userTimeProfile, navigate]);
 
   const handleIntroBegin = useCallback(() => {
     setIntroOpen(false);

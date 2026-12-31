@@ -1,0 +1,28 @@
+name: KB Reindex
+
+on:
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  reindex:
+    name: Rebuild knowledge graph + quality gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Rebuild blog knowledge graph
+        run: node scripts/build-blog-knowledge.mjs
+      - name: Quality gates (blog graph, universal graph, content pipeline)
+        run: >
+          npx vitest run
+          src/test/blogKnowledge.test.ts
+          src/test/universalKnowledgeGraph.test.ts
+          src/test/knowledgeContentPipeline.test.ts
+      - name: Report knowledge graph diff
+        run: git diff --stat -- src/lib/knowledge/blogKnowledge.generated.ts

@@ -11,6 +11,12 @@ import { updateTwin } from "@/lib/intelligence/twin";
 import { mutateTwin } from "@/lib/intelligence/twinStore";
 import { sessionInputIsInformative, sessionTwinInput, stepEvidence } from "@/lib/intelligence/sessionTwin";
 import { observeSittingPractices } from "@/lib/intelligence/practiceStore";
+import { normaliseObservation } from "@/lib/intelligence/observation";
+import { writeObservations } from "@/lib/intelligence/observationStore";
+import { enqueueOutbox } from "@/lib/infra/outbox";
+import { loadPulse, pulseLabels } from "@/lib/session-shell/sessionPulse";
+import { retrieveKnowledge } from "@/lib/knowledge/universalGraph";
+import { PersonalKnowledgeGraphService } from "@/lib/knowledgeGraph/personalGraph";
 
 const GATE_KEYS = ["morning", "midday", "evening", "night"];
 
@@ -468,22 +474,42 @@ export async function completeUnifiedSession(input: UnifiedCompletionInput): Pro
   }
 
   // Let the server-side engine absorb the outcome (V-level, dimensions,
-  // practice levels). Fire-and-forget: completion must never wait on it.
-  void supabase.functions
-    .invoke("consciousness-engine", {
-      body: {
-        action: "session_completed",
-        sessionId,
-        metadata: {
-          source: "generative",
-          stepKinds: completedSteps.map((s) => s.kind),
-          totalSeconds,
-        },
-      },
-    })
-    .catch(() => { /* non-fatal */ });
+  // practice levels). Durable outbox first (crash-safe + retries); if the
+  // outbox table is not deployed yet, fall back to the old direct invoke.
+  const consciousnessPayload = {
+    timeSlot: gate,
+    signalData: {
+      _source_type: "session_completion",
+      _source_id: sessionId,
+      dimension_micro_updates: Object.fromEntries(
+        dimensionNudges.map((n) => [n.id, n.delta]),
+      ),
+      active_loops_detected: loopsTouched
+        .filter((ref) => ref.startsWith("loop:"))
+        .map((ref) => ref.slice("loop:".length)),
+    },
+    metadata: {
+      source: "generative",
+      stepKinds: completedSteps.map((s) => s.kind),
+      totalSeconds,
+    },
+  };
+  const queued = await enqueueOutbox(supabase, {
+    userId,
+    topic: "session.consciousness",
+    payload: consciousnessPayload,
+    idempotencyKey: `consciousness:${sessionId}`,
+  });
+  if (!queued) {
+    void supabase.functions
+      .invoke("ai-composer", { body: { action: "consciousness-engine", ...consciousnessPayload } })
+      .catch(() => { /* non-fatal */ });
+  }
 
   // Correlate outcome for consciousness fingerprint & auto-recalibration
+  // F24 — before/after pulse closes the outcome loop (was `undefined`).
+  const beforeLabels = pulseLabels(loadPulse(userId, sessionId, "before"));
+  const afterLabels = pulseLabels(loadPulse(userId, sessionId, "after"));
   await correlateSessionOutcome(
     userId,
     sessionId,
@@ -494,10 +520,10 @@ export async function completeUnifiedSession(input: UnifiedCompletionInput): Pro
     loopsTouched,
     dimensionNudges,
     vLevelTrend,
-    undefined, // moodBefore - would need to track
-    undefined, // moodAfter
-    undefined, // energyBefore
-    undefined, // energyAfter
+    beforeLabels.mood ?? undefined,
+    afterLabels.mood ?? undefined,
+    beforeLabels.energy ?? undefined,
+    afterLabels.energy ?? undefined,
     input.spineId ?? null,
   );
 
@@ -612,6 +638,36 @@ export async function persistSessionTwin(
     // Practice mastery: the same sitting, seen as practice development. One
     // observation per distinct practice, honest evidence only.
     observeSittingPractices(userId, steps, at);
+
+    // Knowledge Graph v2: link the blog-graph concepts this sitting carried
+    // into the reader's personal graph (source articles kept on each node).
+    try {
+      const retrieval = retrieveKnowledge(plan?.intent ?? "");
+      if (retrieval.matched) {
+        await new PersonalKnowledgeGraphService(userId).addKnowledgeConcepts(retrieval, 0.6);
+      }
+    } catch {
+      /* best-effort: completion never waits on the graph */
+    }
+
+    // Universal Observation store: the completed sitting is measured evidence
+    // (completion ratio), so every ingest writes through one path.
+    const planned = Math.max(1, plan?.steps?.length ?? steps.length);
+    await writeObservations(supabase, [
+      normaliseObservation({
+        userId,
+        universeId: "integration",
+        layer: "integration",
+        kind: "measured",
+        value: Math.min(1, steps.length / planned),
+        source: "session",
+        sourceId: plan?.id ?? null,
+        method: "session-completion",
+        confidence: 0.7,
+        qualitative: `${steps.length}/${planned} steps completed`,
+        context: "session",
+      }),
+    ]);
   } catch {
     /* best-effort: the sitting already completed */
   }

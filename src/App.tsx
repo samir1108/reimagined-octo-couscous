@@ -8,7 +8,7 @@ import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client
 import { indexedDBPersister } from "@/lib/queryPersister";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -43,6 +43,8 @@ const lazyImporters = {
   AppGuide:                  () => import("./pages/AppGuide"),
   LifeHome:                  () => import("./pages/life/LifeHome"),
   LifeLayout:                () => import("./pages/life/LifeLayout"),
+  LifeAsk:                   () => import("./pages/life/LifeAsk"),
+  LifeLetter:                () => import("./pages/life/LifeLetter"),
   LifeCalendar:              () => import("./pages/life/LifeCalendar"),
   LifeCapture:               () => import("./pages/life/LifeCapture"),
   LifeDiary:                 () => import("./pages/life/LifeDiary"),
@@ -79,6 +81,8 @@ const lazyImporters = {
   Library:                   () => import("./pages/Library"),
   SessionUniverse:           () => import("./pages/SessionUniverse"),
   ConsciousnessMapPage:      () => import("./pages/ConsciousnessMapPage"),
+  HumanMirror:               () => import("./pages/HumanMirror"),
+  PersonalAnalytics:         () => import("./pages/PersonalAnalytics"),
   DreamLogPage:              () => import("./pages/DreamLogPage"),
   WisdomHubPage:             () => import("./pages/WisdomHubPage"),
   ExploreLibrary:            () => import("./pages/ExploreLibrary"),
@@ -172,6 +176,8 @@ const Guide                     = lazy(lazyImporters.Guide);
 const AppGuide                  = lazy(lazyImporters.AppGuide);
 const LifeHome                     = lazy(lazyImporters.LifeHome);
 const LifeLayout                   = lazy(lazyImporters.LifeLayout);
+const LifeAsk                      = lazy(lazyImporters.LifeAsk);
+const LifeLetter                   = lazy(lazyImporters.LifeLetter);
 const LifeCapture                 = lazy(lazyImporters.LifeCapture);
 const LifeCalendar                = lazy(lazyImporters.LifeCalendar);
 const LifeDiary                   = lazy(lazyImporters.LifeDiary);
@@ -208,6 +214,8 @@ const JourneyPickerPage         = lazy(lazyImporters.JourneyPickerPage);
 const Library                   = lazy(lazyImporters.Library);
 const SessionUniverse           = lazy(lazyImporters.SessionUniverse);
 const ConsciousnessMapPage      = lazy(lazyImporters.ConsciousnessMapPage);
+const HumanMirror               = lazy(lazyImporters.HumanMirror);
+const PersonalAnalytics         = lazy(lazyImporters.PersonalAnalytics);
 const DreamLogPage              = lazy(lazyImporters.DreamLogPage);
 const WisdomHubPage             = lazy(lazyImporters.WisdomHubPage);
 const ExploreLibrary            = lazy(lazyImporters.ExploreLibrary);
@@ -466,7 +474,7 @@ const App = () => (
           <BrowserRouter>
             {import.meta.env.PROD && (
               <>
-                <Analytics />
+                <VercelAnalytics />
                 <SpeedInsights />
               </>
             )}
@@ -550,9 +558,11 @@ const App = () => (
                     <Route path="guide/voice" element={<AppGuide />} />
                     <Route path="team-chat" element={<TeamChat />} />
                     <Route path="support" element={<TeamChat />} />
-                    <Route path="journal" element={<LifeLayout />}>
-                      <Route index element={<LifeHome />} />
-                      <Route path="capture" element={<LifeCapture />} />
+                      <Route path="journal" element={<LifeLayout />}>
+                        <Route index element={<LifeHome />} />
+                        <Route path="ask" element={<LifeAsk />} />
+                        <Route path="letter" element={<LifeLetter />} />
+                        <Route path="capture" element={<LifeCapture />} />
                       <Route path="diary" element={<LifeDiary />} />
                       <Route path="entries" element={<LifeDiary />} />
                       <Route path="calendar" element={<LifeCalendar />} />
@@ -594,6 +604,8 @@ const App = () => (
 <Route path="library" element={<Library />} />
                       <Route path="universe" element={<SessionUniverse />} />
                       <Route path="consciousness-map" element={<ConsciousnessMapPage />} />
+                      <Route path="human-mirror" element={<HumanMirror />} />
+                      <Route path="personal-analytics" element={<PersonalAnalytics />} />
                       <Route path="dreams" element={<DreamLogPage />} />
                       <Route path="wisdom" element={<WisdomHubPage />} />
                       <Route path="library/item/:id" element={<ItemDetailPage />} />

@@ -259,8 +259,96 @@ export const GUIDE_MODES: GuideMode[] = [
     description: "Observe, report, and deepen awareness",
     placeholder: "What did you observe?",
   },
+  {
+    id: "story",
+    label: "Story Mode",
+    emoji: "📖",
+    description: "Every reply comes as a story that quietly mirrors your situation",
+    placeholder: "Tell me where you are right now…",
+  },
+  {
+    id: "council",
+    label: "Council of Masters",
+    emoji: "🕊️",
+    description: "Two or three lineage voices answer the same question, then the Elder weaves them",
+    placeholder: "Ask the council what you need to hear…",
+  },
 ];
 
 export function getModeById(id: string): GuideMode {
   return GUIDE_MODES.find((m) => m.id === id) || GUIDE_MODES[0];
+}
+
+/** Families keep 37 modes human — six doors, not a wall of options. */
+export interface GuideModeFamily {
+  id: string;
+  label: string;
+  blurb: string;
+  modes: string[];
+}
+
+export const GUIDE_MODE_FAMILIES: GuideModeFamily[] = [
+  {
+    id: "life",
+    label: "Life & Talk",
+    blurb: "Friends, parents, sleep, curiosity — anything alive in the day.",
+    modes: [
+      "companion", "friend_trouble", "parents", "crush_love",
+      "cant_sleep", "bored_lost", "science_curious", "career_future", "open",
+    ],
+  },
+  {
+    id: "focus",
+    label: "Study & Focus",
+    blurb: "Understand a subject, work through a problem, calm the nerves.",
+    modes: ["study_buddy", "homework_helper", "exam_nerves"],
+  },
+  {
+    id: "healing",
+    label: "Feelings & Healing",
+    blurb: "Stay with what you feel and let it move.",
+    modes: [
+      "therapy", "gratitude", "inner_child", "anger",
+      "dream_analysis", "relationship", "death_meditation",
+    ],
+  },
+  {
+    id: "inquiry",
+    label: "Inquiry & Shadow",
+    blurb: "See the pattern, meet the hidden part, choose clearly.",
+    modes: [
+      "self_inquiry", "pattern_finder", "shadow_work", "loop_explorer",
+      "future_self", "consciousness_checkin", "decision",
+    ],
+  },
+  {
+    id: "wisdom",
+    label: "Wisdom & Story",
+    blurb: "A teaching, a story, a wider view.",
+    modes: ["philosophy", "theory", "story", "creative", "manifestation", "council"],
+  },
+  {
+    id: "body",
+    label: "Body & Practice",
+    blurb: "Come back to the body, the breath and the day.",
+    modes: [
+      "somatic", "breathwork", "observation", "task_giver",
+      "evening_intention", "evening_reflection",
+    ],
+  },
+];
+
+/** Every mode id belongs to exactly one family (verified in tests). */
+export function getModeFamily(modeId: string): GuideModeFamily | undefined {
+  return GUIDE_MODE_FAMILIES.find((f) => f.modes.includes(modeId));
+}
+
+/** Families populated with the real GuideMode objects (skips unknown ids). */
+export function getModeFamilies(): Array<GuideModeFamily & { entries: GuideMode[] }> {
+  return GUIDE_MODE_FAMILIES.map((f) => ({
+    ...f,
+    entries: f.modes
+      .map((id) => GUIDE_MODES.find((m) => m.id === id))
+      .filter((m): m is GuideMode => Boolean(m)),
+  }));
 }

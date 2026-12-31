@@ -7,6 +7,7 @@ import { getBillingFromReq } from "../_shared/billing-from-req.ts";
 import { buildLanguageInstruction, resolveUserLanguage } from "../_shared/language.ts";
 import { withMiddleware, successResponse, failureResponse } from "../_shared/middleware.ts";
 import { corsHeaders } from "../_shared/cors.ts";
+import { meterAndCharge } from "../_shared/ai-billing.ts";
 
 const CORE_PRACTICES = ["observation", "self_inquiry", "breath", "witnessing", "body"];
 const PATH_PRACTICES = ["bhakti", "karma", "jnana", "raja"];
@@ -179,6 +180,17 @@ Return ONLY a JSON array, no markdown:
       }),
     });
     const j = await resp.json();
+    await meterAndCharge({
+      admin,
+      userId,
+      functionName: "practice-engine:for-you-practices",
+      model: "llama-3.3-70b-versatile",
+      servedModel: j?.model ?? "llama-3.3-70b-versatile",
+      provider: "groq",
+      response: j,
+      fallbackInputText: promptBody,
+      fallbackOutputText: j?.choices?.[0]?.message?.content ?? "",
+    });
     let raw = j?.choices?.[0]?.message?.content ?? "[]";
     try { const parsed = JSON.parse(raw); practices = Array.isArray(parsed) ? parsed : (parsed.practices ?? parsed.list ?? []); }
     catch { const m = raw.match(/\[[\s\S]*\]/); if (m) practices = JSON.parse(m[0]); }

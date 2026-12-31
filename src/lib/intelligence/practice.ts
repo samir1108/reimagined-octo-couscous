@@ -19,6 +19,23 @@
  * recommendation engine becomes plausible and wrong.
  */
 
+import { estimateMastery, initialMastery, updateMastery } from "./mastery";
+import {
+  dueItems,
+  initialRetrievalState,
+  retrievability,
+  review,
+  type RetrievalState,
+  type ReviewGrade,
+} from "./retrieval";
+
+function gradeFromQuality(quality: number): ReviewGrade {
+  if (quality >= 0.8) return "easy";
+  if (quality >= 0.6) return "good";
+  if (quality >= 0.3) return "hard";
+  return "again";
+}
+
 export interface PracticeRecord {
   practiceId: string;
   /** Capability, 1–7. Fractional so a slow climb is visible. */
@@ -30,6 +47,10 @@ export interface PracticeRecord {
   lastAt: string;
   /** Whether the level ever fell after rising — a regression marker. */
   regressed: boolean;
+  /** BKT-lite mastery probability 0..1 (F14). */
+  mastery?: number;
+  /** FSRS-lite spacing state: difficulty, stability, last reviewed (F15). */
+  retrieval?: RetrievalState;
 }
 
 export interface PracticeState {
@@ -71,6 +92,31 @@ export function observePractice(state: PracticeState, observation: PracticeObser
   const nextLevel = clamp(level + delta, MIN_LEVEL, MAX_LEVEL);
   const regressed = (prior?.regressed ?? false) || nextLevel < level - 0.001;
 
+  // BKT-lite mastery: a good sitting is a "correct" trial for the skill.
+  const priorMastery =
+    prior?.mastery !== undefined
+      ? prior.mastery
+      : prior
+        ? estimateMastery(
+            Array.from({ length: Math.min(15, prior.sittings) }, () =>
+              prior.qualitySum / Math.max(1, prior.sittings) >= 0.5,
+            ),
+          ).probability
+        : initialMastery().probability;
+  const nextMastery = updateMastery(
+    { probability: priorMastery, observations: prior?.sittings ?? 0 },
+    quality >= 0.5,
+  ).probability;
+
+  // FSRS-lite spacing: a sitting is a review graded by completion quality.
+  const grade = gradeFromQuality(quality);
+  const atMs = Date.parse(observation.at);
+  const retrieval = review(
+    prior?.retrieval ?? initialRetrievalState(grade),
+    grade,
+    Number.isFinite(atMs) ? atMs : Date.now(),
+  );
+
   const record: PracticeRecord = {
     practiceId: observation.practiceId,
     level: round(nextLevel, 2),
@@ -78,6 +124,8 @@ export function observePractice(state: PracticeState, observation: PracticeObser
     qualitySum: (prior?.qualitySum ?? 0) + quality,
     lastAt: observation.at,
     regressed,
+    mastery: round(nextMastery, 3),
+    retrieval,
   };
 
   return {
@@ -94,18 +142,34 @@ export function masteryOf(state: PracticeState, practiceId: string): {
   meanQuality: number;
   established: boolean;
   regressed: boolean;
+  /** BKT-lite mastery probability 0..1 (falls back to a history estimate). */
+  mastery: number;
 } {
   const record = state.practices[practiceId];
   if (!record) {
-    return { level: MIN_LEVEL, sittings: 0, meanQuality: 0, established: false, regressed: false };
+    return {
+      level: MIN_LEVEL,
+      sittings: 0,
+      meanQuality: 0,
+      established: false,
+      regressed: false,
+      mastery: initialMastery().probability,
+    };
   }
+  const mean = record.qualitySum / Math.max(1, record.sittings);
+  const mastery =
+    record.mastery ??
+    estimateMastery(
+      Array.from({ length: Math.min(15, record.sittings) }, () => mean >= 0.5),
+    ).probability;
   return {
     level: record.level,
     sittings: record.sittings,
-    meanQuality: round(record.qualitySum / Math.max(1, record.sittings), 2),
+    meanQuality: round(mean, 2),
     // A level is only established once it is backed by repetition.
     established: record.sittings >= 3,
     regressed: record.regressed,
+    mastery: round(mastery, 3),
   };
 }
 
@@ -119,14 +183,66 @@ export function readinessFor(
   practiceId: string,
   context: { energy: "low" | "medium" | "high"; minutes: number },
 ): number {
-  const { level } = masteryOf(state, practiceId);
+  const { level, mastery } = masteryOf(state, practiceId);
   const energyFit = { low: 0.3, medium: 0.7, high: 1 }[context.energy];
   // A developed practice needs more time; a small one fits a small window.
   const timeNeeded = 2 + (level / MAX_LEVEL) * 8;
   const timeFit = Math.min(1, context.minutes / timeNeeded);
   // Suitability is the weaker of the two constraints, not their average: a
   // practice you have the energy for but not the time for is not suitable.
-  return round(Math.min(energyFit, timeFit), 2);
+  // BKT mastery nudges it: a beginner gets an easier fit, a master full fit.
+  const masteryFit = 0.85 + 0.15 * mastery;
+  return round(Math.min(energyFit, timeFit) * masteryFit, 2);
+}
+
+/**
+ * Dose from mastery: a new practice gets a shorter dose, a mastered one a
+ * deeper dose. The caller still owns the total budget.
+ */
+export function doseForPractice(
+  state: PracticeState,
+  practiceId: string,
+  context: { minutes: number; energy?: "low" | "medium" | "high" },
+): { minutes: number; factor: number; reason: string } {
+  const { mastery } = masteryOf(state, practiceId);
+  let factor = 1;
+  let reason = "steady mastery";
+  if (mastery < 0.3) {
+    factor = 0.7;
+    reason = "new practice — shorter dose";
+  } else if (mastery < 0.6) {
+    factor = 0.85;
+    reason = "developing — moderate dose";
+  } else if (mastery >= 0.85) {
+    factor = 1.15;
+    reason = "mastered — deeper dose";
+  }
+  const minutes = Math.max(2, Math.round(context.minutes * factor));
+  return { minutes, factor, reason };
+}
+
+/** Retrievability of a practice at `now` (null when never reviewed). */
+export function retrievabilityOf(
+  state: PracticeState,
+  practiceId: string,
+  now: number = Date.now(),
+): number | null {
+  const record = state.practices[practiceId];
+  if (!record?.retrieval) return null;
+  return retrievability(record.retrieval, now);
+}
+
+/** Practice ids due for review (most-forgotten first), capped. */
+export function duePracticeReviews(
+  state: PracticeState,
+  now: number = Date.now(),
+  limit = 3,
+): string[] {
+  const states: Record<string, RetrievalState> = {};
+  for (const [id, record] of Object.entries(state.practices)) {
+    if (record.retrieval) states[id] = record.retrieval;
+  }
+  return dueItems(states, now, 0.9, limit);
 }
 
 /** Practices whose level fell after rising. */

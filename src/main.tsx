@@ -8,6 +8,9 @@ import { installTelemetrySink } from "@/lib/session-shell/widgets/telemetryClien
 import { initObservability, type ObservabilitySink } from "@/lib/observability";
 import { installSupabaseAnalyticsSink, supabaseAnalyticsSink } from "@/lib/analytics/supabaseSink";
 import { initGa } from "@/lib/analytics/ga";
+import { installCanvasGradientGuard } from "@/lib/installCanvasGradientGuard";
+
+installCanvasGradientGuard();
 
 // Install once, before any edge function call can be made.
 installGlobalCreditGuard();

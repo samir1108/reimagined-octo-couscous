@@ -20,6 +20,7 @@ import { detectBlockedChakra } from "../_shared/chakraEngine.ts";
 import { loopName } from "../_shared/loopMap.ts";
 import { embedText, buildLongTermMemoryBlock } from "../_shared/long-term-memory.ts";
 import { withMiddleware, successResponse } from "../_shared/middleware.ts";
+import { callEdge } from "../_shared/edge-call.ts";
 import { assessCrisis } from "../_shared/crisis.ts";
 import {
   applySkeleton,
@@ -196,6 +197,44 @@ let serverPrescription: Prescription | null = null;
  * pushing a deeper arc here would contradict the reading the reader was given.
  */
 const brainHint = (body.brain && typeof body.brain === "object" ? body.brain : null) as BrainLockHint | null;
+
+type MirrorCalibrationHint = {
+  count?: number;
+  confidence?: number;
+  tags?: string[];
+  practiceBias?: Record<string, number>;
+  practiceLevels?: Record<string, number>;
+  domainStress?: Array<{ domain: string; practiceId: string }>;
+  dimensionSignals?: Array<{ dimension: string; delta: number }>;
+};
+const mirrorCalibration = (body.mirrorCalibration && typeof body.mirrorCalibration === "object"
+  ? body.mirrorCalibration
+  : null) as MirrorCalibrationHint | null;
+// Whole-reader snapshot from the client (V, H, dimensions, loops, energy, body,
+// 100-dim model summary). The server owns the authoritative context, but this
+// carries the same full picture the local engines composed from.
+const userSnapshot = (body.userSnapshot && typeof body.userSnapshot === "object"
+  ? body.userSnapshot
+  : null) as Record<string, unknown> | null;
+const mirrorCalibrationBlock = mirrorCalibration && Number(mirrorCalibration.count ?? 0) > 0
+  ? [
+      `MIRROR CALIBRATION (${mirrorCalibration.count} completed mirrors, confidence ${Number(mirrorCalibration.confidence ?? 0).toFixed(2)}):`,
+      mirrorCalibration.tags?.length
+        ? `  Tags from readings: ${mirrorCalibration.tags.slice(0, 10).join(", ")}`
+        : "",
+      mirrorCalibration.practiceBias && Object.keys(mirrorCalibration.practiceBias).length
+        ? `  Practice bias: ${Object.entries(mirrorCalibration.practiceBias)
+            .map(([k, v]) => `${k} +${Number(v).toFixed(1)}`)
+            .join(", ")}`
+        : "",
+      mirrorCalibration.dimensionSignals?.length
+        ? `  Dimension signals: ${mirrorCalibration.dimensionSignals
+            .map((s) => `${s.dimension} ${s.delta >= 0 ? "+" : ""}${s.delta.toFixed(2)}`)
+            .join(", ")}`
+        : "",
+      "  Use as soft personal context — never override safety, need, or skeleton rules.",
+    ].filter(Boolean).join("\n")
+  : "";
   // The engine-owned shape. When the client's session brain sends one, the
   // composer writes copy inside it and the shape is restored afterwards â€” so a
   // sitting survives even a model that ignores the lock.
@@ -489,6 +528,14 @@ const brainHint = (body.brain && typeof body.brain === "object" ? body.brain : n
         sessionsCount: primaryThread.sessionsCount,
       } : null,
       confirmedObservations: confirmedObs.map(o => ({ id: o.id, observation: o.observation, threadId: o.threadId })),
+      mirrorCalibration: mirrorCalibration ?? null,
+      userSnapshot,
+      mirrorReadings: (userCtx.mirrorReadings ?? []).slice(-5).map((m: any) => ({
+        mirrorNumber: m.mirrorNumber,
+        slug: m.slug,
+        band: m.band,
+        tags: m.tags,
+      })),
     };
     const starvedDim = (() => {
       const d = signals.dimensions as Record<string, number> | null;
@@ -523,6 +570,10 @@ const brainHint = (body.brain && typeof body.brain === "object" ? body.brain : n
     const practiceLevelsCompact = Object.fromEntries(
       Object.entries(userCtx.practiceLevels || {}).map(([k, v]: [string, any]) => [k, v?.level ?? 0]),
     );
+    for (const [practice, nudge] of Object.entries(mirrorCalibration?.practiceLevels ?? {})) {
+      if (!nudge) continue;
+      practiceLevelsCompact[practice] = Math.round((Number(practiceLevelsCompact[practice] ?? 0) + Number(nudge)) * 10) / 10;
+    }
     (signals as any).practiceLevels = practiceLevelsCompact;
     (signals as any).namedLoops = namedLoops;
     (signals as any).chakraFocus = chakra.primary.id;
@@ -1007,6 +1058,7 @@ const brainHint = (body.brain && typeof body.brain === "object" ? body.brain : n
       chakra.promptBlock,
       "",
       `SIGNALS: ${JSON.stringify(signals)}`,
+      mirrorCalibrationBlock,
       `MEMORY:${memBlock || "(none)"}`,
       `TIME BUDGET: ${timeBudgetMin} min   GATE: ${signals.gate}   ENERGY: ${signals.energy}`,
       need
@@ -1404,24 +1456,24 @@ if (!plan) {
       }
     } catch (e) { console.warn("[v3] whisper gen failed:", (e as Error).message); }
 
-    // Trigger living-theme evolution
+    // Trigger living-theme evolution (gateway client: timeout + safe headers)
     if (theme?.id) {
-      background(fetch(`${SUPABASE_URL}/functions/v1/evolve-theme`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": auth,
-          "apikey": ANON_KEY,
-        },
-        body: JSON.stringify({
-          themeId: theme.id,
-          spineId: spineRow?.id ?? spineId,
-          archetype: council.archetype,
-          leadMaster: council.lead,
-          primaryLoopId: signals.activeLoops[0] ?? null,
-          primaryDimension: starvedDim,
+      background(
+        callEdge(
+          "evolve-theme",
+          {
+            themeId: theme.id,
+            spineId: spineRow?.id ?? spineId,
+            archetype: council.archetype,
+            leadMaster: council.lead,
+            primaryLoopId: signals.activeLoops[0] ?? null,
+            primaryDimension: starvedDim,
+          },
+          { authHeader: auth, withAnonKey: true },
+        ).then((res) => {
+          if (!res) console.warn("[v3] evolve-theme trigger failed: no response");
         }),
-      }).catch((e) => console.warn("[v3] evolve-theme trigger failed:", e?.message)));
+      );
     }
 
     // -- INVOCATION (server-owned session name) --------------------------

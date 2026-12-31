@@ -18,6 +18,7 @@ import { toIntelligenceSignals, type HumanSignal } from "./humanSignal";
 import { ingestInput } from "./ingest";
 import { updateTwin } from "./twin";
 import { mutateTwin } from "./twinStore";
+import { writeHumanSignals } from "./observationStore";
 
 /** Mirrors healthBridge's sample shape. */
 export interface HealthSampleLike {
@@ -123,6 +124,7 @@ export async function ingestHealthSamples(
       const { twin: next, moved } = updateTwin(twin, understood, 0.15, at);
       return { next, changed: moved.length > 0 };
     });
+    await writeHumanSignals(client, humans);
   } catch {
     /* best-effort: the bio ledger already has the samples */
   }

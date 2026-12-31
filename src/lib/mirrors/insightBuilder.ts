@@ -292,7 +292,7 @@ function affinityFor(
   plan: AdaptivePlan,
 ): PracticeId[] {
   const ids = new Set<PracticeId>();
-  for (const m of reading?.masters ?? []) ids.add(m);
+  for (const m of reading?.masters ?? []) ids.add(m as PracticeId);
   for (const p of bank.engineHooks?.practiceAffinity ?? []) ids.add(p as PracticeId);
   void plan;
   return [...ids].slice(0, 4);

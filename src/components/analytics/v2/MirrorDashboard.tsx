@@ -108,127 +108,164 @@ export default function MirrorDashboard({
   return (
     <div className="space-y-6">
       {/* ── HOW DEEP DO YOU WANT TO LOOK ─────────────────────── */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        {LEVELS.map((l) => (
-          <button
-            key={l.id}
-            type="button"
-            onClick={() => chooseLevel(l.id)}
-            title={l.blurb}
-            aria-pressed={level === l.id}
-            className={`rounded-full px-3.5 py-1.5 text-[11px] font-display border transition ${
-              level === l.id
-                ? "border-primary/40 bg-primary/12 text-primary"
-                : "border-border/35 text-muted-foreground hover:text-foreground hover:border-border"
-            }`}
-          >
-            <span className="opacity-60 mr-1">{l.id}</span>
-            {l.label}
-          </button>
-        ))}
-        <span className="ml-auto hidden sm:block text-[10.5px] text-muted-foreground/60">
-          {LEVELS[level - 1].blurb}
-        </span>
-      </div>
-
-      {/* ── 1. THE MIRROR ────────────────────────────────────── */}
-      <MirrorHero model={model} onOpenBand={onOpenBand} onOpenWeeklyMirror={onOpenWeeklyMirror} />
-
-      <PracticeMasterySection level={level} onOpenRoute={onOpenRoute} />
-
-      {/* ── 2. WHAT'S CHANGING ──────────────────────────────── */}
-      <section aria-label="What's changing" className="space-y-2.5">
-        <div className="flex items-center justify-between px-0.5">
-          <p className="eyebrow text-muted-foreground/80">What's changing</p>
-          <span className="text-[10.5px] text-muted-foreground/60">
-            {model.changing.length} of {model.allInsights.length} findings
+      <div className="space-y-1.5">
+        <div
+          role="tablist"
+          aria-label="Mirror depth"
+          className="flex flex-wrap items-center gap-1.5"
+        >
+          {LEVELS.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              role="tab"
+              id={`mirror-level-tab-${l.id}`}
+              aria-selected={level === l.id}
+              aria-controls="mirror-level-panel"
+              tabIndex={level === l.id ? 0 : -1}
+              onClick={() => chooseLevel(l.id)}
+              title={l.blurb}
+              className={`rounded-full px-3.5 py-1.5 text-[11px] font-display border transition ${
+                level === l.id
+                  ? "border-primary/40 bg-primary/12 text-primary"
+                  : "border-border/35 text-muted-foreground hover:text-foreground hover:border-border"
+              }`}
+            >
+              <span className="opacity-60 mr-1">{l.id}</span>
+              {l.label}
+            </button>
+          ))}
+          <span className="ml-auto hidden sm:block text-[10.5px] text-muted-foreground/60">
+            {LEVELS[level - 1].blurb}
           </span>
         </div>
-        {model.changing.length === 0 ? (
-          <p className="glass-card rounded-2xl border border-border/35 p-5 text-sm text-muted-foreground">
-            Not enough activity yet to name a change. One sitting is enough to start.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {model.changing.map((ins, i) => (
-              <InsightCard
-                key={ins.id}
-                insight={ins}
-                confirmation={confirmations[ins.id]}
-                onConfirm={(status, note) => onConfirm(ins.id, status, note)}
-                onOpenTab={onOpenTab}
-                onOpenRoute={onOpenRoute}
-                featured={i === 0}
-              />
-            ))}
+      </div>
+
+      <div
+        role="tabpanel"
+        id="mirror-level-panel"
+        aria-labelledby={`mirror-level-tab-${level}`}
+      >
+        {level === 1 && (
+          <div className="space-y-6">
+            {/* ── THE MIRROR ───────────────────────────────────── */}
+            <MirrorHero
+              model={model}
+              onOpenBand={onOpenBand}
+              onOpenWeeklyMirror={onOpenWeeklyMirror}
+            />
+
+            <PracticeMasterySection level={level} onOpenRoute={onOpenRoute} />
+
+            {/* ── WHAT'S CHANGING ──────────────────────────────── */}
+            <section aria-label="What's changing" className="space-y-2.5">
+              <div className="flex items-center justify-between px-0.5">
+                <p className="eyebrow text-muted-foreground/80">What's changing</p>
+                <span className="text-[10.5px] text-muted-foreground/60">
+                  {model.changing.length} of {model.allInsights.length} findings
+                </span>
+              </div>
+              {model.changing.length === 0 ? (
+                <p className="glass-card rounded-2xl border border-border/35 p-5 text-sm text-muted-foreground">
+                  Not enough activity yet to name a change. One sitting is enough to start.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {model.changing.map((ins, i) => (
+                    <InsightCard
+                      key={ins.id}
+                      insight={ins}
+                      confirmation={confirmations[ins.id]}
+                      onConfirm={(status, note) => onConfirm(ins.id, status, note)}
+                      onOpenTab={onOpenTab}
+                      onOpenRoute={onOpenRoute}
+                      featured={i === 0}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* ── YOUR PATTERNS ────────────────────────────────── */}
+            <section aria-label="Your patterns" className="space-y-2.5">
+              {topLoop ? (
+                <LoopArchitecture pattern={topLoop} onOpenLoop={() => onOpenTab("loops")} />
+              ) : (
+                <div className="glass-card rounded-3xl border border-border/40 p-5">
+                  <p className="eyebrow text-muted-foreground/80">Your patterns</p>
+                  <h3 className="mt-1.5 font-editorial text-[22px] leading-tight text-foreground">
+                    No repeating loop has surfaced yet
+                  </h3>
+                  <p className="mt-1.5 text-[12.5px] text-muted-foreground leading-relaxed max-w-lg">
+                    Loops are found across multiple sittings, journals and reflections. As your record grows, the most
+                    relevant one will appear here with its full trigger → action → reinforcement chain.
+                  </p>
+                </div>
+              )}
+            </section>
+
+            {/* ── YOUR JOURNEY ─────────────────────────────────── */}
+            <EvolutionTimeline vlevel={vl} journey={model.journey} />
+
+            {/* ── WHAT SHOULD I DO NEXT? ───────────────────────── */}
+            <NextStepSection model={model} onOpenRoute={onOpenRoute} onOpenTab={onOpenTab} />
           </div>
         )}
-      </section>
 
-      {/* ── 3. YOUR PATTERNS ────────────────────────────────── */}
-      <section aria-label="Your patterns" className="space-y-2.5">
-        {topLoop ? (
-          <LoopArchitecture pattern={topLoop} onOpenLoop={() => onOpenTab("loops")} />
-        ) : (
-          <div className="glass-card rounded-3xl border border-border/40 p-5">
-            <p className="eyebrow text-muted-foreground/80">Your patterns</p>
-            <h3 className="mt-1.5 font-editorial text-[22px] leading-tight text-foreground">
-              No repeating loop has surfaced yet
-            </h3>
-            <p className="mt-1.5 text-[12.5px] text-muted-foreground leading-relaxed max-w-lg">
-              Loops are found across multiple sittings, journals and reflections. As your record grows, the most
-              relevant one will appear here with its full trigger → action → reinforcement chain.
-            </p>
+        {level === 2 && (
+          <div className="space-y-6">
+            {/* ── YOUR INNER WORLD ─────────────────────────────── */}
+            <section
+              aria-label="Your inner world"
+              className="glass-card rounded-3xl border border-border/40 p-5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <p className="eyebrow text-muted-foreground/80">Your inner world</p>
+                  <h3 className="mt-1.5 font-editorial text-[22px] leading-tight text-foreground">
+                    Six windows, one person
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenTab("dimensions")}
+                  className="inline-flex items-center gap-1 text-[11px] font-display text-primary/85 hover:text-primary"
+                >
+                  Explore <ArrowUpRight className="w-3 h-3" />
+                </button>
+              </div>
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                {model.innerWorld.map((d, i) => (
+                  <InnerWorldTile
+                    key={d.key}
+                    dim={d}
+                    index={i}
+                    onOpen={() => onOpenTab(d.relatedTab)}
+                  />
+                ))}
+              </div>
+              <p className="mt-3 text-[10.5px] text-muted-foreground/60">
+                Tap a window to open its deeper view. A dash means the Mirror has no evidence for it yet — not a zero.
+              </p>
+            </section>
+
+            <ExploreLevel
+              model={model}
+              onOpenTab={onOpenTab}
+              onOpenBand={onOpenBand}
+              onOpenRoute={onOpenRoute}
+            />
           </div>
         )}
-      </section>
 
-      {/* ── 4. YOUR INNER WORLD ─────────────────────────────── */}
-      <section aria-label="Your inner world" className="glass-card rounded-3xl border border-border/40 p-5">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="eyebrow text-muted-foreground/80">Your inner world</p>
-            <h3 className="mt-1.5 font-editorial text-[22px] leading-tight text-foreground">Six windows, one person</h3>
-          </div>
-          <button
-            type="button"
-            onClick={() => onOpenTab("dimensions")}
-            className="inline-flex items-center gap-1 text-[11px] font-display text-primary/85 hover:text-primary"
-          >
-            Explore <ArrowUpRight className="w-3 h-3" />
-          </button>
-        </div>
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          {model.innerWorld.map((d, i) => (
-            <InnerWorldTile key={d.key} dim={d} index={i} onOpen={() => onOpenTab(d.relatedTab)} />
-          ))}
-        </div>
-        <p className="mt-3 text-[10.5px] text-muted-foreground/60">
-          Tap a window to open its deeper view. A dash means the Mirror has no evidence for it yet — not a zero.
-        </p>
-      </section>
+        {level === 3 && (
+          <DeepMirrorLevel model={model} onOpenTab={onOpenTab} />
+        )}
 
-      {/* ── 5. YOUR JOURNEY ─────────────────────────────────── */}
-      <EvolutionTimeline vlevel={vl} journey={model.journey} />
-
-      {/* ── 6. WHAT SHOULD I DO NEXT? ───────────────────────── */}
-      <NextStepSection model={model} onOpenRoute={onOpenRoute} onOpenTab={onOpenTab} />
-
-      {/* ── LEVEL 2+: EXPLORE ───────────────────────────────── */}
-      {level >= 2 && (
-        <ExploreLevel
-          model={model}
-          onOpenTab={onOpenTab}
-          onOpenBand={onOpenBand}
-          onOpenRoute={onOpenRoute}
-        />
-      )}
-
-      {/* ── LEVEL 3+: DEEP MIRROR ───────────────────────────── */}
-      {level >= 3 && <DeepMirrorLevel model={model} onOpenTab={onOpenTab} />}
-
-      {/* ── LEVEL 4: RESEARCH ───────────────────────────────── */}
-      {level >= 4 && <ResearchLevel model={model} confirmations={confirmations} />}
+        {level === 4 && (
+          <ResearchLevel model={model} confirmations={confirmations} />
+        )}
+      </div>
     </div>
   );
 }

@@ -31,6 +31,12 @@ async function adminCopilot(admin: any, userId: string, body: any, req: Request)
 
 Deno.serve(withMiddleware(async (req, context) => {
   const { user, admin } = context;
+  const { data: isAdmin, error: adminError } = await admin.rpc("is_platform_admin", {
+    _user_id: user.id,
+  });
+  if (adminError || isAdmin !== true) {
+    return failureResponse("Forbidden: admin access required", 403);
+  }
   const body = await req.json().catch(() => ({}));
   const action = body.action || "admin";
 

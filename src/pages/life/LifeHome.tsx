@@ -21,6 +21,7 @@ import {
 import { unexploredEntries } from "@/lib/life/intelligenceService";
 import TwinLine from "@/components/home/TwinLine";
 import { recommendSession } from "@/lib/life/sessionBridge";
+import { revisitationCandidate } from "@/lib/life/memoryService";
 import { LIFE_ANALYSTS, type LifeAnalyst } from "@/lib/life/types";
 import { LifeSectionLabel, LifeShell, confidenceWord } from "@/components/life/LifeShell";
 import {
@@ -45,6 +46,22 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 const ANALYST_LABEL = new Map<LifeAnalyst, string>(LIFE_ANALYSTS.map((a) => [a.id, a.label]));
+
+const KIND_COLOR: Record<string, string> = {
+  text: "hsl(var(--primary))",
+  voice: "hsl(199 90% 64%)",
+  thought: "hsl(258 90% 70%)",
+  memory: "hsl(239 84% 72%)",
+  dream: "hsl(292 84% 68%)",
+  event: "hsl(38 92% 60%)",
+  emotion: "hsl(350 85% 66%)",
+  relationship: "hsl(160 70% 50%)",
+  decision: "hsl(217 90% 66%)",
+};
+
+function kindColor(kind: string): string {
+  return KIND_COLOR[kind] ?? "hsl(var(--primary))";
+}
 
 function relativeDay(iso: string): string {
   const then = new Date(iso);
@@ -71,6 +88,13 @@ export default function LifeHome() {
   const firstName = null;
   const isEmpty = (overview?.entryCount ?? 0) === 0;
   const review = useReviewDiscovery();
+
+  const todayKey = new Date().toDateString();
+  const todayEntries = entries.filter(
+    (entry) => new Date(entry.created_at).toDateString() === todayKey,
+  );
+  const todayMood = todayEntries.find((entry) => entry.mood)?.mood ?? null;
+  const revisit = revisitationCandidate(entries);
 
   async function quickCapture() {
     const text = quick.trim();
@@ -123,6 +147,37 @@ export default function LifeHome() {
         </div>
       </motion.section>
 
+      {/* TODAY — a single living line: how today looks + a way to ask */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.05, ease }}
+        className="mt-3 flex flex-wrap items-center justify-between gap-2"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/app/journal/ask"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-[0.72rem] font-medium text-primary transition-colors hover:bg-primary/20"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            Ask your life
+          </Link>
+          <Link
+            to="/app/journal/letter"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border/25 px-3 py-1.5 text-[0.72rem] text-muted-foreground transition-colors hover:border-primary/35 hover:text-primary"
+          >
+            Life letter
+          </Link>
+        </div>
+        <span className="text-[0.68rem] text-muted-foreground/70">
+          {todayEntries.length > 0
+            ? `${todayEntries.length} capture${todayEntries.length === 1 ? "" : "s"} today${
+                todayMood ? ` · feeling ${todayMood}` : ""
+              }`
+            : "Nothing captured today yet — one line is enough."}
+        </span>
+      </motion.div>
+
       {isEmpty ? (
         <motion.div
           initial={{ opacity: 0 }}
@@ -160,7 +215,10 @@ export default function LifeHome() {
                 to={`/app/journal/entry/${entry.id}`}
                 className="group flex items-start gap-3 rounded-2xl border border-border/25 bg-background/35 p-3.5 transition-colors hover:border-primary/35"
               >
-                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-primary/55" />
+                <BookOpen
+                  className="mt-0.5 h-4 w-4 shrink-0 text-primary/55"
+                  style={{ color: kindColor(entry.entry_kind) }}
+                />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-body text-[0.86rem] text-foreground/90">
                     {entry.title || entry.content.slice(0, 70) || (KIND_LABEL[entry.entry_kind] ?? "Capture")}
@@ -239,7 +297,10 @@ export default function LifeHome() {
                 to={`/app/journal/entry/${entry.id}`}
                 className="group flex items-start gap-3 rounded-2xl border border-border/25 bg-background/35 p-3.5 transition-colors hover:border-primary/35"
               >
-                <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50" />
+                <CalendarClock
+                  className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50"
+                  style={{ color: kindColor(entry.entry_kind) }}
+                />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-body text-[0.86rem] text-foreground/90">
                     {entry.title || entry.content.slice(0, 80) || (KIND_LABEL[entry.entry_kind] ?? "Capture")}
@@ -252,6 +313,32 @@ export default function LifeHome() {
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {/* WORTH REVISITING — an older capture from your own record */}
+      {revisit && (
+        <section className="mt-9">
+          <LifeSectionLabel>Worth revisiting</LifeSectionLabel>
+          <Link
+            to={`/app/journal/entry/${revisit.id}`}
+            className="group flex items-start gap-3 rounded-2xl border border-border/25 bg-background/35 p-3.5 transition-colors hover:border-primary/35"
+          >
+            <Sparkles
+              className="mt-0.5 h-4 w-4 shrink-0 text-primary/55"
+              style={{ color: kindColor(revisit.entry_kind) }}
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block font-body text-[0.86rem] leading-relaxed text-foreground/90">
+                {revisit.content.slice(0, 140)}
+              </span>
+              <span className="mt-0.5 block text-[0.66rem] text-muted-foreground/75">
+                {KIND_LABEL[revisit.entry_kind] ?? "Capture"} ·{" "}
+                {relativeDay(revisit.created_at)}
+              </span>
+            </span>
+            <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-muted-foreground/45 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+          </Link>
         </section>
       )}
 

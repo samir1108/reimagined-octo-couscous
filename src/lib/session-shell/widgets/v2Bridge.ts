@@ -43,18 +43,28 @@ const INTERACTION_ENGINE: Record<WidgetInteraction, WidgetEngine[]> = {
   meta: ["selection"],
   summary: ["reflection"],
   insight: ["writing"],
+  checklist: ["checklist"],
 };
 
 /** v2 ids the composer must never auto-select (intense breath work). */
 export const V2_POOL_EXCLUDE = new Set(["breath_hold", "co2_tolerance", "retention_timer"]);
 const POOL_EXCLUDE = V2_POOL_EXCLUDE;
 
+const engineWidgetCache = new Map<string, string[]>();
+
 /** Prefixed ids of every v2 widget whose interaction fits one of these engines. */
 export function v2WidgetIdsForEngines(engines: readonly string[]): string[] {
+  const cacheKey = [...engines].sort().join(",");
+  const cached = engineWidgetCache.get(cacheKey);
+  if (cached) return cached;
   const want = new Set(engines);
-  return WIDGETS.filter(
-    (def) => !POOL_EXCLUDE.has(def.id) && INTERACTION_ENGINE[def.interaction].some((engine) => want.has(engine)),
+  const ids = WIDGETS.filter(
+    (def) =>
+      !POOL_EXCLUDE.has(def.id) &&
+      (INTERACTION_ENGINE[def.interaction] ?? []).some((engine) => want.has(engine)),
   ).map((def) => `${V2_PREFIX}${def.id}`);
+  engineWidgetCache.set(cacheKey, ids);
+  return ids;
 }
 
 const FAMILY_MAP: Record<WidgetFamily, SessionFamily> = {
@@ -78,20 +88,20 @@ const FAMILY_MAP: Record<WidgetFamily, SessionFamily> = {
 };
 
 export function v2ToDefinition(def: WidgetDef): StepWidgetDefinition {
-  const engineAffinity = INTERACTION_ENGINE[def.interaction].map((engine) => `engine:${engine}`);
+  const engineAffinity = (INTERACTION_ENGINE[def.interaction] ?? []).map((engine) => `engine:${engine}`);
   const safety = POOL_EXCLUDE.has(def.id) ? ["breath_hold"] : [];
   return {
     id: `${V2_PREFIX}${def.id}`,
     label: def.name,
     family: FAMILY_MAP[def.family],
     engine: "v2",
-    description: def.description,
+    description: def.description ?? def.name,
     durationSeconds: def.seconds,
     intensity: def.intensity as 1 | 2 | 3,
     tags: [
       "v2",
       def.family,
-      ...def.slots,
+      ...(def.slots ?? []),
       ...engineAffinity,
       ...safety,
       "morning",
@@ -107,14 +117,23 @@ export function v2ToDefinition(def: WidgetDef): StepWidgetDefinition {
   };
 }
 
+const bridgeCache = new Map<string, StepWidgetDefinition | null>();
+
 /** Strip the optional prefix and resolve a v2 definition, or null. */
 export function getV2BridgeDefinition(id: string): StepWidgetDefinition | null {
+  const cached = bridgeCache.get(id);
+  if (cached !== undefined) return cached;
   const raw = id.startsWith(V2_PREFIX) ? id.slice(V2_PREFIX.length) : id;
   const def = getWidgetDef(raw);
-  return def ? v2ToDefinition(def) : null;
+  const resolved = def ? v2ToDefinition(def) : null;
+  bridgeCache.set(id, resolved);
+  return resolved;
 }
+
+let allBridgeDefinitions: StepWidgetDefinition[] | null = null;
 
 /** Every v2 widget, as chooser/resolver-ready definitions (prefixed ids). */
 export function listV2BridgeDefinitions(): StepWidgetDefinition[] {
-  return WIDGETS.map(v2ToDefinition);
+  if (!allBridgeDefinitions) allBridgeDefinitions = WIDGETS.map(v2ToDefinition);
+  return allBridgeDefinitions;
 }

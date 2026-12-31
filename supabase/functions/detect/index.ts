@@ -1,6 +1,7 @@
 import { createClient } from "../_shared/supabase-client.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { embedText } from "../_shared/embedding.ts";
+import { meterAndCharge } from "../_shared/ai-billing.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -456,6 +457,17 @@ async function processUserContradictions(admin: ReturnType<typeof createClient>,
       });
       if (!r.ok) return { contradicts: false, reason: "" };
       const j = await r.json();
+      await meterAndCharge({
+        admin,
+        userId,
+        functionName: "detect:contradiction",
+        model: "llama-3.1-8b-instant",
+        servedModel: j?.model ?? "llama-3.1-8b-instant",
+        provider: "groq",
+        response: j,
+        fallbackInputText: `${then}\n${now}`,
+        fallbackOutputText: j?.choices?.[0]?.message?.content ?? "",
+      });
       const raw = j?.choices?.[0]?.message?.content || "{}";
       const parsed = JSON.parse(raw);
       return {

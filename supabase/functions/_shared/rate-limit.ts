@@ -33,6 +33,26 @@ export async function checkRateLimit(
   functionName: string,
 ): Promise<{ allowed: boolean; remaining: number; resetAt: string }> {
   try {
+    // Durable atomic counters first (consume_rate_limit), when deployed.
+    try {
+      const { data, error } = await admin.rpc("consume_rate_limit", {
+        p_user_id: userId,
+        p_bucket: functionName,
+        p_max: config.maxRequests,
+        p_window_seconds: Math.max(1, Math.round(config.windowMs / 1000)),
+      });
+      const row = Array.isArray(data) ? data[0] : data;
+      if (!error && row && typeof row.allowed === "boolean") {
+        return {
+          allowed: row.allowed,
+          remaining: Math.max(0, Number(row.remaining ?? 0)),
+          resetAt: new Date(row.reset_at).toISOString(),
+        };
+      }
+    } catch {
+      /* fall through to the usage-log fallback */
+    }
+
     const windowStart = new Date(Date.now() - config.windowMs).toISOString();
 
     const { count, error } = await admin

@@ -234,8 +234,8 @@ export function planMirror(
   // Order by least-covered dimension so the savings buy new information.
   const priority = uncoveredFirst(bank, history);
   const ordered = [...kept].sort((a, b) => {
-    const pa = priority.indexOf(a.domain);
-    const pb = priority.indexOf(b.domain);
+    const pa = priority.indexOf(questionMeasures(a, bank.dimensions));
+    const pb = priority.indexOf(questionMeasures(b, bank.dimensions));
     if (pa !== pb) return pa - pb;
     return a.id.localeCompare(b.id);
   });

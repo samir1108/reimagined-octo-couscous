@@ -282,8 +282,12 @@ export function WidgetHost({
           <motion.div
             initial={reduceMotion ? undefined : { opacity: 0, y: 6 }}
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-            className="relative mt-3 flex items-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2"
+            className="relative mt-3 flex items-center gap-2 overflow-hidden rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.08] px-3 py-2 shadow-[inset_0_1px_0_hsl(0_0%_100%/0.06),0_18px_40px_-28px_rgba(52,211,153,0.9)]"
           >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-4 top-0 h-16 rounded-full bg-[radial-gradient(ellipse,rgba(52,211,153,0.22),transparent_70%)] blur-lg"
+            />
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
             <p className="min-w-0 flex-1 text-[12px] text-emerald-300/90">Practiced — {carriedLine}</p>
             <Button
@@ -316,14 +320,22 @@ export function WidgetHost({
       aria-label={def.name}
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-3xl border border-border/40 bg-card/35 p-4 text-foreground shadow-[0_1px_0_hsl(var(--foreground)/0.03)] sm:p-5",
+        "relative flex flex-col overflow-hidden rounded-[28px] border border-border/40 bg-[linear-gradient(180deg,hsl(var(--card)/0.72),hsl(var(--card)/0.28))] p-4 text-foreground shadow-[0_1px_0_hsl(var(--foreground)/0.05),0_34px_90px_-46px_hsl(0_0%_0%/0.95)] backdrop-blur-sm sm:p-5",
         className,
       )}
     >
       <div
         aria-hidden
-        className={cn("pointer-events-none absolute inset-x-0 top-0 h-32", !reduceMotion && "animate-pulse")}
+        className={cn("pointer-events-none absolute inset-x-0 top-0 h-36 opacity-90", !reduceMotion && "animate-pulse")}
         style={{ background: aura.glow, animationDuration: "6s" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ring-white/[0.04]"
       />
       <header className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -405,8 +417,12 @@ export function WidgetHost({
         <motion.div
           initial={reduceMotion ? undefined : { opacity: 0, y: 6 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          className="relative mt-3 flex items-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2"
-        >
+        className="relative mt-3 flex items-center gap-2 overflow-hidden rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.08] px-3 py-2 shadow-[inset_0_1px_0_hsl(0_0%_100%/0.06),0_18px_40px_-28px_rgba(52,211,153,0.9)]"
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-4 top-0 h-16 rounded-full bg-[radial-gradient(ellipse,rgba(52,211,153,0.22),transparent_70%)] blur-lg"
+        />
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
           <p className="min-w-0 flex-1 text-[12px] text-emerald-300/90">Practiced — {carriedLine}</p>
           <Button

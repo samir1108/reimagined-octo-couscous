@@ -473,8 +473,6 @@ export default function ConsciousOSHome() {
         description: "Nothing was started. Please retry in a moment.",
         band: profile?.overall_band as number | undefined,
       });
-      if (sutraPlan) setSutraOpen(true);
-      else { setPendingSutraOpen(true); refreshSutra(); }
     } finally {
       setRegenerating(false);
     }

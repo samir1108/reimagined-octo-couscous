@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 import { useLandingVideoPlaylist } from "@/hooks/useLandingVideoPlaylist";
 
@@ -15,6 +15,13 @@ const HeroSection = () => {
     v.muted = false;
     v.volume = 1;
     v.play().catch(() => {});
+  }, []);
+
+  const scrollToId = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }, []);
 
   // Try unmuted playback first; browsers require a gesture, so fall back to
@@ -89,14 +96,33 @@ const HeroSection = () => {
             Go to App
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>
-          <a
-            href="#cos-how"
-            className="px-6 py-3 rounded-full text-sm font-body text-white/70 hover:text-white border border-transparent hover:border-white/20 transition-all"
+          <button
+            type="button"
+            onClick={() => scrollToId("cos-how")}
+            className="px-6 py-3.5 rounded-full text-base font-body text-white/80 hover:text-white border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all sm:py-4"
           >
             See how it works
-          </a>
+          </button>
         </motion.div>
       </div>
+
+      <motion.button
+        type="button"
+        aria-label="Scroll to mission"
+        onClick={() => scrollToId("mission")}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 0.8 }}
+        className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 text-white/60 transition-colors hover:text-white"
+      >
+        <span className="text-[9px] uppercase tracking-[0.28em]">Scroll</span>
+        <motion.span
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ChevronDown className="h-5 w-5" />
+        </motion.span>
+      </motion.button>
 
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>

@@ -14,7 +14,131 @@
 import { getStepWidget } from "@/lib/session-shell/widgets/catalog";
 import type { StepWidgetDefinition, WidgetEngine, WidgetFamily } from "@/lib/session-shell/widgets/types";
 import { pick } from "./seededRandom";
-import type { SlotContext, StepEngineId } from "./types";
+import type { ComposerSnapshot, PersonalizationSignal, SlotContext, StepEngineId } from "./types";
+
+/** Practice id → widget families that carry that practice. */
+const PRACTICE_FAMILIES: Record<string, WidgetFamily[]> = {
+  observation: ["stillness", "mind"],
+  witnessing: ["stillness", "mind"],
+  "self-inquiry": ["mind", "shadow"],
+  breath: ["breath"],
+  body: ["body", "movement"],
+  bhakti: ["devotion", "heart", "sound"],
+  karma: ["integration", "focus"],
+  jnana: ["mind", "stillness"],
+  raja: ["focus", "body", "breath"],
+  kriya: ["energy", "movement", "breath"],
+  tantra: ["energy", "body"],
+  neuroscience: ["focus", "mind"],
+  relationship: ["relational", "heart"],
+  "work-career": ["focus", "integration"],
+  finance: ["focus", "integration"],
+  health: ["body", "breath"],
+  "emotional-healing": ["heart", "shadow", "relational"],
+  "loop-dissolution": ["mind", "stillness"],
+};
+
+/** Yoga path → widget families that carry that path. */
+const PATH_FAMILIES: Record<string, WidgetFamily[]> = {
+  raja: ["focus", "body", "breath"],
+  bhakti: ["devotion", "heart", "sound"],
+  jnana: ["mind", "stillness"],
+  karma: ["integration", "focus"],
+};
+
+/** Life domain → widget families that serve it. */
+const LIFE_DOMAIN_FAMILIES: Record<string, WidgetFamily[]> = {
+  work: ["focus", "integration"],
+  family: ["relational", "heart"],
+  health: ["body", "breath", "sleep"],
+  money: ["focus", "integration"],
+  creativity: ["sound", "movement", "devotion"],
+  spirituality: ["stillness", "devotion", "nature"],
+  relationships: ["relational", "heart"],
+  social: ["relational", "heart"],
+  inner_growth: ["mind", "shadow", "stillness"],
+};
+
+/** Dimension key / mirror key → families that work it (salience bridge). */
+function familiesForPriorityKey(key: string): WidgetFamily[] {
+  const k = key.toLowerCase();
+  if (/(body|posture|mobility|flexib|strength|stamina|sleep|recovery|physical)/.test(k)) {
+    return ["body", "movement", "sleep", "breath"];
+  }
+  if (/(breath|prana|energy)/.test(k)) return ["breath", "body"];
+  if (/(emotion|feel|compassion|empathy|heart|grief)/.test(k)) return ["heart", "shadow", "relational"];
+  if (/(relation|communication|trust|boundar|social|conflict)/.test(k)) return ["relational", "heart"];
+  if (/(belief|shadow|identity|ego|conditioning|fear|conflict)/.test(k)) return ["shadow", "mind"];
+  if (/(purpose|meaning|dharma|discipline|consistency|time|career|finance|execution|action|behaviour)/.test(k)) {
+    return ["integration", "focus"];
+  }
+  if (/(creativ|imagination|sound|expression|curiosity)/.test(k)) return ["sound", "movement"];
+  if (/(spirit|devotion|surrender|faith|wisdom|existential|mortality|values)/.test(k)) {
+    return ["devotion", "stillness", "nature"];
+  }
+  if (/(attention|memory|thought|logic|learning|decision|focus|cognitive|intelligence)/.test(k)) {
+    return ["mind", "focus"];
+  }
+  if (/(awareness|presence|witness|observation|inquiry|silence|meditation)/.test(k)) {
+    return ["stillness", "mind"];
+  }
+  return [];
+}
+
+/** Salience (top-3 priority) → additive family weights. */
+function priorityWeights(
+  priorityMirrors: ReadonlyArray<{ id: string; score: number }> | null | undefined,
+): Partial<Record<WidgetFamily, number>> {
+  const weights: Partial<Record<WidgetFamily, number>> = {};
+  for (const mirror of priorityMirrors ?? []) {
+    const score = Math.max(0, Math.min(1, Number(mirror.score) || 0)) * 1.5;
+    if (score <= 0) continue;
+    let families: WidgetFamily[] = [];
+    const id = String(mirror.id);
+    if (id.startsWith("loop:")) {
+      const prefix = id.slice(5).toUpperCase().match(/^([A-Z]{2,5})/)?.[1] ?? "";
+      families = LOOP_PREFIX_FAMILIES[prefix] ?? [];
+    } else if (id.startsWith("life:")) {
+      families = LIFE_DOMAIN_FAMILIES[id.slice(5)] ?? [];
+    } else if (id.startsWith("dimension:")) {
+      families = familiesForPriorityKey(id.slice(10));
+    } else {
+      families = familiesForPriorityKey(id);
+    }
+    for (const family of families) weights[family] = (weights[family] ?? 0) + score;
+  }
+  return weights;
+}
+
+/** Loop-family prefix (e.g. "VAL" in VAL001) → families that work it. */
+const LOOP_PREFIX_FAMILIES: Record<string, WidgetFamily[]> = {
+  ATT: ["stillness", "focus"],
+  VAL: ["mind", "stillness"],
+  EGO: ["shadow", "mind"],
+  REC: ["integration", "focus"],
+  WRK: ["focus", "integration"],
+  EMO: ["heart", "relational"],
+  BUR: ["breath", "body"],
+  BIO: ["body", "breath"],
+  FEA: ["breath", "body"],
+  REL: ["relational", "heart"],
+  SLEEP: ["sleep", "breath"],
+  AUT: ["focus", "mind"],
+  PER: ["shadow", "mind"],
+  IDE: ["shadow", "mind"],
+  MON: ["focus", "integration"],
+  MONEY: ["focus", "integration"],
+};
+
+/** Consciousness dimension → widget families that work that dimension. */
+const DIMENSION_FAMILIES: Record<string, WidgetFamily[]> = {
+  thought: ["mind", "stillness"],
+  emotion: ["heart", "relational", "shadow"],
+  body: ["body", "movement", "breath"],
+  action: ["focus", "integration", "energy"],
+  connection: ["relational", "heart", "devotion"],
+  spirit: ["stillness", "nature", "devotion"],
+};
 
 /**
  * Composer engine → catalog widget engines. Used when the blog knowledge graph
@@ -108,6 +232,70 @@ interface Pre {
   sleepIntent: boolean;
   preferredFamilies: Set<WidgetFamily>;
   preferredEngines: Set<WidgetEngine>;
+  /** Mirror-calibrated family weights (practice bias, stress, dimension drift). */
+  personalWeights: Partial<Record<WidgetFamily, number>>;
+  /** Mirror tag vocabulary (e.g. "sleep", "anxiety") for widget tag affinity. */
+  personalTags: Set<string>;
+  /** Salience-derived family weights (top-3 priority mirrors). */
+  priorityWeights: Partial<Record<WidgetFamily, number>>;
+}
+
+function personalWeights(
+  personalization: PersonalizationSignal | null | undefined,
+  userData: ComposerSnapshot | null | undefined,
+): Partial<Record<WidgetFamily, number>> {
+  const weights: Partial<Record<WidgetFamily, number>> = {};
+  const add = (family: WidgetFamily, delta: number) => {
+    if (!Number.isFinite(delta) || delta === 0) return;
+    weights[family] = (weights[family] ?? 0) + delta;
+  };
+  if (personalization) {
+    for (const [practice, bias] of Object.entries(personalization.practiceBias ?? {})) {
+      const strength = Math.max(0, Number(bias) || 0);
+      if (strength <= 0) continue;
+      for (const family of PRACTICE_FAMILIES[practice] ?? []) add(family, Math.min(2.5, strength * 2.5));
+    }
+    for (const stressed of personalization.domainStress ?? []) {
+      for (const family of PRACTICE_FAMILIES[stressed.practiceId] ?? []) add(family, 1.2);
+    }
+    for (const signal of personalization.dimensionSignals ?? []) {
+      // Negative delta = a dimension losing ground: work it a little more.
+      if (Number(signal.delta) >= 0) continue;
+      for (const family of DIMENSION_FAMILIES[signal.dimension] ?? []) add(family, 1.0);
+    }
+  }
+  if (userData) {
+    // Weak dimension band (< 4 / 10) → work that dimension more.
+    for (const [dimension, band] of Object.entries(userData.dimensionBands ?? {})) {
+      const value = Number(band);
+      if (!Number.isFinite(value) || value >= 4) continue;
+      const deficit = Math.min(2, 4 - value);
+      for (const family of DIMENSION_FAMILIES[dimension] ?? []) add(family, deficit * 0.6);
+    }
+    // Active loops → the families that loosen them.
+    for (const loopId of userData.loops ?? []) {
+      const prefix = String(loopId).toUpperCase().match(/^([A-Z]{2,5})/)?.[1] ?? "";
+      for (const family of LOOP_PREFIX_FAMILIES[prefix] ?? []) add(family, 0.8);
+    }
+    // Reported body state → body/breath practice.
+    if (typeof userData.body === "string" && userData.body.trim().length > 0) {
+      for (const family of ["body", "breath"] as WidgetFamily[]) add(family, 1.2);
+    }
+    // Yoga path strength → its families (0–10 scale → up to +1.2).
+    for (const [path, level] of Object.entries(userData.paths ?? {})) {
+      const value = Number(level);
+      if (!Number.isFinite(value) || value <= 0) continue;
+      for (const family of PATH_FAMILIES[path] ?? []) add(family, Math.min(1.2, (value / 10) * 1.2));
+    }
+    // Stressed life domains → the families that serve them.
+    for (const domain of userData.lifeDomains ?? []) {
+      if (!domain.stressed) continue;
+      for (const family of LIFE_DOMAIN_FAMILIES[domain.id] ?? []) add(family, 1.0);
+    }
+    // A low practice level in a path (e.g. observation L0) never leans on that
+    // practice's demanding families; weak 100-dim groups ride in the snapshot.
+  }
+  return weights;
 }
 
 function precompute(ctx: SlotContext): Pre {
@@ -130,7 +318,17 @@ function precompute(ctx: SlotContext): Pre {
     weights.energy = (weights.energy ?? 0) - 3;
     weights.challenge = (weights.challenge ?? 0) - 3;
   }
-  return { gate, energy, weights, sleepIntent, preferredFamilies, preferredEngines };
+  return {
+    gate,
+    energy,
+    weights,
+    sleepIntent,
+    preferredFamilies,
+    preferredEngines,
+    personalWeights: personalWeights(ctx.personalization, ctx.userData),
+    personalTags: new Set((ctx.personalization?.tags ?? []).map((tag) => tag.toLowerCase())),
+    priorityWeights: priorityWeights(ctx.priorityMirrors),
+  };
 }
 
 function score(widget: StepWidgetDefinition | undefined, ctx: SlotContext, pre: Pre): number {
@@ -195,6 +393,16 @@ function score(widget: StepWidgetDefinition | undefined, ctx: SlotContext, pre: 
 
   // Intent / universe affinity — the words the reader actually used.
   score += pre.weights[widget.family] ?? 0;
+  // Mirror personalization: practice bias, stressed domains and a falling
+  // dimension pull the sitting toward the families that work them. Additive:
+  // safety filters and the gentle ceiling still ran before scoring.
+  score += pre.personalWeights[widget.family] ?? 0;
+  score += pre.priorityWeights[widget.family] ?? 0;
+  if (pre.personalTags.size > 0) {
+    let tagHits = 0;
+    for (const tag of tags) if (pre.personalTags.has(tag)) tagHits += 1;
+    if (tagHits > 0) score += Math.min(2, tagHits * 0.8);
+  }
   if (pre.sleepIntent && SLEEP_ID.test(widget.id)) score += 2;
 
   // Blog knowledge affinity (when a blog concept matched): the concept's

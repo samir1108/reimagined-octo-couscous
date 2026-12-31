@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Check, ChevronDown, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { familyAccent } from "./familyAccent";
 import { getLevelDef } from "@/lib/practice/universe/levels";
 import { getLevelPractices, getUniversePracticeById } from "@/lib/practice/universe/library";
 import type { DomainProgression } from "@/lib/practice/universe/progression";
@@ -25,6 +26,7 @@ export function DomainDetail({
   onSelectPractice,
 }: DomainDetailProps) {
   const currentLevelDef = getLevelDef(progression.currentLevel);
+  const tone = familyAccent(domain.familyId);
   const [openLevel, setOpenLevel] = useState<PracticeLevel | null>(progression.currentLevel);
 
   const levelPractices = useMemo(() => {
@@ -53,10 +55,16 @@ export function DomainDetail({
         <ChevronLeft className="h-3.5 w-3.5" /> All {familyName} domains
       </button>
 
-      <section className="rounded-2xl border border-primary/25 bg-card/40 p-5">
+      <section
+        className="rounded-2xl border border-primary/25 bg-card/40 p-5"
+        style={{ borderColor: tone.color }}
+      >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 max-w-xl items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border/40 bg-background/40 text-2xl leading-none">
+            <span
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border/40 bg-background/40 text-2xl leading-none"
+              style={{ borderColor: tone.color, background: tone.soft }}
+            >
               <span aria-hidden>{domain.emoji}</span>
             </span>
             <div className="min-w-0">
@@ -72,7 +80,10 @@ export function DomainDetail({
             </div>
           </div>
           <div className="text-right">
-            <p className="text-2xl font-display font-semibold text-primary">
+            <p
+              className="text-2xl font-display font-semibold text-primary"
+              style={{ color: tone.color }}
+            >
               {progression.percent}%
             </p>
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -83,8 +94,12 @@ export function DomainDetail({
 
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-border/40">
           <div
-            className="h-full rounded-full bg-primary transition-all"
-            style={{ width: `${progression.percent}%` }}
+            className="h-full rounded-full transition-all"
+            style={{
+              width: `${progression.percent}%`,
+              background: tone.color,
+              boxShadow: `0 0 12px ${tone.glow}`,
+            }}
           />
         </div>
 

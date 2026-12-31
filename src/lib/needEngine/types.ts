@@ -66,6 +66,8 @@ export interface NeedSignals {
   timeBudgetMin: number;
   recentConceptIds: ConceptId[];
   capabilityLevels: Partial<Record<ConceptId, number>>;
+  /** Salience — the top priority mirrors (what matters now). */
+  priorityMirrors?: Array<{ id: string; score: number }>;
 }
 
 export interface NeedStep {

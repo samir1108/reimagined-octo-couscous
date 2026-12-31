@@ -13,6 +13,7 @@ import { X } from "lucide-react";
 import { toast } from "sonner";
 import OrbControl from "./OrbControl";
 import { APP_GOLD_ORB_PALETTE } from "./palettes";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { cn } from "@/lib/utils";
 import { playSoundEffect } from "@/lib/soundEffects";
 import { supabase } from "@/lib/supabase";
@@ -257,15 +258,14 @@ export default function PresenceOrb() {
       if (event.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 60);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
       window.clearTimeout(focusTimer);
     };
   }, [open, close]);
+
+  useBodyScrollLock(open);
 
   const copy = MODE_COPY[mode];
   const lineIndex = Math.min(step, copy.lines.length - 1);

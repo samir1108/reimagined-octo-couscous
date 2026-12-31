@@ -15,6 +15,7 @@
 
 import { foldHumanSignals, journalSignals } from "./journalIngest";
 import { mutateTwin } from "./twinStore";
+import { writeHumanSignals } from "./observationStore";
 
 /**
  * Persist a voice-transcript fold. Empty/short transcripts write nothing —
@@ -39,6 +40,11 @@ export async function ingestVoiceTranscript(
       });
       return { next, changed: moved.length > 0 };
     });
+    // Voice transcript → universal Observation store (best-effort).
+    await writeHumanSignals(
+      client,
+      journalSignals(transcript, userId, at, "voice").map((s) => ({ ...s, validity: 0.85 })),
+    );
   } catch {
     /* best-effort: the reflection is kept; the model learns at the next one */
   }

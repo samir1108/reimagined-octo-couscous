@@ -872,5 +872,11 @@ export const PRACTICE_NARRATION: Record<string, NarrationStep[]> = {
 } as const;
 
 export function getPracticeNarration(slug: string): NarrationStep[] | undefined {
-  return PRACTICE_NARRATION[slug];
+  const steps = PRACTICE_NARRATION[slug];
+  if (!steps) return undefined;
+  // Legacy /__l5e asset URLs are dead outside the original preview host. Clear
+  // them so playback falls back to live narration instead of 404 audio.
+  return steps.map((step) =>
+    step.url.startsWith("/__l5e/") ? { ...step, url: "" } : step,
+  );
 }

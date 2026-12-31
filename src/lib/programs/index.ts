@@ -6,6 +6,7 @@
  * ✦ Composer (next phase): picks/orders atoms per user state.
  */
 import type { SessionProgramV3 } from "./types";
+import { generateOrbThoughtPrograms } from "./generated/orbThoughts";
 import { THREE_INNER_LLMS } from "./programs/three-inner-llms";
 import { LOOP_LIBERATION } from "./programs/loop-liberation";
 import { WITNESS_AWAKENING } from "./programs/witness-awakening";
@@ -286,9 +287,8 @@ import { LIFELONG_SADHANA_DESIGN } from "./programs/lifelong-sadhana-design";
 
 export * from "./types";
 export { ALL_ATOMS, getAtomById, getAtomsByCategory, getAtomCountByCategory } from "./atoms";
-export { composeProgramSession, type ComposerUserState } from "./composer";
 
-export const ALL_PROGRAMS_V3: SessionProgramV3[] = [
+const BASE_PROGRAMS_V3: SessionProgramV3[] = [
   THREE_INNER_LLMS,
   LOOP_LIBERATION,
   WITNESS_AWAKENING,
@@ -564,6 +564,10 @@ export const ALL_PROGRAMS_V3: SessionProgramV3[] = [
   LIFELONG_SADHANA_DESIGN,
 ];
 
+export const ALL_PROGRAMS_V3: SessionProgramV3[] = [
+  ...BASE_PROGRAMS_V3,
+  ...generateOrbThoughtPrograms(BASE_PROGRAMS_V3),
+];
 
 export function getProgramV3ById(id: string): SessionProgramV3 | undefined {
   return ALL_PROGRAMS_V3.find((p) => p.id === id);

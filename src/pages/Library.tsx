@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Clock, ChevronRight, CheckCircle2, BookOpen, Compass, Gamepad2, Play, Layers, Flame, Search, Loader2 } from "lucide-react";
+import { Sparkles, Clock, ChevronRight, CheckCircle2, BookOpen, Compass, Gamepad2, Play, Layers, Flame, Search, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { startGenerativeSession } from "@/lib/session-shell/api";
 import type { SessionProgramV3 } from "@/lib/programs/types";
@@ -51,6 +51,12 @@ interface CompletionRow {
   assessment_slug: string;
   taken_at: string;
   primary_result_label: string | null;
+  id?: string | null;
+  source?: "assessment" | "mirror_reading";
+  score?: number;
+  band?: string;
+  readingNote?: string | null;
+  evidence?: string | null;
 }
 
 type TabKey = "programs" | "micro" | "practices" | "assessments" | "games";
@@ -61,11 +67,12 @@ type TabKey = "programs" | "micro" | "practices" | "assessments" | "games";
  * Order on screen follows this list; unmapped categories land in "more".
  */
 const PROGRAM_SYSTEMS: { id: string; label: string; blurb: string; categories: string[] }[] = [
-  { id: "classic-yoga", label: "Classic Yoga", blurb: "Asana, ayurveda, bandha, elemental practice — the traditional toolbox.", categories: ["ancient-yoga"] },
+  { id: "yoga", label: "Yoga", blurb: "Asana, pranayama, bandha, mudra, kriya — the classical toolbox.", categories: ["ancient-yoga"] },
+  { id: "karma", label: "Karma Yoga & Integration", blurb: "Action, service, authorship — practice in the world.", categories: ["integration"] },
   { id: "wisdom", label: "Wisdom & Text", blurb: "Sutras, Gita, darshana — study as practice.", categories: ["wisdom"] },
-  { id: "heart", label: "Heart & Emotion", blurb: "Devotion, grief, anger, love — metabolise feeling.", categories: ["heart", "emotional"] },
-  { id: "body", label: "Body & Energy", blurb: "Breath, kriya, sensation — settle the vessel.", categories: ["embodiment", "body"] },
-  { id: "mind", label: "Mind & Awareness", blurb: "Attention, witness, inquiry — train the instrument.", categories: ["mind", "meditation", "awareness"] },
+  { id: "heart", label: "Heart & Devotion", blurb: "Devotion, grief, anger, love — metabolise feeling.", categories: ["heart", "emotional", "devotion", "relationships"] },
+  { id: "body", label: "Body & Energy", blurb: "Breath, kriya, sensation — settle the vessel.", categories: ["embodiment", "body", "energy", "healing"] },
+  { id: "mind", label: "Mind & Awareness", blurb: "Attention, witness, inquiry — train the instrument.", categories: ["mind", "meditation", "awareness", "creativity"] },
   { id: "shadow", label: "Shadow & Depth", blurb: "Parts, loops, mortality — meet what you avoid.", categories: ["shadow", "depth"] },
   { id: "rest", label: "Rest & Life", blurb: "Sleep, recovery, daily rhythm.", categories: ["rest", "lifestyle"] },
   { id: "ethics", label: "Ethics & Change", blurb: "Speech, vows, transformation.", categories: ["ethics", "transformation"] },
@@ -74,9 +81,49 @@ const PROGRAM_SYSTEMS: { id: string; label: string; blurb: string; categories: s
 
 const LEVEL_ORDER: Record<string, number> = { beginner: 0, intermediate: 1, advanced: 2 };
 
+const CATEGORY_LABELS: Record<string, string> = {
+  "ancient-yoga": "Yoga & Tantra",
+  integration: "Karma Yoga & Integration",
+  wisdom: "Wisdom & Texts",
+  mind: "Mind & Inquiry",
+  heart: "Heart & Devotion",
+  embodiment: "Body & Energy",
+  shadow: "Shadow & Depth",
+  emotional: "Emotional Healing",
+  devotion: "Bhakti & Devotion",
+  ethics: "Ethics & Character",
+  healing: "Healing & Recovery",
+  energy: "Energy & Prana",
+  meditation: "Meditation",
+  rest: "Rest & Rhythm",
+  awareness: "Awareness",
+  depth: "Depth Work",
+  creativity: "Creativity",
+  transformation: "Transformation",
+  body: "Body",
+  lifestyle: "Lifestyle",
+  relationships: "Relationships",
+};
+
+function categoryLabel(category: string): string {
+  if (CATEGORY_LABELS[category]) return CATEGORY_LABELS[category];
+  return category
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
 function systemOfCategory(category: string): string {
   return PROGRAM_SYSTEMS.find((s) => s.categories.includes(category))?.id ?? "more";
 }
+
+/** Programs minus the generated variants — the authored one per system. */
+type ProgramSection = {
+  system: string;
+  items: SessionProgramV3[];
+  subsections: Array<{ category: string; label: string; items: SessionProgramV3[] }>;
+};
 
 /**
  * Atom practices grouped into families for the Practices tab. Every atom is
@@ -171,6 +218,13 @@ export default function Library() {
   const [loading, setLoading] = useState(true);
   const [selectedMaster, setSelectedMaster] = useState<Guru | null>(null);
   const [showLoopMap, setShowLoopMap] = useState(false);
+  const [aboutProgram, setAboutProgram] = useState<SessionProgramV3 | null>(null);
+  const [startError, setStartError] = useState<string | null>(null);
+  const [mirrorReadingView, setMirrorReadingView] = useState<{
+    title: string;
+    slug: string;
+    completion: CompletionRow;
+  } | null>(null);
   const [activeManifest, setActiveManifest] = useState<{ manifest: SensorialManifest; guru: Guru } | null>(null);
   const [gameFilter, setGameFilter] = useState<string>("all");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -213,16 +267,39 @@ export default function Library() {
 
       let comps: CompletionRow[] = [];
       if (user) {
-        const { data: results } = await supabase
-          .from("user_assessment_results")
-          .select("assessment_slug, taken_at, primary_result_label")
-          .eq("user_id", user.id)
-          .order("taken_at", { ascending: false });
-        comps = results ?? [];
+        const [{ data: results }, { data: mirrorReadings }] = await Promise.all([
+          supabase
+            .from("user_assessment_results")
+            .select("id, assessment_slug, taken_at, primary_result_label")
+            .eq("user_id", user.id)
+            .order("taken_at", { ascending: false }),
+          (supabase as any)
+            .from("mirror_readings")
+            .select("mirror_slug, score, band, evidence, reading_note, updated_at")
+            .eq("user_id", user.id)
+            .in("band", ["preliminary", "inferred", "read"])
+            .order("updated_at", { ascending: false }),
+        ]);
+        comps = (results ?? []).map((r: any) => ({ ...r, source: "assessment" as const }));
+        for (const row of (mirrorReadings ?? []) as any[]) {
+          if (!row.mirror_slug) continue;
+          comps.push({
+            assessment_slug: row.mirror_slug,
+            taken_at: row.updated_at,
+            primary_result_label: row.score != null ? `${row.score}%` : "Taken",
+            source: "mirror_reading",
+            score: Number(row.score ?? 0),
+            band: row.band ?? undefined,
+            readingNote: row.reading_note ?? null,
+            evidence: row.evidence ?? null,
+          });
+        }
       }
 
       const compMap: Record<string, CompletionRow> = {};
-      for (const c of comps) if (!compMap[c.assessment_slug]) compMap[c.assessment_slug] = c;
+      for (const c of comps) {
+        if (!compMap[c.assessment_slug]) compMap[c.assessment_slug] = c;
+      }
 
       // Merge in the authored registry banks. The database holds the 32
       // original banks plus, once the catalog migration is applied, these same
@@ -261,29 +338,50 @@ export default function Library() {
     navigate(`/app/guide?guruId=${encodeURIComponent(guru.id)}`);
   };
 
-  // Every program runs through the orb session system: one tap composes a
-  // sitting from the program's intent and opens it in the GuidedFlowShell.
+  // Every program runs through the orb session system: tap opens its about
+  // sheet, the sheet composes a sitting from the program's intent and opens it
+  // in the GuidedFlowShell.
   const [startingProgramId, setStartingProgramId] = useState<string | null>(null);
+  const closeAboutProgram = () => {
+    if (startingProgramId) return;
+    setAboutProgram(null);
+    setStartError(null);
+  };
   const beginProgram = async (p: SessionProgramV3) => {
     if (startingProgramId) return;
     setStartingProgramId(p.id);
+    setStartError(null);
     try {
       const minutes = p.difficulty === "advanced" ? 15 : p.difficulty === "intermediate" ? 10 : 6;
       const { sessionId } = await startGenerativeSession({
         intent: `${p.title}. ${p.subtitle}`,
         timeBudgetMin: minutes,
       });
+      setAboutProgram(null);
       navigate(`/app/session/${sessionId}`);
     } catch (e) {
-      toast.error((e as Error)?.message || "Could not begin this program. Try again.");
+      const msg = (e as Error)?.message || "Could not begin this program. Try again.";
+      setStartError(msg);
+      toast.error(msg);
     } finally {
       setStartingProgramId(null);
     }
   };
 
+  useEffect(() => {
+    if (!aboutProgram) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeAboutProgram();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aboutProgram, startingProgramId]);
+
   // Programs by system (category groups), level-filtered, difficulty-ordered.
   const [activeSystem, setActiveSystem] = useState<string>("all");
   const [activeLevel, setActiveLevel] = useState<string>("all");
+  const [expandedSystems, setExpandedSystems] = useState<Record<string, boolean>>({});
   const programSystemCounts = useMemo(() => {
     const counts = new Map<string, number>();
     for (const p of ALL_PROGRAMS_V3) {
@@ -292,7 +390,7 @@ export default function Library() {
     }
     return counts;
   }, []);
-  const programSections = useMemo(() => {
+  const programSections = useMemo<ProgramSection[]>(() => {
     const order = new Map(PROGRAM_SYSTEMS.map((s, i) => [s.id, i] as const));
     const bySystem = new Map<string, typeof ALL_PROGRAMS_V3>();
     for (const p of ALL_PROGRAMS_V3) {
@@ -303,12 +401,25 @@ export default function Library() {
     }
     return [...bySystem.entries()]
       .filter(([sys]) => activeSystem === "all" || sys === activeSystem)
-      .map(([sys, items]) => ({
-        system: sys,
-        items: items
+      .map(([sys, items]) => {
+        const filtered = items
           .filter((p) => activeLevel === "all" || p.difficulty === activeLevel)
-          .sort((a, b) => (LEVEL_ORDER[a.difficulty] ?? 9) - (LEVEL_ORDER[b.difficulty] ?? 9)),
-      }))
+          .sort((a, b) => (LEVEL_ORDER[a.difficulty] ?? 9) - (LEVEL_ORDER[b.difficulty] ?? 9));
+        const byCategory = new Map<string, typeof filtered>();
+        for (const p of filtered) {
+          const list = byCategory.get(p.category) ?? [];
+          list.push(p);
+          byCategory.set(p.category, list);
+        }
+        const subsections = [...byCategory.entries()]
+          .map(([category, subItems]) => ({
+            category,
+            label: categoryLabel(category),
+            items: subItems,
+          }))
+          .sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label));
+        return { system: sys, items: filtered, subsections };
+      })
       .filter((s) => s.items.length > 0)
       .sort((a, b) => (order.get(a.system) ?? 99) - (order.get(b.system) ?? 99));
   }, [activeSystem, activeLevel]);
@@ -528,7 +639,20 @@ export default function Library() {
       {/* Programs tab — divided into systems, filterable by system + level */}
       {tab === "programs" && (
         <div className="space-y-8">
+          <AudienceSpectrumSection />
+          <div className="h-px bg-border/60" />
           <div className="space-y-2">
+            <div>
+              <p className="text-xs font-display tracking-[0.25em] uppercase text-primary/70 mb-2">
+                The Program Library
+              </p>
+              <h2 className="text-2xl font-display font-semibold text-foreground">
+                Systems &amp; Paths
+              </h2>
+              <p className="text-sm text-muted-foreground font-body mt-1">
+                Every system has its sections, and every section holds its programs.
+              </p>
+            </div>
             <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Filter by system">
               <button
                 type="button"
@@ -586,58 +710,90 @@ export default function Library() {
             </div>
           </div>
 
-          {programSections.map(({ system, items }) => {
+          {programSections.map(({ system, items, subsections }) => {
             const meta = PROGRAM_SYSTEMS.find((s) => s.id === system);
+            const expanded = Boolean(expandedSystems[system]);
+            const visibleItems = expanded ? items : items.slice(0, 12);
+            const visibleIds = new Set(visibleItems.map((p) => p.id));
+            const visibleSubsections = subsections
+              .map((sub) => ({
+                ...sub,
+                items: sub.items.filter((p) => visibleIds.has(p.id)),
+              }))
+              .filter((sub) => sub.items.length > 0);
             return (
-              <section key={system} className="space-y-3" aria-label={meta?.label ?? system}>
-                <header className="px-1">
-                  <h2 className="font-display text-base font-semibold text-foreground">{meta?.label ?? system}</h2>
+              <section key={system} className="space-y-4" aria-label={meta?.label ?? system}>
+                <header className="px-1 border-l-2 border-primary/50 pl-3">
+                  <h2 className="font-display text-lg font-semibold text-foreground">{meta?.label ?? system}</h2>
                   <p className="text-[0.72rem] text-muted-foreground font-body mt-0.5">
-                    {meta?.blurb} · {items.length} program{items.length === 1 ? "" : "s"}
+                    {meta?.blurb} · {items.length} program{items.length === 1 ? "" : "s"} · {subsections.length} section{subsections.length === 1 ? "" : "s"}
                   </p>
                 </header>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {items.map((p, idx) => (
-                    <motion.button
-                      key={p.id}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: Math.min(idx, 12) * 0.03 }}
-                      whileHover={{ scale: 1.005 }}
-                      whileTap={{ scale: 0.99 }}
-                      onClick={() => void beginProgram(p)}
-                      disabled={startingProgramId !== null}
-                      aria-label={`Begin ${p.title} in the orb session`}
-                      className="w-full text-left disabled:opacity-60"
-                    >
-                      <Card className="p-4 hover:border-primary/40 transition-all duration-200 group hover:shadow-md hover:shadow-primary/5">
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="min-w-0 flex-1">
-                            <div className="font-display text-base font-semibold truncate group-hover:text-primary transition-colors">{p.title}</div>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5 leading-relaxed">{p.subtitle}</p>
-                            <div className="text-[10px] text-muted-foreground/70 mt-1.5 capitalize flex items-center gap-1.5">
-                              <span className="px-1.5 py-0.5 rounded-md bg-muted/50">{p.category}</span>
-                              <span>·</span>
-                              <span>{p.difficulty}</span>
-                            </div>
-                          </div>
-                          <div className="flex flex-col items-end gap-1 shrink-0">
-                            <Badge variant="secondary" className="text-[10px]">
-                              {startingProgramId === p.id ? (
-                                <span className="inline-flex items-center gap-1">
-                                  <Loader2 className="h-3 w-3 animate-spin" /> Beginning…
-                                </span>
-                              ) : (
-                                `${p.totalSessions} sessions`
-                              )}
-                            </Badge>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition-colors shrink-0" />
-                        </div>
-                      </Card>
-                    </motion.button>
+
+                <div className="space-y-5">
+                  {visibleSubsections.map((sub) => (
+                    <div key={sub.category} className="space-y-2.5">
+                      <div className="flex items-center justify-between px-1">
+                        <h3 className="font-display text-[11px] uppercase tracking-widest text-muted-foreground">
+                          {sub.label}
+                        </h3>
+                        <span className="text-[10px] text-muted-foreground/70">
+                          {sub.items.length} program{sub.items.length === 1 ? "" : "s"}
+                        </span>
+                      </div>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {sub.items.map((p, idx) => (
+                          <motion.button
+                            key={p.id}
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: Math.min(idx, 12) * 0.03 }}
+                            whileHover={{ scale: 1.005 }}
+                            whileTap={{ scale: 0.99 }}
+                            onClick={() => { setAboutProgram(p); setStartError(null); }}
+                            aria-label={`About ${p.title} and begin in the orb session`}
+                            className="w-full text-left disabled:opacity-60"
+                          >
+                            <Card className="p-4 hover:border-primary/40 transition-all duration-200 group hover:shadow-md hover:shadow-primary/5">
+                              <div className="flex items-center justify-between gap-3">
+                                <div className="min-w-0 flex-1">
+                                  <div className="font-display text-base font-semibold truncate group-hover:text-primary transition-colors">{p.title}</div>
+                                  <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5 leading-relaxed">{p.subtitle}</p>
+                                  <div className="text-[10px] text-muted-foreground/70 mt-1.5 capitalize flex items-center gap-1.5">
+                                    <span className="px-1.5 py-0.5 rounded-md bg-muted/50">{categoryLabel(p.category)}</span>
+                                    <span>·</span>
+                                    <span>{p.difficulty}</span>
+                                  </div>
+                                </div>
+                                <div className="flex flex-col items-end gap-1 shrink-0">
+                                  <Badge variant="secondary" className="text-[10px]">
+                                    {startingProgramId === p.id ? (
+                                      <span className="inline-flex items-center gap-1">
+                                        <Loader2 className="h-3 w-3 animate-spin" /> Beginning…
+                                      </span>
+                                    ) : (
+                                      `${p.totalSessions} sessions`
+                                    )}
+                                  </Badge>
+                                </div>
+                                <ChevronRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition-colors shrink-0" />
+                              </div>
+                            </Card>
+                          </motion.button>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
+                {items.length > 12 && (
+                  <button
+                    type="button"
+                    onClick={() => setExpandedSystems((prev) => ({ ...prev, [system]: !prev[system] }))}
+                    className="mx-auto block text-xs font-display text-primary hover:underline"
+                  >
+                    {expanded ? "Show fewer" : `Show all ${items.length} programs`}
+                  </button>
+                )}
               </section>
             );
           })}
@@ -1050,7 +1206,19 @@ export default function Library() {
                         whileTap={locked ? undefined : { scale: 0.99 }}
                         onClick={() => {
                           if (locked) return;
-                          navigate(`/app/library/${m.assessmentSlug}`);
+                          if (completion) {
+                            if (completion.source === "assessment" && completion.id) {
+                              navigate(`/app/library/result/${completion.id}`);
+                            } else {
+                              setMirrorReadingView({
+                                title: def?.title ?? m.title,
+                                slug: m.assessmentSlug,
+                                completion,
+                              });
+                            }
+                            return;
+                          }
+                          navigate(`/app/library/${m.assessmentSlug}?n=${m.number}`);
                         }}
                         disabled={locked}
                         className={`w-full text-left ${locked ? "opacity-60 cursor-not-allowed" : ""}`}
@@ -1121,6 +1289,224 @@ export default function Library() {
           />
         )}
       </AnimatePresence>
+
+      {aboutProgram && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-background/80 backdrop-blur-sm p-4"
+          onClick={closeAboutProgram}
+        >
+          <Card
+            className="max-w-2xl w-full max-h-[88vh] overflow-hidden flex flex-col p-0"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 px-6 pt-5 pb-4 border-b border-border/60">
+              <div className="min-w-0">
+                <p className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1">
+                  About this program
+                </p>
+                <h3 className="font-display text-2xl font-semibold leading-tight">{aboutProgram.title}</h3>
+                <p className="text-sm text-muted-foreground mt-1">{aboutProgram.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={closeAboutProgram}
+                disabled={startingProgramId !== null}
+                className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/50 disabled:opacity-40 transition-colors"
+                aria-label="Close program details"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="px-6 py-4 overflow-y-auto space-y-5 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline" className="text-[10px] capitalize">{categoryLabel(aboutProgram.category)}</Badge>
+                <Badge variant="secondary" className="text-[10px] capitalize">{aboutProgram.difficulty}</Badge>
+                <Badge variant="secondary" className="text-[10px]">{aboutProgram.totalSessions} sessions</Badge>
+                {aboutProgram.tags.slice(0, 4).map((tag) => (
+                  <Badge key={tag} variant="outline" className="text-[10px]">{tag}</Badge>
+                ))}
+              </div>
+
+              <p className="text-sm leading-relaxed text-foreground/90 font-body">
+                {aboutProgram.description}
+              </p>
+
+              {aboutProgram.phases.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="font-display text-[11px] uppercase tracking-widest text-muted-foreground">
+                    Program arc
+                  </h4>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {aboutProgram.phases.map((phase) => (
+                      <div
+                        key={phase.phase}
+                        className="rounded-xl border border-border/60 bg-muted/20 px-3 py-2"
+                      >
+                        <p className="text-xs font-display font-semibold capitalize text-foreground">
+                          {phase.phase}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground font-body mt-0.5">
+                          {phase.sessions} session{phase.sessions === 1 ? "" : "s"} · {phase.focus}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <h4 className="font-display text-[11px] uppercase tracking-widest text-muted-foreground">
+                  What happens when you begin
+                </h4>
+                <ul className="space-y-1.5 text-xs text-muted-foreground font-body">
+                  <li>• The orb composes a sitting from this program's intent and your current state.</li>
+                  <li>• You get guided steps — breath, practice, reflection — one screen at a time.</li>
+                  <li>• You can pause, save &amp; exit, or cancel anytime. Nothing is locked.</li>
+                </ul>
+              </div>
+
+              {aboutProgram.sessions.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="font-display text-[11px] uppercase tracking-widest text-muted-foreground">
+                    Session map
+                  </h4>
+                  <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                    {aboutProgram.sessions.slice(0, 10).map((s) => (
+                      <div
+                        key={s.index}
+                        className="flex items-start justify-between gap-3 rounded-xl border border-border/50 px-3 py-2"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                            Session {s.index} · {s.phase}
+                          </p>
+                          <p className="text-xs text-foreground/90 font-body leading-snug line-clamp-2">
+                            {s.intent}
+                          </p>
+                        </div>
+                        <span className="text-[10px] text-muted-foreground shrink-0">
+                          ~{s.targetMinutes} min
+                        </span>
+                      </div>
+                    ))}
+                    {aboutProgram.sessions.length > 10 && (
+                      <p className="text-[11px] text-muted-foreground px-1">
+                        + {aboutProgram.sessions.length - 10} more sessions in this program
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {startError && (
+                <p className="rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+                  {startError}
+                </p>
+              )}
+            </div>
+
+            <div className="px-6 py-4 border-t border-border/60 bg-background/60 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+              <p className="text-[11px] text-muted-foreground font-body">
+                Nothing starts until you tap Begin. Cancel returns you to the Library.
+              </p>
+              <div className="flex gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={closeAboutProgram}
+                  disabled={startingProgramId !== null}
+                  className="rounded-xl border border-border px-4 py-2 text-sm hover:bg-muted/40 disabled:opacity-50 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void beginProgram(aboutProgram)}
+                  disabled={startingProgramId !== null}
+                  className="rounded-xl bg-primary text-primary-foreground px-5 py-2 text-sm font-display font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors inline-flex items-center gap-2"
+                >
+                  {startingProgramId === aboutProgram.id ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" /> Opening the orb…
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-4 w-4" /> Begin in the orb
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {mirrorReadingView && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-background/80 backdrop-blur-sm p-4"
+          onClick={() => setMirrorReadingView(null)}
+        >
+          <Card className="max-w-lg w-full p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <p className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1">
+                  Your mirror result
+                </p>
+                <h3 className="font-display text-xl font-semibold">{mirrorReadingView.title}</h3>
+              </div>
+              <button
+                onClick={() => setMirrorReadingView(null)}
+                className="text-xs text-muted-foreground hover:text-foreground"
+              >
+                Close
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              {mirrorReadingView.completion.score != null && (
+                <Badge className="text-[10px] py-0 bg-primary/15 text-primary hover:bg-primary/20">
+                  {mirrorReadingView.completion.score}%
+                </Badge>
+              )}
+              {mirrorReadingView.completion.band && (
+                <Badge variant="outline" className="text-[10px] py-0">
+                  {mirrorReadingView.completion.band}
+                </Badge>
+              )}
+              <span className="text-[11px] text-muted-foreground">
+                {new Date(mirrorReadingView.completion.taken_at).toLocaleDateString()}
+              </span>
+            </div>
+            {mirrorReadingView.completion.evidence && (
+              <p className="text-sm leading-relaxed text-foreground/90 mb-3">
+                {mirrorReadingView.completion.evidence}
+              </p>
+            )}
+            {mirrorReadingView.completion.readingNote && (
+              <p className="text-sm leading-relaxed text-muted-foreground mb-5 whitespace-pre-line">
+                {mirrorReadingView.completion.readingNote}
+              </p>
+            )}
+            <div className="flex gap-2">
+              <button
+                onClick={() => {
+                  const slug = mirrorReadingView.slug;
+                  setMirrorReadingView(null);
+                  navigate(`/app/library/${slug}`);
+                }}
+                className="flex-1 rounded-xl border border-border px-4 py-2 text-sm hover:bg-muted/40 transition-colors"
+              >
+                Read it again
+              </button>
+              <button
+                onClick={() => setMirrorReadingView(null)}
+                className="flex-1 rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm hover:bg-primary/90 transition-colors"
+              >
+                Done
+              </button>
+            </div>
+          </Card>
+        </div>
+      )}
 
       {showLoopMap && (
         <LoopMappingQuestionnaire

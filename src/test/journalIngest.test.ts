@@ -88,11 +88,13 @@ interface Row {
 
 class MemoryStore {
   rows: Row[] = [];
+  observed: Row[] = [];
 
-  from(_table: string) {
+  from(table: string) {
     return {
       insert: async (rows: Row[]) => {
-        this.rows.push(...rows);
+        if (table === "evidence_records") this.observed.push(...rows);
+        else this.rows.push(...rows);
         return { error: null };
       },
       delete: () => ({

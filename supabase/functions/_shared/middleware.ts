@@ -10,7 +10,7 @@
 // }));
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { check_credit_balance, computeChargedPaise } from "./billing-from-req.ts";
+import { corsHeaders, corsHeadersFor } from "./cors.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -32,14 +32,8 @@ interface MiddlewareOptions {
   rateLimit?: { maxRequests: number; windowMs: number };
 }
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-function corsResponse(): Response {
-  return new Response(null, { status: 204, headers: corsHeaders });
+function corsResponse(req?: Request): Response {
+  return new Response(null, { status: 204, headers: corsHeadersFor(req) });
 }
 
 function errorResponse(message: string, status: number, extraHeaders: Record<string, string> = {}): Response {
@@ -88,7 +82,7 @@ export function withMiddleware(
 
     // CORS preflight
     if (cors && req.method === "OPTIONS") {
-      return corsResponse();
+      return corsResponse(req);
     }
 
     // Rate limiting (simple in-memory, per deployment)
@@ -135,7 +129,7 @@ export function withMiddleware(
       
       // Ensure CORS headers on all responses
       if (cors) {
-        for (const [key, value] of Object.entries(corsHeaders)) {
+        for (const [key, value] of Object.entries(corsHeadersFor(req))) {
           headers.set(key, value);
         }
       }

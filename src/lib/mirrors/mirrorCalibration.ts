@@ -55,6 +55,8 @@ export interface MirrorCalibration {
 
 /** The whole-journey picture, folded down to what the engine reads. */
 export interface EngineCalibration {
+  /** Weighted dimension deltas across mirrors, applied to the band map. */
+  dimensionSignals: Array<{ dimension: DimensionId; delta: number }>;
   practiceLevels: Partial<Record<PracticeId, number>>;
   /** Additive bonuses keyed by practice id, summed across mirrors. */
   practiceBias: Partial<Record<PracticeId, number>>;
@@ -120,7 +122,12 @@ export function calibrateFromMirror(input: {
   }
 
   for (const [practice, value] of Object.entries(cal?.practiceLevels ?? {})) {
-    practiceLevels[practice as PracticeId] = round1(value * gain);
+    const id = practice as PracticeId;
+    const scaled = round1(value * gain);
+    practiceLevels[id] = scaled;
+    // A targeted practice also earns a recommendation bias, so the reading
+    // moves the next recommendation and not only the level table.
+    practiceBias[id] = round1((practiceBias[id] ?? 0) + scaled * 2);
   }
 
   for (const [practice, value] of Object.entries(cal?.practiceBias ?? {})) {
@@ -161,6 +168,7 @@ export function aggregateCalibration(
   const practiceLevels: Partial<Record<PracticeId, number>> = {};
   const practiceBias: Partial<Record<PracticeId, number>> = {};
   const domainStress: DomainStress[] = [];
+  const dimensionTotals = new Map<DimensionId, number>();
   const tagCounts = new Map<string, number>();
   let totalWeight = 0;
 
@@ -178,6 +186,13 @@ export function aggregateCalibration(
     if (cal.weight <= 0.01) continue;
 
     totalWeight += cal.weight;
+
+    for (const signal of cal.signals) {
+      dimensionTotals.set(
+        signal.dimension,
+        (dimensionTotals.get(signal.dimension) ?? 0) + signal.delta * signal.confidence,
+      );
+    }
 
     for (const [id, value] of Object.entries(cal.practiceLevels)) {
       const key = id as PracticeId;
@@ -204,6 +219,10 @@ export function aggregateCalibration(
   }
 
   return {
+    dimensionSignals: [...dimensionTotals.entries()].map(([dimension, delta]) => ({
+      dimension,
+      delta: round3(delta),
+    })),
     practiceLevels,
     practiceBias,
     domainStress,

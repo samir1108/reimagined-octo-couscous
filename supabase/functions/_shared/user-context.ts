@@ -81,6 +81,17 @@ export interface UserContext {
     awareness: number;
   } | null;
 
+  // ─── Mirror readings (the completed-mirror history) ───
+  mirrorReadings: Array<{
+    mirrorNumber: number;
+    slug: string;
+    subScores: Record<string, number>;
+    confidence: number;
+    band: string;
+    tags: string[];
+    updatedAt: string;
+  }>;
+
   // ─── Behavioral (last 7-30 days) ───
   behavior: {
     gapDays: number;
@@ -214,6 +225,7 @@ export async function getUserContext(
     activeLoops: [],
     recentLoopIds: [],
     dimensionsToday: null,
+    mirrorReadings: [],
     behavior: {
       gapDays: 0, lastSessionAt: null, lastSessionIntent: null,
       sessionsLast7d: 0, avgQualityLast7d: 0, avgSessionMinutesLast7d: 0,
@@ -321,6 +333,11 @@ export async function getUserContext(
       .select("ingredient_id, attempts, completions, avg_quality, avg_seconds")
       .eq("user_id", userId)
       .gte("attempts", 2),
+    client.from("mirror_readings")
+      .select("mirror_number, mirror_slug, sub_scores, confidence, band, tags, updated_at")
+      .eq("user_id", userId)
+      .in("band", ["preliminary", "inferred", "read"])
+      .order("mirror_number", { ascending: true }),
   ];
 
   const TIMEOUT_MS = 2000;
@@ -339,7 +356,7 @@ export async function getUserContext(
     engineSignalsRes, journalRes,
     foundationRes, activeProgramRes, spiritualDnaRes,
     dimensionScoresRes, guideMessagesRes, loopAttributionsRes,
-    ingredientPerfRes,
+    ingredientPerfRes, mirrorReadingsRes,
   ] = settled;
 
   // Profile
@@ -417,6 +434,19 @@ export async function getUserContext(
       bodyState: r.body_state ?? null,
       mindState: r.mind_state ?? null,
       createdAt: r.created_at ?? null,
+    }));
+  }
+
+  // Completed mirror readings — consumed by the mirror → engine calibration.
+  if (mirrorReadingsRes?.status === "fulfilled" && Array.isArray(mirrorReadingsRes.value.data)) {
+    ctx.mirrorReadings = (mirrorReadingsRes.value.data as any[]).map((r) => ({
+      mirrorNumber: Number(r.mirror_number ?? 0),
+      slug: String(r.mirror_slug ?? ""),
+      subScores: (r.sub_scores && typeof r.sub_scores === "object") ? r.sub_scores : {},
+      confidence: Number(r.confidence ?? 0),
+      band: String(r.band ?? "preliminary"),
+      tags: Array.isArray(r.tags) ? r.tags : [],
+      updatedAt: String(r.updated_at ?? ""),
     }));
   }
 

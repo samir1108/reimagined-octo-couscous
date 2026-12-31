@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   BookOpen,
+  ChevronDown,
   Compass,
   Eye,
   HeartPulse,
@@ -72,6 +73,8 @@ interface Props {
   loading?: boolean;
   duration?: number | null;
   onDurationChange?: (minutes: number) => void;
+  dailyNudge?: { eyebrow: string; text: string; modeId: string } | null;
+  onStartNudge?: (modeId: string) => void;
 }
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -107,6 +110,8 @@ export default function GuideHome({
   loading = false,
   duration = 5,
   onDurationChange,
+  dailyNudge = null,
+  onStartNudge,
 }: Props) {
   const [text, setText] = useState("");
   const [browseOpen, setBrowseOpen] = useState(false);
@@ -270,21 +275,75 @@ export default function GuideHome({
             ))}
           </div>
         )}
-        {onOpenMasterPicker && (
-          <div className="mt-3 text-center">
-            <button
-              type="button"
-              onClick={onOpenMasterPicker}
-              className="inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-muted-foreground/80 transition-colors hover:text-primary"
-            >
-              <Sparkles className="h-3 w-3" />
-              {selectedMaster ? `Voice: ${selectedMaster.name}` : "Choose a voice"}
-            </button>
+        {(onOpenMasterPicker || onOpenMasters) && (
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {onOpenMasterPicker && (
+              <button
+                type="button"
+                onClick={onOpenMasterPicker}
+                className="group inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/[0.06] py-1.5 pl-1.5 pr-3 transition-colors hover:border-primary/45 hover:bg-primary/10"
+              >
+                {selectedMaster ? (
+                  <MasterAvatar master={selectedMaster} />
+                ) : (
+                  <span className="grid h-9 w-9 place-items-center rounded-full border border-primary/25 bg-primary/10 text-primary">
+                    <Sparkles className="h-4 w-4" />
+                  </span>
+                )}
+                <span className="text-left leading-tight">
+                  <span className="block text-[0.56rem] uppercase tracking-[0.22em] text-muted-foreground/70">
+                    Guiding voice
+                  </span>
+                  <span className="block text-[0.82rem] font-display text-foreground">
+                    {selectedMaster ? selectedMaster.name : "Choose a master"}
+                  </span>
+                </span>
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/70 transition-transform group-hover:translate-y-0.5" />
+              </button>
+            )}
+            {onOpenMasters && (
+              <button
+                type="button"
+                onClick={onOpenMasters}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border/30 px-3 py-2 text-[0.72rem] text-muted-foreground transition-colors hover:border-primary/35 hover:text-primary"
+              >
+                All masters <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         )}
       </motion.section>
 
       {/* â”€â”€ Your path â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* Daily nudge — quiet, one line, one tap */}
+      {dailyNudge && onStartNudge && (
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1, ease }}
+          className="mt-6"
+        >
+          <button
+            type="button"
+            onClick={() => onStartNudge(dailyNudge.modeId)}
+            className="group glass-1 flex w-full items-start gap-3 rounded-2xl border border-primary/25 p-4 text-left transition-all hover:border-primary/45"
+          >
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[0.6rem] uppercase tracking-[0.22em] text-primary/80">
+                {dailyNudge.eyebrow}
+              </span>
+              <span className="mt-0.5 block font-body text-[0.84rem] leading-relaxed text-foreground/85">
+                {dailyNudge.text}
+              </span>
+            </span>
+            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+          </button>
+        </motion.section>
+      )}
+
       {(program || onOpenMasters) && (
         <motion.section
           initial={{ opacity: 0, y: 16 }}

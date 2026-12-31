@@ -14,10 +14,11 @@
 import { decide } from "./decision";
 import { updateTwin } from "./twin";
 import { loadTwin, mutateTwin } from "./twinStore";
+import { writeHumanSignals } from "./observationStore";
 import { ingestInput } from "./ingest";
 import { toIntelligenceSignals, type HumanSignal } from "./humanSignal";
 import { loadPracticeState } from "./practiceStore";
-import { masteryOf, readinessFor, strongestPractice } from "./practice";
+import { duePracticeReviews, masteryOf, readinessFor, retrievabilityOf, strongestPractice } from "./practice";
 import { developmentProfile } from "./developmentProfile";
 import type { BrainHint } from "./brainHint";
 
@@ -91,6 +92,7 @@ export async function ingestEnergyReport(
       const { twin: next, moved } = updateTwin(twin, understood, 0.25, at);
       return { next, changed: moved.length > 0 };
     });
+    await writeHumanSignals(client, [human]);
   } catch {
     /* best-effort: a start must never fail on a snapshot write */
   }
@@ -128,6 +130,13 @@ export async function loadBrainHint(
           }),
         }
       : null;
+    const dueId = duePracticeReviews(practiceState, Date.now(), 1)[0] ?? null;
+    const duePractice = dueId
+      ? {
+          practiceId: dueId,
+          retrievability: retrievabilityOf(practiceState, dueId) ?? 0,
+        }
+      : null;
 
     // The Living Human Model's headline coordinates, from the same Twin.
     const profile = developmentProfile(twin);
@@ -146,6 +155,7 @@ export async function loadBrainHint(
       contradictions: decision.conflicts.length,
       reason: decision.because,
       practice,
+      duePractice,
       development,
     };
   } catch {

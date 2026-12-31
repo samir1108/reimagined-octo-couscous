@@ -505,7 +505,7 @@ Deno.serve(withMiddleware(async (req, context) => {
       await admin.from("user_consciousness_profile").update({ dimension_bands: decayedDims }).eq("user_id", user.id);
       profile = { ...profile, dimension_bands: decayedDims };
     }
-    if (action === "apply_signals" && signalData) {
+    if (signalData) {
       const dims = { ...(profile.dimension_bands || {}) };
       const updates = signalData.dimension_micro_updates || {};
       const journeyDay = profile.journey_day || 1;

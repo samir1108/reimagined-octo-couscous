@@ -7,6 +7,7 @@
  */
 import { Suspense, lazy, useMemo, useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import {
   ArrowLeft,
   Clock,
@@ -143,12 +144,7 @@ export default function OrbPractice() {
   }, [meditationMode]);
 
   // Lock body scroll in meditation mode
-  useEffect(() => {
-    if (!meditationMode) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, [meditationMode]);
+  useBodyScrollLock(meditationMode);
 
   const running = runtime.status === "running";
   const complete = runtime.status === "complete";

@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useMemo, useState, useCallback, t
 
 export const APP_AMBIENT_STORAGE_KEY = "app-ambient-v2";
 /** `v` busts stale HTTP caches when the 51-world engine changes. */
-export const ENGINE_SRC = "/ambient-atmospheres.html?ui=0&embed=1&autostart=1&v=14";
+export const ENGINE_SRC = "/ambient-atmospheres.html?ui=0&embed=1&autostart=1&v=29";
 
 export type AmbientTheme = "auto" | "light" | "dark";
 

@@ -21,6 +21,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { aiGatewayFetchWithLang } from "../_shared/ai-config.ts";
 import { buildLanguageInstruction, resolveUserLanguage } from "../_shared/language.ts";
 import { getBillingFromReq } from "../_shared/billing-from-req.ts";
+import { callEdge } from "../_shared/edge-call.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -330,15 +331,12 @@ Deno.serve(async (req) => {
         const isFresh = existing && existing.adaptive === true && existing.generated_at &&
           (Date.now() - new Date(existing.generated_at).getTime()) < 1000 * 60 * 60 * 6; // 6h cache
         if (!isFresh) {
-          const genRes = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/generate-program-session`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": authHeader,
-            },
-            body: JSON.stringify({ programId: ctx.activeProgram.id, sessionIndex: idx }),
-          });
-          if (genRes.ok) {
+          const genRes = await callEdge(
+            "generate-program-session",
+            { programId: ctx.activeProgram.id, sessionIndex: idx },
+            { authHeader },
+          );
+          if (genRes?.ok) {
             const { session } = await genRes.json();
             if (session) {
               const arr = Array.isArray(sugg.sessions) ? [...sugg.sessions] : [];
@@ -347,7 +345,7 @@ Deno.serve(async (req) => {
               sugg.sessions = arr;
             }
           } else {
-            console.warn("[suggest-next-program] adaptive gen failed", genRes.status);
+            console.warn("[suggest-next-program] adaptive gen failed", genRes?.status ?? "no response");
           }
         }
       } catch (e) {

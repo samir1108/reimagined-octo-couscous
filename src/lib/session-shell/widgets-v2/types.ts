@@ -47,7 +47,9 @@ export type WidgetInteraction =
   | "signal"
   | "gallery"
   | "meta"
-  | "summary";
+  | "summary"
+  | "checklist"
+  | "insight";
 
 export type WidgetNeed = "camera" | "mic" | "gps" | "wearable" | "network";
 

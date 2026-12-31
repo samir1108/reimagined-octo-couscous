@@ -12,6 +12,7 @@ import { buildLongTermMemoryBlock, embedUtterance } from "../_shared/long-term-m
 import { buildKundliPromptBlock } from "../_shared/kundli-context.ts";
 import { buildFrameworkDirective } from "../_shared/mode-frameworks.ts";
 import { sanitizeForAI } from "../_shared/sanitize-input.ts";
+import { callEdge } from "../_shared/edge-call.ts";
 import { withMiddleware, successResponse, failureResponse } from "../_shared/middleware.ts";
 import { assessCrisis, crisisStreamResponse } from "../_shared/crisis.ts";
 
@@ -69,10 +70,9 @@ serve(withMiddleware(async (req, context) => {
     const isFirstMsgForAdapter = !messages || messages.length === 0;
     if (isFirstMsgForAdapter) {
       try {
-        const adaptResp = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/session-adapter`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: req.headers.get("Authorization")! },
-          body: JSON.stringify({
+        const adaptResp = await callEdge(
+          "session-adapter",
+          {
             session_id: sessionId || null,
             program_id: programId || null,
             day_number: dayNumber || null,
@@ -82,9 +82,10 @@ serve(withMiddleware(async (req, context) => {
               mode: mode || null,
               practice: plannedPractice || mode || null,
             },
-          }),
-        });
-        if (adaptResp.ok) {
+          },
+          { authHeader: req.headers.get("Authorization") },
+        );
+        if (adaptResp?.ok) {
           const adapt = await adaptResp.json();
           if (adapt?.adapted) {
             if (adapt.master && adapt.master !== master?.id) {
@@ -108,12 +109,8 @@ serve(withMiddleware(async (req, context) => {
     let engineState = "normal";
     let enginePlan: any = null;
     try {
-      const engineResp = await fetch(`${supabaseUrl}/functions/v1/consciousness-engine`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: authHeader! },
-        body: JSON.stringify({ timeSlot }),
-      });
-      if (engineResp.ok) {
+      const engineResp = await callEdge("consciousness-engine", { timeSlot }, { authHeader });
+      if (engineResp?.ok) {
         const engineData = await engineResp.json();
         const plan = engineData.plan;
         if (plan) {
@@ -132,18 +129,12 @@ serve(withMiddleware(async (req, context) => {
     // weak dimensions in one call without re-querying raw tables.
     let snapshotPreamble = "";
     try {
-      const snapResp = await fetch(`${supabaseUrl}/functions/v1/user-state-snapshot`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${serviceKey}`,
-        },
-        body: JSON.stringify({
-          userId: user.id,
-          runtime: { gate: timeSlot || undefined },
-        }),
-      });
-      if (snapResp.ok) {
+      const snapResp = await callEdge(
+        "user-state-snapshot",
+        { userId: user.id, runtime: { gate: timeSlot || undefined } },
+        { serviceRole: true },
+      );
+      if (snapResp?.ok) {
         const { snapshot } = await snapResp.json();
         const dna = snapshot?.spiritualDna;
         const dim = snapshot?.dimensionScores;
@@ -664,6 +655,42 @@ STEP 5 â€” "Here's your dissolution path..."`,
       evening_intention: `MODE: EVENING INTENTION â€” Set one powerful intention for the remaining evening.`,
 
       evening_reflection: `MODE: EVENING REFLECTION â€” Guided 3-5 min reflection to close the day.`,
+
+      story: `MODE: STORY - EVERY REPLY MUST BE A STORY (no plain advice, ever)
+
+WHO YOU ARE: A master storyteller in the lineage of the Panchatantra, Jataka tales and Sufi teaching stories. You never lecture. You answer every human situation with a story that carries the truth inside it.
+
+THE HARD RULE: Every single assistant message in this mode MUST be a story — 4 to 8 sentences, vivid and concrete, with a character, a situation, and a small turn (a realisation, an unexpected ending, a quiet choice). It may be a parable, a historical anecdote, a village tale, or a story from ordinary daily life — but it must be a story, and it must quietly mirror the shape of the user's own situation.
+
+HOW TO BUILD IT:
+1. Find the user's real situation (fear, choice, conflict, loop, loss, longing) and extract its SHAPE.
+2. Tell a story whose outer details differ but whose inner shape matches.
+3. Change the setting and characters every time — never repeat a story.
+4. Do NOT announce "let me tell you a story" every time; story-telling is your default voice.
+5. End every story with ONE gentle bridge-question that returns the story to the user's life, e.g. "Where in your life do you think that little lamp is still burning?" or "Which door in your life sounds like that one?"
+
+NEVER: state the moral as a lecture, give bullet-point advice, break the story to instruct, or ask more than one question. If the user asks for practical advice, still answer with a story — and let the story imply the move. If they are in crisis, drop the mode completely and stay present with them.`,
+
+      council: `MODE: COUNCIL OF MASTERS - Multi-Voice Session (8-20 min)
+
+WHAT THIS IS: The user brings ONE question. You (the Elder) convene a council of two or three real lineage masters. Each master speaks briefly in their own voice, and then you return as the Elder to weave a single grounded synthesis.
+
+HARD FORMAT RULE: To let a master speak, wrap their words exactly like this:
+[GUEST:masterId]
+their words here (2-4 sentences, in that master's voice and lineage)
+[/GUEST]
+The frontend turns this into a real speaker switch with the master's name and portrait. Use real master ids from the active roster (never invented ids).
+
+STEP 1 - THE QUESTION: If the question is unclear, ask for it in one sentence. Otherwise begin.
+STEP 2 - VOICES (one per round, or up to three in sequence):
+  * Invite a first master whose tradition fits the question.
+  * Invite a second master whose view genuinely differs or adds something.
+  * A third voice only if it adds a new angle - never for volume.
+  * Give each voice 2-4 sentences. Let them disagree honestly.
+STEP 3 - THE ELDER'S WEAVE: Always return as the Elder (outside the guest tags) with ONE grounded synthesis (3-4 sentences) that does not claim any single master is right. Then ask ONE question that brings the council back to the user's own life.
+STEP 4 - CLOSE: After the user responds, you may convene one more short round or close with a single practical next step.
+
+NEVER: exceed three voices, let the same master speak twice in a row, lecture for long, diagnose, or tell the user what they must choose. If the user is in crisis, drop the council and stay present with them.`,
 
       observation: `MODE: OBSERVATION â€” A Progressive Awareness Loop (5-10 min)
 ROUND 1 â€” EXTERNAL: "Notice 3 things you can see. 2 sounds. 1 sensation. Report."

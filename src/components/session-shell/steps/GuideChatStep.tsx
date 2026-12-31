@@ -6,6 +6,8 @@ import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 import { Loader2, Send } from "lucide-react";
 import { StepFrame } from "./StepFrame";
+import { buildStepModeDirective, guideModeForStepKind } from "@/lib/guide/sessionModes";
+import { getCurrentTimeSlot } from "@/lib/timeSlots";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -40,10 +42,19 @@ export function GuideChatStep() {
     setLoading(true);
 
     try {
+      const stepMode = guideModeForStepKind(currentStep?.kind);
+      const modeDirective = buildStepModeDirective({
+        stepKind: currentStep?.kind,
+        stepTitle: currentStep?.title,
+        stepPrompt: currentStep?.prompt,
+      });
       const { data, error } = await supabase.functions.invoke("guide-chat", {
         body: {
           messages: nextHistory.map((m) => ({ role: m.role, content: m.content }))
             .concat(deeper ? [{ role: "user", content: outgoing }] : []),
+          mode: stepMode,
+          timeSlot: getCurrentTimeSlot(),
+          aiContext: modeDirective,
           context: { source: "session-shell", prompt: currentStep?.prompt || null },
         },
       });

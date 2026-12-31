@@ -63,6 +63,34 @@ export class PersonalKnowledgeGraphService {
     return graph;
   }
 
+  /**
+   * Link a knowledge retrieval (blog graph concepts) to this user's personal
+   * graph. Rows carry the concept id + source articles so every later insight
+   * can cite where the concept came from.
+   */
+  async addKnowledgeConcepts(
+    retrieval: { concepts: Array<{ id: string; label: string; domain?: string; articles?: string[] }> },
+    confidence = 0.6,
+  ): Promise<string[]> {
+    const ids: string[] = [];
+    for (const concept of retrieval.concepts.slice(0, 4)) {
+      const id = await this.addNode({
+        knowledgeNodeId: `concept:${concept.id}`,
+        nodeType: "concept",
+        label: concept.label,
+        provenance: "inferred",
+        confidence,
+        metadata: {
+          source: "blog-knowledge",
+          domain: concept.domain ?? null,
+          articles: concept.articles?.slice(0, 3) ?? [],
+        },
+      });
+      if (id) ids.push(id);
+    }
+    return ids;
+  }
+
   async addNode(params: {
     knowledgeNodeId?: string;
     nodeType: KnowledgeNodeType;

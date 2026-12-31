@@ -22,10 +22,12 @@ interface Row {
 
 class MemoryStore {
   rows: Row[] = [];
-  from(_table: string) {
+  observed: Row[] = [];
+  from(table: string) {
     return {
       insert: async (rows: Row[]) => {
-        this.rows.push(...rows);
+        if (table === "evidence_records") this.observed.push(...rows);
+        else this.rows.push(...rows);
         return { error: null };
       },
       delete: () => ({

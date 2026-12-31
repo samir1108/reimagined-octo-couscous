@@ -65,6 +65,16 @@ export interface UserContext {
     body: number;
     awareness: number;
   } | null;
+  /** Completed mirror history, supplied by the shared user-context builder. */
+  mirrorReadings?: Array<{
+    mirrorNumber: number;
+    slug: string;
+    subScores: Record<string, number>;
+    confidence: number;
+    band: string;
+    tags: string[];
+    updatedAt: string;
+  }>;
   behavior: {
     gapDays: number;
     lastSessionAt: string | null;

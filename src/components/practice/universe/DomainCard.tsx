@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { familyAccent } from "./familyAccent";
 import { getLevelDef } from "@/lib/practice/universe/levels";
 import type {
   DomainLevelProgress,
@@ -29,6 +30,7 @@ export const DomainCard = memo(function DomainCard({
   onSelect,
 }: DomainCardProps) {
   const levelName = getLevelDef(progression.currentLevel).name;
+  const tone = familyAccent(domain.familyId);
   return (
     <motion.button
       type="button"
@@ -37,10 +39,15 @@ export const DomainCard = memo(function DomainCard({
       transition={{ duration: 0.25, delay: Math.min(index, 8) * 0.03 }}
       onClick={() => onSelect?.(domain.id)}
       className="group rounded-2xl border border-border/40 bg-card/35 p-4 text-left transition-all hover:border-primary/40 hover:bg-card/55"
+      style={{ boxShadow: `0 0 0 0 ${tone.glow}` }}
+      whileHover={{ boxShadow: `0 8px 28px -12px ${tone.glow}` }}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border/40 bg-background/40 text-lg leading-none">
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border/40 bg-background/40 text-lg leading-none"
+            style={{ borderColor: tone.color, background: tone.soft }}
+          >
             <span aria-hidden>{domain.emoji}</span>
           </span>
           <div className="min-w-0">
@@ -54,7 +61,8 @@ export const DomainCard = memo(function DomainCard({
         </div>
         <span
           title={`Level ${progression.currentLevel} · ${levelName}`}
-          className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[10px] text-primary"
+          className="shrink-0 rounded-full border border-primary/25 px-2 py-0.5 text-[10px]"
+          style={{ borderColor: tone.color, background: tone.soft, color: tone.color }}
         >
           {progression.currentLevel}
         </span>
@@ -66,8 +74,12 @@ export const DomainCard = memo(function DomainCard({
 
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-border/40">
         <div
-          className={cn("h-full rounded-full bg-primary transition-all")}
-          style={{ width: `${progression.percent}%` }}
+          className={cn("h-full rounded-full transition-all")}
+          style={{
+            width: `${progression.percent}%`,
+            background: tone.color,
+            boxShadow: `0 0 12px ${tone.glow}`,
+          }}
         />
       </div>
 

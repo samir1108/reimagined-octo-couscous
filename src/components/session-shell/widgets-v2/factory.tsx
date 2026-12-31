@@ -226,6 +226,25 @@ export interface ChecklistConfig {
   skin?: "list" | "grid";
 }
 
+export interface SafetyConfig {
+  renderer: "safety";
+  note?: string;
+  label?: string;
+}
+
+export interface BreathConfig {
+  renderer: "breath";
+  note?: string;
+  label?: string;
+  skin?: string;
+}
+
+export interface WheelConfig {
+  renderer: "wheel";
+  note?: string;
+  label?: string;
+}
+
 export type WidgetFactorySpec =
   | ScaleConfig
   | SelectConfig
@@ -243,7 +262,10 @@ export type WidgetFactorySpec =
   | InsightConfig
   | SummaryConfig
   | MetaConfig
-  | ChecklistConfig;
+  | ChecklistConfig
+  | SafetyConfig
+  | BreathConfig
+  | WheelConfig;
 
 function sealButton(onSeal: () => void, disabled: boolean, label: string) {
   return (
@@ -261,10 +283,32 @@ function ScaleRenderer({ emit, compact, config, def }: WidgetProps & { config: S
     <div className="space-y-3">
       <SectionLabel>{config.label ?? "How much is true?"}</SectionLabel>
       {config.skin === "dial" ? (
-        <div className="space-y-2 rounded-2xl border border-border/35 bg-card/40 px-4 py-4">
-          <p className="text-center font-display text-4xl tabular-nums text-primary">
-            {value === null ? "—" : value}
-          </p>
+        <div className="relative space-y-3 overflow-hidden rounded-3xl border border-border/35 bg-[linear-gradient(180deg,hsl(var(--primary)/0.08),transparent_70%)] px-4 py-5">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-8 top-0 h-24 rounded-full bg-[radial-gradient(ellipse,hsl(var(--primary)/0.22),transparent_70%)] blur-2xl"
+          />
+          <div className="relative flex items-end justify-center gap-2">
+            <p className="font-display text-5xl font-light leading-none tabular-nums tracking-tight text-primary drop-shadow-[0_0_24px_hsl(var(--primary)/0.35)]">
+              {value === null ? "—" : value}
+            </p>
+            <span className="pb-1.5 text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">/ {max}</span>
+          </div>
+          <div className="relative flex justify-between px-1" aria-hidden>
+            {Array.from({ length: max - min + 1 }, (_, tick) => tick + min).map((tick) => {
+              const active = value !== null && tick <= value;
+              return (
+                <span
+                  key={tick}
+                  className={cn(
+                    "w-[3px] rounded-full transition-all duration-300",
+                    active ? "bg-primary/70" : "bg-border/50",
+                    tick % 5 === 0 ? "h-3" : "h-1.5",
+                  )}
+                />
+              );
+            })}
+          </div>
           <input
             type="range"
             min={min}
@@ -273,9 +317,9 @@ function ScaleRenderer({ emit, compact, config, def }: WidgetProps & { config: S
             value={value ?? min}
             aria-label={config.label ?? "Scale value"}
             onChange={(event) => setValue(Number(event.target.value))}
-            className="w-full accent-primary"
+            className="relative w-full cursor-pointer accent-primary"
           />
-          <div className="flex justify-between text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
+          <div className="relative flex justify-between text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
             <span>{config.low ?? "low"}</span>
             <span>{config.high ?? "high"}</span>
           </div>
@@ -367,22 +411,25 @@ function MultiRenderer({ emit, config, def }: WidgetProps & { config: MultiConfi
 
 const WRITE_SKINS: Record<string, { wrap: string; label?: string }> = {
   journal: {
-    wrap: "rounded-3xl border border-amber-200/20 bg-[linear-gradient(180deg,rgba(251,191,36,0.07),rgba(251,191,36,0.02))] p-4 font-serif",
+    wrap: "relative overflow-hidden rounded-3xl border border-amber-200/15 bg-[linear-gradient(180deg,rgba(251,191,36,0.08),rgba(251,191,36,0.015))] p-4 font-serif shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_24px_60px_-40px_rgba(251,191,36,0.55)]",
     label: "Journal page",
   },
   letter: {
-    wrap: "rounded-3xl border border-rose-200/20 bg-[linear-gradient(180deg,rgba(254,205,211,0.08),rgba(254,205,211,0.02))] p-5 font-serif shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
+    wrap: "relative overflow-hidden rounded-3xl border border-rose-200/15 bg-[linear-gradient(180deg,rgba(254,205,211,0.09),rgba(254,205,211,0.015))] p-5 font-serif shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_24px_60px_-40px_rgba(244,114,182,0.55)]",
     label: "Letter",
   },
   telegram: {
-    wrap: "rounded-2xl border border-emerald-200/15 bg-[linear-gradient(180deg,rgba(52,211,153,0.07),rgba(52,211,153,0.02))] p-3",
+    wrap: "relative overflow-hidden rounded-2xl border border-emerald-200/15 bg-[linear-gradient(180deg,rgba(52,211,153,0.08),rgba(52,211,153,0.015))] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_20px_50px_-38px_rgba(52,211,153,0.5)]",
     label: "Note",
   },
   poem: {
-    wrap: "rounded-3xl border border-sky-200/20 bg-[radial-gradient(circle_at_50%_0%,rgba(125,211,252,0.10),transparent_70%)] p-6 text-center font-serif",
+    wrap: "relative overflow-hidden rounded-3xl border border-sky-200/15 bg-[radial-gradient(circle_at_50%_0%,rgba(125,211,252,0.12),transparent_70%)] p-6 text-center font-serif shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_24px_60px_-40px_rgba(125,211,252,0.5)]",
     label: "Poem",
   },
-  card: { wrap: "rounded-3xl border border-border/35 bg-card/40 p-3", label: undefined },
+  card: {
+    wrap: "relative overflow-hidden rounded-3xl border border-border/35 bg-card/40 p-3 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.04)]",
+    label: undefined,
+  },
 };
 
 function WriteRenderer({ emit, compact, config, def }: WidgetProps & { config: WriteConfig }) {
@@ -428,8 +475,21 @@ function TimerRenderer({ emit, compact, config, def }: WidgetProps & { config: T
   return (
     <div className="space-y-3">
       {config.note && <p className="text-[12px] leading-relaxed text-muted-foreground">{config.note}</p>}
-      <div className={cn("rounded-3xl border border-border/35 p-3", skin === "candle" && "bg-amber-500/5", skin === "tide" && "bg-sky-500/5", skin === "horizon" && "bg-rose-500/5")}>
-        <MeditationClock seconds={Math.max(60, def.seconds)} compact={compact} onComplete={() => emit("complete", { seconds: def.seconds })} />
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-3xl border border-border/35 p-3 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.04)]",
+          skin === "candle" && "border-amber-200/15 bg-[radial-gradient(circle_at_50%_0%,rgba(251,191,36,0.12),transparent_70%)]",
+          skin === "tide" && "border-sky-200/15 bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.12),transparent_70%)]",
+          skin === "horizon" && "border-rose-200/15 bg-[radial-gradient(circle_at_50%_0%,rgba(244,114,182,0.12),transparent_70%)]",
+        )}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-10 top-0 h-28 rounded-full bg-[radial-gradient(ellipse,hsl(var(--primary)/0.16),transparent_70%)] blur-2xl"
+        />
+        <div className="relative">
+          <MeditationClock seconds={Math.max(60, def.seconds)} compact={compact} onComplete={() => emit("complete", { seconds: def.seconds })} />
+        </div>
       </div>
       {skin !== "ring" && (
         <p className={cn("text-center text-[10px] uppercase tracking-[0.24em]", accent)}>{skin}</p>
@@ -494,11 +554,19 @@ function BodyMapRenderer({ emit, config, def }: WidgetProps & { config: BodyMapC
                 onClick={() => setRegion(item)}
                 aria-pressed={on}
                 className={cn(
-                  "rounded-2xl border px-2 py-3 text-[11px] capitalize transition",
-                  on ? "border-primary/60 bg-primary/25 text-primary" : "border-border/35 text-foreground/75 hover:border-primary/30",
+                  "relative overflow-hidden rounded-2xl border px-2 py-3 text-[11px] capitalize transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-95",
+                  on
+                    ? "border-primary/60 bg-primary/20 text-primary shadow-[0_0_20px_-6px_hsl(var(--primary)/0.8)]"
+                    : "border-border/35 bg-card/25 text-foreground/75 hover:-translate-y-px hover:border-primary/40 hover:text-foreground",
                 )}
               >
-                {item}
+                {on && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,hsl(var(--primary)/0.35),transparent_70%)]"
+                  />
+                )}
+                <span className="relative">{item}</span>
               </button>
             );
           })}
@@ -575,15 +643,19 @@ function RitualRenderer({ emit, def, config }: WidgetProps & { config: RitualCon
               >
                 <span
                   className={cn(
-                    "mt-0.5 grid h-5 w-5 place-items-center rounded-full border text-[10px] tabular-nums",
-                    current ? "border-primary/60 text-primary" : done ? "border-emerald-400/60 text-emerald-300" : "border-border/50 text-muted-foreground",
+                    "mt-0.5 grid h-5 w-5 place-items-center rounded-full border text-[10px] tabular-nums transition-all",
+                    current
+                      ? "border-primary/60 text-primary shadow-[0_0_12px_-2px_hsl(var(--primary)/0.85)]"
+                      : done
+                        ? "border-emerald-400/60 text-emerald-300"
+                        : "border-border/50 text-muted-foreground",
                   )}
                 >
                   {done ? "✓" : i + 1}
                 </span>
                 <span className="flex-1">
-                  <span className="block text-foreground/90">{s}</span>
-                  {config.stepCues?.[i] && <span className="mt-0.5 block text-[11px] text-muted-foreground">{config.stepCues[i]}</span>}
+                  <span className={cn("block transition-colors", current ? "text-foreground" : "text-foreground/90")}>{s}</span>
+                  {config.stepCues?.[i] && <span className="mt-0.5 block text-[11px] leading-relaxed text-muted-foreground">{config.stepCues[i]}</span>}
                 </span>
               </li>
             );
@@ -612,12 +684,23 @@ function RitualRenderer({ emit, def, config }: WidgetProps & { config: RitualCon
         {steps.map((_, dot) => (
           <span
             key={dot}
-            className={cn("h-1.5 rounded-full transition-all", dot === index ? "w-5 bg-primary/70" : "w-1.5 bg-border/60")}
+            className={cn(
+              "h-1.5 rounded-full transition-all duration-300",
+              dot === index
+                ? "w-6 bg-primary shadow-[0_0_12px_hsl(var(--primary)/0.8)]"
+                : dot < index
+                  ? "w-1.5 bg-primary/45"
+                  : "w-1.5 bg-border/60",
+            )}
           />
         ))}
       </div>
-      <p className="font-display text-xl text-foreground">{step}</p>
-      {config.stepCues?.[index] && <p className="text-sm text-muted-foreground">{config.stepCues[index]}</p>}
+      <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-border/30 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.10),transparent_70%)] px-4 py-5">
+        <p className="relative font-display text-xl tracking-tight text-foreground">{step}</p>
+        {config.stepCues?.[index] && (
+          <p className="relative mt-1.5 text-sm leading-relaxed text-muted-foreground">{config.stepCues[index]}</p>
+        )}
+      </div>
       <div className="flex justify-center">
         <PrimarySeal
           onClick={() => {
@@ -658,8 +741,10 @@ function GalleryRenderer({ emit, config, def }: WidgetProps & { config: GalleryC
                 onClick={() => setPicked(option.id)}
                 aria-pressed={on}
                 className={cn(
-                  "min-w-[120px] shrink-0 rounded-2xl border px-3 py-3 text-left transition",
-                  on ? "border-primary/50 bg-primary/10" : "border-border/35 hover:border-primary/30",
+                  "group relative min-w-[120px] shrink-0 overflow-hidden rounded-2xl border px-3 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-[0.97]",
+                  on
+                    ? "border-primary/55 bg-primary/[0.1] shadow-[0_14px_34px_-24px_hsl(var(--primary)/0.95)]"
+                    : "border-border/35 bg-card/20 hover:-translate-y-px hover:border-primary/35 hover:bg-card/40",
                 )}
               >
                 <span className="block text-sm text-foreground/90">{option.label}</span>
@@ -937,9 +1022,16 @@ function SummaryRenderer({ emit, events = [], config }: WidgetProps & { config: 
           ["Insights", String(insights)],
           ...(dashboard ? [["Skipped", String(skipped)]] : []),
         ].map(([label, value]) => (
-          <div key={label} className="rounded-2xl border border-border/35 px-2 py-3">
-            <p className="text-lg tabular-nums text-foreground/90">{value}</p>
-            <p className="text-[9px] uppercase tracking-[0.22em] text-muted-foreground">{label}</p>
+          <div
+            key={label}
+            className="relative overflow-hidden rounded-2xl border border-border/35 bg-card/30 px-2 py-3 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.04)]"
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-3 top-0 h-10 rounded-full bg-[radial-gradient(ellipse,hsl(var(--primary)/0.16),transparent_70%)] blur-lg"
+            />
+            <p className="relative font-display text-xl font-light tabular-nums tracking-tight text-foreground/95">{value}</p>
+            <p className="relative text-[9px] uppercase tracking-[0.22em] text-muted-foreground">{label}</p>
           </div>
         ))}
       </div>
@@ -987,23 +1079,35 @@ function ChecklistRenderer({ emit, config, def }: WidgetProps & { config: Checkl
     <div className="space-y-2">
       {config.note && <p className="text-[12px] text-muted-foreground">{config.note}</p>}
       <div className={cn(grid ? "grid grid-cols-2 gap-2" : "space-y-2")}>
-        {items.map((item) => (
-          <button
-            key={item}
-            type="button"
-            onClick={() => setChecks((prev) => ({ ...prev, [item]: !prev[item] }))}
-            aria-pressed={Boolean(checks[item])}
-            className={cn(
-              "flex w-full items-start gap-3 rounded-2xl border px-3 py-2.5 text-left text-[13px] transition",
-              checks[item] ? "border-primary/45 bg-primary/10 text-foreground" : "border-border/35 text-foreground/80",
-            )}
-          >
-            <span className={cn("mt-0.5 grid h-4 w-4 place-items-center rounded border text-[10px]", checks[item] ? "border-primary/60 text-primary" : "border-border/50")}>
-              {checks[item] ? "✓" : ""}
-            </span>
-            {item}
-          </button>
-        ))}
+        {items.map((item) => {
+          const on = Boolean(checks[item]);
+          return (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setChecks((prev) => ({ ...prev, [item]: !prev[item] }))}
+              aria-pressed={on}
+              className={cn(
+                "group flex w-full items-start gap-3 rounded-2xl border px-3 py-2.5 text-left text-[13px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-[0.99]",
+                on
+                  ? "border-primary/45 bg-primary/[0.08] text-foreground shadow-[inset_0_1px_0_hsl(var(--foreground)/0.04),0_12px_30px_-24px_hsl(var(--primary)/0.9)]"
+                  : "border-border/35 bg-card/20 text-foreground/80 hover:-translate-y-px hover:border-primary/30 hover:text-foreground",
+              )}
+            >
+              <span
+                className={cn(
+                  "mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-md border text-[10px] transition-all duration-200",
+                  on
+                    ? "border-primary/70 bg-primary/20 text-primary shadow-[0_0_12px_-2px_hsl(var(--primary)/0.8)]"
+                    : "border-border/50 text-transparent group-hover:border-primary/50",
+                )}
+              >
+                ✓
+              </span>
+              <span className="flex-1 leading-relaxed">{item}</span>
+            </button>
+          );
+        })}
       </div>
       <div className="flex justify-end">
         <PrimarySeal
@@ -1089,6 +1193,62 @@ export function buildRenderer(config: WidgetFactorySpec) {
     case "checklist":
       return function ChecklistShell(props: WidgetProps) {
         return <ChecklistRenderer {...props} config={config} />;
+      };
+    case "safety":
+      return function SafetyShell(props: WidgetProps) {
+        return (
+          <ChecklistRenderer
+            {...props}
+            config={{
+              renderer: "checklist",
+              items: [
+                "I am somewhere private and safe enough.",
+                "I am not driving and my body is supported.",
+                "I know who I can call if this gets too big.",
+                "I am not in an emergency right now.",
+              ],
+              required: [0, 1, 3],
+              label: config.label ?? "Before going inward",
+              note: config.note,
+            }}
+          />
+        );
+      };
+    case "breath":
+      return function BreathShell(props: WidgetProps) {
+        return (
+          <TimerRenderer
+            {...props}
+            config={{
+              renderer: "timer",
+              note: config.note,
+              label: config.label ?? "Follow the breath",
+            }}
+          />
+        );
+      };
+    case "wheel":
+      return function WheelShell(props: WidgetProps) {
+        return (
+          <SelectRenderer
+            {...props}
+            config={{
+              renderer: "select",
+              label: config.label ?? "Name what is here",
+              note: config.note,
+              payloadKey: "emotion",
+              columns: 3,
+              options: [
+                { id: "calm", label: "Calm" },
+                { id: "joy", label: "Joy" },
+                { id: "sadness", label: "Sadness" },
+                { id: "anger", label: "Anger" },
+                { id: "fear", label: "Fear" },
+                { id: "numb", label: "Numb" },
+              ],
+            }}
+          />
+        );
       };
   }
 }

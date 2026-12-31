@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { familyAccent } from "./familyAccent";
 import type {
   PracticeFamilyId,
   PracticeTaxonomyFamily,
@@ -21,16 +22,22 @@ export function FamilyPills({
     <div className="flex flex-wrap gap-2">
       {families.map((family) => {
         const active = family.id === activeFamilyId;
+        const tone = familyAccent(family.id);
         return (
           <button
             key={family.id}
             type="button"
             aria-pressed={active}
             onClick={() => onSelect(family.id)}
+            style={
+              active
+                ? { borderColor: tone.color, backgroundColor: tone.soft, color: tone.color }
+                : undefined
+            }
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors",
               active
-                ? "border-primary/60 bg-primary/15 text-primary"
+                ? "border-primary/60 text-primary shadow-sm"
                 : "border-border/40 text-muted-foreground hover:text-foreground",
             )}
           >

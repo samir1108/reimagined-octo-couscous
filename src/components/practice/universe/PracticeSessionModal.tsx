@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Clock, Pause, Play, Sparkles, X } from "lucide-react";
 import { Button } from "@/design-system";
 import { cn } from "@/lib/utils";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { getLevelDef } from "@/lib/practice/universe/levels";
 import type { SessionAdaptation } from "@/lib/practice/universe/adaptive";
 import type { PracticeTaxonomyDomain } from "@/lib/practice/universe/taxonomy";
@@ -94,6 +95,7 @@ export function PracticeSessionModal({
 }: PracticeSessionModalProps) {
   const resume = initialDraft && initialDraft.practiceId === practice.id ? initialDraft : null;
   const reduceMotion = Boolean(useReducedMotion());
+  useBodyScrollLock(true);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
   const [confirmClose, setConfirmClose] = useState(false);
@@ -344,7 +346,7 @@ export function PracticeSessionModal({
           ))}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
           {stage === 0 && (
             <motion.div
               key="arrival"

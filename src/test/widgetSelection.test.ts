@@ -138,3 +138,121 @@ describe("E1 metadata-aware widget selection", () => {
     }
   });
 });
+
+describe("mirror personalization spine", () => {
+  it("practice bias favours the families that carry that practice", () => {
+    const breath = getStepWidget("breath_long_exhale")!;
+    const base = ctx({ gate: "any", energy: "medium", intensity: 3 });
+    const biased = ctx({
+      ...base,
+      personalization: { practiceBias: { breath: 1 } },
+    });
+    expect(scoreWidgetForContext(breath, biased)).toBeGreaterThan(scoreWidgetForContext(breath, base));
+  });
+
+  it("stressed domain and falling dimension move the score toward their families", () => {
+    const obs = getStepWidget("open_observation_attention")!;
+    const base = ctx({});
+    const withMirror = ctx({
+      personalization: {
+        domainStress: [{ domain: "mind", practiceId: "jnana" }],
+        dimensionSignals: [{ dimension: "thought", delta: -0.5 }],
+      },
+    });
+    expect(scoreWidgetForContext(obs, withMirror)).toBeGreaterThan(scoreWidgetForContext(obs, base));
+  });
+
+  it("never overrides safety when personalization is present", () => {
+    for (let i = 0; i < 12; i += 1) {
+      const draft = composeSessionDraft({
+        intent: "settle my mind",
+        minutes: 8,
+        gate: "morning",
+        safety: "hold",
+        seed: `pers-hold-${i}`,
+        personalization: {
+          practiceBias: { breath: 1, kriya: 1 },
+          domainStress: [{ domain: "mind", practiceId: "jnana" }],
+        },
+      });
+      expect(draft.groundingOnly).toBe(true);
+      for (const step of draft.steps) {
+        const widget = getStepWidget(step.widgetId);
+        expect(widget).toBeDefined();
+        expect(widget!.engine).not.toBe("breath_hold");
+        expect((widget!.intensity ?? 5) <= 2).toBe(true);
+      }
+    }
+  });
+
+  it("is deterministic with the same personalization", () => {
+    const input = {
+      intent: "quiet the mind",
+      minutes: 10,
+      gate: "midday",
+      seed: "pers-determinism",
+      personalization: {
+        practiceBias: { breath: 0.8 },
+        domainStress: [{ domain: "mind", practiceId: "jnana" }],
+        dimensionSignals: [{ dimension: "thought", delta: -0.4 }],
+      },
+    };
+    const a = composeSessionDraft(input);
+    const b = composeSessionDraft(input);
+    expect(a.steps.map((s) => s.widgetId)).toEqual(b.steps.map((s) => s.widgetId));
+  });
+});
+
+describe("whole-reader snapshot in the composer", () => {
+  it("a low V-Level ceiling keeps the sitting gentle even at high energy", () => {
+    for (let i = 0; i < 12; i += 1) {
+      const draft = composeSessionDraft({
+        intent: "get going",
+        minutes: 10,
+        gate: "morning",
+        energy: "high",
+        seed: `vlevel-clamp-${i}`,
+        userData: { vLevel: 1, energy: "high" },
+      });
+      for (const step of draft.steps) {
+        expect((getStepWidget(step.widgetId)?.intensity ?? 0) <= 2).toBe(true);
+      }
+    }
+  });
+
+  it("a weak dimension band lifts its families", () => {
+    const bodyWidget = GENTLE_BODY;
+    const base = ctx({ gate: "any", energy: "medium", intensity: 3 });
+    const withBands = ctx({
+      ...base,
+      userData: { dimensionBands: { body: 1 } },
+    });
+    expect(scoreWidgetForContext(bodyWidget, withBands)).toBeGreaterThan(
+      scoreWidgetForContext(bodyWidget, base),
+    );
+  });
+
+  it("active loops and a reported body state move the score", () => {
+    const still = getStepWidget("open_observation_attention")!;
+    const base = ctx({});
+    const withLoops = ctx({ ...base, userData: { loops: ["VAL001"] } });
+    expect(scoreWidgetForContext(still, withLoops)).toBeGreaterThan(scoreWidgetForContext(still, base));
+    const body = ctx({ ...base, userData: { body: "tight shoulders" } });
+    expect(scoreWidgetForContext(GENTLE_BODY, body)).toBeGreaterThan(scoreWidgetForContext(GENTLE_BODY, base));
+  });
+
+  it("a strong yoga path and a stressed life domain lift their families", () => {
+    const base = ctx({});
+    const withRaja = ctx({ ...base, userData: { paths: { raja: 5 } } });
+    expect(scoreWidgetForContext(GENTLE_BODY, withRaja)).toBeGreaterThan(
+      scoreWidgetForContext(GENTLE_BODY, base),
+    );
+    const withHealth = ctx({
+      ...base,
+      userData: { lifeDomains: [{ id: "health", score: 2, stressed: true }] },
+    });
+    expect(scoreWidgetForContext(GENTLE_BODY, withHealth)).toBeGreaterThan(
+      scoreWidgetForContext(GENTLE_BODY, base),
+    );
+  });
+});

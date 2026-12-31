@@ -4,9 +4,10 @@ import { type SessionPlan, type CompletedStepRecord, type SessionCompleteResult,
 import { completeUnifiedSession, persistSessionTwin, persistSessionVLevel } from "@/lib/unifiedSessionCompletion";
 import { track } from "@/lib/observability";
 import { getCurrentTimeSlot } from "@/lib/timeSlots";
-import { isOnline, type BrainDepth } from "@/lib/session/brain";
+import { isOnline, resolveBrainPolicy, type BrainDepth } from "@/lib/session/brain";
 import { flushCompletionQueue } from "@/lib/session/offlineQueue";
 import type { Prescription, SuitabilityInput } from "@/lib/prescription";
+import { loadMirrorSignalSummary } from "@/lib/mirrors/mirrorBridge";
 import { recordSessionToHumanModel } from "@/lib/humanModel/ledger";
 import { decideSession, decisionContract } from "./sessionEngine";
 import { retrieveSession } from "@/lib/session/library/retrieval";
@@ -22,8 +23,6 @@ import type { HelpedAnswer } from "@/lib/intelligence/outcomeLedger";
 import { genomeFromContext, genomeFromPersona } from "@/lib/session/genome/wire";
 import { genomeToSessionInput, type SessionGenome } from "@/lib/session/genome/genome";
 import { getUniverseSession, retrieveUniverseSession } from "@/lib/session/universe/expand";
-import { consciousSessionToPlan } from "@/lib/session/universe/plan";
-import { applyWayToPlan, pickWay } from "@/lib/session/universe/ways";
 import { preferDomainsFromBrain, rotatedPreferDomains } from "@/lib/session/universe/personalization";
 import { chooseBreadthDomain, hLevelFromUniverseDomains, universeDomainsFromOutcomes } from "@/lib/session/universe/breadth";
 import { lifeDomainsForIntent, lifeDomainsForDomain, LIFE_DOMAINS } from "@/lib/session/universe/lifeDomains";
@@ -54,9 +53,13 @@ import type { StateSpaceReadingInput } from "@/lib/framework/stateSpace";
 import type { ObservationResult } from "@/lib/framework/observation";
 import type { ConsciousSession, SessionDomainId, SessionGate } from "@/lib/session/universe/types";
 import { loadOnboardingEngineProfile } from "@/lib/onboarding/engineProfile";
+import { loadUserMatrix, matrixToComposerSnapshot } from "@/lib/user/userMatrix";
+import { saveStateSnapshot } from "@/lib/user/stateSnapshot";
+import { unifiedStateFromMatrix } from "@/lib/intelligence/unifiedState";
 import { knowledgeForText } from "@/lib/knowledge/blogGraph";
+import { retrieveKnowledge } from "@/lib/knowledge/universalGraph";
 import { shapeBrainLock, trimToCeiling } from "@/supabase/_shared/brain-lock";
-import { WIDGET_CATALOG_VERSION, isCurrentPlan, stampPlan } from "./planVersion";
+import { WIDGET_CATALOG_VERSION, isCurrentPlan } from "./planVersion";
 import { clampStepsToMode, deriveSessionMode } from "./sessionMode";
 import { applyPreflightRepair, preflightSessionPlan } from "./preflight";
 import {
@@ -65,7 +68,6 @@ import {
   resolveAmbientPreset,
 } from "./ambientPresets";
 import {
-  buildBankerPlan,
   normalizeContractStep,
   validateContractPlan,
   type ContractPlan,
@@ -121,56 +123,13 @@ function normalizePlan(plan: SessionPlan): SessionPlan {
 }
 
 /**
- * Contract guard. Validation is telemetry, not a veto: a plan that breaks the
- * behavioural contract is still the engine's plan, so the shell shows it
- * instead of silently swapping in authored filler.
+ * Contract guard. Validation is telemetry, not a veto: the cloud plan is the
+ * only plan. Invalid steps are dropped, and if nothing usable survives the
+ * caller fails the sitting rather than inventing local content.
  */
-function fallbackVariant(seed: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return (h >>> 0) % 12;
-}
-
-function minimalSafeSteps(budgetMin: number, gate?: string, variant = 0): SessionStep[] {
-  // Never ship a title-only two-step sitting. The banker plan is authored,
-  // contract-compliant content (scripts, params, durations) and fits the budget.
-  // The variant rotates the authored opening/core/closing so a vetoed plan is
-  // not replaced by the exact same sitting every time.
-  const banker = buildBankerPlan({ budgetMin, gate: gate ?? "morning", variant });
-  return banker.steps.map((s) => ({
-    kind: normalizeKind(s.kind),
-    title: s.title,
-    script: s.script,
-    prompt: s.prompt,
-    params: s.params,
-    durationSeconds: s.durationSeconds,
-    est_minutes: Math.max(1, s.est_minutes ?? 1),
-    whyForYou: s.whyForYou,
-    signalRef: s.signalRef,
-    optional: s.optional,
-    keystone: s.keystone,
-  }));
-}
-
-/**
- * The contract is a veto, not a warning. An invalid plan gets one repair pass;
- * if nothing usable survives, a minimal safe sitting is used instead of
- * shipping a broken one.
- */
-function guardPlan(plan: SessionPlan, budgetMin: number, gate?: string): { plan: SessionPlan; quality: number; errors: string[] } {
+function guardPlan(plan: SessionPlan, budgetMin: number): { plan: SessionPlan; quality: number; errors: string[] } {
   const normalized = normalizePlan(plan);
   const checked = validateContractPlan(normalized as unknown as ContractPlan, { budgetMin });
-  const fallbackSeed = [
-    normalized.id ?? "",
-    new Date().toISOString().slice(0, 10),
-    gate ?? "",
-    String(budgetMin),
-    String(Math.floor(Date.now() / 1_800_000)),
-  ].join("|");
-  const variant = fallbackVariant(fallbackSeed);
   let steps = checked.plan.steps as unknown as SessionStep[];
   let repaired = false;
   let vetoed = false;
@@ -187,17 +146,12 @@ function guardPlan(plan: SessionPlan, budgetMin: number, gate?: string): { plan:
 
   if (steps.length === 0) {
     vetoed = true;
-    steps = minimalSafeSteps(budgetMin, gate, variant);
   }
 
-  // A plan that scores below the contract's own floor, or whose steps carry
-  // neither a script nor bound params, cannot run its widgets. Swap in the
-  // authored banker sitting instead of shipping a broken one.
   const breakdown = checked.quality.breakdown;
   const unusable = breakdown.scriptDepth === 0 && breakdown.paramBinding === 0;
   if (!vetoed && steps.length > 0 && (checked.quality.score < 0.55 || unusable)) {
     vetoed = true;
-    steps = minimalSafeSteps(budgetMin, gate, variant);
   }
 
   if (vetoed || repaired) {
@@ -356,7 +310,7 @@ async function persistActiveSession(args: {
   return sessionId;
 }
 
-/** Calls the server composer; the in-app engine is the offline fallback. */
+/** Calls the cloud composer; the local engines build only the structural skeleton. */
 export async function startGenerativeSession(args: {
   intent?: string;
   slot?: string;
@@ -392,6 +346,11 @@ export async function startGenerativeSession(args: {
   personaId?: string;
   /** The room for this sitting. Defaults from gate + energy, on by default. */
   ambient?: { preset?: string; volume?: number; muted?: boolean };
+  /**
+   * Pin the sitting to a specific Conscious Session Universe design. The
+   * server composer still writes the plan — the universe id only anchors it.
+   */
+  consciousSessionId?: string;
   /**
    * `deep` asks the server composer for a richer paid sitting. Omitted means
    * the standard server sitting. In both cases the session is composed online;
@@ -432,6 +391,11 @@ export async function startGenerativeSession(args: {
 
   const gate = args.gate || getCurrentTimeSlot();
 
+  // The brain policy is the one place that decides whether this call may spend
+  // paid AI (VITE_AI_BRAIN_MODE / offline / explicit local depth). Everything
+  // downstream reads the resolved policy instead of a hardcoded mode string.
+  const brainPolicy = resolveBrainPolicy(args.depth);
+
   // The safety verdict must shape the sitting before anything is locked.
   // Callers compute it in the prescription; until now it was forwarded only to
   // the server, so the local skeleton was built as if the reader were clear
@@ -452,6 +416,12 @@ export async function startGenerativeSession(args: {
         energy: args.energy ?? null,
         minutes,
       })
+    : null;
+
+  // What the completed mirrors have been pointing at. Additive personal
+  // context for the composer — it can tip a close pick, never override safety.
+  const mirrorCalibration = user?.id
+    ? await loadMirrorSignalSummary(user.id).catch(() => null)
     : null;
 
   // The energy tap is a real self-report; fold it in for the next sitting.
@@ -497,6 +467,11 @@ export async function startGenerativeSession(args: {
   // library universe, article provenance. Fed to the decider, the library, the
   // 100k universe retrieval and every composition engine.
   const blogKnowledge = knowledgeForText(effectiveIntent ?? "");
+  // Knowledge Graph v2 retrieval: one entry point for concepts, loops, domains
+  // and citable articles (blog corpus + claims + provenance).
+  const knowledgeRetrieval = blogKnowledge.matched
+    ? retrieveKnowledge(effectiveIntent ?? "", { signals: [activeYogaPath ?? ""] })
+    : null;
   const decisionIntent = blogKnowledge.matched
     ? `${effectiveIntent ?? ""} ${blogKnowledge.tokens.join(" ")}`.trim()
     : (effectiveIntent ?? null);
@@ -504,6 +479,19 @@ export async function startGenerativeSession(args: {
   const intentYoga = yogaPathsForIntent(effectiveIntent ?? "");
   const activeYogaPath =
     intentYoga[0] ?? onboarding?.yogaPath ?? YOGA_PATH_IDS[brainRotation % YOGA_PATH_IDS.length];
+
+  // One load, one shape: the Unified State Vector carries V-Level, H-Level,
+  // dimensions, loops, energy, witness, life stress and the top salience. The
+  // decider and the composer both read this same state — no ad-hoc subsets.
+  const recentOutcomes = user?.id ? await loadOutcomes(supabase, user.id, 60) : [];
+  const userMatrix = await loadUserMatrix(supabase, user?.id ?? null, {
+    brain,
+    mirror: mirrorCalibration,
+    outcomes: recentOutcomes,
+    onboarding,
+  });
+  const unifiedState = unifiedStateFromMatrix(userMatrix);
+  if (user?.id) void saveStateSnapshot(supabase, user.id, unifiedState);
 
   const decision = decideSession({
     intent: decisionIntent,
@@ -516,6 +504,7 @@ export async function startGenerativeSession(args: {
     brainRotation,
     yogaPath: activeYogaPath,
     safety,
+    state: unifiedState,
   });
 
   const library = retrieveSession({
@@ -537,7 +526,6 @@ export async function startGenerativeSession(args: {
   // The brain's weakest domain, the reader's H-Level breadth, V-Level depth
   // and the life domain in their words personalise the pick.
   const brainPreference = rotatedPreferDomains(preferDomainsFromBrain(brain), brainRotation);
-  const recentOutcomes = user?.id ? await loadOutcomes(supabase, user.id, 60) : [];
   const hState = hLevelFromUniverseDomains(universeDomainsFromOutcomes([...recentOutcomes].reverse()));
   const breadth = chooseBreadthDomain({
     hState,
@@ -554,22 +542,27 @@ export async function startGenerativeSession(args: {
   const preferDomains: SessionDomainId[] = Array.from(
     new Set<SessionDomainId>([...(onboarding?.preferDomains ?? []), ...preferredDomains.prefer]),
   );
-  const universePick = retrieveUniverseSession({
-    intent: effectiveIntent ?? null,
-    gate,
-    energy: args.energy ?? onboarding?.energy ?? null,
-    minutes: onboarding?.minutes && !args.timeBudgetMin ? onboarding.minutes : minutes,
-    domain: library.session?.universe ?? null,
-    preferDomains,
-    avoidDomains: preferredDomains.avoid,
-    lifeDomain: wantedLifeDomain,
-    mode: onboarding?.mode ?? null,
-    yogaPath: intentYoga[0] ?? (breadth.mode === "expand" ? null : activeYogaPath),
-    level: developmentLevel,
-    knowledge: blogKnowledge.matched
-      ? { domains: blogKnowledge.domains, conceptTokens: blogKnowledge.tokens }
-      : null,
-  });
+  const forcedUniverseSession = args.consciousSessionId
+    ? getUniverseSession(args.consciousSessionId)
+    : null;
+  const universePick = forcedUniverseSession
+    ? { session: forcedUniverseSession, score: 100, reason: `explicit universe ${forcedUniverseSession.id}` }
+    : retrieveUniverseSession({
+        intent: effectiveIntent ?? null,
+        gate,
+        energy: args.energy ?? onboarding?.energy ?? null,
+        minutes: onboarding?.minutes && !args.timeBudgetMin ? onboarding.minutes : minutes,
+        domain: library.session?.universe ?? null,
+        preferDomains,
+        avoidDomains: preferredDomains.avoid,
+        lifeDomain: wantedLifeDomain,
+        mode: onboarding?.mode ?? null,
+        yogaPath: intentYoga[0] ?? (breadth.mode === "expand" ? null : activeYogaPath),
+        level: developmentLevel,
+        knowledge: blogKnowledge.matched
+          ? { domains: blogKnowledge.domains, conceptTokens: blogKnowledge.tokens }
+          : null,
+      });
   const universeSession = universePick.session;
 
   // The library's universe arc outranks the decider's framework arc in
@@ -581,17 +574,15 @@ export async function startGenerativeSession(args: {
     libraryUniverse && decision.framework?.id && libraryUniverse !== decision.framework.id
       ? { from: decision.framework.id, to: libraryUniverse }
       : null;
-  if (libraryOverride) {
-    console.warn(
-      `[session] library universe "${libraryOverride.to}" overrides decider framework "${libraryOverride.from}"`,
-      { intent: args.intent ?? null },
-    );
-  }
+
 
   // The brain builds the sitting locally: arc, engines, widgets, durations.
   // The composer may rewrite this copy; it may not change the shape. If the
   // local build is somehow invalid the composer is free to compose from
   // scratch, and the reason is logged for the draft it fell back to.
+  // The composer receives a compact snapshot of the same matrix read above.
+  const userData = matrixToComposerSnapshot(userMatrix);
+
   const draftInput = {
     intent: effectiveIntent ?? null,
     gate,
@@ -610,8 +601,29 @@ export async function startGenerativeSession(args: {
     engines: decision.framework.engines ?? null,
     safety,
     knowledge: blogKnowledge.matched
-      ? { engines: blogKnowledge.engines, families: blogKnowledge.families, note: blogKnowledge.note }
+      ? {
+          engines: blogKnowledge.engines,
+          families: blogKnowledge.families,
+          note: blogKnowledge.note,
+          citations: (knowledgeRetrieval?.citations ?? blogKnowledge.articles)
+            .slice(0, 2)
+            .map((a) => ({ slug: a.slug, title: a.title })),
+        }
       : null,
+    // Top-3 salience (what matters now) → additive weight in widget selection.
+    priorityMirrors: unifiedState.salience.map((s) => ({ id: s.id, score: s.score })),
+    // Mirror calibration (practice bias, domain stress, dimension movement)
+    // now steers widget selection locally, not only the AI prompt.
+    personalization: mirrorCalibration
+      ? {
+          practiceBias: mirrorCalibration.practiceBias,
+          practiceLevels: mirrorCalibration.practiceLevels,
+          domainStress: mirrorCalibration.domainStress,
+          dimensionSignals: mirrorCalibration.dimensionSignals,
+          tags: mirrorCalibration.tags,
+        }
+      : null,
+    userData,
     // Per-call entropy. Measured: with a day-granular seed, the same reader +
     // intent produced ONE distinct sitting across 50 attempts (same seed ->
     // identical draft). Determinism across calls was never needed — draft and
@@ -643,6 +655,80 @@ export async function startGenerativeSession(args: {
     throw new Error("session_compose_failed: offline");
   }
 
+  // Local brain: the policy says this sitting must not spend paid AI
+  // (VITE_AI_BRAIN_MODE=local, or depth:"local"). The deterministic engines
+  // already built the whole sitting above; it is shape-locked, preflighted and
+  // persisted exactly like a server-composed plan.
+  if (brainPolicy.mode === "local") {
+    const localSteps = (parsedSkeleton ? applySkeleton(parsedSkeleton, []).steps : []) as SessionStep[];
+    const sessionId = crypto.randomUUID();
+    let plan: SessionPlan = normalizePlan({
+      id: sessionId,
+      intent: effectiveIntent ?? draft.objective ?? "Sitting",
+      intro: draft.intro,
+      steps: localSteps,
+      _meta: {
+        composedBy: "local-engines",
+        catalogVersion: WIDGET_CATALOG_VERSION,
+        languageRefinedBy: "engine",
+        spineId: null,
+        energy: args.energy ?? null,
+        prescription: args.prescription,
+        need: args.need ?? null,
+        safety: safety ?? null,
+        brainMode: brainPolicy.mode,
+        brainReason: brainPolicy.reason,
+        whyThisSession: decision.reasons[0] ?? `V-Level sitting at the ${gate} gate`,
+        mode: deriveSessionMode(localSteps.length),
+        framework: decision.framework.id,
+        arc: decision.arc,
+        draft: skeletonWire,
+        draftValid: draftValidation.ok,
+        stepTarget: decision.steps,
+        secondsPerStep: decision.secondsPerStep,
+        librarySessionId: library.session?.id ?? null,
+        libraryTitle: library.session?.title ?? null,
+        libraryOverride,
+        consciousSessionId: universeSession?.id ?? null,
+        genomeId: genome.id,
+        genomeTheme: `${genome.theme.kind}:${genome.theme.id}`,
+        ambient: {
+          preset: isAmbientPreset(args.ambient?.preset)
+            ? args.ambient!.preset
+            : resolveAmbientPreset(gate ?? null, args.energy),
+          volume:
+            typeof args.ambient?.volume === "number"
+              ? Math.min(1, Math.max(0, args.ambient.volume))
+              : DEFAULT_AMBIENT_VOLUME,
+          muted: args.ambient?.muted ?? false,
+        },
+      },
+    });
+    const budgetSeconds =
+      args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined);
+    let localMode: SessionMode = decision.mode;
+    let preflight = preflightSessionPlan(plan, { mode: localMode, budgetSeconds });
+    for (let attempt = 0; !preflight.ok && attempt < 3; attempt += 1) {
+      const repair = preflight.repairs[0];
+      if (!repair) break;
+      const applied = applyPreflightRepair(plan, repair.id, { mode: localMode, budgetSeconds });
+      plan = applied.plan;
+      localMode = applied.mode;
+      preflight = preflightSessionPlan(plan, { mode: localMode, budgetSeconds });
+    }
+    if (!preflight.ok) {
+      console.warn("[session] local sitting failed preflight; nothing composed:", preflight.issues.slice(0, 5));
+      throw new Error("session_compose_failed: preflight");
+    }
+    await persistActiveSession({ sessionId, userId: user.id, plan, gate, themeId: args.themeId });
+    track("session_started", {
+      gate,
+      mode: decision.mode,
+      minutes: minutes <= 5 ? "<=5" : minutes <= 10 ? "6-10" : minutes <= 20 ? "11-20" : "20+",
+    });
+    return { sessionId, plan };
+  }
+
   // The server composer is the only composer. There is no local session:
   // if composition fails, nothing is started and the caller shows a retry
   // toast. A silently different sitting is worse than no sitting.
@@ -664,8 +750,8 @@ export async function startGenerativeSession(args: {
        * from the intake would be silently dropped here.
        */
       suitability: args.suitability ?? null,
-      /** Ask for a richer sitting when the caller requested one. */
-      depth: args.depth ?? null,
+      /** Ask for a richer sitting only when the brain policy allows paid AI. */
+      depth: brainPolicy.allowPaidAI ? (args.depth ?? null) : null,
       /** Engine-owned arc: the composer writes inside this, not around it. */
       framework: decision.framework.id,
       frameworkLabel: decision.framework.label,
@@ -698,34 +784,16 @@ export async function startGenerativeSession(args: {
             reason: brain.reason,
           }
         : null,
+      /** Completed-mirror calibration, folded in by the mirror bridge. */
+      mirrorCalibration,
+      userSnapshot: userData,
       /** Engine-owned skeleton. The composer writes inside this, not around it. */
       skeleton: skeletonWire,
     };
 
-    // The composer was merged from `compose-session-v3` into the
-    // `session-composer` function. Deployments in either state must work: a
-    // missing function (404) or a server-side composer failure falls back to the
-    // merged name, which carries a deterministic plan when its AI call fails.
-    const invokeComposer = async () => {
-      const primary = await supabase.functions.invoke("compose-session-v3", { body });
-      if (!primary.error && primary.data?.plan?.steps?.length) return primary;
-      const err = primary.error as { context?: { status?: number }; message?: string };
-      const status = err?.context?.status ?? (err as { status?: number })?.status;
-      const message = String(err?.message ?? "");
-      // Never retry quota/auth rejections — only composer-side failures.
-      const retryable =
-        status === undefined || status === 404 || status === 400 || status >= 500;
-      if (!retryable) return primary;
-      console.warn(
-        `[session] compose-session-v3 failed (${status ?? (message || "no plan")}) — trying session-composer`,
-      );
-      const secondary = await supabase.functions.invoke("session-composer?action=compose", { body });
-      if (!secondary.error && secondary.data?.plan?.steps?.length) return secondary;
-      // Keep the primary failure so the toast names the real cause.
-      return primary;
-    };
-
-    const { data, error } = await invokeComposer();
+    // Single composer authority: compose-session-v3 owns the plan. The
+    // deterministic engines already own its shape (skeleton lock below).
+    const { data, error } = await supabase.functions.invoke("compose-session-v3", { body });
     if (error) throw error;
     if (data?.aiFallback) {
       console.error(
@@ -735,10 +803,7 @@ export async function startGenerativeSession(args: {
     }
     if (data?.ok && data?.plan?.steps?.length) {
       const meta: any = data.meta ?? {
-        // Merged `session-composer` returns the same plan without a `meta`
-        // envelope; rebuild the frame fields it did send so the sitting keeps
-        // its archetype, lead voice and quality reading.
-        composedBy: "session-composer",
+        composedBy: "compose-session-v3",
         archetype: data.council?.archetype,
         archetypeReason: data.council?.reason,
         leadVoice: data.council?.lead,
@@ -807,8 +872,8 @@ export async function startGenerativeSession(args: {
           gateLine: data.gateLine ?? null,
           sittingRoman: data.sittingRoman ?? null,
           gateAccent: data.gateAccent ?? null,
-          brainMode: "cloud",
-          brainReason: args.depth === "deep" ? "Deeper sitting requested" : "Server composer",
+          brainMode: brainPolicy.mode,
+          brainReason: brainPolicy.reason,
           archetype: data.council?.archetype,
           archetypeReason: data.council?.reason,
           toneWords: ["ai-composed", meta.aiMode || "fast"],
@@ -854,7 +919,7 @@ export async function startGenerativeSession(args: {
       // Contract score is telemetry Ã¢â‚¬â€ the composer's plan still ships.
       const guard = isCrisisPlan
         ? { plan: built, quality: Number(meta.contentQuality ?? 0), errors: [] as string[] }
-        : guardPlan(built, args.timeBudgetMin ?? 8, gate);
+        : guardPlan(built, args.timeBudgetMin ?? 8);
       // The mode is the sitting's own shape: an explicit "sequence" over a
       // one-step plan can never be repaired into two steps, and preflight would
       // otherwise hard-fail a sitting that is simply single. Downgrade instead.
@@ -974,21 +1039,21 @@ export async function startGenerativeSession(args: {
   }
 }
 
-/** Creates a session with a pre-composed plan (for programs). */
+/**
+ * Creates a session for a program through the cloud composer. No locally
+ * assembled plan is ever persisted: every sitting is composed by the engines
+ * and AI on the server.
+ */
 export async function createSessionWithPlan(plan: SessionPlan): Promise<{ sessionId: string }> {
-  const { v4: uuidv4 } = await import("uuid");
-  const sessionId = uuidv4();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { error } = await supabase
-    .from("sessions")
-    .insert({
-      id: sessionId,
-      status: "active",
-      summary: JSON.stringify(stampPlan(plan)),
-      user_id: user?.id,
-      created_at: new Date().toISOString(),
-    });
-  if (error) throw error;
+  const minutes = Math.max(
+    3,
+    plan.steps.reduce((sum, step) => sum + Math.max(1, step.est_minutes || 1), 0) || 8,
+  );
+  const { sessionId } = await startGenerativeSession({
+    intent: plan.intent || plan.steps[0]?.title || "Guided sitting",
+    timeBudgetMin: minutes,
+    mode: plan.steps.length >= 2 ? "sequence" : "single",
+  });
   return { sessionId };
 }
 
@@ -1019,10 +1084,8 @@ function gateForConsciousSession(session: ConsciousSession): SessionGate {
 /**
  * Start a specific session from the 100,000-session Conscious Session Universe.
  *
- * The plan is built deterministically from the session definition (real
- * widgets from the shared catalog, kinds, durations), persisted like any other
- * sitting, and then loaded by the same GenerativeSessionPage. No server
- * composer round-trip is needed — the universe is the content foundation.
+ * The universe design anchors the sitting, but the plan itself is composed by
+ * the engines and AI in the cloud composer — nothing is assembled locally.
  */
 export async function startUniverseSession(
   consciousSessionId: string,
@@ -1030,36 +1093,22 @@ export async function startUniverseSession(
 ): Promise<{ sessionId: string; plan: SessionPlan }> {
   const session = getUniverseSession(consciousSessionId);
   if (!session) throw new Error("This session is not part of the 100,000-session universe.");
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Not authenticated");
-
-  // One active sitting per user, same rule as startGenerativeSession.
-  await supabase
-    .from("sessions")
-    .update({ status: "completed", ended_at: new Date().toISOString() })
-    .eq("user_id", user.id)
-    .eq("status", "active");
-
   const gate = gateForConsciousSession(session);
-  const planId =
-    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-      ? crypto.randomUUID()
-      : `${Date.now()}`;
-  const basePlan = consciousSessionToPlan(session, { gate, energy: opts.energy ?? null, planId });
-  const way = pickWay({ domain: session.classification.domain, seed: session.id });
-  const plan = applyWayToPlan(basePlan, way, session);
-  const sessionId = await persistActiveSession({
-    sessionId: planId,
-    userId: user.id,
-    plan,
-    gate,
-    themeId: null,
+  const durations = session.eligibility.availableDurations ?? [];
+  const minutes = durations.includes(10) ? 10 : Math.max(3, durations[0] || 8);
+  return startGenerativeSession({
+    intent: [
+      session.title,
+      session.objective.primary,
+      session.classification.subdomain,
+    ]
+      .filter(Boolean)
+      .join(" — "),
+    consciousSessionId: session.id,
+    timeBudgetMin: minutes,
+    gate: gate === "any" ? undefined : gate,
+    energy: opts.energy,
   });
-  plan.id = sessionId;
-  track("session_started", { intent: "universe", mode: plan._meta?.mode ?? "sequence" });
-  return { sessionId, plan };
 }
 
 export interface ConsciousnessMapResult {

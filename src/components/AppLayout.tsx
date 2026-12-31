@@ -11,6 +11,7 @@ import { Suspense, useState, useEffect, useLayoutEffect, useCallback, useRef } f
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { useIdleNudge } from "@/hooks/useIdleNudge";
 import { useJourneyNudge } from "@/hooks/useJourneyNudge";
+import { useRouteScroll } from "@/hooks/useRouteScroll";
 import BrandLotus from "@/components/BrandLotus";
 import { BrandName } from "@/components/BrandName";
 import NotificationBell from "@/components/NotificationBell";
@@ -324,6 +325,7 @@ function AppLayoutInner() {
   usePushNotifications(pushUserId);
   useIdleNudge(pushUserId);
   useJourneyNudge(pushUserId);
+  useRouteScroll();
 
   if (isMobile) {
     return (

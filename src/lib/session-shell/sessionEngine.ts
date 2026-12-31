@@ -7,6 +7,7 @@
  */
 import { MODE_CAP, SESSION_FRAMEWORKS, type SessionFramework, type SessionMode } from "./frameworks";
 import type { BrainHint } from "@/lib/intelligence/brainHint";
+import type { UnifiedStateVector } from "@/lib/intelligence/unifiedState";
 
 export interface SentenceEngineInput {
   intent?: string | null;
@@ -18,6 +19,8 @@ export interface SentenceEngineInput {
   preferredFramework?: string | null;
   /** What the Personal Twin concluded. Null/absent leaves the decision unchanged. */
   brain?: BrainHint | null;
+  /** The Unified State Vector — the one state object every engine reads. */
+  state?: UnifiedStateVector | null;
   /**
    * 0..N day-stable rotation across the reader's developmental domains. The
    * brain's default is "work the weakest dimension", which keeps landing on
@@ -254,6 +257,27 @@ export function decideSession(input: SentenceEngineInput): SessionDecision {
     } else if (brain.action === "practice" && brain.coverage >= 0.7 && steps < cap.max) {
       steps = Math.min(cap.max, steps + 1);
       reasons.push(`brain: steady and ready → ${steps} steps`);
+    }
+    if (brain.duePractice) {
+      reasons.push(`brain: review due → ${brain.duePractice.practiceId}`);
+    }
+  }
+
+  // Unified State Vector — the same state the composer reads. Early readers get
+  // a gentle cap; high life-stress and a top salience mirror are surfaced so
+  // the decision explains itself from the state, not from ad-hoc fields.
+  const state = input.state ?? null;
+  if (state) {
+    if (typeof state.vLevel === "number" && state.vLevel < 3 && steps > cap.min) {
+      steps = Math.max(cap.min, steps - 1);
+      reasons.push(`state: low V-Level (${state.vLevel}) → gentle ${steps} steps`);
+    }
+    if (state.lifeStress >= 0.6) {
+      reasons.push(`state: life stress ${state.lifeStress} → gentle arc`);
+    }
+    const top = state.salience[0];
+    if (top && top.score >= 0.6) {
+      reasons.push(`state: priority ${top.id} (${top.reasons.join(", ")})`);
     }
   }
 

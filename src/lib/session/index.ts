@@ -16,20 +16,6 @@ export { completeSession, type CompleteSessionInput, type CompleteSessionResult 
 export { migrateLocalStorageToPostgres, type MigrationResult } from './migrate';
 
 export {
-  unifySession,
-  unifiedSessionForUser,
-  deriveGate,
-  deriveEnergy,
-  fingerprintOf,
-  isRepeatOf,
-  UNIFIED_BRAIN_VERSION,
-  type UnifiedSession,
-  type UnifySessionInput,
-  type UnifiedSessionOptions,
-  type BrainEnergy,
-} from './unifiedBrain';
-
-export {
   deriveSoulPhase,
   deriveCadence,
   deriveSoulFingerprint,

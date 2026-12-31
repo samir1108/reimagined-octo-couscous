@@ -50,6 +50,7 @@ function normalizeSignals(signals: Partial<NeedSignals>): NeedSignals {
     timeBudgetMin: signals.timeBudgetMin ?? 10,
     recentConceptIds: signals.recentConceptIds ?? [],
     capabilityLevels: signals.capabilityLevels ?? {},
+    priorityMirrors: signals.priorityMirrors ?? [],
   };
 }
 
@@ -77,7 +78,19 @@ function relevanceFor(def: ConceptDef, signals: NeedSignals): number {
     ? (def.id === "breath" || def.id === "body" ? 0.35 : 0.15)
     : 0;
 
-  return clamp01(Math.max(loopHit, dimensionHit) * 0.7 + domainHit * 0.3);
+  // Salience: a top priority mirror that names this concept raises relevance.
+  const conceptPattern =
+    def.id === "neti_neti"
+      ? /(neti|self_inquiry|inquiry)/
+      : def.id === "self_inquiry"
+        ? /(self_inquiry|inquiry)/
+        : new RegExp(def.id.replace(/_/g, "[_ ]"));
+  const priorityHit = (signals.priorityMirrors ?? []).reduce((best, m) => {
+    if (!conceptPattern.test(String(m.id).toLowerCase())) return best;
+    return Math.max(best, clamp01(m.score));
+  }, 0);
+
+  return clamp01(Math.max(loopHit, dimensionHit) * 0.7 + domainHit * 0.3 + priorityHit * 0.25);
 }
 
 function readinessFor(def: ConceptDef, signals: NeedSignals): number {

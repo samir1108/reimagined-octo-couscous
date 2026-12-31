@@ -9,6 +9,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { withMiddleware, successResponse } from "../_shared/middleware.ts";
+import { callEdge } from "../_shared/edge-call.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -82,21 +83,17 @@ Deno.serve(withMiddleware(async (req, context) => {
       (vlevelDelta < -0.3 && Math.abs(vlevelDelta) > 0.1);
 
     if (needsRecalibration) {
-      // Fire-and-forget recalibration
-      void fetch(`${SUPABASE_URL}/functions/v1/recalibration-intelligence`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": req.headers.get("Authorization")!,
-          "apikey": Deno.env.get("SUPABASE_ANON_KEY")!,
-        },
-        body: JSON.stringify({ 
-          userId, 
+      // Fire-and-forget recalibration (gateway client: timeout + safe headers)
+      void callEdge(
+        "recalibration-intelligence",
+        {
+          userId,
           force: true,
-          trigger: qualityScore < 0.4 ? "low_quality" : 
+          trigger: qualityScore < 0.4 ? "low_quality" :
                    regressionDetected ? "regression" : "vlevel_drop",
-        }),
-      }).catch(() => {});
+        },
+        { authHeader: req.headers.get("Authorization"), withAnonKey: true },
+      );
     }
 
     // 4. Update loop resonance (if user has partner/family linked)

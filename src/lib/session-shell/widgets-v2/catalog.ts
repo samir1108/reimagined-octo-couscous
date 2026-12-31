@@ -2,27 +2,51 @@ import type { WidgetDef, WidgetFamily, WidgetInteraction, WidgetSlot } from "./t
 
 type Draft = Omit<WidgetDef, "implemented"> & { implemented?: boolean };
 
-const w = (
-  id: string,
-  name: string,
-  family: WidgetFamily,
-  interaction: WidgetInteraction,
-  description: string,
-  slots: WidgetSlot[],
-  intensity: 1 | 2 | 3,
-  minutes: number,
-  extra: Partial<Draft> = {},
-): Draft => ({
-  id,
-  name,
-  family,
-  interaction,
-  description,
-  slots,
-  intensity,
-  seconds: Math.round(minutes * 60),
-  ...extra,
-});
+type WidgetArgs =
+  | [
+      id: string,
+      name: string,
+      family: WidgetFamily,
+      interaction: WidgetInteraction,
+      description: string,
+      slots: WidgetSlot[],
+      intensity: 1 | 2 | 3,
+      minutes: number,
+      extra?: Partial<Draft>,
+    ]
+  | [
+      id: string,
+      name: string,
+      family: WidgetFamily,
+      interaction: WidgetInteraction,
+      slots: WidgetSlot[],
+      intensity: 1 | 2 | 3,
+      minutes: number,
+      extra?: Partial<Draft>,
+    ];
+
+const w = (...args: WidgetArgs): Draft => {
+  const [id, name, family, interaction] = args;
+  const hasDescription = typeof args[4] === "string";
+  const description = hasDescription
+    ? (args[4] as string)
+    : `A ${family} practice named ${name}.`;
+  const slots = (hasDescription ? args[5] : args[4]) as WidgetSlot[];
+  const intensity = (hasDescription ? args[6] : args[5]) as 1 | 2 | 3;
+  const minutes = (hasDescription ? args[7] : args[6]) as number;
+  const extra = ((hasDescription ? args[8] : args[7]) ?? {}) as Partial<Draft>;
+  return {
+    id,
+    name,
+    family,
+    interaction,
+    description,
+    slots: Array.isArray(slots) ? slots : [],
+    intensity,
+    seconds: Math.round(minutes * 60),
+    ...extra,
+  };
+};
 
 // All 206 widgets are built — the hand-crafted renderers in
 // implementations.tsx plus the config-driven entries in generatedWidgets.tsx.

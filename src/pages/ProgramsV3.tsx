@@ -47,6 +47,7 @@ export default function ProgramsV3() {
   const [activeCat, setActiveCat] = useState<string>("all");
   const [activeAtomCat, setActiveAtomCat] = useState<string>("all");
   const [composed, setComposed] = useState<ComposedSession | null>(null);
+  const [visibleCount, setVisibleCount] = useState(60);
 
   const program = useMemo(
     () => ALL_PROGRAMS_V3.find((p) => p.id === openId) ?? null,
@@ -214,7 +215,7 @@ export default function ProgramsV3() {
           </div>
 
           <div className="space-y-3">
-            {filtered.map((p) => (
+            {filtered.slice(0, visibleCount).map((p) => (
               <Card
                 key={p.id}
                 className="p-4 cursor-pointer hover:bg-accent/30 transition"
@@ -232,6 +233,15 @@ export default function ProgramsV3() {
                 </div>
               </Card>
             ))}
+            {filtered.length > visibleCount && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((v) => v + 60)}
+                className="mx-auto block text-xs font-display text-primary hover:underline"
+              >
+                Show more ({filtered.length - visibleCount} remaining)
+              </button>
+            )}
           </div>
         </>
       ) : (

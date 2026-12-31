@@ -14,7 +14,7 @@ import {
   type ScoringLogic,
 } from "@/lib/library/scoring";
 import { getBank } from "@/data/mirrors/registry";
-import { getMirrorByNumber } from "@/data/pre-journey/mirrors";
+import { MIRROR_CHECKPOINTS, getMirrorByNumber } from "@/data/pre-journey/mirrors";
 import { promptFor, type MirrorBank, type MirrorTier } from "@/data/mirrors/types";
 import { planMirror, scoreMirror, type MirrorBand } from "@/lib/mirrors/adaptiveEngine";
 import { buildMirrorInsight } from "@/lib/mirrors/insightBuilder";
@@ -215,11 +215,16 @@ export default function AssessmentRunner() {
 
       // Insight. Deterministic, and built before any DB write so the reveal
       // cannot be lost to a failed insert.
-      const checkpoint = mirrorNumber ? getMirrorByNumber(mirrorNumber) : undefined;
+      const checkpoint = mirrorNumber
+        ? getMirrorByNumber(mirrorNumber)
+        : MIRROR_CHECKPOINTS.find((m) => m.assessmentSlug === slug);
+      const effectiveMirrorNumber = checkpoint?.number ?? mirrorNumber ?? null;
       const insight =
         bank && plan
           ? buildMirrorInsight({
-              checkpoint: checkpoint ?? fallbackCheckpoint(mirrorNumber, def.slug, def.title),
+              checkpoint:
+                checkpoint ??
+                fallbackCheckpoint(effectiveMirrorNumber, def.slug, def.title),
               bank,
               plan,
               score: "percentages" in score
@@ -230,25 +235,30 @@ export default function AssessmentRunner() {
           : null;
 
       // The reading is written first and is FK-free, so a user who takes a
-      // mirror can never lose it to a catalog problem.
-      if (bank && plan && mirrorNumber) {
-        await writeReading.mutateAsync({
-          mirrorNumber,
-          slug: bank.slug,
-          title: bank.title,
-          module: bank.module,
-          score: score.percentages[primaryId] ?? 0,
-          confidence: plan.confidence,
-          band: plan.band,
-          subScores: score.percentages,
-          tags: insight?.tags ?? [],
-          tier: plan.tier,
-          prunedCount: plan.pruned.length,
-          evidence: evidenceFor(insight),
-          readingNote: insight?.reading ?? "",
-          dayZero: history.length === 0,
-          source: "user_mirror",
-        });
+      // mirror can never lose it to a catalog problem. A write failure must
+      // never hide the reading the user just earned.
+      if (bank && plan && effectiveMirrorNumber) {
+        try {
+          await writeReading.mutateAsync({
+            mirrorNumber: effectiveMirrorNumber,
+            slug: bank.slug,
+            title: bank.title,
+            module: bank.module,
+            score: score.percentages[primaryId] ?? 0,
+            confidence: plan.confidence,
+            band: plan.band,
+            subScores: score.percentages,
+            tags: insight?.tags ?? [],
+            tier: plan.tier,
+            prunedCount: plan.pruned.length,
+            evidence: evidenceFor(insight),
+            readingNote: insight?.reading ?? "",
+            dayZero: history.length === 0,
+            source: "user_mirror",
+          });
+        } catch (writeError) {
+          console.warn("[mirror] reading write failed; showing result anyway:", writeError);
+        }
       }
 
       // Registry-only banks have no `assessment_definitions` row yet, so

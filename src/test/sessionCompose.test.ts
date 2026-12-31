@@ -224,7 +224,7 @@ describe("composeSessionDraft", () => {
   });
 
   it("produces a valid draft for every budget it is given", () => {
-    for (const minutes of [4, 6, 8, 10, 15, 20, 30, 45, 60]) {
+    for (const minutes of [1, 2, 3, 4, 6, 8, 10, 15, 20, 30, 45, 60]) {
       for (const mode of [undefined, "single", "sequence", "open"] as const) {
         for (let i = 0; i < 12; i += 1) {
           const input: SessionInput = {

@@ -16,6 +16,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Volume2, VolumeX, X } from "lucide-react";
 import HomeOrb from "@/components/orb/HomeOrb";
 import { getCurrentGateForSchedule } from "@/lib/timeSlots";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 /** Atma Shatakam — the negations, then the recognition. */
 const AFFIRMATIONS = [
@@ -162,12 +163,7 @@ export default function PureConsciousnessMeditation({
   }, [open]);
 
   // Lock body scroll while open
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, [open]);
+  useBodyScrollLock(open);
 
   // Esc closes
   useEffect(() => {

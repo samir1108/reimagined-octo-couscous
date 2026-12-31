@@ -157,60 +157,33 @@ async function razorpayVerify(
     // A paid order without amount_paid is unusual but still valid; continue.
   }
 
-  // 4) Grant credits (75% of payment, per payment-config) idempotently.
+  // 4) Grant credits atomically and idempotently (unique payment id gate).
   const creditsPaise = calculateCredits(amount, mode);
-  const { data: row } = await admin
-    .from("user_credits")
-    .select("balance_paise, total_purchased_paise")
-    .eq("user_id", userId)
-    .maybeSingle();
-  const nextBalance = Number(row?.balance_paise ?? 0) + creditsPaise;
-  const nextPurchased = Number(row?.total_purchased_paise ?? 0) + amount;
-
-  if (row) {
-    const { error: updateError } = await admin
-      .from("user_credits")
-      .update({
-        balance_paise: nextBalance,
-        total_purchased_paise: nextPurchased,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("user_id", userId);
-    if (updateError) {
-      console.error("[payments] credit update failed", updateError.message);
-      return failureResponse("Payment verified but credits could not be saved. Contact support.", 500);
-    }
-  } else {
-    const { error: insertError } = await admin.from("user_credits").insert({
-      user_id: userId,
-      balance_paise: creditsPaise,
-      total_purchased_paise: amount,
-      total_used_paise: 0,
-    });
-    if (insertError) {
-      console.error("[payments] credit insert failed", insertError.message);
-      return failureResponse("Payment verified but credits could not be saved. Contact support.", 500);
-    }
-  }
-
-  const { error: txError } = await admin.from("credit_transactions").insert({
-    user_id: userId,
-    type: "purchase",
-    amount_paise: amount,
-    credits_paise: creditsPaise,
-    razorpay_payment_id: paymentId,
-    razorpay_order_id: orderId,
-    description: "Credit purchase",
+  const { data: grant, error: grantError } = await admin.rpc("grant_purchase_credits", {
+    p_user_id: userId,
+    p_amount_paise: amount,
+    p_credits_paise: creditsPaise,
+    p_payment_id: paymentId,
+    p_order_id: orderId,
   });
-  if (txError) {
-    console.error("[payments] transaction insert failed", txError.message);
+  if (grantError || !grant?.success) {
+    console.error("[payments] credit grant failed", grantError?.message ?? grant);
+    return failureResponse("Payment verified but credits could not be saved. Contact support.", 500);
+  }
+  if (grant.already_credited) {
+    return successResponse({
+      verified: true,
+      already_credited: true,
+      credits_added: 0,
+      payment_id: paymentId,
+    });
   }
 
   return successResponse({
     verified: true,
     credits_added: creditsPaise,
     amount_paise: amount,
-    balance_paise: nextBalance,
+    balance_paise: grant.balance_paise ?? null,
     payment_id: paymentId,
   });
 }

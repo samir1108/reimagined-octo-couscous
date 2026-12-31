@@ -28,6 +28,8 @@ export interface BrainHint {
    * consume it once that layer is arc-aware.
    */
   practice?: { practiceId: string; level: number; readiness: number } | null;
+  /** First practice due for spaced review (FSRS-lite), when one is due. */
+  duePractice?: { practiceId: string; retrievability: number } | null;
   /**
    * The Living Human Model's three headline coordinates from Twin evidence
    * (developmentProfile). Null fields mean the Twin cannot support a level yet.

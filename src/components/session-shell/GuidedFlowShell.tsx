@@ -14,6 +14,9 @@ import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useQueryClient } from "@tanstack/react-query";
 import { useThemeOfDay } from "@/hooks/useThemeOfDay";
+import { useAuthReady } from "@/hooks/useAuthReady";
+import { clearResumeCursor, saveResumeCursor } from "@/lib/session-shell/sessionContinuity";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useActiveGuruProgram } from "@/hooks/useGuruPrograms";
 import { useConsciousnessEngine } from "@/hooks/useConsciousnessEngine";
 import { getCurrentTimeSlot } from "@/lib/timeSlots";
@@ -350,17 +353,14 @@ function SessionSheet({
 }) {
   useEffect(() => {
     if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
+
+  useBodyScrollLock(open);
 
   return (
     <AnimatePresence>
@@ -485,7 +485,22 @@ export function GuidedFlowShell() {
     setCompletedWidgetIndices,
   } = useSessionShell();
   const navigate = useNavigate();
+  const { user } = useAuthReady();
   const addObservation = useAddObservation();
+
+  // F21 — persist the step cursor so a reload resumes the same sitting.
+  useEffect(() => {
+    if (!user?.id || !sessionId) return;
+    if (isFinished) {
+      clearResumeCursor(user.id, sessionId);
+      return;
+    }
+    saveResumeCursor(user.id, sessionId, {
+      planId: plan?.id ?? "",
+      stepIndex: Math.max(0, cursor),
+      elapsedSeconds: Math.max(0, Math.floor((Date.now() - startedAtMs) / 1000)),
+    });
+  }, [user?.id, sessionId, plan?.id, cursor, isFinished, startedAtMs]);
   const queryClient = useQueryClient();
   const { data: themeData } = useThemeOfDay();
   const currentSlot = getCurrentTimeSlot();

@@ -34,7 +34,7 @@ const MIN_STEP_SECONDS = 30;
 const MAX_STEP_SECONDS = 1800;
 const ROUND_TO = 15;
 /** Budget under this is not a sitting worth composing. */
-const MIN_BUDGET_SECONDS = 120;
+const MIN_BUDGET_SECONDS = 60;
 
 function round15(value: number): number {
   return Math.max(MIN_STEP_SECONDS, Math.round(value / ROUND_TO) * ROUND_TO);
@@ -185,7 +185,11 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
     .filter(Boolean)
     .join(" ");
   const energy = String(input.energy ?? "medium").toLowerCase();
-  const intensity = groundingOnly ? 2 : energy === "low" ? 2 : energy === "high" ? 4 : 3;
+  const baseIntensity = groundingOnly ? 2 : energy === "low" ? 2 : energy === "high" ? 4 : 3;
+  // A low V-Level band never gets a demanding arc; early readers start gentle.
+  const vLevel = input.userData?.vLevel;
+  const intensity =
+    typeof vLevel === "number" && vLevel < 3 ? Math.min(baseIntensity, 2) : baseIntensity;
 
   const allowed = groundingOnly
     ? new Set<StepEngineId>(["mapping", "body", "practice"])
@@ -248,6 +252,10 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
       preferredEngines: input.knowledge?.engines,
       preferredFamilies: input.knowledge?.families,
       knowledgeNote: input.knowledge?.note ?? null,
+      knowledgeCitations: input.knowledge?.citations ?? null,
+      personalization: input.personalization ?? null,
+      userData: input.userData ?? null,
+      priorityMirrors: input.priorityMirrors ?? null,
     };
     const draft = engine.generate(ctx);
     draft.keystone = active > 1 && (index === Math.floor(active / 2) || index === active - 1);
@@ -280,6 +288,10 @@ export function composeSessionDraft(input: SessionInput): SessionDraft {
         preferredEngines: input.knowledge?.engines,
         preferredFamilies: input.knowledge?.families,
         knowledgeNote: input.knowledge?.note ?? null,
+        knowledgeCitations: input.knowledge?.citations ?? null,
+        personalization: input.personalization ?? null,
+        userData: input.userData ?? null,
+        priorityMirrors: input.priorityMirrors ?? null,
       };
       steps[steps.indexOf(middle)] = swap.generate(ctx);
     }

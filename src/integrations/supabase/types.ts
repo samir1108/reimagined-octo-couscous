@@ -212,6 +212,84 @@ export type Database = {
           },
         ]
       }
+      evidence_records: {
+        Row: {
+          confidence: number
+          consent_scope: string
+          context: string | null
+          created_at: string
+          delta: number | null
+          dimension_key: string | null
+          id: string
+          kind: string
+          layer: string
+          method: string
+          mirror_id: string | null
+          observed_at: string
+          ontology_version: string
+          prev_value: number | null
+          qualitative: string | null
+          source: string
+          source_id: string | null
+          system_id: string | null
+          universe_id: string | null
+          user_id: string
+          user_verified: boolean
+          valid_until: string | null
+          value: number | null
+        }
+        Insert: {
+          confidence?: number
+          consent_scope?: string
+          context?: string | null
+          created_at?: string
+          delta?: number | null
+          dimension_key?: string | null
+          id?: string
+          kind?: string
+          layer?: string
+          method?: string
+          mirror_id?: string | null
+          observed_at?: string
+          ontology_version?: string
+          prev_value?: number | null
+          qualitative?: string | null
+          source: string
+          source_id?: string | null
+          system_id?: string | null
+          universe_id?: string | null
+          user_id: string
+          user_verified?: boolean
+          valid_until?: string | null
+          value?: number | null
+        }
+        Update: {
+          confidence?: number
+          consent_scope?: string
+          context?: string | null
+          created_at?: string
+          delta?: number | null
+          dimension_key?: string | null
+          id?: string
+          kind?: string
+          layer?: string
+          method?: string
+          mirror_id?: string | null
+          observed_at?: string
+          ontology_version?: string
+          prev_value?: number | null
+          qualitative?: string | null
+          source?: string
+          source_id?: string | null
+          system_id?: string | null
+          universe_id?: string | null
+          user_id?: string
+          user_verified?: boolean
+          valid_until?: string | null
+          value?: number | null
+        }
+        Relationships: []
+      }
       journal_entries: {
         Row: {
           content: string

@@ -74,7 +74,10 @@ export async function meterAndCharge(args: MeterArgs): Promise<MeterResult | nul
       args.fallbackOutputTokens ??
       tokensFromText(args.fallbackOutputText);
 
-    const charge = computeChargedPaise(args.model, inputTokens, outputTokens, {
+    // Price the call on the model the provider actually served when known —
+    // tier strings like "tier:main" hide the real model and its cost.
+    const billedModel = args.servedModel ?? args.model;
+    const charge = computeChargedPaise(billedModel, inputTokens, outputTokens, {
       provider: args.provider,
     });
     const totalTokens = inputTokens + outputTokens;
@@ -157,8 +160,8 @@ export async function precheckCredits(
     };
   } catch (e) {
     console.warn("[ai-billing] precheck failed:", (e as Error).message);
-    // Fail-open so we don't block users on transient errors
-    return { ok: true, requiredPaise: charge.chargedPaise, balancePaise: null, tier: charge.tier };
+    // Fail-closed: if billing cannot be verified we must not hand out free AI.
+    return { ok: false, requiredPaise: charge.chargedPaise, balancePaise: null, tier: charge.tier };
   }
 }
 

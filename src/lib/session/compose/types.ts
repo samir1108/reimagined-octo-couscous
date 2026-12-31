@@ -76,6 +76,14 @@ export interface SlotContext {
   preferredFamilies?: readonly WidgetFamily[];
   /** Short knowledge note appended to whyForYou copy (first/last step). */
   knowledgeNote?: string | null;
+  /** Source article(s) cited in whyForYou (first/last step). */
+  knowledgeCitations?: readonly { slug: string; title: string }[] | null;
+  /** Mirror-derived practice/domain/dimension preferences (additive only). */
+  personalization?: PersonalizationSignal | null;
+  /** The whole reader snapshot (V, H, dimensions, loops, body, 100-dim model). */
+  userData?: ComposerSnapshot | null;
+  /** Top salience candidates (what matters now) — additive family weights. */
+  priorityMirrors?: ReadonlyArray<{ id: string; score: number }> | null;
 }
 
 /** One authored step. Nothing here needs an LLM to be useful. */
@@ -154,7 +162,63 @@ export interface SessionInput {
     engines?: readonly StepEngineId[];
     families?: readonly WidgetFamily[];
     note?: string | null;
+    /** Source articles from the knowledge graph (for citations in whyForYou). */
+    citations?: readonly { slug: string; title: string }[] | null;
   } | null;
+  /**
+   * The reader's mirror calibration: practice bias/levels, domain stress and
+   * dimension movement. Additive only — safety and the arc still own the shape.
+   */
+  personalization?: PersonalizationSignal | null;
+  /** The whole reader snapshot: V-Level, H-Level, dimensions, loops, body, 100-dim model. */
+  userData?: ComposerSnapshot | null;
+  /** Top salience candidates (what matters now) — additive family weights. */
+  priorityMirrors?: ReadonlyArray<{ id: string; score: number }> | null;
+}
+
+/**
+ * Everything the composer knows about the reader at composition time, so no
+ * surface has to re-read it and no signal is lost between callers.
+ */
+export interface ComposerSnapshot {
+  /** V-Level 0–10 (development band). */
+  vLevel?: number | null;
+  /** H-Level breadth overall 0–1. */
+  hLevel?: number | null;
+  /** Dimension bands (thought/emotion/body/awareness/action/connection/spirit). */
+  dimensionBands?: Record<string, number> | null;
+  /** Active loop ids (e.g. "VAL001", "ATT002"). */
+  loops?: readonly string[];
+  /** Right-now energy self-report. */
+  energy?: "low" | "medium" | "high" | null;
+  /** Free-text body state if the reader reported one. */
+  body?: string | null;
+  /** 100-dimension Living Human Model summary (measured count + group levels). */
+  humanModel?: {
+    total: number;
+    measured: number;
+    byGroup: ReadonlyArray<{ id: string; averageLevel: number | null; measured: number }>;
+  } | null;
+  /** Yoga path levels 0–10, keyed by path (raja / jnana / karma / bhakti). */
+  paths?: Record<string, number> | null;
+  /** Practice levels 0–10 (observation, witnessing, breath…). */
+  practiceLevels?: Record<string, number> | null;
+  /** Life-domain scores 0–10 with a stress flag (work, family, health…). */
+  lifeDomains?: ReadonlyArray<{ id: string; score: number; stressed: boolean }> | null;
+  /** Witness coordinates 0–1. */
+  witness?: { stability: number; depth: number; gap: number } | null;
+}
+
+/**
+ * Compact personalization signals, shaped like `MirrorSignalSummary` so the
+ * mirror bridge can be handed over without the composer importing mirrors.
+ */
+export interface PersonalizationSignal {
+  practiceBias?: Record<string, number>;
+  practiceLevels?: Record<string, number>;
+  domainStress?: ReadonlyArray<{ domain: string; practiceId: string }>;
+  dimensionSignals?: ReadonlyArray<{ dimension: string; delta: number }>;
+  tags?: readonly string[];
 }
 
 /**
