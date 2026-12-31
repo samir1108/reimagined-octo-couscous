@@ -12,6 +12,7 @@ import {
   writeDraft,
   type PracticeDraft,
 } from "@/lib/practice/universe/draft";
+import { trackPracticeEvent } from "@/lib/practice/universe/telemetry";
 import {
   BODY_REGIONS,
   BodyScanSequence,
@@ -237,6 +238,24 @@ export function PracticeSessionModal({
     else setConfirmClose(true);
   };
 
+  useEffect(() => {
+    trackPracticeEvent("selected", {
+      practiceId: practice.id,
+      domainId: practice.domainId,
+      level: practice.level,
+      mode: adaptation.mode,
+      minutes: adaptation.minutes,
+      reason: adaptation.difficultyHint,
+    });
+  }, [
+    practice.id,
+    practice.domainId,
+    practice.level,
+    adaptation.mode,
+    adaptation.minutes,
+    adaptation.difficultyHint,
+  ]);
+
   const observationCount = useMemo(() => {
     switch (practice.widget) {
       case "focus":
@@ -356,7 +375,20 @@ export function PracticeSessionModal({
               <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
                 {adaptation.reason} This session will take about {adaptation.minutes} min.
               </p>
-              <Button className="mt-6" onClick={() => setStage(1)}>
+              <Button
+                className="mt-6"
+                onClick={() => {
+                  trackPracticeEvent("started", {
+                    practiceId: practice.id,
+                    domainId: practice.domainId,
+                    level: practice.level,
+                    mode: adaptation.mode,
+                    minutes: adaptation.minutes,
+                    reason: adaptation.difficultyHint,
+                  });
+                  setStage(1);
+                }}
+              >
                 Begin <ArrowRight className="ml-1.5 h-4 w-4" />
               </Button>
             </motion.div>
@@ -690,7 +722,15 @@ export function PracticeSessionModal({
                 </button>
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={() => {
+                    trackPracticeEvent("abandoned", {
+                      practiceId: practice.id,
+                      domainId: practice.domainId,
+                      level: practice.level,
+                      minutes: elapsed,
+                    });
+                    onClose();
+                  }}
                   className="rounded-full border border-border/40 px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Close · draft saved

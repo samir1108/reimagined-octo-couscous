@@ -18,6 +18,7 @@ import { buildTodayModel } from "@/lib/practice/universe/today";
 import { readFavorites, writeFavorites } from "@/lib/practice/universe/favorites";
 import { draftForPractice, readDraft, type PracticeDraft } from "@/lib/practice/universe/draft";
 import { recordPracticeCompletion } from "@/lib/practice/universe/record";
+import { trackPracticeEvent } from "@/lib/practice/universe/telemetry";
 import type {
   PracticeEvidenceEntryV3,
   PracticeLevel,
@@ -257,6 +258,16 @@ export function PracticeUniverseTab() {
         ? `"${activePractice.name}" sealed — Level ${recorded.unlockedLevel} unlocked.${nextName ? ` Next: ${nextName}.` : ""}`
         : `"${activePractice.name}" sealed.${nextName ? ` Next: ${nextName}.` : ""}`,
       nextPracticeId: nextId,
+    });
+    trackPracticeEvent("completed", {
+      practiceId: activePractice.id,
+      domainId: activePractice.domainId,
+      level: activePractice.level,
+      selfReport: result.selfReport,
+      confidence: result.confidence,
+      durationSec: result.durationSec,
+      unlockedLevel: recorded.unlockedLevel,
+      completionPercent: recorded.progression?.percent,
     });
     setActivePracticeId(null);
     clearPracticeParam();
