@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Clock, Pause, Play, Sparkles, X } from "lucide-react";
 import { Button } from "@/design-system";
 import { cn } from "@/lib/utils";
@@ -92,6 +92,10 @@ export function PracticeSessionModal({
   onComplete,
 }: PracticeSessionModalProps) {
   const resume = initialDraft && initialDraft.practiceId === practice.id ? initialDraft : null;
+  const reduceMotion = Boolean(useReducedMotion());
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
+  const [confirmClose, setConfirmClose] = useState(false);
   const [stage, setStage] = useState(resume ? resume.stage : 0);
   const [remaining, setRemaining] = useState(
     resume ? resume.remainingSec : adaptation.durationSec,
@@ -161,12 +165,77 @@ export function PracticeSessionModal({
   }, [stage, remaining]);
 
   useEffect(() => {
+    previouslyFocused.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const node = dialogRef.current;
+    if (node) {
+      const first = node.querySelector<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [href]',
+      );
+      (first ?? node).focus();
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const dialog = dialogRef.current;
+      if (!dialog || event.key !== "Tab") return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      previouslyFocused.current?.focus?.();
+    };
+  }, []);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (stage === 0) onClose();
+        else setConfirmClose(true);
+        return;
+      }
+      if (event.key === " " || event.code === "Space") {
+        const target = event.target as HTMLElement | null;
+        const tag = target?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) {
+          return;
+        }
+        if (stage === 2) {
+          event.preventDefault();
+          setPaused((value) => !value);
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, stage]);
+
+  const requestClose = () => {
+    if (stage === 0) onClose();
+    else setConfirmClose(true);
+  };
 
   const observationCount = useMemo(() => {
     switch (practice.widget) {
@@ -203,24 +272,32 @@ export function PracticeSessionModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-3 backdrop-blur-xl">
       <motion.div
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="practice-session-title"
+        tabIndex={-1}
+        initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
-        className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-primary/20 bg-card/95 shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-primary/20 bg-card/95 shadow-2xl outline-none"
       >
         <header className="flex items-center justify-between border-b border-border/30 px-5 py-4">
           <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-[0.24em] text-primary/75">
               {domain.name} · {practice.level} · {levelDef.name}
             </p>
-            <h2 className="truncate font-display text-base font-semibold text-foreground sm:text-lg">
+            <h2
+              id="practice-session-title"
+              className="truncate font-display text-base font-semibold text-foreground sm:text-lg"
+            >
               {practice.name}
             </h2>
           </div>
           <button
             type="button"
             aria-label="Close practice"
-            onClick={onClose}
+            onClick={requestClose}
             className="rounded-full border border-border/40 p-2 text-muted-foreground transition-colors hover:text-foreground"
           >
             <X className="h-4 w-4" />
@@ -348,11 +425,18 @@ export function PracticeSessionModal({
                   {adaptation.short ? "Gentle short practice" : "Practice in progress"}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-lg text-foreground">{formatTime(remaining)}</span>
+                  <span
+                    className="font-mono text-lg text-foreground"
+                    role="timer"
+                    aria-label="Time remaining"
+                  >
+                    {formatTime(remaining)}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setPaused((value) => !value)}
                     aria-label={paused ? "Resume" : "Pause"}
+                    aria-pressed={paused}
                     className="rounded-full border border-border/40 p-1.5 text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
@@ -360,11 +444,17 @@ export function PracticeSessionModal({
                 </div>
               </div>
 
+              <span className="sr-only" aria-live="polite">
+                {Math.ceil(remaining / 60)} minute{Math.ceil(remaining / 60) === 1 ? "" : "s"}{" "}
+                remaining
+              </span>
+
               {practice.widget === "focus" && (
                 <FocusTimeline
                   elapsedSeconds={elapsed}
                   totalSeconds={adaptation.durationSec}
                   distractions={distractions}
+                  reduceMotion={reduceMotion}
                   onDistraction={() => setDistractions((value) => value + 1)}
                 />
               )}
@@ -374,6 +464,7 @@ export function PracticeSessionModal({
                   elapsedSeconds={elapsed}
                   totalSeconds={adaptation.durationSec}
                   paused={paused}
+                  reduceMotion={reduceMotion}
                 />
               )}
 
@@ -445,6 +536,7 @@ export function PracticeSessionModal({
                   <button
                     key={option.label}
                     type="button"
+                    aria-pressed={selfReport === option.score}
                     onClick={() => setSelfReport(option.score)}
                     className={cn(
                       "rounded-xl border px-4 py-3 text-left text-sm transition-colors",
@@ -490,6 +582,7 @@ export function PracticeSessionModal({
                   <button
                     key={option}
                     type="button"
+                    aria-pressed={integration === option}
                     onClick={() => setIntegration(option)}
                     className={cn(
                       "rounded-xl border px-4 py-3 text-left text-sm transition-colors",
@@ -569,6 +662,43 @@ export function PracticeSessionModal({
             </motion.div>
           )}
         </div>
+
+        {confirmClose && (
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="leave-session-title"
+            className="absolute inset-0 z-10 flex items-center justify-center bg-background/85 p-4 backdrop-blur-sm"
+          >
+            <div className="w-full max-w-sm rounded-2xl border border-border/50 bg-card p-5 text-center shadow-xl">
+              <h3
+                id="leave-session-title"
+                className="font-display text-base font-semibold text-foreground"
+              >
+                Leave this session?
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Your progress is saved as a draft — you can continue it later.
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmClose(false)}
+                  className="rounded-full border border-primary/50 bg-primary/15 px-4 py-2 text-xs text-primary transition-colors hover:bg-primary/25"
+                >
+                  Keep going
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-full border border-border/40 px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Close · draft saved
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </motion.div>
     </div>
   );

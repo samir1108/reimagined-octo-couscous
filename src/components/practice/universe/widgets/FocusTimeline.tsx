@@ -5,6 +5,7 @@ interface FocusTimelineProps {
   elapsedSeconds: number;
   totalSeconds: number;
   distractions: number;
+  reduceMotion?: boolean;
   onDistraction: () => void;
 }
 
@@ -21,6 +22,7 @@ export function FocusTimeline({
   elapsedSeconds,
   totalSeconds,
   distractions,
+  reduceMotion = false,
   onDistraction,
 }: FocusTimelineProps) {
   const progress = totalSeconds > 0 ? Math.min(1, elapsedSeconds / totalSeconds) : 0;
@@ -30,8 +32,10 @@ export function FocusTimeline({
     <div className="flex flex-col items-center rounded-2xl border border-border/40 bg-background/40 px-4 py-8 text-center">
       <p className="text-[10px] uppercase tracking-[0.3em] text-primary/70">Focus</p>
       <motion.div
-        animate={{ scale: [1, 1.08, 1], opacity: [0.7, 1, 0.7] }}
-        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+        animate={reduceMotion ? { scale: 1, opacity: 1 } : { scale: [1, 1.08, 1], opacity: [0.7, 1, 0.7] }}
+        transition={
+          reduceMotion ? { duration: 0 } : { duration: 3.5, repeat: Infinity, ease: "easeInOut" }
+        }
         className="my-6 h-24 w-24 rounded-full bg-primary/30 shadow-[0_0_45px_hsl(var(--primary)/0.45)] ring-1 ring-primary/40"
       />
       <p className="min-h-5 text-sm text-muted-foreground">{FOCUS_CUES[cueIndex]}</p>
