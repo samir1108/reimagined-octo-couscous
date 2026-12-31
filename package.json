@@ -37,7 +37,8 @@
     "kg:build:deep": "vite-node scripts/kg/build-batches.ts --source=deep",
     "kg:stats": "vite-node scripts/kg/build-batches.ts --dry",
     "practice:audit": "vite-node scripts/practice-audit.ts",
-    "practice:audit:universe": "vite-node scripts/practice-universe-audit.ts"
+    "practice:audit:universe": "vite-node scripts/practice-universe-audit.ts",
+    "practice:qa": "vite-node scripts/practice-universe-audit.ts && vitest run src/lib/practice/universe"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.2",
