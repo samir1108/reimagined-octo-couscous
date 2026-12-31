@@ -245,11 +245,15 @@ export function DomainDetail({
         })}
       </div>
 
-      {sessionHistory.length > 0 && (
-        <section className="rounded-2xl border border-border/40 bg-card/30 p-4">
-          <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground/70">
-            Session history
+      <section className="rounded-2xl border border-border/40 bg-card/30 p-4">
+        <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground/70">
+          Session history
+        </p>
+        {sessionHistory.length === 0 ? (
+          <p className="mt-2 text-xs text-muted-foreground/80">
+            No sessions recorded yet for this domain. Your first sealed practice will appear here.
           </p>
+        ) : (
           <div className="mt-2 space-y-1.5">
             {sessionHistory.map(({ entry, spec }) => (
               <div
@@ -279,8 +283,8 @@ export function DomainDetail({
               </div>
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
     </div>
   );
 }

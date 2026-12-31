@@ -12,6 +12,12 @@ import type { PracticeEvidenceV3 } from "@/lib/practice/universe/types";
 
 export function usePracticeUniverse() {
   const [evidence, setEvidence] = useState<PracticeEvidenceV3>(() => readEvidenceV3());
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setReady(true), 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const refresh = useCallback(() => {
     setEvidence(readEvidenceV3());
@@ -32,9 +38,12 @@ export function usePracticeUniverse() {
     };
   }, [refresh]);
 
-  const stats = useMemo(() => getUniverseStats(), []);
+  const stats = useMemo(() => (ready ? getUniverseStats() : null), [ready]);
 
-  const progressions = useMemo(() => allDomainProgressions(evidence), [evidence]);
+  const progressions = useMemo(
+    () => (ready ? allDomainProgressions(evidence) : []),
+    [ready, evidence],
+  );
 
   const progressionByDomain = useMemo(
     () => new Map(progressions.map((progression) => [progression.domainId, progression])),
@@ -50,6 +59,7 @@ export function usePracticeUniverse() {
 
   return {
     evidence,
+    ready,
     stats,
     progressions,
     progressionByDomain,

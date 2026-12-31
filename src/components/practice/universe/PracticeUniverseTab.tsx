@@ -28,6 +28,7 @@ import { DomainCard } from "./DomainCard";
 import { DomainDetail } from "./DomainDetail";
 import { FamilyPills } from "./FamilyPills";
 import { PracticeSessionModal, type PracticeSessionResult } from "./PracticeSessionModal";
+import { PracticeUniverseSkeleton } from "./PracticeUniverseSkeleton";
 
 type EnergyState = "low" | "medium" | "high";
 
@@ -59,7 +60,8 @@ const FAMILY_DOMAIN_COUNTS: Record<string, number> = Object.fromEntries(
 );
 
 export function PracticeUniverseTab() {
-  const { evidence, stats, progressionByDomain, rhythm, saveEvidence } = usePracticeUniverse();
+  const { evidence, ready, stats, progressionByDomain, rhythm, saveEvidence } =
+    usePracticeUniverse();
   const [familyId, setFamilyId] = useState<PracticeFamilyId>(TAXONOMY_FAMILIES[0].id);
   const [energy, setEnergy] = useState<EnergyState>("medium");
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
@@ -261,6 +263,10 @@ export function PracticeUniverseTab() {
     setDraft(null);
   };
 
+  if (!ready || !stats) {
+    return <PracticeUniverseSkeleton />;
+  }
+
   return (
     <div className="space-y-5 pb-10">
       <section className="relative overflow-hidden rounded-[30px] border border-primary/25 bg-gradient-to-br from-primary/15 via-card/50 to-background p-5 sm:p-6">
@@ -396,7 +402,10 @@ export function PracticeUniverseTab() {
                   {todayModel.dueCount} due
                 </span>
               </div>
-              <Button onClick={() => setActivePracticeId(todayPrimary.practice.id)}>
+              <Button
+                className="w-full sm:w-auto"
+                onClick={() => setActivePracticeId(todayPrimary.practice.id)}
+              >
                 {todayPrimary.reason === "continue" ? "Continue practice" : "Begin today's practice"}
               </Button>
             </div>
@@ -549,8 +558,15 @@ export function PracticeUniverseTab() {
           </div>
 
           {searchResult.total === 0 ? (
-            <div className="rounded-2xl border border-border/30 bg-card/30 p-6 text-center text-sm text-muted-foreground">
-              No practice matches that search.
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/30 bg-card/30 p-6 text-center text-sm text-muted-foreground">
+              <p>No practice matches that search.</p>
+              <button
+                type="button"
+                onClick={clearSearch}
+                className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs text-primary transition-colors hover:bg-primary/20"
+              >
+                Clear filters
+              </button>
             </div>
           ) : (
             <div className="space-y-2">
