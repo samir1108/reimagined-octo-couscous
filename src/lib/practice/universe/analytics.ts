@@ -1,3 +1,4 @@
+import { selectPractice, type AdaptiveSession, type EnergyState } from "./adaptive";
 import { levelIndex } from "./levels";
 import { buildHumanMirror, type MirrorSignal } from "./mirror";
 import { allDomainProgressions, type DomainMasteryStatus } from "./progression";
@@ -286,5 +287,163 @@ export function practiceDistribution(evidence: PracticeEvidenceV3): PracticeDist
       total: family.totalPractices,
       percent: family.percent,
     })),
+  };
+}
+
+export type PracticeInsightKind =
+  | "due-review"
+  | "unlock-ready"
+  | "next-practice"
+  | "momentum"
+  | "strength"
+  | "gap";
+
+export interface PracticeInsight {
+  id: string;
+  kind: PracticeInsightKind;
+  priority: number;
+  title: string;
+  body: string;
+  domainId?: string;
+  practiceId?: string;
+  familyId?: PracticeFamilyId;
+}
+
+export interface UnlockReadyItem {
+  domainId: string;
+  domainName: string;
+  level: PracticeLevel;
+}
+
+export interface PracticeInsightsResult {
+  strongestFamily: FamilyMasteryRow | null;
+  weakestFamily: FamilyMasteryRow | null;
+  unlockReady: UnlockReadyItem[];
+  dueCount: number;
+  nextSession: AdaptiveSession | null;
+  items: PracticeInsight[];
+}
+
+export function practiceInsights(
+  evidence: PracticeEvidenceV3,
+  options: { now?: Date; energy?: EnergyState } = {},
+): PracticeInsightsResult {
+  const now = options.now ?? new Date();
+  const analytics = build(evidence);
+  const momentum = practiceMomentum(evidence, now);
+  const due = dueReviewEntries(evidence, now);
+  const progressions = allDomainProgressions(evidence);
+
+  const startedFamilies = analytics.families.filter((family) => family.startedDomains > 0);
+  const strongestFamily =
+    startedFamilies.length > 0
+      ? startedFamilies.reduce((best, family) =>
+          family.capabilityScore > best.capabilityScore ? family : best,
+        )
+      : null;
+  const weakestFamily =
+    startedFamilies.length > 0
+      ? startedFamilies.reduce((worst, family) =>
+          family.capabilityScore < worst.capabilityScore ? family : worst,
+        )
+      : null;
+
+  const unlockReady: UnlockReadyItem[] = [];
+  for (const domain of analytics.domains) {
+    if (domain.currentLevel === "L0") continue;
+    const progression = progressions.find((item) => item.domainId === domain.domainId);
+    const levelProgress = progression?.levels.find(
+      (level) => level.level === domain.currentLevel,
+    );
+    if (levelProgress && levelProgress.unlocked && levelProgress.completed === 0) {
+      unlockReady.push({
+        domainId: domain.domainId,
+        domainName: domain.domainName,
+        level: domain.currentLevel,
+      });
+    }
+  }
+
+  const nextSession = selectPractice(evidence, { now, energy: options.energy });
+
+  const items: PracticeInsight[] = [];
+
+  if (due.length > 0) {
+    items.push({
+      id: "due-review",
+      kind: "due-review",
+      priority: 100,
+      title: `${due.length} practice${due.length === 1 ? "" : "s"} ready for review`,
+      body: "Spaced review keeps what you practised alive.",
+      practiceId: due[0].entry.practiceId,
+      domainId: due[0].entry.domainId,
+    });
+  }
+
+  if (unlockReady.length > 0) {
+    const first = unlockReady[0];
+    items.push({
+      id: `unlock-${first.domainId}`,
+      kind: "unlock-ready",
+      priority: 90,
+      title: `${first.domainName} opened Level ${first.level}`,
+      body: `Start the ${first.level} practices when you are ready.`,
+      domainId: first.domainId,
+    });
+  }
+
+  if (nextSession) {
+    items.push({
+      id: "next-practice",
+      kind: "next-practice",
+      priority: 80,
+      title: `Recommended: ${nextSession.practice.name}`,
+      body: nextSession.why,
+      practiceId: nextSession.practice.id,
+      domainId: nextSession.practice.domainId,
+    });
+  }
+
+  if (momentum.currentStreak > 0) {
+    items.push({
+      id: "momentum-foundation",
+      kind: "momentum",
+      priority: 60,
+      title: `${momentum.currentStreak}-day rhythm`,
+      body: `Active ${momentum.activeDaysLast7} of the last 7 days.`,
+    });
+  }
+
+  if (strongestFamily) {
+    items.push({
+      id: `strength-${strongestFamily.familyId}`,
+      kind: "strength",
+      priority: 40,
+      title: `Strongest family: ${strongestFamily.familyName}`,
+      body: `Capability score ${Math.round(strongestFamily.capabilityScore * 100)}%.`,
+      familyId: strongestFamily.familyId,
+    });
+  }
+
+  if (weakestFamily) {
+    items.push({
+      id: `gap-${weakestFamily.familyId}`,
+      kind: "gap",
+      priority: 50,
+      title: `Next growth edge: ${weakestFamily.familyName}`,
+      body: `Capability score ${Math.round(weakestFamily.capabilityScore * 100)}%.`,
+      familyId: weakestFamily.familyId,
+    });
+  }
+
+  items.sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
+
+  return {
+    strongestFamily,
+    weakestFamily,
+    unlockReady,
+    dueCount: due.length,
+    nextSession,
+    items,
   };
 }

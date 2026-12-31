@@ -4,6 +4,7 @@ import {
   familyMastery,
   practiceAnalytics,
   practiceDistribution,
+  practiceInsights,
   practiceMomentum,
 } from "./analytics";
 import { parsePracticeId } from "./ids";
@@ -206,6 +207,58 @@ describe("practice distribution", () => {
     expect(distribution.byLevel).toEqual({ L0: 0, L1: 0, L2: 0, L3: 0, L4: 0, L5: 0 });
     expect(distribution.byFamily).toHaveLength(12);
     expect(distribution.byFamily.every((family) => family.completed === 0)).toBe(true);
+  });
+
+  it("surfaces due reviews, unlock-ready levels, strength and growth edge", () => {
+    const NOW = new Date("2026-12-30T15:00:00.000Z");
+    const observationIds = Array.from(
+      { length: 6 },
+      (_, index) => `observation:L0:${index + 1}`,
+    );
+    const evidence = storeWith([
+      ...observationIds.map((id) =>
+        makeEntry(id, {
+          selfReport: 9,
+          confidence: 8,
+          completedAt: "2026-12-30T14:00:00.000Z",
+        }),
+      ),
+      makeEntry("hatha-yoga:L0:1", {
+        selfReport: 3,
+        confidence: 3,
+        completedAt: "2026-12-20T10:00:00.000Z",
+        integration: undefined,
+      }),
+    ]);
+    const insights = practiceInsights(evidence, { now: NOW });
+    expect(insights.dueCount).toBe(1);
+    expect(insights.unlockReady).toEqual([
+      { domainId: "observation", domainName: "Observation", level: "L1" },
+    ]);
+    expect(insights.strongestFamily?.familyId).toBe("consciousness-awareness");
+    expect(insights.weakestFamily?.familyId).toBe("spiritual-yogic");
+    expect(insights.items[0].kind).toBe("due-review");
+    expect(insights.items.map((item) => item.kind)).toEqual(
+      expect.arrayContaining([
+        "due-review",
+        "unlock-ready",
+        "next-practice",
+        "momentum",
+        "strength",
+        "gap",
+      ]),
+    );
+    expect(insights.nextSession).not.toBeNull();
+  });
+
+  it("returns only the next practice insight for empty evidence", () => {
+    const insights = practiceInsights(emptyStore(), { now: new Date("2026-12-30T15:00:00.000Z") });
+    expect(insights.dueCount).toBe(0);
+    expect(insights.strongestFamily).toBeNull();
+    expect(insights.weakestFamily).toBeNull();
+    expect(insights.unlockReady).toEqual([]);
+    expect(insights.nextSession).not.toBeNull();
+    expect(insights.items.map((item) => item.kind)).toEqual(["next-practice"]);
   });
 
   it("counts completed practices by level and family", () => {
