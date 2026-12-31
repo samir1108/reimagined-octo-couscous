@@ -4,7 +4,8 @@ import { supabase } from "@/lib/supabase";
 import { useAuthReady } from "@/hooks/useAuthReady";
 import { loadUserMatrix } from "@/lib/user/userMatrix";
 import { unifiedStateFromMatrix } from "@/lib/intelligence/unifiedState";
-import { loadOutcomes, type OutcomeRecord } from "@/lib/intelligence/outcomeLedger";
+import { loadOutcomes } from "@/lib/intelligence/outcomeStore";
+import type { OutcomeRecord } from "@/lib/intelligence/outcomeLedger";
 import {
   buildAnalyticsLayers,
   type AnalyticsLayer,

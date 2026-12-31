@@ -5,13 +5,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import {
-  ALL_PROGRAMS_V3,
-  ALL_ATOMS,
-  composeProgramSession,
-  type ComposerUserState,
-} from "@/lib/programs";
-import type { SessionProgramV3, Atom, AtomCategory, ComposedSession } from "@/lib/programs/types";
+import { ALL_PROGRAMS_V3, ALL_ATOMS, getAtomById } from "@/lib/programs";
+import type {
+  SessionProgramV3,
+  Atom,
+  AtomCategory,
+  ComposedSession,
+  ProgramSessionTemplate,
+  SessionAtomInstance,
+} from "@/lib/programs/types";
 import { Card } from "@/design-system";
 import { Button } from "@/design-system";
 import { Badge } from "@/design-system";
@@ -19,12 +21,43 @@ import { createSessionWithPlan } from "@/lib/session-shell/api";
 import { toast } from "sonner";
 import { getActiveProgram } from "@/lib/programs/activeProgram";
 
-function currentGate(): ComposerUserState["gate"] {
+function currentGate(): "morning" | "midday" | "evening" | "night" {
   const h = new Date().getHours();
   if (h < 11) return "morning";
   if (h < 16) return "midday";
   if (h < 20) return "evening";
   return "night";
+}
+
+interface ComposerUserState {
+  gate: ReturnType<typeof currentGate>;
+  energy: "low" | "medium" | "high";
+  maxLevel: number;
+  activeLoops: string[];
+  recentAtomIds: string[];
+}
+
+function composeProgramSession(tpl: ProgramSessionTemplate, _state: ComposerUserState): ComposedSession {
+  const ids = [...(tpl.required ?? []), ...(tpl.optional ?? []).slice(0, 3)];
+  const seen = new Set<string>();
+  const atoms: SessionAtomInstance[] = [];
+  ids.forEach((id) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    const atom = getAtomById(id);
+    atoms.push({
+      atomId: id,
+      order: atoms.length + 1,
+      durationSec: atom?.durationSec?.typical ?? 180,
+    });
+  });
+  return {
+    sessionIndex: tpl.index,
+    intent: tpl.intent,
+    phase: tpl.phase,
+    atoms,
+    totalSec: atoms.reduce((sum, a) => sum + a.durationSec, 0),
+  };
 }
 
 // Only show practices with rich/interactive modalities (voice, somatic, journaling).
@@ -138,15 +171,18 @@ export default function ProgramsV3() {
               status: "active",
               title: `${program.title} — Session ${sessionIndex}`,
               gate: currentGate(),
-              steps: cs.atoms.map((atom, i) => ({
-                id: `step-${i}`,
-                kind: atom.modality as any,
-                title: atom.label || atom.id,
-                estMinutes: Math.ceil((atom.durationSec?.typical || 180) / 60),
-                atomId: atom.id,
-                durationSec: atom.durationSec,
-              })),
-              totalEstMinutes: Math.ceil(cs.atoms.reduce((sum, a) => sum + (a.durationSec?.typical || 180), 0) / 60),
+              steps: cs.atoms.map((inst, i) => {
+                const atom = getAtomById(inst.atomId);
+                return {
+                  id: `step-${i}`,
+                  kind: (atom?.modality ?? "read") as any,
+                  title: atom?.label || inst.atomId,
+                  estMinutes: Math.ceil(inst.durationSec / 60),
+                  atomId: inst.atomId,
+                  durationSec: atom?.durationSec,
+                };
+              }),
+              totalEstMinutes: Math.ceil(cs.totalSec / 60),
               context: {
                 energy: "medium",
                 daysSinceLastSession: 0,
