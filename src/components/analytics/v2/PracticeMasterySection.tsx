@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { usePracticeMirror } from "@/hooks/usePracticeMirror";
+import type { PracticeInsight } from "@/lib/practice/universe/analytics";
 
 interface PracticeMasterySectionProps {
   level: number;
@@ -8,14 +10,23 @@ interface PracticeMasterySectionProps {
 
 const LEVEL_KEYS = ["L0", "L1", "L2", "L3", "L4", "L5"] as const;
 
+export function practiceInsightRoute(insight: PracticeInsight): string {
+  const params = new URLSearchParams();
+  if (insight.domainId) params.set("domain", insight.domainId);
+  if (insight.practiceId) params.set("practice", insight.practiceId);
+  const query = params.toString();
+  return query ? `/app/practice?${query}` : "/app/practice";
+}
+
 export function PracticeMasterySection({ level, onOpenRoute }: PracticeMasterySectionProps) {
   const { ready, model, isEmpty } = usePracticeMirror();
   if (!ready || !model || isEmpty) return null;
 
-  const { analytics, momentum } = model;
+  const { analytics, momentum, insights } = model;
   const startedFamilies = analytics.families
     .filter((family) => family.startedDomains > 0)
     .sort((a, b) => b.capabilityScore - a.capabilityScore);
+  const insightItems = insights.items.slice(0, level >= 3 ? 4 : 2);
 
   return (
     <section
@@ -90,6 +101,34 @@ export function PracticeMasterySection({ level, onOpenRoute }: PracticeMasterySe
                 </p>
                 <p className="text-[9px] uppercase tracking-wider text-muted-foreground">{key}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {insightItems.length > 0 && (
+        <div className="mt-4">
+          <p className="eyebrow text-muted-foreground/70">Adaptive insights</p>
+          <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
+            {insightItems.map((insight) => (
+              <Link
+                key={insight.id}
+                to={practiceInsightRoute(insight)}
+                className="group rounded-2xl border border-border/35 bg-background/20 p-3 transition hover:border-primary/40"
+              >
+                <p className="text-[9px] uppercase tracking-wider text-primary/70">
+                  {insight.kind.replace("-", " ")}
+                </p>
+                <p className="mt-1 font-display text-sm text-foreground group-hover:text-primary">
+                  {insight.title}
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                  {insight.body}
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[10px] text-primary">
+                  Open in practice <ArrowUpRight className="h-3 w-3" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
