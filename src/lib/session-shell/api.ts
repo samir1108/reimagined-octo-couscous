@@ -466,6 +466,10 @@ export async function startGenerativeSession(args: {
   // Blog-derived knowledge graph: concepts → domains, engines, widget families,
   // library universe, article provenance. Fed to the decider, the library, the
   // 100k universe retrieval and every composition engine.
+  // The four yogic paths rotate day-stably; the reader's words or onboarding path can name one.
+  const intentYoga = yogaPathsForIntent(effectiveIntent ?? "");
+  const activeYogaPath =
+    intentYoga[0] ?? onboarding?.yogaPath ?? YOGA_PATH_IDS[brainRotation % YOGA_PATH_IDS.length];
   const blogKnowledge = knowledgeForText(effectiveIntent ?? "");
   // Knowledge Graph v2 retrieval: one entry point for concepts, loops, domains
   // and citable articles (blog corpus + claims + provenance).
@@ -475,10 +479,6 @@ export async function startGenerativeSession(args: {
   const decisionIntent = blogKnowledge.matched
     ? `${effectiveIntent ?? ""} ${blogKnowledge.tokens.join(" ")}`.trim()
     : (effectiveIntent ?? null);
-  // The four yogic paths rotate day-stably; the reader's words or onboarding path can name one.
-  const intentYoga = yogaPathsForIntent(effectiveIntent ?? "");
-  const activeYogaPath =
-    intentYoga[0] ?? onboarding?.yogaPath ?? YOGA_PATH_IDS[brainRotation % YOGA_PATH_IDS.length];
 
   // One load, one shape: the Unified State Vector carries V-Level, H-Level,
   // dimensions, loops, energy, witness, life stress and the top salience. The
