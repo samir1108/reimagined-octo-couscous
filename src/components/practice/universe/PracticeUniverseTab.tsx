@@ -92,6 +92,14 @@ export function PracticeUniverseTab() {
   }, [query, filterFamily, filterLevel, filterType, filterMax]);
 
   useEffect(() => {
+    if (!ready) return;
+    const id = window.setTimeout(() => {
+      searchPractices("", {}, 1);
+    }, 1200);
+    return () => window.clearTimeout(id);
+  }, [ready]);
+
+  useEffect(() => {
     if (!practiceParam) return;
     const spec = getUniversePracticeById(practiceParam);
     if (!spec) return;

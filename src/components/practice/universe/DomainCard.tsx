@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { getLevelDef } from "@/lib/practice/universe/levels";
@@ -21,7 +22,12 @@ function levelPipClass(level: DomainLevelProgress): string {
   return "bg-border/25";
 }
 
-export function DomainCard({ domain, progression, index, onSelect }: DomainCardProps) {
+export const DomainCard = memo(function DomainCard({
+  domain,
+  progression,
+  index,
+  onSelect,
+}: DomainCardProps) {
   const levelName = getLevelDef(progression.currentLevel).name;
   return (
     <motion.button
@@ -85,4 +91,4 @@ export function DomainCard({ domain, progression, index, onSelect }: DomainCardP
       </div>
     </motion.button>
   );
-}
+});
