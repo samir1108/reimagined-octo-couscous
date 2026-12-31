@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, ChevronDown, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getLevelDef } from "@/lib/practice/universe/levels";
-import { getLevelPractices } from "@/lib/practice/universe/library";
+import { getLevelPractices, getUniversePracticeById } from "@/lib/practice/universe/library";
 import type { DomainProgression } from "@/lib/practice/universe/progression";
 import type { PracticeTaxonomyDomain } from "@/lib/practice/universe/taxonomy";
 import type { PracticeEvidenceV3, PracticeLevel } from "@/lib/practice/universe/types";
@@ -34,6 +34,14 @@ export function DomainDetail({
     }
     return map;
   }, [domain.id, progression.levels]);
+
+  const sessionHistory = useMemo(() => {
+    return Object.values(evidence.entries)
+      .filter((entry) => entry.domainId === domain.id)
+      .sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt))
+      .slice(0, 5)
+      .map((entry) => ({ entry, spec: getUniversePracticeById(entry.practiceId) }));
+  }, [evidence, domain.id]);
 
   return (
     <div className="space-y-4">
@@ -236,6 +244,43 @@ export function DomainDetail({
           );
         })}
       </div>
+
+      {sessionHistory.length > 0 && (
+        <section className="rounded-2xl border border-border/40 bg-card/30 p-4">
+          <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground/70">
+            Session history
+          </p>
+          <div className="mt-2 space-y-1.5">
+            {sessionHistory.map(({ entry, spec }) => (
+              <div
+                key={entry.practiceId}
+                className="rounded-xl border border-border/30 bg-background/20 px-3 py-2 text-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="truncate text-foreground">
+                    {spec?.name ?? entry.practiceId}
+                  </p>
+                  <span className="text-[10px] text-muted-foreground">
+                    {new Date(entry.completedAt).toLocaleDateString()}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                  {entry.level} ·{" "}
+                  {entry.durationSec
+                    ? `${Math.max(1, Math.round(entry.durationSec / 60))} min · `
+                    : ""}
+                  self {entry.selfReport}/10 · attempts {entry.attempts}
+                </p>
+                {entry.note && (
+                  <p className="mt-1 text-[10px] italic text-muted-foreground/80">
+                    "{entry.note}"
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

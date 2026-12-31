@@ -16,6 +16,7 @@ import { adaptPractice } from "@/lib/practice/universe/adaptive";
 import { searchPractices } from "@/lib/practice/universe/search";
 import { buildTodayModel } from "@/lib/practice/universe/today";
 import { readFavorites, writeFavorites } from "@/lib/practice/universe/favorites";
+import { draftForPractice, readDraft, type PracticeDraft } from "@/lib/practice/universe/draft";
 import { recordPracticeCompletion } from "@/lib/practice/universe/record";
 import type {
   PracticeEvidenceEntryV3,
@@ -69,6 +70,7 @@ export function PracticeUniverseTab() {
     message: string;
     nextPracticeId: string | null;
   } | null>(null);
+  const [draft, setDraft] = useState<PracticeDraft | null>(() => readDraft());
 
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
@@ -129,6 +131,7 @@ export function PracticeUniverseTab() {
   const closeSession = () => {
     setActivePracticeId(null);
     clearPracticeParam();
+    setDraft(readDraft());
   };
 
   const toggleFavorite = (practiceId: string) => {
@@ -183,9 +186,9 @@ export function PracticeUniverseTab() {
       buildTodayModel(evidence, {
         energy,
         now: new Date(),
-        continuePracticeId: continueCandidate,
+        continuePracticeId: draft?.practiceId ?? continueCandidate,
       }),
-    [evidence, energy, continueCandidate],
+    [evidence, energy, continueCandidate, draft?.practiceId],
   );
   const todayPrimary = todayModel.primary;
   const todayDomain = todayPrimary
@@ -255,6 +258,7 @@ export function PracticeUniverseTab() {
     });
     setActivePracticeId(null);
     clearPracticeParam();
+    setDraft(null);
   };
 
   return (
@@ -681,6 +685,7 @@ export function PracticeUniverseTab() {
           practice={activePractice}
           domain={activeDomain}
           adaptation={activeAdaptation}
+          initialDraft={draftForPractice(activePractice.id)}
           onClose={closeSession}
           onComplete={handleComplete}
         />

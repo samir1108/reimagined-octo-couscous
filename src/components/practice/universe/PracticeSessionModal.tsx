@@ -8,6 +8,11 @@ import type { SessionAdaptation } from "@/lib/practice/universe/adaptive";
 import type { PracticeTaxonomyDomain } from "@/lib/practice/universe/taxonomy";
 import type { PracticeSpec } from "@/lib/practice/universe/types";
 import {
+  clearDraft,
+  writeDraft,
+  type PracticeDraft,
+} from "@/lib/practice/universe/draft";
+import {
   BODY_REGIONS,
   BodyScanSequence,
   BreathPacer,
@@ -33,6 +38,7 @@ interface PracticeSessionModalProps {
   practice: PracticeSpec;
   domain: PracticeTaxonomyDomain;
   adaptation: SessionAdaptation;
+  initialDraft?: PracticeDraft | null;
   onClose: () => void;
   onComplete: (result: PracticeSessionResult) => void;
 }
@@ -81,22 +87,63 @@ export function PracticeSessionModal({
   practice,
   domain,
   adaptation,
+  initialDraft = null,
   onClose,
   onComplete,
 }: PracticeSessionModalProps) {
-  const [stage, setStage] = useState(0);
-  const [remaining, setRemaining] = useState(adaptation.durationSec);
+  const resume = initialDraft && initialDraft.practiceId === practice.id ? initialDraft : null;
+  const [stage, setStage] = useState(resume ? resume.stage : 0);
+  const [remaining, setRemaining] = useState(
+    resume ? resume.remainingSec : adaptation.durationSec,
+  );
   const [paused, setPaused] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
-  const [distractions, setDistractions] = useState(0);
-  const [regions, setRegions] = useState<string[]>([]);
-  const [movementSteps, setMovementSteps] = useState<string[]>([]);
-  const [senses, setSenses] = useState<string[]>([]);
-  const [practiceNote, setPracticeNote] = useState("");
-  const [selfReport, setSelfReport] = useState<number | null>(null);
-  const [observeNote, setObserveNote] = useState("");
-  const [confidence, setConfidence] = useState(6);
-  const [integration, setIntegration] = useState("");
+  const [elapsed, setElapsed] = useState(resume ? resume.elapsedSec : 0);
+  const [distractions, setDistractions] = useState(resume ? resume.distractions : 0);
+  const [regions, setRegions] = useState<string[]>(resume ? resume.regions : []);
+  const [movementSteps, setMovementSteps] = useState<string[]>(
+    resume ? resume.movementSteps : [],
+  );
+  const [senses, setSenses] = useState<string[]>(resume ? resume.senses : []);
+  const [practiceNote, setPracticeNote] = useState(resume ? resume.practiceNote : "");
+  const [selfReport, setSelfReport] = useState<number | null>(
+    resume ? resume.selfReport : null,
+  );
+  const [observeNote, setObserveNote] = useState(resume ? resume.observeNote : "");
+  const [confidence, setConfidence] = useState(resume ? resume.confidence : 6);
+  const [integration, setIntegration] = useState(resume ? resume.integration : "");
+
+  useEffect(() => {
+    if (stage < 1 || stage >= 5) return;
+    writeDraft({
+      practiceId: practice.id,
+      stage,
+      remainingSec: remaining,
+      elapsedSec: elapsed,
+      practiceNote,
+      observeNote,
+      selfReport,
+      confidence,
+      integration,
+      distractions,
+      regions,
+      movementSteps,
+      senses,
+    });
+  }, [
+    practice.id,
+    stage,
+    remaining,
+    elapsed,
+    practiceNote,
+    observeNote,
+    selfReport,
+    confidence,
+    integration,
+    distractions,
+    regions,
+    movementSteps,
+    senses,
+  ]);
 
   const levelDef = getLevelDef(practice.level);
 
@@ -141,6 +188,7 @@ export function PracticeSessionModal({
   };
 
   const seal = () => {
+    clearDraft();
     onComplete({
       practiceId: practice.id,
       selfReport: selfReport ?? 5,
