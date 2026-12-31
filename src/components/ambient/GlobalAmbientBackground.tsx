@@ -247,23 +247,38 @@ export default function GlobalAmbientBackground() {
     return () => window.removeEventListener("keydown", onKey);
   }, [fullscreen, closeAmbientFull]);
 
-  // Double-clicking anywhere non-interactive on the app opens the ambient-only view.
+  // Double-clicking (mouse) or double-tapping (touch) anywhere non-interactive on
+  // the app opens the ambient-only view.
   useEffect(() => {
     if (fullscreen) return;
+    const interactiveSel =
+      "button, a, input, select, textarea, label, [role='button'], [role='switch'], [contenteditable='true']";
+    const isInteractive = (target: EventTarget | null) => {
+      const el = target as Element | null;
+      if (!el || typeof el.closest !== "function") return false;
+      return el.closest(interactiveSel) !== null;
+    };
     const onDbl = (event: MouseEvent) => {
-      const target = event.target as Element | null;
-      if (!target || typeof target.closest !== "function") return;
-      if (
-        target.closest(
-          "button, a, input, select, textarea, label, [role='button'], [role='switch'], [contenteditable='true']",
-        )
-      ) {
-        return;
-      }
+      if (isInteractive(event.target)) return;
       openFullscreen();
     };
-    window.addEventListener("dblclick", onDbl);
-    return () => window.removeEventListener("dblclick", onDbl);
+    let last = { t: 0, x: 0, y: 0 };
+    const onPointerUp = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") return;
+      const now = performance.now();
+      if (now - last.t < 330 && Math.hypot(event.clientX - last.x, event.clientY - last.y) < 28) {
+        last = { t: 0, x: 0, y: 0 };
+        if (!isInteractive(event.target)) openFullscreen();
+      } else {
+        last = { t: now, x: event.clientX, y: event.clientY };
+      }
+    };
+    window.addEventListener("dblclick", onDbl, true);
+    window.addEventListener("pointerup", onPointerUp);
+    return () => {
+      window.removeEventListener("dblclick", onDbl, true);
+      window.removeEventListener("pointerup", onPointerUp);
+    };
   }, [fullscreen, openFullscreen]);
 
   // Push settings into the engine, retrying until it accepts them. The engine
