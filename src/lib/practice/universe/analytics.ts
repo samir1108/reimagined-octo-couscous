@@ -1,6 +1,7 @@
 import { levelIndex } from "./levels";
 import { buildHumanMirror, type MirrorSignal } from "./mirror";
 import { allDomainProgressions, type DomainMasteryStatus } from "./progression";
+import { dueReviewEntries, rhythmStats } from "./rhythm";
 import { TAXONOMY_DOMAINS, TAXONOMY_FAMILIES, type PracticeFamilyId } from "./taxonomy";
 import type { PracticeEvidenceV3, PracticeLevel } from "./types";
 
@@ -180,4 +181,110 @@ export function domainMastery(evidence: PracticeEvidenceV3): DomainMasteryRow[] 
 
 export function familyMastery(evidence: PracticeEvidenceV3): FamilyMasteryRow[] {
   return build(evidence).families;
+}
+
+export interface DailyPracticePoint {
+  date: string;
+  count: number;
+  minutes: number;
+}
+
+export interface PracticeMomentum {
+  currentStreak: number;
+  longestStreak: number;
+  practicedToday: boolean;
+  lastPracticeDate: string | null;
+  activeDaysLast7: number;
+  activeDaysLast30: number;
+  weeklyConsistency: number;
+  totalEntries: number;
+  totalMinutes: number;
+  averageSelfReport: number;
+  averageConfidence: number;
+  dueCount: number;
+  dueNextAt: string | null;
+  trend: DailyPracticePoint[];
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function practiceMomentum(
+  evidence: PracticeEvidenceV3,
+  now: Date = new Date(),
+): PracticeMomentum {
+  const rhythm = rhythmStats(evidence, now);
+  const due = dueReviewEntries(evidence, now);
+  const byDay = new Map<string, { count: number; minutes: number }>();
+
+  for (const entry of Object.values(evidence.entries)) {
+    const key = entry.completedAt.slice(0, 10);
+    const existing = byDay.get(key) ?? { count: 0, minutes: 0 };
+    existing.count += 1;
+    existing.minutes += (entry.durationSec ?? 0) / 60;
+    byDay.set(key, existing);
+  }
+
+  const trend: DailyPracticePoint[] = [];
+  for (let offset = 29; offset >= 0; offset -= 1) {
+    const key = new Date(now.getTime() - offset * DAY_MS).toISOString().slice(0, 10);
+    const point = byDay.get(key);
+    trend.push({
+      date: key,
+      count: point?.count ?? 0,
+      minutes: point ? Math.round(point.minutes * 10) / 10 : 0,
+    });
+  }
+
+  return {
+    currentStreak: rhythm.currentStreak,
+    longestStreak: rhythm.longestStreak,
+    practicedToday: rhythm.practicedToday,
+    lastPracticeDate: rhythm.lastPracticeDate,
+    activeDaysLast7: rhythm.activeDaysLast7,
+    activeDaysLast30: rhythm.activeDaysLast30,
+    weeklyConsistency: rhythm.weeklyConsistency,
+    totalEntries: rhythm.totalEntries,
+    totalMinutes: rhythm.totalMinutes,
+    averageSelfReport: rhythm.averageSelfReport,
+    averageConfidence: rhythm.averageConfidence,
+    dueCount: due.length,
+    dueNextAt: due[0]?.nextReviewAt ?? null,
+    trend,
+  };
+}
+
+export interface FamilyDistributionRow {
+  familyId: PracticeFamilyId;
+  familyName: string;
+  shortName: string;
+  emoji: string;
+  completed: number;
+  total: number;
+  percent: number;
+}
+
+export interface PracticeDistribution {
+  byLevel: Record<PracticeLevel, number>;
+  byFamily: FamilyDistributionRow[];
+}
+
+export function practiceDistribution(evidence: PracticeEvidenceV3): PracticeDistribution {
+  const byLevel = { L0: 0, L1: 0, L2: 0, L3: 0, L4: 0, L5: 0 } as Record<PracticeLevel, number>;
+  for (const entry of Object.values(evidence.entries)) {
+    byLevel[entry.level] += 1;
+  }
+
+  const analytics = build(evidence);
+  return {
+    byLevel,
+    byFamily: analytics.families.map((family) => ({
+      familyId: family.familyId,
+      familyName: family.familyName,
+      shortName: family.shortName,
+      emoji: family.emoji,
+      completed: family.completedPractices,
+      total: family.totalPractices,
+      percent: family.percent,
+    })),
+  };
 }

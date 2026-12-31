@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { domainMastery, familyMastery, practiceAnalytics } from "./analytics";
+import {
+  domainMastery,
+  familyMastery,
+  practiceAnalytics,
+  practiceDistribution,
+  practiceMomentum,
+} from "./analytics";
 import { parsePracticeId } from "./ids";
 import type { PracticeEvidenceEntryV3, PracticeEvidenceV3 } from "./types";
 
@@ -149,5 +155,76 @@ describe("practice analytics", () => {
     expect(domainMastery(evidence)).toHaveLength(160);
     expect(familyMastery(evidence)).toHaveLength(12);
     expect(domainMastery(evidence)[0].domainId).toBe("bhakti-yoga");
+  });
+});
+
+describe("practice momentum", () => {
+  const NOW = new Date("2026-12-30T15:00:00.000Z");
+  const hoursAgo = (hours: number) =>
+    new Date(NOW.getTime() - hours * 3600 * 1000).toISOString();
+
+  it("returns zeros and an empty 30-day trend", () => {
+    const momentum = practiceMomentum(emptyStore(), NOW);
+    expect(momentum.currentStreak).toBe(0);
+    expect(momentum.longestStreak).toBe(0);
+    expect(momentum.practicedToday).toBe(false);
+    expect(momentum.lastPracticeDate).toBeNull();
+    expect(momentum.dueCount).toBe(0);
+    expect(momentum.dueNextAt).toBeNull();
+    expect(momentum.trend).toHaveLength(30);
+    expect(momentum.trend[29].date).toBe("2026-12-30");
+    expect(momentum.trend.every((point) => point.count === 0 && point.minutes === 0)).toBe(true);
+  });
+
+  it("aggregates streaks, minutes, due reviews and the 30-day trend", () => {
+    const evidence = storeWith([
+      makeEntry("observation:L0:1", { completedAt: hoursAgo(1), durationSec: 600 }),
+      makeEntry("observation:L0:2", { completedAt: hoursAgo(20), durationSec: 300, attempts: 3 }),
+      makeEntry("observation:L0:3", { completedAt: hoursAgo(44), durationSec: 300, attempts: 3 }),
+      makeEntry("hatha-yoga:L0:1", { completedAt: hoursAgo(240), durationSec: 600 }),
+    ]);
+    const momentum = practiceMomentum(evidence, NOW);
+    expect(momentum.currentStreak).toBe(3);
+    expect(momentum.longestStreak).toBe(3);
+    expect(momentum.practicedToday).toBe(true);
+    expect(momentum.activeDaysLast7).toBe(3);
+    expect(momentum.activeDaysLast30).toBe(4);
+    expect(momentum.totalEntries).toBe(4);
+    expect(momentum.totalMinutes).toBe(30);
+    expect(momentum.dueCount).toBe(1);
+    expect(momentum.dueNextAt).toBeTruthy();
+    expect(momentum.trend).toHaveLength(30);
+    expect(momentum.trend[29]).toEqual({ date: "2026-12-30", count: 1, minutes: 10 });
+    expect(momentum.trend[27].count).toBe(1);
+    expect(momentum.trend[19].count).toBe(1);
+  });
+});
+
+describe("practice distribution", () => {
+  it("is empty for a fresh store", () => {
+    const distribution = practiceDistribution(emptyStore());
+    expect(distribution.byLevel).toEqual({ L0: 0, L1: 0, L2: 0, L3: 0, L4: 0, L5: 0 });
+    expect(distribution.byFamily).toHaveLength(12);
+    expect(distribution.byFamily.every((family) => family.completed === 0)).toBe(true);
+  });
+
+  it("counts completed practices by level and family", () => {
+    const evidence = storeWith([
+      makeEntry("observation:L0:1"),
+      makeEntry("observation:L0:2"),
+      makeEntry("bhakti-yoga:L2:1"),
+    ]);
+    const distribution = practiceDistribution(evidence);
+    expect(distribution.byLevel).toEqual({ L0: 2, L1: 0, L2: 1, L3: 0, L4: 0, L5: 0 });
+
+    const consciousness = distribution.byFamily.find(
+      (family) => family.familyId === "consciousness-awareness",
+    );
+    expect(consciousness).toMatchObject({ completed: 2, total: 960, percent: 0 });
+
+    const spiritual = distribution.byFamily.find(
+      (family) => family.familyId === "spiritual-yogic",
+    );
+    expect(spiritual).toMatchObject({ completed: 1, total: 1380 });
   });
 });
