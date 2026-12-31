@@ -16,6 +16,8 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import { useAppAmbient, ENGINE_SRC } from "@/contexts/AppAmbientContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { ambientSession } from "@/lib/session-shell/ambientSession";
@@ -74,10 +76,11 @@ function scrimOpacity(intensity: number): number {
 }
 
 export default function GlobalAmbientBackground() {
-  const { settings, reportScenes, reportThemes } = useAppAmbient();
+  const { settings, reportScenes, reportThemes, fullscreen, openFullscreen, closeFullscreen, setSceneId } = useAppAmbient();
   const { mode } = useTheme();
   const engineTheme = resolveEngineTheme(settings.themeId, mode);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const fullRef = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [ducking, setDucking] = useState(false);
@@ -224,6 +227,45 @@ export default function GlobalAmbientBackground() {
     };
   }, [effectiveEnabled, settings.muted]);
 
+  const closeAmbientFull = useCallback(() => {
+    try {
+      const w = fullRef.current?.contentWindow as unknown as { ConsciousAmbient?: { scene?: string } } | null;
+      const sc = w?.ConsciousAmbient?.scene;
+      if (sc) setSceneId(sc);
+    } catch {
+      /* ignore */
+    }
+    closeFullscreen();
+  }, [closeFullscreen, setSceneId]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeAmbientFull();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [fullscreen, closeAmbientFull]);
+
+  // Double-clicking anywhere non-interactive on the app opens the ambient-only view.
+  useEffect(() => {
+    if (fullscreen) return;
+    const onDbl = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (!target || typeof target.closest !== "function") return;
+      if (
+        target.closest(
+          "button, a, input, select, textarea, label, [role='button'], [role='switch'], [contenteditable='true']",
+        )
+      ) {
+        return;
+      }
+      openFullscreen();
+    };
+    window.addEventListener("dblclick", onDbl);
+    return () => window.removeEventListener("dblclick", onDbl);
+  }, [fullscreen, openFullscreen]);
+
   // Push settings into the engine, retrying until it accepts them. The engine
   // can still be mid-boot right after `ready` flips, and a dropped push would
   // otherwise leave the background on the wrong world or the wrong theme.
@@ -242,9 +284,39 @@ export default function GlobalAmbientBackground() {
     };
   }, [effectiveEnabled, ready, pushSettings]);
 
-  if (!effectiveEnabled) return null;
+  const fullscreenView = fullscreen
+    ? createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Ambient view"
+          className="fixed inset-0 z-[200] bg-black"
+        >
+          <iframe
+            ref={fullRef}
+            title="Ambient fullscreen"
+            src={`/ambient-atmospheres.html?v=29&theme=${encodeURIComponent(engineTheme)}#${encodeURIComponent(settings.sceneId)}`}
+            className="absolute inset-0 h-full w-full border-0"
+            allow="autoplay; fullscreen"
+          />
+          <button
+            type="button"
+            onClick={closeAmbientFull}
+            aria-label="Close ambient view"
+            title="Close ambient view"
+            className="fixed right-4 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-[220] grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-black/50 text-white shadow-lg backdrop-blur-md transition hover:bg-black/70"
+          >
+            <X className="h-5 w-5" aria-hidden />
+          </button>
+        </div>,
+        document.body,
+      )
+    : null;
+
+  if (!effectiveEnabled) return fullscreenView;
 
   return (
+    <>
     <div
       aria-hidden="true"
       data-app-ambient-bg="true"
@@ -281,5 +353,7 @@ export default function GlobalAmbientBackground() {
         style={{ opacity: scrimOpacity(settings.intensity) }}
       />
     </div>
+    {fullscreenView}
+    </>
   );
 }

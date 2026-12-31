@@ -107,6 +107,9 @@ interface AppAmbientContextValue {
   themes: { id: string; name: string }[];
   reportScenes: (scenes: { id: string; name: string }[]) => void;
   reportThemes: (themes: { id: string; name: string }[]) => void;
+  fullscreen: boolean;
+  openFullscreen: () => void;
+  closeFullscreen: () => void;
 }
 
 const AppAmbientContext = createContext<AppAmbientContextValue | null>(null);
@@ -115,6 +118,7 @@ export function AppAmbientProvider({ children }: { children: ReactNode }) {
   const [settings, setSettingsState] = useState<AppAmbientSettings>(() => loadSettings());
   const [scenes, setScenes] = useState<{ id: string; name: string }[]>([]);
   const [themes, setThemes] = useState<{ id: string; name: string }[]>([]);
+  const [fullscreen, setFullscreen] = useState(false);
 
   useEffect(() => {
     try {
@@ -169,15 +173,19 @@ export function AppAmbientProvider({ children }: { children: ReactNode }) {
   const reset = useCallback(() => setSettingsState({ ...defaultSettings(), enabled: true }), []);
   const reportScenes = useCallback((next: { id: string; name: string }[]) => setScenes(next), []);
   const reportThemes = useCallback((next: { id: string; name: string }[]) => setThemes(next), []);
+  const openFullscreen = useCallback(() => setFullscreen(true), []);
+  const closeFullscreen = useCallback(() => setFullscreen(false), []);
 
   const value = useMemo<AppAmbientContextValue>(
     () => ({
       settings, setSettings, update, toggleEnabled, setSceneId, nextScene, prevScene, randomScene,
       setThemeId, setVolume, toggleMuted, setMuted, setIntensity, reset, scenes, themes, reportScenes, reportThemes,
+      fullscreen, openFullscreen, closeFullscreen,
     }),
     [
       settings, setSettings, update, toggleEnabled, setSceneId, nextScene, prevScene, randomScene,
       setThemeId, setVolume, toggleMuted, setMuted, setIntensity, reset, scenes, themes, reportScenes, reportThemes,
+      fullscreen, openFullscreen, closeFullscreen,
     ],
   );
 
