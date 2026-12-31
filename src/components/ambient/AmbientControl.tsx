@@ -62,8 +62,8 @@ export default function AmbientControl({ size = "sm" }: SizeProps) {
     <div ref={wrapRef} className="relative">
       <button
         type="button"
-        onClick={() => { setOpen(false); openFullscreen(); }}
-        aria-label="Open ambient view"
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Ambient background"
         aria-haspopup="dialog"
         aria-expanded={open}
         title="Ambient background"
@@ -201,7 +201,20 @@ export default function AmbientControl({ size = "sm" }: SizeProps) {
             </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/40 pt-3">
+          <div className="mt-3 border-t border-border/40 pt-3">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openFullscreen();
+              }}
+              className="w-full rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-[11px] font-medium text-primary transition hover:bg-primary/20"
+            >
+              Open ambient full screen
+            </button>
+          </div>
+
+          <div className="mt-2 flex items-center justify-between gap-2">
             <p className="text-[10px] leading-relaxed text-muted-foreground">
               Tap anywhere once to allow sound. Saved on this device.
             </p>
