@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { usePracticeMirror } from "@/hooks/usePracticeMirror";
-import type { PracticeInsight } from "@/lib/practice/universe/analytics";
+import { practiceInsightRoute } from "./practiceLinks";
 
 interface PracticeMasterySectionProps {
   level: number;
@@ -9,14 +9,6 @@ interface PracticeMasterySectionProps {
 }
 
 const LEVEL_KEYS = ["L0", "L1", "L2", "L3", "L4", "L5"] as const;
-
-export function practiceInsightRoute(insight: PracticeInsight): string {
-  const params = new URLSearchParams();
-  if (insight.domainId) params.set("domain", insight.domainId);
-  if (insight.practiceId) params.set("practice", insight.practiceId);
-  const query = params.toString();
-  return query ? `/app/practice?${query}` : "/app/practice";
-}
 
 export function PracticeMasterySection({ level, onOpenRoute }: PracticeMasterySectionProps) {
   const { ready, model, isEmpty } = usePracticeMirror();
@@ -56,6 +48,14 @@ export function PracticeMasterySection({ level, onOpenRoute }: PracticeMasterySe
         <StatTile label="Practices" value={analytics.totals.completedPractices.toLocaleString()} />
         <StatTile label="Minutes" value={momentum.totalMinutes.toLocaleString()} />
       </div>
+
+      {analytics.totals.sampleSize < 5 && (
+        <p className="mt-2 text-[10.5px] text-muted-foreground/70">
+          Early signal — {analytics.totals.sampleSize} practice
+          {analytics.totals.sampleSize === 1 ? "" : "s"} recorded so far. Insights sharpen as
+          evidence grows.
+        </p>
+      )}
 
       {level >= 2 && startedFamilies.length > 0 && (
         <div className="mt-4 space-y-2">

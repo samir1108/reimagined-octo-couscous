@@ -1,7 +1,8 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PracticeMasterySection, practiceInsightRoute } from "./PracticeMasterySection";
+import { PracticeMasterySection } from "./PracticeMasterySection";
+import { practiceInsightRoute } from "./practiceLinks";
 import { writeEvidenceV3 } from "@/lib/practice/universe/storage";
 import type { PracticeEvidenceV3 } from "@/lib/practice/universe/types";
 
