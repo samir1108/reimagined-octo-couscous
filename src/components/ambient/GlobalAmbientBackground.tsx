@@ -20,8 +20,6 @@ import { useAppAmbient, ENGINE_SRC } from "@/contexts/AppAmbientContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { ambientSession } from "@/lib/session-shell/ambientSession";
 import { AMBIENT_DUCK_EVENT } from "@/lib/session-shell/ambientPresets";
-import AmbientThreeLayer from "@/components/ambient/three/AmbientThreeLayer";
-import { THREE_AMBIENT_SCENES } from "@/components/ambient/three/registry";
 
 const DUCK_FACTOR = 0.35;
 const PUSH_RETRY_MS = 220;
@@ -79,7 +77,6 @@ export default function GlobalAmbientBackground() {
   const { settings, reportScenes, reportThemes } = useAppAmbient();
   const { mode } = useTheme();
   const engineTheme = resolveEngineTheme(settings.themeId, mode);
-  const threeDark = engineTheme === "dark";
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -246,26 +243,6 @@ export default function GlobalAmbientBackground() {
   }, [effectiveEnabled, ready, pushSettings]);
 
   if (!effectiveEnabled) return null;
-
-  const threeScene = THREE_AMBIENT_SCENES[settings.sceneId];
-
-  if (threeScene) {
-    return (
-      <div
-        aria-hidden="true"
-        data-app-ambient-bg="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-        style={{ isolation: "isolate" }}
-      >
-        <AmbientThreeLayer sceneId={settings.sceneId} dark={threeDark} Scene={threeScene} />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-background/10 dark:bg-black/20"
-          style={{ opacity: scrimOpacity(settings.intensity) }}
-        />
-      </div>
-    );
-  }
 
   return (
     <div

@@ -57,10 +57,10 @@ function sceneForNow(): string {
   const hour = new Date().getHours();
   const slot = Math.floor(hour / 6); // 0 night, 1 morning, 2 afternoon, 3 evening
   const picks = [
-    ["cosmos", "abyss", "nebula", "aurora", "wormhole"],
-    ["meadow", "forest", "ocean", "mist", "bamboo"],
-    ["pool", "sakura", "lanterns", "falls", "koi"],
-    ["embers", "synth", "city", "rain", "vinyl"],
+    ["vaikunthrealm", "cosmicvoid", "nebuladream", "arcticaurora", "wormholetunnel"],
+    ["monsoonwindow", "himalayansunrise", "vipassanaforest", "lotuslake", "japanesezengarden"],
+    ["lotuslake", "cherryblossomvalley", "skylanternfestival", "waterfallsanctuary", "monsoonfields"],
+    ["chaiunarainybalcony", "terracesummernight", "cyberpunkcity", "moonlitocean", "gratitudegarden"],
   ];
   const options = picks[slot] ?? picks[0];
   return options[Math.floor((Date.now() / 1000 / 60 / 3) % options.length)];
