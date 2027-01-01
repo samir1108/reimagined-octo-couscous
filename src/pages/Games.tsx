@@ -7,7 +7,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { GAMES, type GameDefinition } from "@/lib/games/games";
 import { getGamesByCategory } from "@/lib/capabilityMap";
 
@@ -56,12 +56,6 @@ export default function GamesPage() {
           <p className="text-white/50 text-sm">
             Cognitive training exercises. Play them standalone or as part of a program.
           </p>
-          <Link
-            to="/app/games/arcade"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 px-4 py-2 text-xs font-medium text-white transition hover:brightness-110"
-          >
-            Open the Arcade — 120 new games →
-          </Link>
         </div>
       </header>
 

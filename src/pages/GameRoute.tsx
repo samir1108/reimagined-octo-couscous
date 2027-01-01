@@ -2,9 +2,6 @@ import { useParams, Navigate } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { getGame } from "@/games/shell/gameRegistry";
 import { getLabGame } from "@/games/shell/labRegistry";
-import { getArcadeGame } from "@/games/arcade/catalog";
-
-const ArcadeGameLazy = lazy(() => import("@/games/arcade/ArcadeGame"));
 
 const loaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
   "bell-in-the-wind":        () => import("@/games/games/BellInTheWind"),
@@ -253,14 +250,6 @@ export function hasGameLoader(gameId: string): boolean {
 
 export default function GameRoute() {
   const { gameId = "" } = useParams();
-  const arcade = getArcadeGame(gameId);
-  if (arcade) {
-    return (
-      <Suspense fallback={<div className="fixed inset-0 bg-black" />}>
-        <ArcadeGameLazy />
-      </Suspense>
-    );
-  }
   const game = getGame(gameId) || getLabGame(gameId);
   if (!game || !loaders[gameId]) {
     return <Navigate to="/app/games" replace />;
