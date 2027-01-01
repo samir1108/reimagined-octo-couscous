@@ -7,6 +7,7 @@
    Keep this list in sync with the <link> in index.html. */
 
 @import './design-system/tokens/generated.css';
+@import './design-system/tokens/enhancements.css';
 
 @tailwind base;
 @tailwind components;

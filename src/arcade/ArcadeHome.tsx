@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { applyUniverse, clearUniverse } from "@/design-system/universeTheme";
 import { ArrowLeft, Search, Sparkles } from "lucide-react";
 import { ALL_GAMES, GAMES_BY_UNIVERSE, UNIVERSES, UNIVERSE_BY_ID } from "./catalog";
 import { hasArcadeImpl } from "./games/impls";
@@ -10,6 +11,11 @@ export default function ArcadeHome() {
   const [uid, setUid] = useState(UNIVERSES[0].id);
   const [q, setQ] = useState("");
   const uni = UNIVERSE_BY_ID[uid];
+
+  useEffect(() => {
+    applyUniverse(uid);
+    return () => clearUniverse();
+  }, [uid]);
 
   const results = useMemo(() => {
     const query = q.trim().toLowerCase();

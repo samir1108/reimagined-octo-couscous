@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Play, RotateCcw, Trophy } from "lucide-react";
 import { getArcadeGame, UNIVERSE_BY_ID } from "./catalog";
+import { applyUniverse, clearUniverse } from "@/design-system/universeTheme";
 import { IMPLS } from "./games/impls";
 import { mulberry32, sfx } from "./kernel/prng";
 import { getProgress, recordRun, type ArcadeProgress } from "./kernel/types";
@@ -37,6 +38,11 @@ export default function ArcadePlayer() {
     if (game) setProg(getProgress(game.id));
     setPhase("intro");
   }, [game]);
+
+  useEffect(() => {
+    applyUniverse(uni?.id);
+    return () => clearUniverse();
+  }, [uni?.id]);
 
   const accent = uni?.color || "#a78bfa";
   const duration = game ? DURATION[game.mode] || 45 : 45;

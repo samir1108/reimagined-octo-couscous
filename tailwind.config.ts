@@ -1,6 +1,4 @@
 import type { Config } from "tailwindcss";
-import tailwindAnimate from "tailwindcss-animate";
-import tailwindTypography from "@tailwindcss/typography";
 
 export default {
   darkMode: ["class"],
@@ -16,11 +14,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"],
-        editorial: ["'Fraunces', Georgia, serif"],
-        body: ["'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"],
-        sans: ["'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"],
-        sacred: ["'Fraunces', Georgia, serif"],
+        display: ["'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"],
+        editorial: ["'Cormorant Garamond', Georgia, serif"],
+        body: ["'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"],
+        sans: ["'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"],
+        sacred: ["'Cormorant Garamond', Georgia, serif"],
       },
       letterSpacing: {
         tightest: "-0.045em",
@@ -29,9 +27,6 @@ export default {
         snug: "-0.011em",
       },
       fontSize: {
-        xs: ["0.875rem", { lineHeight: "1.25rem" }],
-        sm: ["0.9375rem", { lineHeight: "1.5rem" }],
-        base: ["1rem", { lineHeight: "1.6" }],
         "display-2xl": ["clamp(3rem, 8vw, 6.25rem)", { lineHeight: "1.02", letterSpacing: "-0.04em", fontWeight: "700" }],
         "display-xl": ["clamp(2.5rem, 6.5vw, 5rem)", { lineHeight: "1.04", letterSpacing: "-0.035em", fontWeight: "700" }],
         "display-lg": ["clamp(2rem, 5vw, 3.75rem)", { lineHeight: "1.06", letterSpacing: "-0.03em", fontWeight: "700" }],
@@ -159,16 +154,7 @@ export default {
   "sunrise": "hsl(var(--sunrise))",
   "golden": {
     "DEFAULT": "hsl(var(--golden))",
-    "soft": "hsl(var(--golden-soft))",
-    "deep": "hsl(var(--golden-deep))"
-  },
-  "gold-leaf": "hsl(var(--gold-leaf, var(--gold-300)))",
-  "glass": {
-    "bg": "hsl(var(--glass-2-bg))",
-    "border": "hsl(var(--glass-2-border))",
-    "highlight": "hsl(var(--glass-2-highlight))",
-    "subtle": "hsl(var(--glass-1-bg))",
-    "nav": "hsl(var(--glass-nav-bg, var(--glass-2-bg)))"
+    "soft": "hsl(var(--golden-soft))"
   },
   "sidebar": {
     "DEFAULT": "hsl(var(--sidebar-background))",
@@ -188,21 +174,6 @@ export default {
         card: "var(--radius-card)",
         featured: "var(--radius-featured)",
         pill: "var(--radius-pill)",
-      },
-      boxShadow: {
-        elevated: "var(--shadow-elevated)",
-        card: "var(--shadow-card)",
-        glow: "var(--shadow-glow)",
-        "glow-strong": "var(--shadow-glow-strong)",
-        golden: "var(--shadow-golden)",
-        gilt: "var(--shadow-gilt)",
-        "elev-1": "var(--elev-1)",
-        "elev-2": "var(--elev-2)",
-        "elev-3": "var(--elev-3)",
-        "elev-4": "var(--elev-4)",
-      },
-      backdropBlur: {
-        xs: "2px",
       },
       keyframes: {
         "accordion-down": {
@@ -225,5 +196,5 @@ export default {
       },
     },
   },
-  plugins: [tailwindAnimate, tailwindTypography],
+  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
 } satisfies Config;
