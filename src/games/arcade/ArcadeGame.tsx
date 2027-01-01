@@ -983,6 +983,10 @@ export default function ArcadeGame() {
       if (simRef.current) {
         simRef.current.w = w;
         simRef.current.h = h;
+        if (!simRef.current.px && !simRef.current.py) {
+          simRef.current.px = w / 2;
+          simRef.current.py = h * 0.84;
+        }
       }
     };
     resize();
