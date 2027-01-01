@@ -2,6 +2,7 @@ import type { ArcadeImplFactory } from "../kernel/types";
 import { clamp } from "../kernel/prng";
 import { glow, noGlow, rr } from "../kernel/kit";
 import { gameSlugId } from "../catalog";
+import oneFlameFlagship from "./flagship/oneFlame";
 
 /* 001 — The One Flame (Drishti) */
 const oneFlame: ArcadeImplFactory = (c) => {
@@ -521,7 +522,7 @@ const openHand: ArcadeImplFactory = (c) => {
 };
 
 export const IMPLS: Record<string, ArcadeImplFactory> = {
-  [gameSlugId(1, "The One Flame")]: oneFlame,
+  [gameSlugId(1, "The One Flame")]: oneFlameFlagship,
   [gameSlugId(301, "The Vanishing List")]: vanishingList,
   [gameSlugId(326, "Closing the Gates")]: closingGates,
   [gameSlugId(351, "The Unbroken Stream")]: unbrokenStream,

@@ -15,7 +15,7 @@ const REFLECTIONS: Record<string, string> = {
   vairagya: "The hand opened. What stayed is yours.",
 };
 
-const DURATION: Record<string, number> = { short: 45, medium: 60, deep: 90 };
+const DURATION: Record<string, number> = { short: 72, medium: 90, deep: 120 };
 
 type Phase = "intro" | "play" | "done";
 
