@@ -319,6 +319,8 @@ const Loops                     = lazy(lazyImporters.Loops);
 const LoopDetail                = lazy(lazyImporters.LoopDetail);
 const AdminSEO                  = lazy(lazyImporters.AdminSEO);
 const Games                     = lazy(lazyImporters.Games);
+const ArcadeHomePage            = lazy(() => import("@/arcade/ArcadeHome"));
+const ArcadePlayerPage          = lazy(() => import("@/arcade/ArcadePlayer"));
 const GameRoute                 = lazy(lazyImporters.GameRoute);
 const GamesPage                 = lazy(lazyImporters.GamesPage);
 const PracticesPage             = lazy(lazyImporters.PracticesPage);
@@ -621,6 +623,8 @@ const App = () => (
                     <Route path="integrations" element={<SignalConsentCenterPage />} />
                      <Route path="sentient" element={<SentientDashboard />} />
                      <Route path="games" element={<GamesPage />} />
+                     <Route path="arcade" element={<ArcadeHomePage />} />
+                     <Route path="arcade/:gameId" element={<ArcadePlayerPage />} />
                      <Route path="games/:gameId" element={<GameRoute />} />
                      <Route path="games-insights" element={<GameInsights />} />
                      <Route path="practices" element={<PracticesPage />} />
