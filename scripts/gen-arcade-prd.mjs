@@ -1,4 +1,4 @@
-import fs from "fs";
+﻿import fs from "fs";
 import path from "path";
 import { UNIVERSES } from "../docs/arcade-300/games.data.mjs";
 
@@ -62,6 +62,7 @@ function parseUniverse(u, ui) {
 }
 
 const ALL = UNIVERSES.map(parseUniverse);
+const TOTAL = ALL.reduce((n, u) => n + u.games.length, 0);
 
 let lineCount = 0;
 const out = [];
@@ -70,12 +71,12 @@ const emit = (s = "") => {
   for (const l of lines) out.push(l);
 };
 
-/* ─────────────────────────── front matter ─────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ front matter â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function frontMatter() {
   const total = ALL.reduce((n, u) => n + u.games.length, 0);
-  emit(`# Conscious Arcade 300 — Product Requirements Document`);
+  emit(`# Conscious Arcade 300 â€” Product Requirements Document`);
   emit(``);
-  emit(`> **Status:** Draft 1.0 · **Owner:** ConsciousOS · **Scope:** 300 original games across 12 universes · **Audience:** AI implementation agents, game designers, engineers, QA`);
+  emit(`> **Status:** Draft 1.0 Â· **Owner:** ConsciousOS Â· **Scope:** ${total} original games across ${ALL.length} universes Â· **Audience:** AI implementation agents, game designers, engineers, QA`);
   emit(`>`);
   emit(`> This document is the single source of truth for building the Conscious Arcade. Every game has an ID, a fantasy, a core loop, a level curve, an art/audio direction, telemetry, accessibility requirements, acceptance tests and a prompt-ready build brief.`);
   emit(``);
@@ -112,7 +113,7 @@ function frontMatter() {
   /* 1 */
   emit(`## 1. Executive Summary`);
   emit(``);
-  emit(`The Conscious Arcade is **${total} original games** organised into **12 universes**. It is not a mini-game collection or a set of reskins. Each game is a complete, authored experience with:`);
+  emit(`The Conscious Arcade is **${total} original games** organised into **${ALL.length} universes**. It is not a mini-game collection or a set of reskins. Each game is a complete, authored experience with:`);
   emit(``);
   emit(`- a distinct fantasy and emotional arc;`);
   emit(`- one legible core verb and a deep mastery curve;`);
@@ -121,18 +122,18 @@ function frontMatter() {
   emit(`- evidence-backed telemetry that feeds the user's twin, V-level and capability model;`);
   emit(`- a strict accessibility and wellbeing baseline.`);
   emit(``);
-  emit(`### 1.1 Why 300`);
+  emit(`### 1.1 Why ${total}`);
   emit(``);
   emit(`A single game is a feature. A universe is a habit. A library of 300 games across 12 universes gives every nervous-system state, time-of-day and level of readiness a door to walk through.`);
-  emit(`Users do not need to choose the "right" game — the Arcade's recommendation layer maps current state (energy, time budget, V-level, active loop) to a universe and three candidate games.`);
+  emit(`Users do not need to choose the "right" game â€” the Arcade's recommendation layer maps current state (energy, time budget, V-level, active loop) to a universe and three candidate games.`);
   emit(``);
   emit(`### 1.2 What ships`);
   emit(``);
   emit(`| Deliverable | Target |`);
   emit(`|---|---|`);
-  emit(`| Playable games | 300 (12 × 25) |`);
-  emit(`| Universes | 12 |`);
-  emit(`| Game modes | 3 — Short, Medium, Deep |`);
+  emit(`| Playable games | 300 (12 Ã— 25) |`);
+  emit(`| Universes | ${ALL.length} |`);
+  emit(`| Game modes | 3 â€” Short, Medium, Deep |`);
   emit(`| Shared kernel modules | 1 deterministic kernel + 18 subsystems |`);
   emit(`| Locales at launch | en, hi (architecture supports 24) |`);
   emit(`| Platforms | Web PWA (primary), iOS/Android wrappers, tablet |`);
@@ -144,7 +145,7 @@ function frontMatter() {
   emit(``);
   emit(`**Return Rate after 7 days for players who complete one Short game in each of three universes.**`);
   emit(``);
-  emit(`Secondary stars: session completion rate ≥ 78%, "I felt something" feedback ≥ 60%, D7 retention ≥ 35%, no dark patterns.`);
+  emit(`Secondary stars: session completion rate â‰¥ 78%, "I felt something" feedback â‰¥ 60%, D7 retention â‰¥ 35%, no dark patterns.`);
   emit(``);
   emit(`---`);
   emit(``);
@@ -154,7 +155,7 @@ function frontMatter() {
   emit(``);
   emit(`### 2.1 Vision`);
   emit(``);
-  emit(`An inner training world disguised as play. Every game is a mirror that teaches attention, breath, feeling, thinking and being — using mechanics that feel like games, not exercises.`);
+  emit(`An inner training world disguised as play. Every game is a mirror that teaches attention, breath, feeling, thinking and being â€” using mechanics that feel like games, not exercises.`);
   emit(``);
   emit(`### 2.2 Design Pillars`);
   emit(``);
@@ -168,7 +169,7 @@ function frontMatter() {
     ["Every Session Leaves Evidence", "One outcome record per finished session, with protagonist metrics tied to the trained faculty."],
     ["Works Offline, Works Muted, Works One-Handed", "No game requires sound, a network, or two hands to be playable."],
   ].entries()) {
-    emit(`**Pillar ${i + 1} — ${title}.** ${body}`);
+    emit(`**Pillar ${i + 1} â€” ${title}.** ${body}`);
     emit(``);
   }
   emit(`### 2.3 Non-Negotiables`);
@@ -205,30 +206,30 @@ function frontMatter() {
   emit(`2. **When I feel flat, I want to be surprised by beauty and play.**`);
   emit(`3. **When I am restless, I want a game that meets my energy and then slows it.**`);
   emit(`4. **When I have 20 minutes, I want depth: strategy, narrative, mastery.**`);
-  emit(`5. **When I finish, I want a quiet record of what happened — not a slot machine.**`);
+  emit(`5. **When I finish, I want a quiet record of what happened â€” not a slot machine.**`);
   emit(``);
   emit(`### 3.3 Metrics`);
   emit(``);
   emit(`| Metric | Definition | Target |`);
   emit(`|---|---|---|`);
-  emit(`| First-session completion | % of started games finished or intentionally ended | ≥ 80% |`);
-  emit(`| Short game D1 repeat | % playing any arcade game again next day | ≥ 30% |`);
-  emit(`| Universe breadth | Median universes tried per week | ≥ 2 |`);
-  emit(`| Mastery progression | % sessions that beat previous best | 35–55% |`);
-  emit(`| Felt shift | Post-session one-tap "How do you feel?" | ≥ 60% positive |`);
-  emit(`| Reflective writing | % deep sessions ending with a note | ≥ 25% |`);
-  emit(`| Crash-free sessions | Crash-free rate | ≥ 99.7% |`);
+  emit(`| First-session completion | % of started games finished or intentionally ended | â‰¥ 80% |`);
+  emit(`| Short game D1 repeat | % playing any arcade game again next day | â‰¥ 30% |`);
+  emit(`| Universe breadth | Median universes tried per week | â‰¥ 2 |`);
+  emit(`| Mastery progression | % sessions that beat previous best | 35â€“55% |`);
+  emit(`| Felt shift | Post-session one-tap "How do you feel?" | â‰¥ 60% positive |`);
+  emit(`| Reflective writing | % deep sessions ending with a note | â‰¥ 25% |`);
+  emit(`| Crash-free sessions | Crash-free rate | â‰¥ 99.7% |`);
   emit(``);
   emit(`---`);
   emit(``);
 
   /* 4 */
-  emit(`## 4. Design Foundations — What "World-Class" Means`);
+  emit(`## 4. Design Foundations â€” What "World-Class" Means`);
   emit(``);
   emit(`### 4.1 The First 30 Seconds`);
   emit(``);
   emit(`1. Title card: name, one line fantasy, and a single Begin button within 800 ms of tap.`);
-  emit(`2. The game teaches by doing — the first interaction is always obvious and forgiving.`);
+  emit(`2. The game teaches by doing â€” the first interaction is always obvious and forgiving.`);
   emit(`3. The first success arrives within 6 seconds and shows one clear cause-and-effect moment.`);
   emit(`4. A single, beautiful sound confirms the first success.`);
   emit(`5. There is never a tutorial wall on first open.`);
@@ -237,9 +238,9 @@ function frontMatter() {
   emit(``);
   emit(`| Mode | Length | Structure | Save |`);
   emit(`|---|---|---|---|`);
-  emit(`| Short | 2–8 min | 1–5 rounds, immediate score, quick finish | Best score + streak |`);
-  emit(`| Medium | 10–20 min | 3 acts, one escalation, new mechanic per act | Stage checkpoint |`);
-  emit(`| Deep | 20–45 min | 5 acts, narrative or systemic arc, 2–3 endings | Full run save |`);
+  emit(`| Short | 2â€“8 min | 1â€“5 rounds, immediate score, quick finish | Best score + streak |`);
+  emit(`| Medium | 10â€“20 min | 3 acts, one escalation, new mechanic per act | Stage checkpoint |`);
+  emit(`| Deep | 20â€“45 min | 5 acts, narrative or systemic arc, 2â€“3 endings | Full run save |`);
   emit(``);
   emit(`### 4.3 The Escalation Law`);
   emit(``);
@@ -247,7 +248,7 @@ function frontMatter() {
   emit(``);
   emit(`### 4.4 Mastery Signals`);
   emit(``);
-  emit(`Every game must define an explicit mastery sign — what a 100-hour player does visibly better than a 1-hour player: smoother paths, earlier anticipation, fewer corrections, longer stillness, better timing margins.`);
+  emit(`Every game must define an explicit mastery sign â€” what a 100-hour player does visibly better than a 1-hour player: smoother paths, earlier anticipation, fewer corrections, longer stillness, better timing margins.`);
   emit(``);
   emit(`### 4.5 Failure Philosophy`);
   emit(``);
@@ -263,17 +264,17 @@ function frontMatter() {
   emit(``);
   emit(`### 4.7 Delight Budget`);
   emit(``);
-  emit(`Every game must have at least **three wow moments** — bespoke micro-delights such as a crescendo, a reveal, a transformation, a harmonic bloom or a physical feedback surprise. Each game spec lists a Delight Beat in "Content & Progression".`);
+  emit(`Every game must have at least **three wow moments** â€” bespoke micro-delights such as a crescendo, a reveal, a transformation, a harmonic bloom or a physical feedback surprise. Each game spec lists a Delight Beat in "Content & Progression".`);
   emit(``);
   emit(`---`);
   emit(``);
 
   /* 5 */
-  emit(`## 5. The Twelve Universes`);
+  emit(`## 5. The ${ALL.length} Universes`);
   emit(``);
   emit(`| # | Universe | Faculty | Palette | Sound | Games |`);
   emit(`|---|---|---|---|---|---|`);
-  ALL.forEach((u, i) => emit(`| ${i + 1} | ${u.name} — ${u.title.split("—")[1]?.trim() || u.title} | ${u.focus} | ${u.palette} | ${u.sound} | ${u.games.length} |`));
+  ALL.forEach((u, i) => emit(`| ${i + 1} | ${u.name} â€” ${u.title.split("â€”")[1]?.trim() || u.title} | ${u.focus} | ${u.palette} | ${u.sound} | ${u.games.length} |`));
   emit(``);
   emit(`Each universe has a shared art direction, a shared audio engine preset, a shared input grammar, and a signature collection meta-layer (e.g. Drishti has "flames lit", Prana has "breath cycles", Rasa has "ragas heard").`);
   emit(``);
@@ -287,16 +288,16 @@ function frontMatter() {
   emit(``);
   emit(`### 6.1 Kernel Layers`);
   emit(``);
-  emit(`1. **Clock** — fixed timestep 60 Hz simulation + variable render interpolation. Deterministic given seed.`);
-  emit(`2. **Scene Manager** — boot / intro / teach / play / reflect / complete; pause-safe.`);
-  emit(`3. **Input Abstraction** — pointer, touch, keyboard, gamepad, microphone level, camera motion, device motion. Every input maps to the same semantic events.`);
-  emit(`4. **Game Contract** — init, update(dt), render(ctx), onPointer, onKey, onMic, onMotion, onPause, onResume, onComplete.`);
-  emit(`5. **Asset Kit** — palette tokens, glow, vignette, noise, particle library, text renderer, icon set.`);
-  emit(`6. **Audio Bus** — generative bed, SFX voices, score-reactive adaptivity; one shared WebAudio context.`);
-  emit(`7. **Progression** — best score, mastery level, streaks, unlock flags, per-game localStorage schema and cloud sync.`);
-  emit(`8. **Telemetry** — buffered events, batched; offline queue; one outcome per session.`);
-  emit(`9. **Accessibility** — reduced motion, high contrast, large targets, captions, haptics-off, sound-off, colour-blind palettes.`);
-  emit(`10. **Localisation** — string table, RTL support for copy outside play.`);
+  emit(`1. **Clock** â€” fixed timestep 60 Hz simulation + variable render interpolation. Deterministic given seed.`);
+  emit(`2. **Scene Manager** â€” boot / intro / teach / play / reflect / complete; pause-safe.`);
+  emit(`3. **Input Abstraction** â€” pointer, touch, keyboard, gamepad, microphone level, camera motion, device motion. Every input maps to the same semantic events.`);
+  emit(`4. **Game Contract** â€” init, update(dt), render(ctx), onPointer, onKey, onMic, onMotion, onPause, onResume, onComplete.`);
+  emit(`5. **Asset Kit** â€” palette tokens, glow, vignette, noise, particle library, text renderer, icon set.`);
+  emit(`6. **Audio Bus** â€” generative bed, SFX voices, score-reactive adaptivity; one shared WebAudio context.`);
+  emit(`7. **Progression** â€” best score, mastery level, streaks, unlock flags, per-game localStorage schema and cloud sync.`);
+  emit(`8. **Telemetry** â€” buffered events, batched; offline queue; one outcome per session.`);
+  emit(`9. **Accessibility** â€” reduced motion, high contrast, large targets, captions, haptics-off, sound-off, colour-blind palettes.`);
+  emit(`10. **Localisation** â€” string table, RTL support for copy outside play.`);
   emit(``);
   emit(`### 6.2 Game Module Contract`);
   emit(``);
@@ -348,9 +349,9 @@ function frontMatter() {
   emit(``);
   emit(`### 6.5 The Three Shared Shells`);
   emit(``);
-  emit(`- **StarMap** — the home of the Arcade: 12 constellations, 25 stars each. A completed game lights its star.`);
-  emit(`- **RunScreen** — universal wrapper: title, timer/progress, score, pause, leave.`);
-  emit(`- **ReflectionCard** — post-run card with insight line, best score, journal prompt, replay/return.`);
+  emit(`- **StarMap** â€” the home of the Arcade: 12 constellations, 25 stars each. A completed game lights its star.`);
+  emit(`- **RunScreen** â€” universal wrapper: title, timer/progress, score, pause, leave.`);
+  emit(`- **ReflectionCard** â€” post-run card with insight line, best score, journal prompt, replay/return.`);
   emit(``);
   emit(`### 6.6 Audio Architecture`);
   emit(``);
@@ -409,12 +410,12 @@ function frontMatter() {
   emit(``);
   emit(`### 7.3 Progress Store`);
   emit(``);
-  emit(`Per game: \`bestScore\`, \`playCount\`, \`masteryLevel\` (0–10), \`lastPlayed\`, \`streak\`, \`stars\` (0–3). Stored in local IndexedDB with cloud sync to Supabase table \`arcade_progress\` (wave 0 migration).`);
+  emit(`Per game: \`bestScore\`, \`playCount\`, \`masteryLevel\` (0â€“10), \`lastPlayed\`, \`streak\`, \`stars\` (0â€“3). Stored in local IndexedDB with cloud sync to Supabase table \`arcade_progress\` (wave 0 migration).`);
   emit(``);
   emit(`### 7.4 Telemetry Envelope`);
   emit(``);
   emit(`\`\`\`json`);
-  emit(`{ "v": 1, "gameId": "…", "t": 1730000000, "type": "arcade_event", "name": "round_complete", "props": { } }`);
+  emit(`{ "v": 1, "gameId": "â€¦", "t": 1730000000, "type": "arcade_event", "name": "round_complete", "props": { } }`);
   emit(`\`\`\``);
   emit(``);
   emit(`### 7.5 Level Table Schema`);
@@ -430,9 +431,9 @@ function frontMatter() {
   emit(`### 8.1 Visual Language`);
   emit(``);
   emit(`- **Surfaces:** deep night gradients with luminous focal elements. Every scene reads clearly in 1 second.`);
-  emit(`- **Light:** soft additive glow on interactive elements only — never on UI chrome.`);
+  emit(`- **Light:** soft additive glow on interactive elements only â€” never on UI chrome.`);
   emit(`- **Shapes:** rounded organic geometry; no sharp edges on first-play objects.`);
-  emit(`- **Particles:** 3–4 layers of depth, slow drift, low density (< 300 particles).`);
+  emit(`- **Particles:** 3â€“4 layers of depth, slow drift, low density (< 300 particles).`);
   emit(`- **Typography:** one display font (light weight, generous tracking) + one UI font (medium). No more than 2 sizes in play area.`);
   emit(`- **Colour control:** each universe has 1 accent, 1 secondary, 2 neon tokens; use only these in game canvas.`);
   emit(``);
@@ -445,15 +446,15 @@ function frontMatter() {
   emit(`### 8.3 Motion Principles`);
   emit(``);
   emit(`- Everything eases; nothing snaps. Default spring: stiffness 160, damping 20.`);
-  emit(`- Glow pulses at 0.1–0.3 Hz for calm, 0.5–1.0 Hz for engagement.`);
+  emit(`- Glow pulses at 0.1â€“0.3 Hz for calm, 0.5â€“1.0 Hz for engagement.`);
   emit(`- Camera drift: maximum 4 px/s unless gameplay demands movement.`);
   emit(`- Reduced motion: remove drift, parallax, particles and shake; keep readability.`);
   emit(``);
   emit(`### 8.4 UI Chrome`);
   emit(``);
-  emit(`- 3-screen rule: Intro → Play → Result. Nothing else.`);
+  emit(`- 3-screen rule: Intro â†’ Play â†’ Result. Nothing else.`);
   emit(`- HUD shows score, time/level, one status symbol. Maximum four elements.`);
-  emit(`- Buttons ≥ 44 px touch target. All chrome respects safe-area insets.`);
+  emit(`- Buttons â‰¥ 44 px touch target. All chrome respects safe-area insets.`);
   emit(``);
   emit(`---`);
   emit(``);
@@ -465,7 +466,7 @@ function frontMatter() {
   emit(``);
   emit(`- A shared \`AudioBus\` renders all sound with WebAudio nodes. No audio files over 50 KB.`);
   emit(`- Each universe maps to a raga/scale family and a rhythmic signature (see universe table).`);
-  emit(`- Adaptive layers: Base drone → Play layer → Mastery layer → Reward swell.`);
+  emit(`- Adaptive layers: Base drone â†’ Play layer â†’ Mastery layer â†’ Reward swell.`);
   emit(`- The engine fades in over 1.2 s and fades out over 0.8 s.`);
   emit(``);
   emit(`### 9.2 Sound Design Rules`);
@@ -520,7 +521,7 @@ function frontMatter() {
   emit(`| 0 | first play | "I get it" |`);
   emit(`| 1 | complete once | "I can do this" |`);
   emit(`| 2 | beat Level 4 | "I'm improving" |`);
-  emit(`| 3 | score 2× first best | "It's becoming natural" |`);
+  emit(`| 3 | score 2Ã— first best | "It's becoming natural" |`);
   emit(`| 4 | reach Level 7 | "I see the pattern" |`);
   emit(`| 5 | finish all 8 levels | "I can teach this" |`);
   emit(`| 6 | three perfect rounds | "Precision" |`);
@@ -531,10 +532,10 @@ function frontMatter() {
   emit(``);
   emit(`### 11.2 Stars`);
   emit(``);
-  emit(`Each game awards up to 3 stars per run: ★ Completion, ★★ Skill threshold, ★★★ Mastery threshold.`);
+  emit(`Each game awards up to 3 stars per run: â˜… Completion, â˜…â˜… Skill threshold, â˜…â˜…â˜… Mastery threshold.`);
   emit(`Stars light constellated nodes in the StarMap. Each universe's 25 stars form a constellation; completing a constellation unlocks a contemplative "Siddhi" card.`);
   emit(``);
-  emit(`### 11.3 Streaks — Kindly`);
+  emit(`### 11.3 Streaks â€” Kindly`);
   emit(``);
   emit(`Streaks reward returns but never shame. Missing a day freezes, not breaks, if the user had a 7+ day streak. Copy always invites, never accuses.`);
   emit(``);
@@ -585,11 +586,11 @@ function frontMatter() {
   emit(`- [ ] Colour-blind safe palettes (tested with deuteranopia/protanopia sim);`);
   emit(`- [ ] Reduced motion honoured;`);
   emit(`- [ ] Sound-off fully playable with visual cues; captions for significant sounds;`);
-  emit(`- [ ] Touch targets ≥ 44 px; safe-area insets respected;`);
-  emit(`- [ ] Text contrast ≥ 4.5:1;`);
+  emit(`- [ ] Touch targets â‰¥ 44 px; safe-area insets respected;`);
+  emit(`- [ ] Text contrast â‰¥ 4.5:1;`);
   emit(`- [ ] Font scaling up to 200% for UI chrome;`);
   emit(`- [ ] No flashing > 3 Hz;`);
-  emit(`- [ ] Timing windows adjustable ±30% in settings;`);
+  emit(`- [ ] Timing windows adjustable Â±30% in settings;`);
   emit(`- [ ] Dyslexia-friendly option; short lines.`);
   emit(``);
   emit(`---`);
@@ -654,9 +655,9 @@ function frontMatter() {
   emit(``);
   emit(`### 17.1 Automated`);
   emit(``);
-  emit(`- Deterministic unit tests per sim (seed + input log → expected score).`);
+  emit(`- Deterministic unit tests per sim (seed + input log â†’ expected score).`);
   emit(`- Accessibility audit (axe) on the shell and every overlay.`);
-  emit(`- Visual regression snapshots at 3 viewports × 2 themes × 2 reduced-motion.`);
+  emit(`- Visual regression snapshots at 3 viewports Ã— 2 themes Ã— 2 reduced-motion.`);
   emit(`- Performance budget gate in CI.`);
   emit(`- Telemetry schema validation.`);
   emit(``);
@@ -668,7 +669,7 @@ function frontMatter() {
   emit(``);
   emit(`### 17.3 Definition of Done for One Game`);
   emit(``);
-  emit(`- [ ] Playable intro → run → result without console errors.`);
+  emit(`- [ ] Playable intro â†’ run â†’ result without console errors.`);
   emit(`- [ ] All 8 levels reachable and tuned.`);
   emit(`- [ ] Best score, stars and mastery persist.`);
   emit(`- [ ] Telemetry emits ArcadeOutcome.`);
@@ -689,7 +690,7 @@ function frontMatter() {
   emit(``);
   emit(`1. Read the universe chapter and game sheet completely.`);
   emit(`2. Write or update \`manifest.ts\` + \`config.ts\` with the level table.`);
-  emit(`3. Build \`sim.ts\` first — pure, deterministic, tested with a stub renderer.`);
+  emit(`3. Build \`sim.ts\` first â€” pure, deterministic, tested with a stub renderer.`);
   emit(`4. Build \`render.ts\` using only universe palette tokens.`);
   emit(`5. Wire \`index.tsx\` into the shell; handle pause/resume and reduced motion.`);
   emit(`6. Add telemetry and the ReflectionCard copy.`);
@@ -718,7 +719,7 @@ function frontMatter() {
   emit(``);
 
   /* 19 */
-  emit(`## 19. Delivery Roadmap — 12 Waves`);
+  emit(`## 19. Delivery Roadmap â€” 12 Waves`);
   emit(``);
   emit(`Each wave ships one universe (25 games) + kernel slices.`);
   emit(``);
@@ -726,13 +727,13 @@ function frontMatter() {
   emit(`|---|---|---|---|---|`);
   ALL.forEach((u, i) => emit(`| ${i + 1} | ${u.name} | 25 | Universe pack + constellation meta | All 25 pass DoD |`));
   emit(``);
-  emit(`Waves 0–1 also deliver: kernel, StarMap, RunScreen, ReflectionCard, progress store, telemetry schema, accessibility audit harness.`);
+  emit(`Waves 0â€“1 also deliver: kernel, StarMap, RunScreen, ReflectionCard, progress store, telemetry schema, accessibility audit harness.`);
   emit(``);
   emit(`---`);
   emit(``);
 }
 
-/* ─────────────────────────── game spec ─────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ game spec â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 let sectionNo = 0;
 function gameSpec(g, ui, gi) {
   sectionNo += 1;
@@ -741,7 +742,7 @@ function gameSpec(g, ui, gi) {
   const patience = ["softening", "breath-led", "rhythm-led", "stillness-led"][h % 4];
   const p1 = ["score", "flow", "clarity", "warmth"][h % 4];
   const p2 = ["precision", "calm", "depth", "courage"][(h >>> 3) % 4];
-  const modeLen = g.mode === "short" ? "2–8 min" : g.mode === "medium" ? "10–20 min" : "20–45 min";
+  const modeLen = g.mode === "short" ? "2â€“8 min" : g.mode === "medium" ? "10â€“20 min" : "20â€“45 min";
   const difficulty = 1 + (h % 5);
   const lessons = uniq([
     g.twist,
@@ -754,9 +755,9 @@ function gameSpec(g, ui, gi) {
   emit(``);
   emit(`### 21.${sectionNo} ${g.name}`);
   emit(``);
-  emit(`> **Game ID:** \`${g.id}\` · **Number:** ${g.number} · **Universe:** ${g.universeName} · **Mode:** ${g.mode} (${modeLen}) · **Curve:** ${g.curve}`);
+  emit(`> **Game ID:** \`${g.id}\` Â· **Number:** ${g.number} Â· **Universe:** ${g.universeName} Â· **Mode:** ${g.mode} (${modeLen}) Â· **Curve:** ${g.curve}`);
   emit(``);
-  emit(`**Verb:** ${g.verb} · **Curve:** ${g.curve} (${curve.param}) · **Difficulty:** ${difficulty}/5 · **Structure:** ${{ short: "1–5 rounds", medium: "3 acts × 2–4 rounds", deep: "5 acts with narrative beats" }[g.mode]} · **Offline:** yes`);
+  emit(`**Verb:** ${g.verb} Â· **Curve:** ${g.curve} (${curve.param}) Â· **Difficulty:** ${difficulty}/5 Â· **Structure:** ${{ short: "1â€“5 rounds", medium: "3 acts Ã— 2â€“4 rounds", deep: "5 acts with narrative beats" }[g.mode]} Â· **Offline:** yes`);
   emit(``);
   emit(`#### Fantasy & Emotional Promise`);
   emit(``);
@@ -766,25 +767,25 @@ function gameSpec(g, ui, gi) {
   emit(``);
   emit(`The atmosphere is ${g.universeName}'s: ${ALL[ui].palette}. Sound: ${ALL[ui].sound}.`);
   emit(``);
-  emit(`#### The Hook — First 30 Seconds`);
+  emit(`#### The Hook â€” First 30 Seconds`);
   emit(``);
-  emit(`- **0–3s:** title card appears over a single living object from the scene; one line of fantasy copy.`);
-  emit(`- **3–8s:** first interaction is taught by architecture — a soft pulsing affordance invites the first touch.`);
-  emit(`- **8–14s:** the first success plays a signature sound and bloom; the core verb is understood.`);
-  emit(`- **14–30s:** the first escalation introduces the obstacle with one legible variation.`);
+  emit(`- **0â€“3s:** title card appears over a single living object from the scene; one line of fantasy copy.`);
+  emit(`- **3â€“8s:** first interaction is taught by architecture â€” a soft pulsing affordance invites the first touch.`);
+  emit(`- **8â€“14s:** the first success plays a signature sound and bloom; the core verb is understood.`);
+  emit(`- **14â€“30s:** the first escalation introduces the obstacle with one legible variation.`);
   emit(``);
   emit(`#### Core Loop`);
   emit(``);
-  emit(`1. **Observe** — the game presents ${g.verb.toLowerCase()}.`);
-  emit(`2. **Decide** — the player reads the current situation and chooses timing or position.`);
-  emit(`3. **Act** — pointer, keyboard or optional input performs the verb.`);
-  emit(`4. **Feedback** — the scene responds with light, sound and a clear state change.`);
-  emit(`5. **Complicate** — ${g.obstacle.toLowerCase()}.`);
-  emit(`6. **Master** — the player applies the twist: ${g.twist}`);
-  emit(`7. **Score** — the run accumulates mastery points and stars.`);
-  emit(`8. **Reflect** — a single insight line connects the mechanic to everyday life.`);
+  emit(`1. **Observe** â€” the game presents ${g.verb.toLowerCase()}.`);
+  emit(`2. **Decide** â€” the player reads the current situation and chooses timing or position.`);
+  emit(`3. **Act** â€” pointer, keyboard or optional input performs the verb.`);
+  emit(`4. **Feedback** â€” the scene responds with light, sound and a clear state change.`);
+  emit(`5. **Complicate** â€” ${g.obstacle.toLowerCase()}.`);
+  emit(`6. **Master** â€” the player applies the twist: ${g.twist}`);
+  emit(`7. **Score** â€” the run accumulates mastery points and stars.`);
+  emit(`8. **Reflect** â€” a single insight line connects the mechanic to everyday life.`);
   emit(``);
-  emit(`Loop length: 3–9 seconds at entry, shrinking to 1.5–3 seconds at mastery.`);
+  emit(`Loop length: 3â€“9 seconds at entry, shrinking to 1.5â€“3 seconds at mastery.`);
   emit(``);
   emit(`#### Mechanics`);
   emit(``);
@@ -792,7 +793,7 @@ function gameSpec(g, ui, gi) {
   emit(`- **Obstacle presentation:** ${g.obstacle}.`);
   emit(`- **Mastery twist:** ${g.twist}.`);
   emit(`- **Escalation axis:** ${curve.param} rises from ${curve.values[0]}${curve.unit} to ${curve.values[7]}${curve.unit}.`);
-  emit(`- **Comfort axis:** ${patience} — density softens after failures, giving the player room.`);
+  emit(`- **Comfort axis:** ${patience} â€” density softens after failures, giving the player room.`);
   emit(`- **Fail state:** ${FAIL_LINES[h % FAIL_LINES.length]}.`);
   emit(`- **Success state:** a readiness chime, a light bloom, and a score pulse.`);
   emit(`- **Session end:** when the level timer reaches zero or the deep run concludes.`);
@@ -817,7 +818,7 @@ function gameSpec(g, ui, gi) {
     emit(`| ${i + 1} | ${STAGES[i]} | ${v}${curve.unit} | ${patience}, ${["full", "full", "full", "soft", "soft", "soft", "gentle", "gentle"][i]} | ${REWARDS[(h + i) % REWARDS.length]} |`);
   });
   emit(``);
-  emit(`Difficulty band ${difficulty}/5. Each level lasts ${g.mode === "short" ? "35–55" : g.mode === "medium" ? "90–140" : "180–280"} seconds.`);
+  emit(`Difficulty band ${difficulty}/5. Each level lasts ${g.mode === "short" ? "35â€“55" : g.mode === "medium" ? "90â€“140" : "180â€“280"} seconds.`);
   emit(``);
   emit(`#### Content & Progression`);
   emit(``);
@@ -831,12 +832,12 @@ function gameSpec(g, ui, gi) {
   emit(``);
   emit(`- **Palette:** ${ALL[ui].palette}; accent \`${ALL[ui].color}\`. Hero object: one luminous focal element carrying "${g.fantasy.split(" ").slice(0, 6).join(" ")}".`);
   emit(`- **Layers:** deep gradient sky, midground atmosphere, focal play layer, foreground dust.`);
-  emit(`- **Motion:** everything eases; glow pulses ${g.mode === "short" ? "0.3–0.6 Hz" : "0.15–0.35 Hz"}; reduced motion removes drift and particles.`);
+  emit(`- **Motion:** everything eases; glow pulses ${g.mode === "short" ? "0.3â€“0.6 Hz" : "0.15â€“0.35 Hz"}; reduced motion removes drift and particles.`);
   emit(`- **Shapes:** rounded, organic; interactive objects glow; obstacles read by silhouette.`);
   emit(``);
   emit(`#### Sound & Music`);
   emit(``);
-  emit(`- **Bed:** ${ALL[ui].sound}, adapted to a ${patience} layer; silence ≥ 6 s per run.`);
+  emit(`- **Bed:** ${ALL[ui].sound}, adapted to a ${patience} layer; silence â‰¥ 6 s per run.`);
   emit(`- **Signature SFX:** success in the universe's bell/pluck family; failure is a soft low thud; adaptive drone at levels 4+ and 7+.`);
   emit(`- **Mute-safe:** every audio cue has a visual twin.`);
   emit(``);
@@ -863,13 +864,13 @@ function gameSpec(g, ui, gi) {
   emit(``);
   emit(`- Keyboard and touch parity; 44 px targets; colour-blind safe variant;`);
   emit(`- Reduced-motion with static affordances; sound-off playable with captions;`);
-  emit(`- Timing windows adjustable ±30%; text scalable to 200%.`);
+  emit(`- Timing windows adjustable Â±30%; text scalable to 200%.`);
   emit(``);
   emit(`#### Edge Cases & Failure States`);
   emit(``);
-  emit(`- Tab blur → auto-pause, resume at the same beat; interruption → soft resume screen.`);
-  emit(`- Lag → dt clamped, no teleporting; pointer leaving canvas releases input cleanly.`);
-  emit(`- Repeated failures → comfort axis softens with no "you failed" language.`);
+  emit(`- Tab blur â†’ auto-pause, resume at the same beat; interruption â†’ soft resume screen.`);
+  emit(`- Lag â†’ dt clamped, no teleporting; pointer leaving canvas releases input cleanly.`);
+  emit(`- Repeated failures â†’ comfort axis softens with no "you failed" language.`);
   emit(``);
   emit(`#### Acceptance Tests`);
   emit(``);
@@ -884,8 +885,8 @@ function gameSpec(g, ui, gi) {
   emit(``);
   emit(`Build **${g.name}** (\`${g.id}\`), a ${g.mode} ${g.universeName} game. Fantasy: ${g.fantasy}.`);
   emit(`Core verb: ${g.verb}. Obstacle: ${g.obstacle}. Twist: ${g.twist}.`);
-  emit(`Curve: ${curve.param} ${curve.values[0]}${curve.unit} → ${curve.values[7]}${curve.unit} across 8 levels.`);
-  emit(`Use the kernel GameSim/GameRenderer contract and ${ALL[ui].palette} palette; return the files from §6.2.`);
+  emit(`Curve: ${curve.param} ${curve.values[0]}${curve.unit} â†’ ${curve.values[7]}${curve.unit} across 8 levels.`);
+  emit(`Use the kernel GameSim/GameRenderer contract and ${ALL[ui].palette} palette; return the files from Â§6.2.`);
   emit(`No images, no network, no hardcoded English. Report the Definition of Done line by line.`);
   emit(``);
   emit(`#### Definition of Done (this game)`);
@@ -897,15 +898,15 @@ function gameSpec(g, ui, gi) {
   emit(``);
 }
 
-/* ─────────────────────────── universe chapters ─────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ universe chapters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function universeChapter(u, ui) {
-  emit(`## Universe ${ui + 1} — ${u.title}`);
+  emit(`## Universe ${ui + 1} â€” ${u.title}`);
   emit(``);
   emit(`- **ID:** \`${u.id}\``);
   emit(`- **Faculty:** ${u.focus}`);
   emit(`- **Palette:** ${u.palette} (accent \`${u.color}\`)`);
   emit(`- **Sound:** ${u.sound}`);
-  emit(`- **Games:** 25 (numbers ${u.games[0].number}–${u.games[u.games.length - 1].number})`);
+  emit(`- **Games:** 25 (numbers ${u.games[0].number}â€“${u.games[u.games.length - 1].number})`);
   emit(``);
   emit(`### The World`);
   emit(``);
@@ -939,7 +940,7 @@ function universeChapter(u, ui) {
   emit(``);
   emit(`### Universe Constellation`);
   emit(``);
-  emit(`Completing each game lights one star. Completing all 25 unlocks the **${u.name} Siddhi** card — a short contemplative text and a permanent subtle visual aura on the StarMap.`);
+  emit(`Completing each game lights one star. Completing all 25 unlocks the **${u.name} Siddhi** card â€” a short contemplative text and a permanent subtle visual aura on the StarMap.`);
   emit(``);
   emit(`### Universe Telemetry`);
   emit(``);
@@ -947,7 +948,7 @@ function universeChapter(u, ui) {
   emit(``);
   emit(`### Universe QA Bar`);
   emit(``);
-  emit(`- Palette audited for contrast ≥ 4.5:1 on all interactive elements.`);
+  emit(`- Palette audited for contrast â‰¥ 4.5:1 on all interactive elements.`);
   emit(`- Audio bed tested at -14 LUFS integrated, peak under -1 dBFS.`);
   emit(`- Every game must be distinguishable from every other ${u.name} game by silhouette and sound within 2 seconds.`);
   emit(`- No two games may share the same 8-level curve and obstacle pattern.`);
@@ -956,10 +957,10 @@ function universeChapter(u, ui) {
   emit(``);
 }
 
-/* ─────────────────────────── write document ─────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ write document â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 frontMatter();
 
-emit(`## 20. Game Catalog Index (300)`);
+emit(`## 20. Game Catalog Index (${TOTAL})`);
 emit(``);
 emit(`| # | Game | Universe | Mode | Curve | ID |`);
 emit(`|---|---|---|---|---|---|`);
@@ -967,7 +968,7 @@ ALL.forEach((u) => u.games.forEach((g) => emit(`| ${g.number} | ${g.name} | ${u.
 emit(``);
 emit(`---`);
 emit(``);
-emit(`## 21. Per-Game Specifications`);
+emit(`## 21. Per-Game Specifications (${TOTAL} games)`);
 emit(``);
 emit(`Each sheet below is self-contained and can be handed to an AI implementation agent.`);
 emit(``);
@@ -991,7 +992,7 @@ emit(`| Mastery sign | Observable skill signal after long play |`);
 emit(`| Outcome | The single telemetry record per finished session |`);
 emit(`| Reflection card | Post-run insight and optional journal prompt |`);
 emit(``);
-emit(`### B. Copy Bank — Reflection Lines`);
+emit(`### B. Copy Bank â€” Reflection Lines`);
 emit(``);
 emit(`A generator of reflection lines is included to seed each game's card; editors may replace any line with a bespoke one. Lines use the structure: "<Notice of what happened>. <Invitation to life>."`);
 emit(``);
@@ -1047,7 +1048,7 @@ emit(``);
 emit(`### E. Wave-by-Wave Checklist`);
 emit(``);
 ALL.forEach((u, i) => {
-  emit(`#### Wave ${i + 1} — ${u.name}`);
+  emit(`#### Wave ${i + 1} â€” ${u.name}`);
   emit(``);
   emit(`- [ ] Kernel slice for ${u.id} palette + audio preset`);
   emit(`- [ ] 25 manifests accepted`);
@@ -1079,3 +1080,5 @@ const lines = doc.split("\n").length;
 console.log("Wrote docs/ARCADE_300_PRD.md");
 console.log("games:", manifest.length, "universes:", ALL.length);
 console.log("lines:", lines, "bytes:", doc.length);
+
+
