@@ -2,6 +2,15 @@ import type { WidgetProps } from "@/lib/session-shell/widgets-v2/types";
 import { BreathOrbWidget } from "./breath/breath_orb";
 import { BreathHoldWidget } from "./breath/breath_hold";
 import { SighResetWidget } from "./breath/sigh_reset";
+import { BreathCounterWidget } from "./breath/breath_counter";
+import { ResonanceTunerWidget } from "./breath/resonance_tuner";
+import { BreathSoundFieldWidget } from "./breath/breath_sound_field";
+import { BreathBodyMapWidget } from "./breath/breath_body_map";
+import { BreathPaceWidget } from "./breath/breath_pace";
+import { AlternateNostrilBreathWidget } from "./breath/alternate_nostril";
+import { BreathLadderHeroWidget } from "./breath/breath_ladder";
+import { Co2ToleranceWidget } from "./breath/co2_tolerance";
+import { RetentionTimerWidget } from "./breath/retention_timer";
 import { CalmBreathWidget } from "./breath/breath_100";
 import { DeepExhaleWidget } from "./breath/breath_101";
 import { SlowInhaleWidget } from "./breath/breath_102";
@@ -222,6 +231,52 @@ import { HumGuideWidget } from "./sound/hum_guide";
 import { ToningGuideWidget } from "./sound/toning_guide";
 import { ListeningFieldWidget } from "./sound/listening_field";
 import { SoundBathWidget } from "./sound/sound_bath";
+import { SilenceTimerWidget } from "./sound/silence_timer";
+import { VoiceMemoWidget } from "./sound/voice_memo";
+import { ObserverNameWidget } from "./consciousness/observer_name";
+import { AttentionSeamWidget } from "./consciousness/attention_seam";
+import { CosmicBreathWidget } from "./consciousness/cosmic_breath";
+import { WitnessProtocolWidget } from "./consciousness/witness_protocol";
+import { StillPointWidget } from "./consciousness/still_point";
+import { IdentitySlipWidget } from "./consciousness/identity_slip";
+import { DreamManifestWidget } from "./consciousness/dream_manifest";
+import { MeaningProbeWidget } from "./consciousness/meaning_probe";
+import { InnerSpaceWidget } from "./consciousness/inner_space";
+import { WitnessMirrorWidget } from "./consciousness/witness_mirror";
+import { FirstBreathAwakeningWidget } from "./consciousness/first_breath_awakening";
+import { CosmicQuestionWidget } from "./consciousness/cosmic_question";
+import { NoticerLedgerWidget } from "./consciousness/noticer_ledger";
+import { TheQuietWidget } from "./consciousness/the_quiet";
+import { PulseCheckWidget } from "./signals/pulse_check";
+import { HrvLinkWidget } from "./signals/hrv_link";
+import { BreathRateMicWidget } from "./signals/breath_rate_mic";
+import { VoiceCalmWidget } from "./signals/voice_calm";
+import { SleepImportWidget } from "./signals/sleep_import";
+import { ScreenTimeWidget } from "./signals/screen_time";
+import { SudScaleWidget } from "./signals/sud_scale";
+import { ProgressTraceWidget } from "./signals/progress_trace";
+import { AgendaMapWidget } from "./meta/agenda_map";
+import { DurationChooserWidget } from "./meta/duration_chooser";
+import { AmbientPickerWidget } from "./meta/ambient_picker";
+import { GuidePresenceWidget } from "./meta/guide_presence";
+import { PauseExitWidget } from "./meta/pause_exit";
+import { PrivacyBlurWidget } from "./meta/privacy_blur";
+import { JournalLockWidget } from "./meta/journal_lock";
+import { WidgetGalleryWidget } from "./meta/widget_gallery";
+import { SessionReplayWidget } from "./meta/session_replay";
+import { CompanionModeWidget } from "./meta/companion_mode";
+import { SafetyGateWidget } from "./arrival/safety_gate";
+import { MoodWheelWidget } from "./arrival/mood_wheel";
+import { EnergySliderWidget } from "./arrival/energy_slider";
+import { BodyMapArrivalWidget } from "./arrival/body_map_arrival";
+import { TensionHeatmapWidget } from "./arrival/tension_heatmap";
+import { SleepDebtWidget } from "./arrival/sleep_debt";
+import { TimeBudgetWidget } from "./arrival/time_budget";
+import { EnvironmentCheckWidget } from "./arrival/environment_check";
+import { PrivacyCurtainWidget } from "./arrival/privacy_curtain";
+import { SupportPersonWidget } from "./arrival/support_person";
+import { IntentionSetterWidget } from "./arrival/intention_setter";
+import { DedicationCardWidget } from "./arrival/dedication_card";
 
 import { Body122Widget } from "./body/body_122";
 import { Body123Widget } from "./body/body_123";
@@ -1252,6 +1307,706 @@ import { Creative201Widget } from "./creative/creative_201";
 import { Creative202Widget } from "./creative/creative_202";
 import { Creative203Widget } from "./creative/creative_203";
 import { Creative204Widget } from "./creative/creative_204";
+
+import { Sound100Widget } from "./sound/sound_100";
+import { Sound101Widget } from "./sound/sound_101";
+import { Sound102Widget } from "./sound/sound_102";
+import { Sound103Widget } from "./sound/sound_103";
+import { Sound104Widget } from "./sound/sound_104";
+import { Sound105Widget } from "./sound/sound_105";
+import { Sound106Widget } from "./sound/sound_106";
+import { Sound107Widget } from "./sound/sound_107";
+import { Sound108Widget } from "./sound/sound_108";
+import { Sound109Widget } from "./sound/sound_109";
+import { Sound110Widget } from "./sound/sound_110";
+import { Sound111Widget } from "./sound/sound_111";
+import { Sound112Widget } from "./sound/sound_112";
+import { Sound113Widget } from "./sound/sound_113";
+import { Sound114Widget } from "./sound/sound_114";
+import { Sound115Widget } from "./sound/sound_115";
+import { Sound116Widget } from "./sound/sound_116";
+import { Sound117Widget } from "./sound/sound_117";
+import { Sound118Widget } from "./sound/sound_118";
+import { Sound119Widget } from "./sound/sound_119";
+import { Sound120Widget } from "./sound/sound_120";
+import { Sound121Widget } from "./sound/sound_121";
+import { Sound122Widget } from "./sound/sound_122";
+import { Sound123Widget } from "./sound/sound_123";
+import { Sound124Widget } from "./sound/sound_124";
+import { Sound125Widget } from "./sound/sound_125";
+import { Sound126Widget } from "./sound/sound_126";
+import { Sound127Widget } from "./sound/sound_127";
+import { Sound128Widget } from "./sound/sound_128";
+import { Sound129Widget } from "./sound/sound_129";
+import { Sound130Widget } from "./sound/sound_130";
+import { Sound131Widget } from "./sound/sound_131";
+import { Sound132Widget } from "./sound/sound_132";
+import { Sound133Widget } from "./sound/sound_133";
+import { Sound134Widget } from "./sound/sound_134";
+import { Sound135Widget } from "./sound/sound_135";
+import { Sound136Widget } from "./sound/sound_136";
+import { Sound137Widget } from "./sound/sound_137";
+import { Sound138Widget } from "./sound/sound_138";
+import { Sound139Widget } from "./sound/sound_139";
+import { Sound140Widget } from "./sound/sound_140";
+import { Sound141Widget } from "./sound/sound_141";
+import { Sound142Widget } from "./sound/sound_142";
+import { Sound143Widget } from "./sound/sound_143";
+import { Sound144Widget } from "./sound/sound_144";
+import { Sound145Widget } from "./sound/sound_145";
+import { Sound146Widget } from "./sound/sound_146";
+import { Sound147Widget } from "./sound/sound_147";
+import { Sound148Widget } from "./sound/sound_148";
+import { Sound149Widget } from "./sound/sound_149";
+import { Sound150Widget } from "./sound/sound_150";
+import { Sound151Widget } from "./sound/sound_151";
+import { Sound152Widget } from "./sound/sound_152";
+import { Sound153Widget } from "./sound/sound_153";
+import { Sound154Widget } from "./sound/sound_154";
+import { Sound155Widget } from "./sound/sound_155";
+import { Sound156Widget } from "./sound/sound_156";
+import { Sound157Widget } from "./sound/sound_157";
+import { Sound158Widget } from "./sound/sound_158";
+import { Sound159Widget } from "./sound/sound_159";
+import { Sound160Widget } from "./sound/sound_160";
+import { Sound161Widget } from "./sound/sound_161";
+import { Sound162Widget } from "./sound/sound_162";
+import { Sound163Widget } from "./sound/sound_163";
+import { Sound164Widget } from "./sound/sound_164";
+import { Sound165Widget } from "./sound/sound_165";
+import { Sound166Widget } from "./sound/sound_166";
+import { Sound167Widget } from "./sound/sound_167";
+import { Sound168Widget } from "./sound/sound_168";
+import { Sound169Widget } from "./sound/sound_169";
+import { Sound170Widget } from "./sound/sound_170";
+import { Sound171Widget } from "./sound/sound_171";
+import { Sound172Widget } from "./sound/sound_172";
+import { Sound173Widget } from "./sound/sound_173";
+import { Sound174Widget } from "./sound/sound_174";
+import { Sound175Widget } from "./sound/sound_175";
+import { Sound176Widget } from "./sound/sound_176";
+import { Sound177Widget } from "./sound/sound_177";
+import { Sound178Widget } from "./sound/sound_178";
+import { Sound179Widget } from "./sound/sound_179";
+import { Sound180Widget } from "./sound/sound_180";
+import { Sound181Widget } from "./sound/sound_181";
+import { Sound182Widget } from "./sound/sound_182";
+import { Sound183Widget } from "./sound/sound_183";
+import { Sound184Widget } from "./sound/sound_184";
+import { Sound185Widget } from "./sound/sound_185";
+import { Sound186Widget } from "./sound/sound_186";
+import { Sound187Widget } from "./sound/sound_187";
+import { Sound188Widget } from "./sound/sound_188";
+import { Sound189Widget } from "./sound/sound_189";
+import { Sound190Widget } from "./sound/sound_190";
+import { Sound191Widget } from "./sound/sound_191";
+import { Sound192Widget } from "./sound/sound_192";
+import { Sound193Widget } from "./sound/sound_193";
+import { Sound194Widget } from "./sound/sound_194";
+import { Sound195Widget } from "./sound/sound_195";
+import { Sound196Widget } from "./sound/sound_196";
+import { Sound197Widget } from "./sound/sound_197";
+import { Sound198Widget } from "./sound/sound_198";
+import { Sound199Widget } from "./sound/sound_199";
+import { Sound200Widget } from "./sound/sound_200";
+import { Sound201Widget } from "./sound/sound_201";
+import { Sound202Widget } from "./sound/sound_202";
+import { Sound203Widget } from "./sound/sound_203";
+import { Sound204Widget } from "./sound/sound_204";
+
+import { Consciousness100Widget } from "./consciousness/consciousness_100";
+import { Consciousness101Widget } from "./consciousness/consciousness_101";
+import { Consciousness102Widget } from "./consciousness/consciousness_102";
+import { Consciousness103Widget } from "./consciousness/consciousness_103";
+import { Consciousness104Widget } from "./consciousness/consciousness_104";
+import { Consciousness105Widget } from "./consciousness/consciousness_105";
+import { Consciousness106Widget } from "./consciousness/consciousness_106";
+import { Consciousness107Widget } from "./consciousness/consciousness_107";
+import { Consciousness108Widget } from "./consciousness/consciousness_108";
+import { Consciousness109Widget } from "./consciousness/consciousness_109";
+import { Consciousness110Widget } from "./consciousness/consciousness_110";
+import { Consciousness111Widget } from "./consciousness/consciousness_111";
+import { Consciousness112Widget } from "./consciousness/consciousness_112";
+import { Consciousness113Widget } from "./consciousness/consciousness_113";
+import { Consciousness114Widget } from "./consciousness/consciousness_114";
+import { Consciousness115Widget } from "./consciousness/consciousness_115";
+import { Consciousness116Widget } from "./consciousness/consciousness_116";
+import { Consciousness117Widget } from "./consciousness/consciousness_117";
+import { Consciousness118Widget } from "./consciousness/consciousness_118";
+import { Consciousness119Widget } from "./consciousness/consciousness_119";
+import { Consciousness120Widget } from "./consciousness/consciousness_120";
+import { Consciousness121Widget } from "./consciousness/consciousness_121";
+import { Consciousness122Widget } from "./consciousness/consciousness_122";
+import { Consciousness123Widget } from "./consciousness/consciousness_123";
+import { Consciousness124Widget } from "./consciousness/consciousness_124";
+import { Consciousness125Widget } from "./consciousness/consciousness_125";
+import { Consciousness126Widget } from "./consciousness/consciousness_126";
+import { Consciousness127Widget } from "./consciousness/consciousness_127";
+import { Consciousness128Widget } from "./consciousness/consciousness_128";
+import { Consciousness129Widget } from "./consciousness/consciousness_129";
+import { Consciousness130Widget } from "./consciousness/consciousness_130";
+import { Consciousness131Widget } from "./consciousness/consciousness_131";
+import { Consciousness132Widget } from "./consciousness/consciousness_132";
+import { Consciousness133Widget } from "./consciousness/consciousness_133";
+import { Consciousness134Widget } from "./consciousness/consciousness_134";
+import { Consciousness135Widget } from "./consciousness/consciousness_135";
+import { Consciousness136Widget } from "./consciousness/consciousness_136";
+import { Consciousness137Widget } from "./consciousness/consciousness_137";
+import { Consciousness138Widget } from "./consciousness/consciousness_138";
+import { Consciousness139Widget } from "./consciousness/consciousness_139";
+import { Consciousness140Widget } from "./consciousness/consciousness_140";
+import { Consciousness141Widget } from "./consciousness/consciousness_141";
+import { Consciousness142Widget } from "./consciousness/consciousness_142";
+import { Consciousness143Widget } from "./consciousness/consciousness_143";
+import { Consciousness144Widget } from "./consciousness/consciousness_144";
+import { Consciousness145Widget } from "./consciousness/consciousness_145";
+import { Consciousness146Widget } from "./consciousness/consciousness_146";
+import { Consciousness147Widget } from "./consciousness/consciousness_147";
+import { Consciousness148Widget } from "./consciousness/consciousness_148";
+import { Consciousness149Widget } from "./consciousness/consciousness_149";
+import { Consciousness150Widget } from "./consciousness/consciousness_150";
+import { Consciousness151Widget } from "./consciousness/consciousness_151";
+import { Consciousness152Widget } from "./consciousness/consciousness_152";
+import { Consciousness153Widget } from "./consciousness/consciousness_153";
+import { Consciousness154Widget } from "./consciousness/consciousness_154";
+import { Consciousness155Widget } from "./consciousness/consciousness_155";
+import { Consciousness156Widget } from "./consciousness/consciousness_156";
+import { Consciousness157Widget } from "./consciousness/consciousness_157";
+import { Consciousness158Widget } from "./consciousness/consciousness_158";
+import { Consciousness159Widget } from "./consciousness/consciousness_159";
+import { Consciousness160Widget } from "./consciousness/consciousness_160";
+import { Consciousness161Widget } from "./consciousness/consciousness_161";
+import { Consciousness162Widget } from "./consciousness/consciousness_162";
+import { Consciousness163Widget } from "./consciousness/consciousness_163";
+import { Consciousness164Widget } from "./consciousness/consciousness_164";
+import { Consciousness165Widget } from "./consciousness/consciousness_165";
+import { Consciousness166Widget } from "./consciousness/consciousness_166";
+import { Consciousness167Widget } from "./consciousness/consciousness_167";
+import { Consciousness168Widget } from "./consciousness/consciousness_168";
+import { Consciousness169Widget } from "./consciousness/consciousness_169";
+import { Consciousness170Widget } from "./consciousness/consciousness_170";
+import { Consciousness171Widget } from "./consciousness/consciousness_171";
+import { Consciousness172Widget } from "./consciousness/consciousness_172";
+import { Consciousness173Widget } from "./consciousness/consciousness_173";
+import { Consciousness174Widget } from "./consciousness/consciousness_174";
+import { Consciousness175Widget } from "./consciousness/consciousness_175";
+import { Consciousness176Widget } from "./consciousness/consciousness_176";
+import { Consciousness177Widget } from "./consciousness/consciousness_177";
+import { Consciousness178Widget } from "./consciousness/consciousness_178";
+import { Consciousness179Widget } from "./consciousness/consciousness_179";
+import { Consciousness180Widget } from "./consciousness/consciousness_180";
+import { Consciousness181Widget } from "./consciousness/consciousness_181";
+import { Consciousness182Widget } from "./consciousness/consciousness_182";
+import { Consciousness183Widget } from "./consciousness/consciousness_183";
+import { Consciousness184Widget } from "./consciousness/consciousness_184";
+import { Consciousness185Widget } from "./consciousness/consciousness_185";
+import { Consciousness186Widget } from "./consciousness/consciousness_186";
+import { Consciousness187Widget } from "./consciousness/consciousness_187";
+import { Consciousness188Widget } from "./consciousness/consciousness_188";
+import { Consciousness189Widget } from "./consciousness/consciousness_189";
+import { Consciousness190Widget } from "./consciousness/consciousness_190";
+import { Consciousness191Widget } from "./consciousness/consciousness_191";
+import { Consciousness192Widget } from "./consciousness/consciousness_192";
+import { Consciousness193Widget } from "./consciousness/consciousness_193";
+import { Consciousness194Widget } from "./consciousness/consciousness_194";
+import { Consciousness195Widget } from "./consciousness/consciousness_195";
+import { Consciousness196Widget } from "./consciousness/consciousness_196";
+import { Consciousness197Widget } from "./consciousness/consciousness_197";
+import { Consciousness198Widget } from "./consciousness/consciousness_198";
+import { Consciousness199Widget } from "./consciousness/consciousness_199";
+import { Consciousness200Widget } from "./consciousness/consciousness_200";
+import { Consciousness201Widget } from "./consciousness/consciousness_201";
+import { Consciousness202Widget } from "./consciousness/consciousness_202";
+import { Consciousness203Widget } from "./consciousness/consciousness_203";
+import { Consciousness204Widget } from "./consciousness/consciousness_204";
+
+import { Signals100Widget } from "./signals/signals_100";
+import { Signals101Widget } from "./signals/signals_101";
+import { Signals102Widget } from "./signals/signals_102";
+import { Signals103Widget } from "./signals/signals_103";
+import { Signals104Widget } from "./signals/signals_104";
+import { Signals105Widget } from "./signals/signals_105";
+import { Signals106Widget } from "./signals/signals_106";
+import { Signals107Widget } from "./signals/signals_107";
+import { Signals108Widget } from "./signals/signals_108";
+import { Signals109Widget } from "./signals/signals_109";
+import { Signals110Widget } from "./signals/signals_110";
+import { Signals111Widget } from "./signals/signals_111";
+import { Signals112Widget } from "./signals/signals_112";
+import { Signals113Widget } from "./signals/signals_113";
+import { Signals114Widget } from "./signals/signals_114";
+import { Signals115Widget } from "./signals/signals_115";
+import { Signals116Widget } from "./signals/signals_116";
+import { Signals117Widget } from "./signals/signals_117";
+import { Signals118Widget } from "./signals/signals_118";
+import { Signals119Widget } from "./signals/signals_119";
+import { Signals120Widget } from "./signals/signals_120";
+import { Signals121Widget } from "./signals/signals_121";
+import { Signals122Widget } from "./signals/signals_122";
+import { Signals123Widget } from "./signals/signals_123";
+import { Signals124Widget } from "./signals/signals_124";
+import { Signals125Widget } from "./signals/signals_125";
+import { Signals126Widget } from "./signals/signals_126";
+import { Signals127Widget } from "./signals/signals_127";
+import { Signals128Widget } from "./signals/signals_128";
+import { Signals129Widget } from "./signals/signals_129";
+import { Signals130Widget } from "./signals/signals_130";
+import { Signals131Widget } from "./signals/signals_131";
+import { Signals132Widget } from "./signals/signals_132";
+import { Signals133Widget } from "./signals/signals_133";
+import { Signals134Widget } from "./signals/signals_134";
+import { Signals135Widget } from "./signals/signals_135";
+import { Signals136Widget } from "./signals/signals_136";
+import { Signals137Widget } from "./signals/signals_137";
+import { Signals138Widget } from "./signals/signals_138";
+import { Signals139Widget } from "./signals/signals_139";
+import { Signals140Widget } from "./signals/signals_140";
+import { Signals141Widget } from "./signals/signals_141";
+import { Signals142Widget } from "./signals/signals_142";
+import { Signals143Widget } from "./signals/signals_143";
+import { Signals144Widget } from "./signals/signals_144";
+import { Signals145Widget } from "./signals/signals_145";
+import { Signals146Widget } from "./signals/signals_146";
+import { Signals147Widget } from "./signals/signals_147";
+import { Signals148Widget } from "./signals/signals_148";
+import { Signals149Widget } from "./signals/signals_149";
+import { Signals150Widget } from "./signals/signals_150";
+import { Signals151Widget } from "./signals/signals_151";
+import { Signals152Widget } from "./signals/signals_152";
+import { Signals153Widget } from "./signals/signals_153";
+import { Signals154Widget } from "./signals/signals_154";
+import { Signals155Widget } from "./signals/signals_155";
+import { Signals156Widget } from "./signals/signals_156";
+import { Signals157Widget } from "./signals/signals_157";
+import { Signals158Widget } from "./signals/signals_158";
+import { Signals159Widget } from "./signals/signals_159";
+import { Signals160Widget } from "./signals/signals_160";
+import { Signals161Widget } from "./signals/signals_161";
+import { Signals162Widget } from "./signals/signals_162";
+import { Signals163Widget } from "./signals/signals_163";
+import { Signals164Widget } from "./signals/signals_164";
+import { Signals165Widget } from "./signals/signals_165";
+import { Signals166Widget } from "./signals/signals_166";
+import { Signals167Widget } from "./signals/signals_167";
+import { Signals168Widget } from "./signals/signals_168";
+import { Signals169Widget } from "./signals/signals_169";
+import { Signals170Widget } from "./signals/signals_170";
+import { Signals171Widget } from "./signals/signals_171";
+import { Signals172Widget } from "./signals/signals_172";
+import { Signals173Widget } from "./signals/signals_173";
+import { Signals174Widget } from "./signals/signals_174";
+import { Signals175Widget } from "./signals/signals_175";
+import { Signals176Widget } from "./signals/signals_176";
+import { Signals177Widget } from "./signals/signals_177";
+import { Signals178Widget } from "./signals/signals_178";
+import { Signals179Widget } from "./signals/signals_179";
+import { Signals180Widget } from "./signals/signals_180";
+import { Signals181Widget } from "./signals/signals_181";
+import { Signals182Widget } from "./signals/signals_182";
+import { Signals183Widget } from "./signals/signals_183";
+import { Signals184Widget } from "./signals/signals_184";
+import { Signals185Widget } from "./signals/signals_185";
+import { Signals186Widget } from "./signals/signals_186";
+import { Signals187Widget } from "./signals/signals_187";
+import { Signals188Widget } from "./signals/signals_188";
+import { Signals189Widget } from "./signals/signals_189";
+import { Signals190Widget } from "./signals/signals_190";
+import { Signals191Widget } from "./signals/signals_191";
+import { Signals192Widget } from "./signals/signals_192";
+import { Signals193Widget } from "./signals/signals_193";
+import { Signals194Widget } from "./signals/signals_194";
+import { Signals195Widget } from "./signals/signals_195";
+import { Signals196Widget } from "./signals/signals_196";
+import { Signals197Widget } from "./signals/signals_197";
+import { Signals198Widget } from "./signals/signals_198";
+import { Signals199Widget } from "./signals/signals_199";
+import { Signals200Widget } from "./signals/signals_200";
+import { Signals201Widget } from "./signals/signals_201";
+import { Signals202Widget } from "./signals/signals_202";
+import { Signals203Widget } from "./signals/signals_203";
+import { Signals204Widget } from "./signals/signals_204";
+
+import { Meta100Widget } from "./meta/meta_100";
+import { Meta101Widget } from "./meta/meta_101";
+import { Meta102Widget } from "./meta/meta_102";
+import { Meta103Widget } from "./meta/meta_103";
+import { Meta104Widget } from "./meta/meta_104";
+import { Meta105Widget } from "./meta/meta_105";
+import { Meta106Widget } from "./meta/meta_106";
+import { Meta107Widget } from "./meta/meta_107";
+import { Meta108Widget } from "./meta/meta_108";
+import { Meta109Widget } from "./meta/meta_109";
+import { Meta110Widget } from "./meta/meta_110";
+import { Meta111Widget } from "./meta/meta_111";
+import { Meta112Widget } from "./meta/meta_112";
+import { Meta113Widget } from "./meta/meta_113";
+import { Meta114Widget } from "./meta/meta_114";
+import { Meta115Widget } from "./meta/meta_115";
+import { Meta116Widget } from "./meta/meta_116";
+import { Meta117Widget } from "./meta/meta_117";
+import { Meta118Widget } from "./meta/meta_118";
+import { Meta119Widget } from "./meta/meta_119";
+import { Meta120Widget } from "./meta/meta_120";
+import { Meta121Widget } from "./meta/meta_121";
+import { Meta122Widget } from "./meta/meta_122";
+import { Meta123Widget } from "./meta/meta_123";
+import { Meta124Widget } from "./meta/meta_124";
+import { Meta125Widget } from "./meta/meta_125";
+import { Meta126Widget } from "./meta/meta_126";
+import { Meta127Widget } from "./meta/meta_127";
+import { Meta128Widget } from "./meta/meta_128";
+import { Meta129Widget } from "./meta/meta_129";
+import { Meta130Widget } from "./meta/meta_130";
+import { Meta131Widget } from "./meta/meta_131";
+import { Meta132Widget } from "./meta/meta_132";
+import { Meta133Widget } from "./meta/meta_133";
+import { Meta134Widget } from "./meta/meta_134";
+import { Meta135Widget } from "./meta/meta_135";
+import { Meta136Widget } from "./meta/meta_136";
+import { Meta137Widget } from "./meta/meta_137";
+import { Meta138Widget } from "./meta/meta_138";
+import { Meta139Widget } from "./meta/meta_139";
+import { Meta140Widget } from "./meta/meta_140";
+import { Meta141Widget } from "./meta/meta_141";
+import { Meta142Widget } from "./meta/meta_142";
+import { Meta143Widget } from "./meta/meta_143";
+import { Meta144Widget } from "./meta/meta_144";
+import { Meta145Widget } from "./meta/meta_145";
+import { Meta146Widget } from "./meta/meta_146";
+import { Meta147Widget } from "./meta/meta_147";
+import { Meta148Widget } from "./meta/meta_148";
+import { Meta149Widget } from "./meta/meta_149";
+import { Meta150Widget } from "./meta/meta_150";
+import { Meta151Widget } from "./meta/meta_151";
+import { Meta152Widget } from "./meta/meta_152";
+import { Meta153Widget } from "./meta/meta_153";
+import { Meta154Widget } from "./meta/meta_154";
+import { Meta155Widget } from "./meta/meta_155";
+import { Meta156Widget } from "./meta/meta_156";
+import { Meta157Widget } from "./meta/meta_157";
+import { Meta158Widget } from "./meta/meta_158";
+import { Meta159Widget } from "./meta/meta_159";
+import { Meta160Widget } from "./meta/meta_160";
+import { Meta161Widget } from "./meta/meta_161";
+import { Meta162Widget } from "./meta/meta_162";
+import { Meta163Widget } from "./meta/meta_163";
+import { Meta164Widget } from "./meta/meta_164";
+import { Meta165Widget } from "./meta/meta_165";
+import { Meta166Widget } from "./meta/meta_166";
+import { Meta167Widget } from "./meta/meta_167";
+import { Meta168Widget } from "./meta/meta_168";
+import { Meta169Widget } from "./meta/meta_169";
+import { Meta170Widget } from "./meta/meta_170";
+import { Meta171Widget } from "./meta/meta_171";
+import { Meta172Widget } from "./meta/meta_172";
+import { Meta173Widget } from "./meta/meta_173";
+import { Meta174Widget } from "./meta/meta_174";
+import { Meta175Widget } from "./meta/meta_175";
+import { Meta176Widget } from "./meta/meta_176";
+import { Meta177Widget } from "./meta/meta_177";
+import { Meta178Widget } from "./meta/meta_178";
+import { Meta179Widget } from "./meta/meta_179";
+import { Meta180Widget } from "./meta/meta_180";
+import { Meta181Widget } from "./meta/meta_181";
+import { Meta182Widget } from "./meta/meta_182";
+import { Meta183Widget } from "./meta/meta_183";
+import { Meta184Widget } from "./meta/meta_184";
+import { Meta185Widget } from "./meta/meta_185";
+import { Meta186Widget } from "./meta/meta_186";
+import { Meta187Widget } from "./meta/meta_187";
+import { Meta188Widget } from "./meta/meta_188";
+import { Meta189Widget } from "./meta/meta_189";
+import { Meta190Widget } from "./meta/meta_190";
+import { Meta191Widget } from "./meta/meta_191";
+import { Meta192Widget } from "./meta/meta_192";
+import { Meta193Widget } from "./meta/meta_193";
+import { Meta194Widget } from "./meta/meta_194";
+import { Meta195Widget } from "./meta/meta_195";
+import { Meta196Widget } from "./meta/meta_196";
+import { Meta197Widget } from "./meta/meta_197";
+import { Meta198Widget } from "./meta/meta_198";
+import { Meta199Widget } from "./meta/meta_199";
+import { Meta200Widget } from "./meta/meta_200";
+import { Meta201Widget } from "./meta/meta_201";
+import { Meta202Widget } from "./meta/meta_202";
+import { Meta203Widget } from "./meta/meta_203";
+import { Meta204Widget } from "./meta/meta_204";
+
+import { Arrival100Widget } from "./arrival/arrival_100";
+import { Arrival101Widget } from "./arrival/arrival_101";
+import { Arrival102Widget } from "./arrival/arrival_102";
+import { Arrival103Widget } from "./arrival/arrival_103";
+import { Arrival104Widget } from "./arrival/arrival_104";
+import { Arrival105Widget } from "./arrival/arrival_105";
+import { Arrival106Widget } from "./arrival/arrival_106";
+import { Arrival107Widget } from "./arrival/arrival_107";
+import { Arrival108Widget } from "./arrival/arrival_108";
+import { Arrival109Widget } from "./arrival/arrival_109";
+import { Arrival110Widget } from "./arrival/arrival_110";
+import { Arrival111Widget } from "./arrival/arrival_111";
+import { Arrival112Widget } from "./arrival/arrival_112";
+import { Arrival113Widget } from "./arrival/arrival_113";
+import { Arrival114Widget } from "./arrival/arrival_114";
+import { Arrival115Widget } from "./arrival/arrival_115";
+import { Arrival116Widget } from "./arrival/arrival_116";
+import { Arrival117Widget } from "./arrival/arrival_117";
+import { Arrival118Widget } from "./arrival/arrival_118";
+import { Arrival119Widget } from "./arrival/arrival_119";
+import { Arrival120Widget } from "./arrival/arrival_120";
+import { Arrival121Widget } from "./arrival/arrival_121";
+import { Arrival122Widget } from "./arrival/arrival_122";
+import { Arrival123Widget } from "./arrival/arrival_123";
+import { Arrival124Widget } from "./arrival/arrival_124";
+import { Arrival125Widget } from "./arrival/arrival_125";
+import { Arrival126Widget } from "./arrival/arrival_126";
+import { Arrival127Widget } from "./arrival/arrival_127";
+import { Arrival128Widget } from "./arrival/arrival_128";
+import { Arrival129Widget } from "./arrival/arrival_129";
+import { Arrival130Widget } from "./arrival/arrival_130";
+import { Arrival131Widget } from "./arrival/arrival_131";
+import { Arrival132Widget } from "./arrival/arrival_132";
+import { Arrival133Widget } from "./arrival/arrival_133";
+import { Arrival134Widget } from "./arrival/arrival_134";
+import { Arrival135Widget } from "./arrival/arrival_135";
+import { Arrival136Widget } from "./arrival/arrival_136";
+import { Arrival137Widget } from "./arrival/arrival_137";
+import { Arrival138Widget } from "./arrival/arrival_138";
+import { Arrival139Widget } from "./arrival/arrival_139";
+import { Arrival140Widget } from "./arrival/arrival_140";
+import { Arrival141Widget } from "./arrival/arrival_141";
+import { Arrival142Widget } from "./arrival/arrival_142";
+import { Arrival143Widget } from "./arrival/arrival_143";
+import { Arrival144Widget } from "./arrival/arrival_144";
+import { Arrival145Widget } from "./arrival/arrival_145";
+import { Arrival146Widget } from "./arrival/arrival_146";
+import { Arrival147Widget } from "./arrival/arrival_147";
+import { Arrival148Widget } from "./arrival/arrival_148";
+import { Arrival149Widget } from "./arrival/arrival_149";
+import { Arrival150Widget } from "./arrival/arrival_150";
+import { Arrival151Widget } from "./arrival/arrival_151";
+import { Arrival152Widget } from "./arrival/arrival_152";
+import { Arrival153Widget } from "./arrival/arrival_153";
+import { Arrival154Widget } from "./arrival/arrival_154";
+import { Arrival155Widget } from "./arrival/arrival_155";
+import { Arrival156Widget } from "./arrival/arrival_156";
+import { Arrival157Widget } from "./arrival/arrival_157";
+import { Arrival158Widget } from "./arrival/arrival_158";
+import { Arrival159Widget } from "./arrival/arrival_159";
+import { Arrival160Widget } from "./arrival/arrival_160";
+import { Arrival161Widget } from "./arrival/arrival_161";
+import { Arrival162Widget } from "./arrival/arrival_162";
+import { Arrival163Widget } from "./arrival/arrival_163";
+import { Arrival164Widget } from "./arrival/arrival_164";
+import { Arrival165Widget } from "./arrival/arrival_165";
+import { Arrival166Widget } from "./arrival/arrival_166";
+import { Arrival167Widget } from "./arrival/arrival_167";
+import { Arrival168Widget } from "./arrival/arrival_168";
+import { Arrival169Widget } from "./arrival/arrival_169";
+import { Arrival170Widget } from "./arrival/arrival_170";
+import { Arrival171Widget } from "./arrival/arrival_171";
+import { Arrival172Widget } from "./arrival/arrival_172";
+import { Arrival173Widget } from "./arrival/arrival_173";
+import { Arrival174Widget } from "./arrival/arrival_174";
+import { Arrival175Widget } from "./arrival/arrival_175";
+import { Arrival176Widget } from "./arrival/arrival_176";
+import { Arrival177Widget } from "./arrival/arrival_177";
+import { Arrival178Widget } from "./arrival/arrival_178";
+import { Arrival179Widget } from "./arrival/arrival_179";
+import { Arrival180Widget } from "./arrival/arrival_180";
+import { Arrival181Widget } from "./arrival/arrival_181";
+import { Arrival182Widget } from "./arrival/arrival_182";
+import { Arrival183Widget } from "./arrival/arrival_183";
+import { Arrival184Widget } from "./arrival/arrival_184";
+import { Arrival185Widget } from "./arrival/arrival_185";
+import { Arrival186Widget } from "./arrival/arrival_186";
+import { Arrival187Widget } from "./arrival/arrival_187";
+import { Arrival188Widget } from "./arrival/arrival_188";
+import { Arrival189Widget } from "./arrival/arrival_189";
+import { Arrival190Widget } from "./arrival/arrival_190";
+import { Arrival191Widget } from "./arrival/arrival_191";
+import { Arrival192Widget } from "./arrival/arrival_192";
+import { Arrival193Widget } from "./arrival/arrival_193";
+import { Arrival194Widget } from "./arrival/arrival_194";
+import { Arrival195Widget } from "./arrival/arrival_195";
+import { Arrival196Widget } from "./arrival/arrival_196";
+import { Arrival197Widget } from "./arrival/arrival_197";
+import { Arrival198Widget } from "./arrival/arrival_198";
+import { Arrival199Widget } from "./arrival/arrival_199";
+import { Arrival200Widget } from "./arrival/arrival_200";
+import { Arrival201Widget } from "./arrival/arrival_201";
+import { Arrival202Widget } from "./arrival/arrival_202";
+import { Arrival203Widget } from "./arrival/arrival_203";
+import { Arrival204Widget } from "./arrival/arrival_204";
+
+import { Breath122Widget } from "./breath/breath_122";
+import { Breath123Widget } from "./breath/breath_123";
+import { Breath124Widget } from "./breath/breath_124";
+import { Breath125Widget } from "./breath/breath_125";
+import { Breath126Widget } from "./breath/breath_126";
+import { Breath127Widget } from "./breath/breath_127";
+import { Breath128Widget } from "./breath/breath_128";
+import { Breath129Widget } from "./breath/breath_129";
+import { Breath130Widget } from "./breath/breath_130";
+import { Breath131Widget } from "./breath/breath_131";
+import { Breath132Widget } from "./breath/breath_132";
+import { Breath133Widget } from "./breath/breath_133";
+import { Breath134Widget } from "./breath/breath_134";
+import { Breath135Widget } from "./breath/breath_135";
+import { Breath136Widget } from "./breath/breath_136";
+import { Breath137Widget } from "./breath/breath_137";
+import { Breath138Widget } from "./breath/breath_138";
+import { Breath139Widget } from "./breath/breath_139";
+import { Breath140Widget } from "./breath/breath_140";
+import { Breath141Widget } from "./breath/breath_141";
+import { Breath142Widget } from "./breath/breath_142";
+import { Breath143Widget } from "./breath/breath_143";
+import { Breath144Widget } from "./breath/breath_144";
+import { Breath145Widget } from "./breath/breath_145";
+import { Breath146Widget } from "./breath/breath_146";
+import { Breath147Widget } from "./breath/breath_147";
+import { Breath148Widget } from "./breath/breath_148";
+import { Breath149Widget } from "./breath/breath_149";
+import { Breath150Widget } from "./breath/breath_150";
+import { Breath151Widget } from "./breath/breath_151";
+import { Breath152Widget } from "./breath/breath_152";
+import { Breath153Widget } from "./breath/breath_153";
+import { Breath154Widget } from "./breath/breath_154";
+import { Breath155Widget } from "./breath/breath_155";
+import { Breath156Widget } from "./breath/breath_156";
+import { Breath157Widget } from "./breath/breath_157";
+import { Breath158Widget } from "./breath/breath_158";
+import { Breath159Widget } from "./breath/breath_159";
+import { Breath160Widget } from "./breath/breath_160";
+import { Breath161Widget } from "./breath/breath_161";
+import { Breath162Widget } from "./breath/breath_162";
+import { Breath163Widget } from "./breath/breath_163";
+import { Breath164Widget } from "./breath/breath_164";
+import { Breath165Widget } from "./breath/breath_165";
+import { Breath166Widget } from "./breath/breath_166";
+import { Breath167Widget } from "./breath/breath_167";
+import { Breath168Widget } from "./breath/breath_168";
+import { Breath169Widget } from "./breath/breath_169";
+import { Breath170Widget } from "./breath/breath_170";
+import { Breath171Widget } from "./breath/breath_171";
+import { Breath172Widget } from "./breath/breath_172";
+import { Breath173Widget } from "./breath/breath_173";
+import { Breath174Widget } from "./breath/breath_174";
+import { Breath175Widget } from "./breath/breath_175";
+import { Breath176Widget } from "./breath/breath_176";
+import { Breath177Widget } from "./breath/breath_177";
+import { Breath178Widget } from "./breath/breath_178";
+import { Breath179Widget } from "./breath/breath_179";
+import { Breath180Widget } from "./breath/breath_180";
+import { Breath181Widget } from "./breath/breath_181";
+import { Breath182Widget } from "./breath/breath_182";
+import { Breath183Widget } from "./breath/breath_183";
+import { Breath184Widget } from "./breath/breath_184";
+import { Breath185Widget } from "./breath/breath_185";
+import { Breath186Widget } from "./breath/breath_186";
+import { Breath187Widget } from "./breath/breath_187";
+import { Breath188Widget } from "./breath/breath_188";
+import { Breath189Widget } from "./breath/breath_189";
+import { Breath190Widget } from "./breath/breath_190";
+import { Breath191Widget } from "./breath/breath_191";
+import { Breath192Widget } from "./breath/breath_192";
+import { Breath193Widget } from "./breath/breath_193";
+import { Breath194Widget } from "./breath/breath_194";
+import { Breath195Widget } from "./breath/breath_195";
+import { Breath196Widget } from "./breath/breath_196";
+import { Breath197Widget } from "./breath/breath_197";
+import { Breath198Widget } from "./breath/breath_198";
+import { Breath199Widget } from "./breath/breath_199";
+import { Breath200Widget } from "./breath/breath_200";
+import { Breath201Widget } from "./breath/breath_201";
+import { Breath202Widget } from "./breath/breath_202";
+import { Breath203Widget } from "./breath/breath_203";
+import { Breath204Widget } from "./breath/breath_204";
+
+import { Attention120Widget } from "./attention/attention_120";
+import { Attention121Widget } from "./attention/attention_121";
+import { Attention122Widget } from "./attention/attention_122";
+import { Attention123Widget } from "./attention/attention_123";
+import { Attention124Widget } from "./attention/attention_124";
+import { Attention125Widget } from "./attention/attention_125";
+import { Attention126Widget } from "./attention/attention_126";
+import { Attention127Widget } from "./attention/attention_127";
+import { Attention128Widget } from "./attention/attention_128";
+import { Attention129Widget } from "./attention/attention_129";
+import { Attention130Widget } from "./attention/attention_130";
+import { Attention131Widget } from "./attention/attention_131";
+import { Attention132Widget } from "./attention/attention_132";
+import { Attention133Widget } from "./attention/attention_133";
+import { Attention134Widget } from "./attention/attention_134";
+import { Attention135Widget } from "./attention/attention_135";
+import { Attention136Widget } from "./attention/attention_136";
+import { Attention137Widget } from "./attention/attention_137";
+import { Attention138Widget } from "./attention/attention_138";
+import { Attention139Widget } from "./attention/attention_139";
+import { Attention140Widget } from "./attention/attention_140";
+import { Attention141Widget } from "./attention/attention_141";
+import { Attention142Widget } from "./attention/attention_142";
+import { Attention143Widget } from "./attention/attention_143";
+import { Attention144Widget } from "./attention/attention_144";
+import { Attention145Widget } from "./attention/attention_145";
+import { Attention146Widget } from "./attention/attention_146";
+import { Attention147Widget } from "./attention/attention_147";
+import { Attention148Widget } from "./attention/attention_148";
+import { Attention149Widget } from "./attention/attention_149";
+import { Attention150Widget } from "./attention/attention_150";
+import { Attention151Widget } from "./attention/attention_151";
+import { Attention152Widget } from "./attention/attention_152";
+import { Attention153Widget } from "./attention/attention_153";
+import { Attention154Widget } from "./attention/attention_154";
+import { Attention155Widget } from "./attention/attention_155";
+import { Attention156Widget } from "./attention/attention_156";
+import { Attention157Widget } from "./attention/attention_157";
+import { Attention158Widget } from "./attention/attention_158";
+import { Attention159Widget } from "./attention/attention_159";
+import { Attention160Widget } from "./attention/attention_160";
+import { Attention161Widget } from "./attention/attention_161";
+import { Attention162Widget } from "./attention/attention_162";
+import { Attention163Widget } from "./attention/attention_163";
+import { Attention164Widget } from "./attention/attention_164";
+import { Attention165Widget } from "./attention/attention_165";
+import { Attention166Widget } from "./attention/attention_166";
+import { Attention167Widget } from "./attention/attention_167";
+import { Attention168Widget } from "./attention/attention_168";
+import { Attention169Widget } from "./attention/attention_169";
+import { Attention170Widget } from "./attention/attention_170";
+import { Attention171Widget } from "./attention/attention_171";
+import { Attention172Widget } from "./attention/attention_172";
+import { Attention173Widget } from "./attention/attention_173";
+import { Attention174Widget } from "./attention/attention_174";
+import { Attention175Widget } from "./attention/attention_175";
+import { Attention176Widget } from "./attention/attention_176";
+import { Attention177Widget } from "./attention/attention_177";
+import { Attention178Widget } from "./attention/attention_178";
+import { Attention179Widget } from "./attention/attention_179";
+import { Attention180Widget } from "./attention/attention_180";
+import { Attention181Widget } from "./attention/attention_181";
+import { Attention182Widget } from "./attention/attention_182";
+import { Attention183Widget } from "./attention/attention_183";
+import { Attention184Widget } from "./attention/attention_184";
+import { Attention185Widget } from "./attention/attention_185";
+import { Attention186Widget } from "./attention/attention_186";
+import { Attention187Widget } from "./attention/attention_187";
+import { Attention188Widget } from "./attention/attention_188";
+import { Attention189Widget } from "./attention/attention_189";
+import { Attention190Widget } from "./attention/attention_190";
+import { Attention191Widget } from "./attention/attention_191";
+import { Attention192Widget } from "./attention/attention_192";
+import { Attention193Widget } from "./attention/attention_193";
+import { Attention194Widget } from "./attention/attention_194";
+import { Attention195Widget } from "./attention/attention_195";
+import { Attention196Widget } from "./attention/attention_196";
+import { Attention197Widget } from "./attention/attention_197";
+import { Attention198Widget } from "./attention/attention_198";
+import { Attention199Widget } from "./attention/attention_199";
+import { Attention200Widget } from "./attention/attention_200";
+import { Attention201Widget } from "./attention/attention_201";
+import { Attention202Widget } from "./attention/attention_202";
+import { Attention203Widget } from "./attention/attention_203";
+import { Attention204Widget } from "./attention/attention_204";
 
 export type BespokeWidgetImpl = (props: WidgetProps) => JSX.Element;
 
@@ -2506,4 +3261,752 @@ export const BESPOKE_WIDGETS: Record<string, BespokeWidgetImpl> = {
   toning_guide: ToningGuideWidget,
   listening_field: ListeningFieldWidget,
   sound_bath: SoundBathWidget,
+  sound_100: Sound100Widget,
+  sound_101: Sound101Widget,
+  sound_102: Sound102Widget,
+  sound_103: Sound103Widget,
+  sound_104: Sound104Widget,
+  sound_105: Sound105Widget,
+  sound_106: Sound106Widget,
+  sound_107: Sound107Widget,
+  sound_108: Sound108Widget,
+  sound_109: Sound109Widget,
+  sound_110: Sound110Widget,
+  sound_111: Sound111Widget,
+  sound_112: Sound112Widget,
+  sound_113: Sound113Widget,
+  sound_114: Sound114Widget,
+  sound_115: Sound115Widget,
+  sound_116: Sound116Widget,
+  sound_117: Sound117Widget,
+  sound_118: Sound118Widget,
+  sound_119: Sound119Widget,
+  sound_120: Sound120Widget,
+  sound_121: Sound121Widget,
+  sound_122: Sound122Widget,
+  sound_123: Sound123Widget,
+  sound_124: Sound124Widget,
+  sound_125: Sound125Widget,
+  sound_126: Sound126Widget,
+  sound_127: Sound127Widget,
+  sound_128: Sound128Widget,
+  sound_129: Sound129Widget,
+  sound_130: Sound130Widget,
+  sound_131: Sound131Widget,
+  sound_132: Sound132Widget,
+  sound_133: Sound133Widget,
+  sound_134: Sound134Widget,
+  sound_135: Sound135Widget,
+  sound_136: Sound136Widget,
+  sound_137: Sound137Widget,
+  sound_138: Sound138Widget,
+  sound_139: Sound139Widget,
+  sound_140: Sound140Widget,
+  sound_141: Sound141Widget,
+  sound_142: Sound142Widget,
+  sound_143: Sound143Widget,
+  sound_144: Sound144Widget,
+  sound_145: Sound145Widget,
+  sound_146: Sound146Widget,
+  sound_147: Sound147Widget,
+  sound_148: Sound148Widget,
+  sound_149: Sound149Widget,
+  sound_150: Sound150Widget,
+  sound_151: Sound151Widget,
+  sound_152: Sound152Widget,
+  sound_153: Sound153Widget,
+  sound_154: Sound154Widget,
+  sound_155: Sound155Widget,
+  sound_156: Sound156Widget,
+  sound_157: Sound157Widget,
+  sound_158: Sound158Widget,
+  sound_159: Sound159Widget,
+  sound_160: Sound160Widget,
+  sound_161: Sound161Widget,
+  sound_162: Sound162Widget,
+  sound_163: Sound163Widget,
+  sound_164: Sound164Widget,
+  sound_165: Sound165Widget,
+  sound_166: Sound166Widget,
+  sound_167: Sound167Widget,
+  sound_168: Sound168Widget,
+  sound_169: Sound169Widget,
+  sound_170: Sound170Widget,
+  sound_171: Sound171Widget,
+  sound_172: Sound172Widget,
+  sound_173: Sound173Widget,
+  sound_174: Sound174Widget,
+  sound_175: Sound175Widget,
+  sound_176: Sound176Widget,
+  sound_177: Sound177Widget,
+  sound_178: Sound178Widget,
+  sound_179: Sound179Widget,
+  sound_180: Sound180Widget,
+  sound_181: Sound181Widget,
+  sound_182: Sound182Widget,
+  sound_183: Sound183Widget,
+  sound_184: Sound184Widget,
+  sound_185: Sound185Widget,
+  sound_186: Sound186Widget,
+  sound_187: Sound187Widget,
+  sound_188: Sound188Widget,
+  sound_189: Sound189Widget,
+  sound_190: Sound190Widget,
+  sound_191: Sound191Widget,
+  sound_192: Sound192Widget,
+  sound_193: Sound193Widget,
+  sound_194: Sound194Widget,
+  sound_195: Sound195Widget,
+  sound_196: Sound196Widget,
+  sound_197: Sound197Widget,
+  sound_198: Sound198Widget,
+  sound_199: Sound199Widget,
+  sound_200: Sound200Widget,
+  sound_201: Sound201Widget,
+  sound_202: Sound202Widget,
+  sound_203: Sound203Widget,
+  sound_204: Sound204Widget,
+  silence_timer: SilenceTimerWidget,
+  voice_memo: VoiceMemoWidget,
+  observer_name: ObserverNameWidget,
+  attention_seam: AttentionSeamWidget,
+  cosmic_breath: CosmicBreathWidget,
+  witness_protocol: WitnessProtocolWidget,
+  still_point: StillPointWidget,
+  identity_slip: IdentitySlipWidget,
+  dream_manifest: DreamManifestWidget,
+  meaning_probe: MeaningProbeWidget,
+  consciousness_100: Consciousness100Widget,
+  consciousness_101: Consciousness101Widget,
+  consciousness_102: Consciousness102Widget,
+  consciousness_103: Consciousness103Widget,
+  consciousness_104: Consciousness104Widget,
+  consciousness_105: Consciousness105Widget,
+  consciousness_106: Consciousness106Widget,
+  consciousness_107: Consciousness107Widget,
+  consciousness_108: Consciousness108Widget,
+  consciousness_109: Consciousness109Widget,
+  consciousness_110: Consciousness110Widget,
+  consciousness_111: Consciousness111Widget,
+  consciousness_112: Consciousness112Widget,
+  consciousness_113: Consciousness113Widget,
+  consciousness_114: Consciousness114Widget,
+  consciousness_115: Consciousness115Widget,
+  consciousness_116: Consciousness116Widget,
+  consciousness_117: Consciousness117Widget,
+  consciousness_118: Consciousness118Widget,
+  consciousness_119: Consciousness119Widget,
+  consciousness_120: Consciousness120Widget,
+  consciousness_121: Consciousness121Widget,
+  consciousness_122: Consciousness122Widget,
+  consciousness_123: Consciousness123Widget,
+  consciousness_124: Consciousness124Widget,
+  consciousness_125: Consciousness125Widget,
+  consciousness_126: Consciousness126Widget,
+  consciousness_127: Consciousness127Widget,
+  consciousness_128: Consciousness128Widget,
+  consciousness_129: Consciousness129Widget,
+  consciousness_130: Consciousness130Widget,
+  consciousness_131: Consciousness131Widget,
+  consciousness_132: Consciousness132Widget,
+  consciousness_133: Consciousness133Widget,
+  consciousness_134: Consciousness134Widget,
+  consciousness_135: Consciousness135Widget,
+  consciousness_136: Consciousness136Widget,
+  consciousness_137: Consciousness137Widget,
+  consciousness_138: Consciousness138Widget,
+  consciousness_139: Consciousness139Widget,
+  consciousness_140: Consciousness140Widget,
+  consciousness_141: Consciousness141Widget,
+  consciousness_142: Consciousness142Widget,
+  consciousness_143: Consciousness143Widget,
+  consciousness_144: Consciousness144Widget,
+  consciousness_145: Consciousness145Widget,
+  consciousness_146: Consciousness146Widget,
+  consciousness_147: Consciousness147Widget,
+  consciousness_148: Consciousness148Widget,
+  consciousness_149: Consciousness149Widget,
+  consciousness_150: Consciousness150Widget,
+  consciousness_151: Consciousness151Widget,
+  consciousness_152: Consciousness152Widget,
+  consciousness_153: Consciousness153Widget,
+  consciousness_154: Consciousness154Widget,
+  consciousness_155: Consciousness155Widget,
+  consciousness_156: Consciousness156Widget,
+  consciousness_157: Consciousness157Widget,
+  consciousness_158: Consciousness158Widget,
+  consciousness_159: Consciousness159Widget,
+  consciousness_160: Consciousness160Widget,
+  consciousness_161: Consciousness161Widget,
+  consciousness_162: Consciousness162Widget,
+  consciousness_163: Consciousness163Widget,
+  consciousness_164: Consciousness164Widget,
+  consciousness_165: Consciousness165Widget,
+  consciousness_166: Consciousness166Widget,
+  consciousness_167: Consciousness167Widget,
+  consciousness_168: Consciousness168Widget,
+  consciousness_169: Consciousness169Widget,
+  consciousness_170: Consciousness170Widget,
+  consciousness_171: Consciousness171Widget,
+  consciousness_172: Consciousness172Widget,
+  consciousness_173: Consciousness173Widget,
+  consciousness_174: Consciousness174Widget,
+  consciousness_175: Consciousness175Widget,
+  consciousness_176: Consciousness176Widget,
+  consciousness_177: Consciousness177Widget,
+  consciousness_178: Consciousness178Widget,
+  consciousness_179: Consciousness179Widget,
+  consciousness_180: Consciousness180Widget,
+  consciousness_181: Consciousness181Widget,
+  consciousness_182: Consciousness182Widget,
+  consciousness_183: Consciousness183Widget,
+  consciousness_184: Consciousness184Widget,
+  consciousness_185: Consciousness185Widget,
+  consciousness_186: Consciousness186Widget,
+  consciousness_187: Consciousness187Widget,
+  consciousness_188: Consciousness188Widget,
+  consciousness_189: Consciousness189Widget,
+  consciousness_190: Consciousness190Widget,
+  consciousness_191: Consciousness191Widget,
+  consciousness_192: Consciousness192Widget,
+  consciousness_193: Consciousness193Widget,
+  consciousness_194: Consciousness194Widget,
+  consciousness_195: Consciousness195Widget,
+  consciousness_196: Consciousness196Widget,
+  consciousness_197: Consciousness197Widget,
+  consciousness_198: Consciousness198Widget,
+  consciousness_199: Consciousness199Widget,
+  consciousness_200: Consciousness200Widget,
+  consciousness_201: Consciousness201Widget,
+  consciousness_202: Consciousness202Widget,
+  consciousness_203: Consciousness203Widget,
+  consciousness_204: Consciousness204Widget,
+  inner_space: InnerSpaceWidget,
+  witness_mirror: WitnessMirrorWidget,
+  first_breath_awakening: FirstBreathAwakeningWidget,
+  cosmic_question: CosmicQuestionWidget,
+  noticer_ledger: NoticerLedgerWidget,
+  the_quiet: TheQuietWidget,
+  signals_100: Signals100Widget,
+  signals_101: Signals101Widget,
+  signals_102: Signals102Widget,
+  signals_103: Signals103Widget,
+  signals_104: Signals104Widget,
+  signals_105: Signals105Widget,
+  signals_106: Signals106Widget,
+  signals_107: Signals107Widget,
+  signals_108: Signals108Widget,
+  signals_109: Signals109Widget,
+  signals_110: Signals110Widget,
+  signals_111: Signals111Widget,
+  signals_112: Signals112Widget,
+  signals_113: Signals113Widget,
+  signals_114: Signals114Widget,
+  signals_115: Signals115Widget,
+  signals_116: Signals116Widget,
+  signals_117: Signals117Widget,
+  signals_118: Signals118Widget,
+  signals_119: Signals119Widget,
+  signals_120: Signals120Widget,
+  signals_121: Signals121Widget,
+  signals_122: Signals122Widget,
+  signals_123: Signals123Widget,
+  signals_124: Signals124Widget,
+  signals_125: Signals125Widget,
+  signals_126: Signals126Widget,
+  signals_127: Signals127Widget,
+  signals_128: Signals128Widget,
+  signals_129: Signals129Widget,
+  signals_130: Signals130Widget,
+  signals_131: Signals131Widget,
+  signals_132: Signals132Widget,
+  signals_133: Signals133Widget,
+  signals_134: Signals134Widget,
+  signals_135: Signals135Widget,
+  signals_136: Signals136Widget,
+  signals_137: Signals137Widget,
+  signals_138: Signals138Widget,
+  signals_139: Signals139Widget,
+  signals_140: Signals140Widget,
+  signals_141: Signals141Widget,
+  signals_142: Signals142Widget,
+  signals_143: Signals143Widget,
+  signals_144: Signals144Widget,
+  signals_145: Signals145Widget,
+  signals_146: Signals146Widget,
+  signals_147: Signals147Widget,
+  signals_148: Signals148Widget,
+  signals_149: Signals149Widget,
+  signals_150: Signals150Widget,
+  signals_151: Signals151Widget,
+  signals_152: Signals152Widget,
+  signals_153: Signals153Widget,
+  signals_154: Signals154Widget,
+  signals_155: Signals155Widget,
+  signals_156: Signals156Widget,
+  signals_157: Signals157Widget,
+  signals_158: Signals158Widget,
+  signals_159: Signals159Widget,
+  signals_160: Signals160Widget,
+  signals_161: Signals161Widget,
+  signals_162: Signals162Widget,
+  signals_163: Signals163Widget,
+  signals_164: Signals164Widget,
+  signals_165: Signals165Widget,
+  signals_166: Signals166Widget,
+  signals_167: Signals167Widget,
+  signals_168: Signals168Widget,
+  signals_169: Signals169Widget,
+  signals_170: Signals170Widget,
+  signals_171: Signals171Widget,
+  signals_172: Signals172Widget,
+  signals_173: Signals173Widget,
+  signals_174: Signals174Widget,
+  signals_175: Signals175Widget,
+  signals_176: Signals176Widget,
+  signals_177: Signals177Widget,
+  signals_178: Signals178Widget,
+  signals_179: Signals179Widget,
+  signals_180: Signals180Widget,
+  signals_181: Signals181Widget,
+  signals_182: Signals182Widget,
+  signals_183: Signals183Widget,
+  signals_184: Signals184Widget,
+  signals_185: Signals185Widget,
+  signals_186: Signals186Widget,
+  signals_187: Signals187Widget,
+  signals_188: Signals188Widget,
+  signals_189: Signals189Widget,
+  signals_190: Signals190Widget,
+  signals_191: Signals191Widget,
+  signals_192: Signals192Widget,
+  signals_193: Signals193Widget,
+  signals_194: Signals194Widget,
+  signals_195: Signals195Widget,
+  signals_196: Signals196Widget,
+  signals_197: Signals197Widget,
+  signals_198: Signals198Widget,
+  signals_199: Signals199Widget,
+  signals_200: Signals200Widget,
+  signals_201: Signals201Widget,
+  signals_202: Signals202Widget,
+  signals_203: Signals203Widget,
+  signals_204: Signals204Widget,
+  pulse_check: PulseCheckWidget,
+  hrv_link: HrvLinkWidget,
+  breath_rate_mic: BreathRateMicWidget,
+  voice_calm: VoiceCalmWidget,
+  sleep_import: SleepImportWidget,
+  screen_time: ScreenTimeWidget,
+  sud_scale: SudScaleWidget,
+  progress_trace: ProgressTraceWidget,
+  meta_100: Meta100Widget,
+  meta_101: Meta101Widget,
+  meta_102: Meta102Widget,
+  meta_103: Meta103Widget,
+  meta_104: Meta104Widget,
+  meta_105: Meta105Widget,
+  meta_106: Meta106Widget,
+  meta_107: Meta107Widget,
+  meta_108: Meta108Widget,
+  meta_109: Meta109Widget,
+  meta_110: Meta110Widget,
+  meta_111: Meta111Widget,
+  meta_112: Meta112Widget,
+  meta_113: Meta113Widget,
+  meta_114: Meta114Widget,
+  meta_115: Meta115Widget,
+  meta_116: Meta116Widget,
+  meta_117: Meta117Widget,
+  meta_118: Meta118Widget,
+  meta_119: Meta119Widget,
+  meta_120: Meta120Widget,
+  meta_121: Meta121Widget,
+  meta_122: Meta122Widget,
+  meta_123: Meta123Widget,
+  meta_124: Meta124Widget,
+  meta_125: Meta125Widget,
+  meta_126: Meta126Widget,
+  meta_127: Meta127Widget,
+  meta_128: Meta128Widget,
+  meta_129: Meta129Widget,
+  meta_130: Meta130Widget,
+  meta_131: Meta131Widget,
+  meta_132: Meta132Widget,
+  meta_133: Meta133Widget,
+  meta_134: Meta134Widget,
+  meta_135: Meta135Widget,
+  meta_136: Meta136Widget,
+  meta_137: Meta137Widget,
+  meta_138: Meta138Widget,
+  meta_139: Meta139Widget,
+  meta_140: Meta140Widget,
+  meta_141: Meta141Widget,
+  meta_142: Meta142Widget,
+  meta_143: Meta143Widget,
+  meta_144: Meta144Widget,
+  meta_145: Meta145Widget,
+  meta_146: Meta146Widget,
+  meta_147: Meta147Widget,
+  meta_148: Meta148Widget,
+  meta_149: Meta149Widget,
+  meta_150: Meta150Widget,
+  meta_151: Meta151Widget,
+  meta_152: Meta152Widget,
+  meta_153: Meta153Widget,
+  meta_154: Meta154Widget,
+  meta_155: Meta155Widget,
+  meta_156: Meta156Widget,
+  meta_157: Meta157Widget,
+  meta_158: Meta158Widget,
+  meta_159: Meta159Widget,
+  meta_160: Meta160Widget,
+  meta_161: Meta161Widget,
+  meta_162: Meta162Widget,
+  meta_163: Meta163Widget,
+  meta_164: Meta164Widget,
+  meta_165: Meta165Widget,
+  meta_166: Meta166Widget,
+  meta_167: Meta167Widget,
+  meta_168: Meta168Widget,
+  meta_169: Meta169Widget,
+  meta_170: Meta170Widget,
+  meta_171: Meta171Widget,
+  meta_172: Meta172Widget,
+  meta_173: Meta173Widget,
+  meta_174: Meta174Widget,
+  meta_175: Meta175Widget,
+  meta_176: Meta176Widget,
+  meta_177: Meta177Widget,
+  meta_178: Meta178Widget,
+  meta_179: Meta179Widget,
+  meta_180: Meta180Widget,
+  meta_181: Meta181Widget,
+  meta_182: Meta182Widget,
+  meta_183: Meta183Widget,
+  meta_184: Meta184Widget,
+  meta_185: Meta185Widget,
+  meta_186: Meta186Widget,
+  meta_187: Meta187Widget,
+  meta_188: Meta188Widget,
+  meta_189: Meta189Widget,
+  meta_190: Meta190Widget,
+  meta_191: Meta191Widget,
+  meta_192: Meta192Widget,
+  meta_193: Meta193Widget,
+  meta_194: Meta194Widget,
+  meta_195: Meta195Widget,
+  meta_196: Meta196Widget,
+  meta_197: Meta197Widget,
+  meta_198: Meta198Widget,
+  meta_199: Meta199Widget,
+  meta_200: Meta200Widget,
+  meta_201: Meta201Widget,
+  meta_202: Meta202Widget,
+  meta_203: Meta203Widget,
+  meta_204: Meta204Widget,
+  agenda_map: AgendaMapWidget,
+  duration_chooser: DurationChooserWidget,
+  ambient_picker: AmbientPickerWidget,
+  guide_presence: GuidePresenceWidget,
+  pause_exit: PauseExitWidget,
+  privacy_blur: PrivacyBlurWidget,
+  journal_lock: JournalLockWidget,
+  widget_gallery: WidgetGalleryWidget,
+  session_replay: SessionReplayWidget,
+  companion_mode: CompanionModeWidget,
+  arrival_100: Arrival100Widget,
+  arrival_101: Arrival101Widget,
+  arrival_102: Arrival102Widget,
+  arrival_103: Arrival103Widget,
+  arrival_104: Arrival104Widget,
+  arrival_105: Arrival105Widget,
+  arrival_106: Arrival106Widget,
+  arrival_107: Arrival107Widget,
+  arrival_108: Arrival108Widget,
+  arrival_109: Arrival109Widget,
+  arrival_110: Arrival110Widget,
+  arrival_111: Arrival111Widget,
+  arrival_112: Arrival112Widget,
+  arrival_113: Arrival113Widget,
+  arrival_114: Arrival114Widget,
+  arrival_115: Arrival115Widget,
+  arrival_116: Arrival116Widget,
+  arrival_117: Arrival117Widget,
+  arrival_118: Arrival118Widget,
+  arrival_119: Arrival119Widget,
+  arrival_120: Arrival120Widget,
+  arrival_121: Arrival121Widget,
+  arrival_122: Arrival122Widget,
+  arrival_123: Arrival123Widget,
+  arrival_124: Arrival124Widget,
+  arrival_125: Arrival125Widget,
+  arrival_126: Arrival126Widget,
+  arrival_127: Arrival127Widget,
+  arrival_128: Arrival128Widget,
+  arrival_129: Arrival129Widget,
+  arrival_130: Arrival130Widget,
+  arrival_131: Arrival131Widget,
+  arrival_132: Arrival132Widget,
+  arrival_133: Arrival133Widget,
+  arrival_134: Arrival134Widget,
+  arrival_135: Arrival135Widget,
+  arrival_136: Arrival136Widget,
+  arrival_137: Arrival137Widget,
+  arrival_138: Arrival138Widget,
+  arrival_139: Arrival139Widget,
+  arrival_140: Arrival140Widget,
+  arrival_141: Arrival141Widget,
+  arrival_142: Arrival142Widget,
+  arrival_143: Arrival143Widget,
+  arrival_144: Arrival144Widget,
+  arrival_145: Arrival145Widget,
+  arrival_146: Arrival146Widget,
+  arrival_147: Arrival147Widget,
+  arrival_148: Arrival148Widget,
+  arrival_149: Arrival149Widget,
+  arrival_150: Arrival150Widget,
+  arrival_151: Arrival151Widget,
+  arrival_152: Arrival152Widget,
+  arrival_153: Arrival153Widget,
+  arrival_154: Arrival154Widget,
+  arrival_155: Arrival155Widget,
+  arrival_156: Arrival156Widget,
+  arrival_157: Arrival157Widget,
+  arrival_158: Arrival158Widget,
+  arrival_159: Arrival159Widget,
+  arrival_160: Arrival160Widget,
+  arrival_161: Arrival161Widget,
+  arrival_162: Arrival162Widget,
+  arrival_163: Arrival163Widget,
+  arrival_164: Arrival164Widget,
+  arrival_165: Arrival165Widget,
+  arrival_166: Arrival166Widget,
+  arrival_167: Arrival167Widget,
+  arrival_168: Arrival168Widget,
+  arrival_169: Arrival169Widget,
+  arrival_170: Arrival170Widget,
+  arrival_171: Arrival171Widget,
+  arrival_172: Arrival172Widget,
+  arrival_173: Arrival173Widget,
+  arrival_174: Arrival174Widget,
+  arrival_175: Arrival175Widget,
+  arrival_176: Arrival176Widget,
+  arrival_177: Arrival177Widget,
+  arrival_178: Arrival178Widget,
+  arrival_179: Arrival179Widget,
+  arrival_180: Arrival180Widget,
+  arrival_181: Arrival181Widget,
+  arrival_182: Arrival182Widget,
+  arrival_183: Arrival183Widget,
+  arrival_184: Arrival184Widget,
+  arrival_185: Arrival185Widget,
+  arrival_186: Arrival186Widget,
+  arrival_187: Arrival187Widget,
+  arrival_188: Arrival188Widget,
+  arrival_189: Arrival189Widget,
+  arrival_190: Arrival190Widget,
+  arrival_191: Arrival191Widget,
+  arrival_192: Arrival192Widget,
+  arrival_193: Arrival193Widget,
+  arrival_194: Arrival194Widget,
+  arrival_195: Arrival195Widget,
+  arrival_196: Arrival196Widget,
+  arrival_197: Arrival197Widget,
+  arrival_198: Arrival198Widget,
+  arrival_199: Arrival199Widget,
+  arrival_200: Arrival200Widget,
+  arrival_201: Arrival201Widget,
+  arrival_202: Arrival202Widget,
+  arrival_203: Arrival203Widget,
+  arrival_204: Arrival204Widget,
+  safety_gate: SafetyGateWidget,
+  mood_wheel: MoodWheelWidget,
+  energy_slider: EnergySliderWidget,
+  body_map_arrival: BodyMapArrivalWidget,
+  tension_heatmap: TensionHeatmapWidget,
+  sleep_debt: SleepDebtWidget,
+  time_budget: TimeBudgetWidget,
+  environment_check: EnvironmentCheckWidget,
+  privacy_curtain: PrivacyCurtainWidget,
+  support_person: SupportPersonWidget,
+  intention_setter: IntentionSetterWidget,
+  dedication_card: DedicationCardWidget,
+  breath_122: Breath122Widget,
+  breath_123: Breath123Widget,
+  breath_124: Breath124Widget,
+  breath_125: Breath125Widget,
+  breath_126: Breath126Widget,
+  breath_127: Breath127Widget,
+  breath_128: Breath128Widget,
+  breath_129: Breath129Widget,
+  breath_130: Breath130Widget,
+  breath_131: Breath131Widget,
+  breath_132: Breath132Widget,
+  breath_133: Breath133Widget,
+  breath_134: Breath134Widget,
+  breath_135: Breath135Widget,
+  breath_136: Breath136Widget,
+  breath_137: Breath137Widget,
+  breath_138: Breath138Widget,
+  breath_139: Breath139Widget,
+  breath_140: Breath140Widget,
+  breath_141: Breath141Widget,
+  breath_142: Breath142Widget,
+  breath_143: Breath143Widget,
+  breath_144: Breath144Widget,
+  breath_145: Breath145Widget,
+  breath_146: Breath146Widget,
+  breath_147: Breath147Widget,
+  breath_148: Breath148Widget,
+  breath_149: Breath149Widget,
+  breath_150: Breath150Widget,
+  breath_151: Breath151Widget,
+  breath_152: Breath152Widget,
+  breath_153: Breath153Widget,
+  breath_154: Breath154Widget,
+  breath_155: Breath155Widget,
+  breath_156: Breath156Widget,
+  breath_157: Breath157Widget,
+  breath_158: Breath158Widget,
+  breath_159: Breath159Widget,
+  breath_160: Breath160Widget,
+  breath_161: Breath161Widget,
+  breath_162: Breath162Widget,
+  breath_163: Breath163Widget,
+  breath_164: Breath164Widget,
+  breath_165: Breath165Widget,
+  breath_166: Breath166Widget,
+  breath_167: Breath167Widget,
+  breath_168: Breath168Widget,
+  breath_169: Breath169Widget,
+  breath_170: Breath170Widget,
+  breath_171: Breath171Widget,
+  breath_172: Breath172Widget,
+  breath_173: Breath173Widget,
+  breath_174: Breath174Widget,
+  breath_175: Breath175Widget,
+  breath_176: Breath176Widget,
+  breath_177: Breath177Widget,
+  breath_178: Breath178Widget,
+  breath_179: Breath179Widget,
+  breath_180: Breath180Widget,
+  breath_181: Breath181Widget,
+  breath_182: Breath182Widget,
+  breath_183: Breath183Widget,
+  breath_184: Breath184Widget,
+  breath_185: Breath185Widget,
+  breath_186: Breath186Widget,
+  breath_187: Breath187Widget,
+  breath_188: Breath188Widget,
+  breath_189: Breath189Widget,
+  breath_190: Breath190Widget,
+  breath_191: Breath191Widget,
+  breath_192: Breath192Widget,
+  breath_193: Breath193Widget,
+  breath_194: Breath194Widget,
+  breath_195: Breath195Widget,
+  breath_196: Breath196Widget,
+  breath_197: Breath197Widget,
+  breath_198: Breath198Widget,
+  breath_199: Breath199Widget,
+  breath_200: Breath200Widget,
+  breath_201: Breath201Widget,
+  breath_202: Breath202Widget,
+  breath_203: Breath203Widget,
+  breath_204: Breath204Widget,
+  attention_120: Attention120Widget,
+  attention_121: Attention121Widget,
+  attention_122: Attention122Widget,
+  attention_123: Attention123Widget,
+  attention_124: Attention124Widget,
+  attention_125: Attention125Widget,
+  attention_126: Attention126Widget,
+  attention_127: Attention127Widget,
+  attention_128: Attention128Widget,
+  attention_129: Attention129Widget,
+  attention_130: Attention130Widget,
+  attention_131: Attention131Widget,
+  attention_132: Attention132Widget,
+  attention_133: Attention133Widget,
+  attention_134: Attention134Widget,
+  attention_135: Attention135Widget,
+  attention_136: Attention136Widget,
+  attention_137: Attention137Widget,
+  attention_138: Attention138Widget,
+  attention_139: Attention139Widget,
+  attention_140: Attention140Widget,
+  attention_141: Attention141Widget,
+  attention_142: Attention142Widget,
+  attention_143: Attention143Widget,
+  attention_144: Attention144Widget,
+  attention_145: Attention145Widget,
+  attention_146: Attention146Widget,
+  attention_147: Attention147Widget,
+  attention_148: Attention148Widget,
+  attention_149: Attention149Widget,
+  attention_150: Attention150Widget,
+  attention_151: Attention151Widget,
+  attention_152: Attention152Widget,
+  attention_153: Attention153Widget,
+  attention_154: Attention154Widget,
+  attention_155: Attention155Widget,
+  attention_156: Attention156Widget,
+  attention_157: Attention157Widget,
+  attention_158: Attention158Widget,
+  attention_159: Attention159Widget,
+  attention_160: Attention160Widget,
+  attention_161: Attention161Widget,
+  attention_162: Attention162Widget,
+  attention_163: Attention163Widget,
+  attention_164: Attention164Widget,
+  attention_165: Attention165Widget,
+  attention_166: Attention166Widget,
+  attention_167: Attention167Widget,
+  attention_168: Attention168Widget,
+  attention_169: Attention169Widget,
+  attention_170: Attention170Widget,
+  attention_171: Attention171Widget,
+  attention_172: Attention172Widget,
+  attention_173: Attention173Widget,
+  attention_174: Attention174Widget,
+  attention_175: Attention175Widget,
+  attention_176: Attention176Widget,
+  attention_177: Attention177Widget,
+  attention_178: Attention178Widget,
+  attention_179: Attention179Widget,
+  attention_180: Attention180Widget,
+  attention_181: Attention181Widget,
+  attention_182: Attention182Widget,
+  attention_183: Attention183Widget,
+  attention_184: Attention184Widget,
+  attention_185: Attention185Widget,
+  attention_186: Attention186Widget,
+  attention_187: Attention187Widget,
+  attention_188: Attention188Widget,
+  attention_189: Attention189Widget,
+  attention_190: Attention190Widget,
+  attention_191: Attention191Widget,
+  attention_192: Attention192Widget,
+  attention_193: Attention193Widget,
+  attention_194: Attention194Widget,
+  attention_195: Attention195Widget,
+  attention_196: Attention196Widget,
+  attention_197: Attention197Widget,
+  attention_198: Attention198Widget,
+  attention_199: Attention199Widget,
+  attention_200: Attention200Widget,
+  attention_201: Attention201Widget,
+  attention_202: Attention202Widget,
+  attention_203: Attention203Widget,
+  attention_204: Attention204Widget,
+  breath_counter: BreathCounterWidget,
+  resonance_tuner: ResonanceTunerWidget,
+  breath_sound_field: BreathSoundFieldWidget,
+  breath_body_map: BreathBodyMapWidget,
+  breath_pace: BreathPaceWidget,
+  alternate_nostril: AlternateNostrilBreathWidget,
+  breath_ladder: BreathLadderHeroWidget,
+  co2_tolerance: Co2ToleranceWidget,
+  retention_timer: RetentionTimerWidget,
 };

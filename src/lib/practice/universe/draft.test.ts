@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, it } from "vitest";
+﻿import { beforeEach, describe, expect, it } from "vitest";
 import { clearDraft, draftForPractice, readDraft, sanitizeDraft, writeDraft } from "./draft";
 
 const SAMPLE = {
-  practiceId: "observation:L0:1",
+  practiceId: "ramana:L0:1",
   stage: 2,
   remainingSec: 90,
   elapsedSec: 30,
@@ -24,7 +24,7 @@ describe("practice drafts", () => {
 
   it("returns null when there is no draft", () => {
     expect(readDraft()).toBeNull();
-    expect(draftForPractice("observation:L0:1")).toBeNull();
+    expect(draftForPractice("ramana:L0:1")).toBeNull();
   });
 
   it("writes and reads a draft round-trip", () => {
@@ -32,8 +32,8 @@ describe("practice drafts", () => {
     const draft = readDraft();
     expect(draft).toMatchObject(SAMPLE);
     expect(draft?.updatedAt).toBeTruthy();
-    expect(draftForPractice("observation:L0:1")?.stage).toBe(2);
-    expect(draftForPractice("observation:L1:1")).toBeNull();
+    expect(draftForPractice("ramana:L0:1")?.stage).toBe(2);
+    expect(draftForPractice("ramana:L1:1")).toBeNull();
   });
 
   it("clears the draft", () => {
@@ -46,7 +46,7 @@ describe("practice drafts", () => {
     expect(sanitizeDraft(null)).toBeNull();
     expect(sanitizeDraft({})).toBeNull();
     const sanitized = sanitizeDraft({
-      practiceId: "observation:L0:1",
+      practiceId: "ramana:L0:1",
       stage: 99,
       remainingSec: -10,
       selfReport: 44,

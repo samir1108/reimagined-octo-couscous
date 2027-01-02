@@ -42,7 +42,6 @@ import { WidgetChooser } from "./widgets/WidgetChooser";
 import { HoldOrb } from "./widgets/HoldOrb";
 import { orb } from "@/lib/session-shell/orb";
 import type { StepWidgetDefinition } from "@/lib/session-shell/widgets/types";
-import { SessionCompleteScreen } from "./SessionCompleteScreen";
 import { SessionProgressRail } from "./SessionProgressRail";
 import { SessionPresence } from "./SessionPresence";
 import { StepWidget } from "./widgets/StepWidget";
@@ -51,6 +50,11 @@ import { CouncilHeader } from "./CouncilHeader";
 import { AgendaDissectionPanel } from "./AgendaDissectionPanel";
 import { SessionFrameCard } from "./SessionFrameCard";
 import { CinematicStage, CinematicChapterCard, CinematicFrame } from "./CinematicStage";
+import { StepStageV3 } from "./v3/StepStageV3";
+import { OvertureScene } from "./v3/OvertureScene";
+import { CrossingBeat } from "./v3/CrossingBeat";
+import { ClosingScene } from "./v3/ClosingScene";
+import { CHAPTER_MS } from "./v3/stageMachine";
 import { useIdleChrome } from "./cinematicTheme";
 import { humanIntent, humanizeWhy, signalLabel, stepExpectation, stepFrame, archetypeMeta, masterShortName } from "./sessionFrame";
 import {
@@ -548,12 +552,39 @@ export function GuidedFlowShell() {
   // Paused time is excluded from the sitting clock so a pause never eats it.
   const pausedAtRef = useRef<number | null>(null);
   const [pausedTotalMs, setPausedTotalMs] = useState(0);
-  // Full-screen orb beat before the agenda/step cards appear.
-  const [revealAgenda, setRevealAgenda] = useState(true);
+  // The V3 stage is the ready state — no orb reveal over the overture.
+  const [revealAgenda, setRevealAgenda] = useState(false);
   const dismissAgendaReveal = useCallback(() => setRevealAgenda(false), []);
   // The chapter card names the threshold for a beat — the rail's title waits
   // so the same words never appear twice at once.
   const [chapterNaming, setChapterNaming] = useState(false);
+  // V3 stage: chapter card for the live step, the overflow sheet and the
+  // crossing beat between thresholds.
+  const [stageChapterOpen, setStageChapterOpen] = useState(false);
+  const [stageOverflowOpen, setStageOverflowOpen] = useState(false);
+  const [crossing, setCrossing] = useState<{
+    index: number;
+    outcome: "crossed" | "not_taken";
+    capture: string | null;
+  } | null>(null);
+
+  const stageStepIndex = activeWidget?.catalog ? activeWidget.stepIndex : null;
+  useEffect(() => {
+    if (stageStepIndex == null) {
+      setStageChapterOpen(false);
+      return;
+    }
+    setStageChapterOpen(true);
+    const timer = window.setTimeout(() => setStageChapterOpen(false), CHAPTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [stageStepIndex]);
+
+  // Live clock for the stage HUD (the page header clock is hidden in the stage).
+  const [stageNow, setStageNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setStageNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
   const closingRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const lastPushedCursor = useRef<number>(-2);
@@ -862,6 +893,12 @@ export function GuidedFlowShell() {
       { kind: "step-done", stepIndex, summary: satisfied ? summary : "Not counted" },
       { kind: "breath-pause", seq: f.length },
     ]);
+    setStageOverflowOpen(false);
+    setCrossing({
+      index: stepIndex,
+      outcome: satisfied ? "crossed" : "not_taken",
+      capture: satisfied ? (summary ?? null) : "Not counted",
+    });
   }
 
   /** "Not now" asks once for a quiet reason — the next sitting learns from it. */
@@ -881,6 +918,8 @@ export function GuidedFlowShell() {
   function handleSkip(stepIndex: number, reason?: string) {
     setActiveWidget(null);
     setFeed((f) => [...f, { kind: "step-done", stepIndex, summary: "Not taken" }]);
+    setStageOverflowOpen(false);
+    setCrossing({ index: stepIndex, outcome: "not_taken", capture: "Not taken" });
     skipCurrent(reason);
   }
 
@@ -889,10 +928,15 @@ export function GuidedFlowShell() {
 
   if (result) {
     return (
-      <SessionCompleteScreen
+      <ClosingScene
         result={result}
         completedSteps={completedSteps}
         syncError={syncFailed}
+        steps={plan.steps}
+        completedIndices={Array.from(completedWidgetIndices)}
+        skippedIndices={skippedSteps
+          .map((s) => s.stepIndex)
+          .filter((i): i is number => typeof i === "number")}
         onHome={() => navigate("/app")}
         onAnalytics={() => navigate("/app/analytics")}
       />
@@ -977,38 +1021,297 @@ export function GuidedFlowShell() {
           onPick={handlePickWidget}
         />
 
-        {/* Same pipeline the sitting will wear — the mental model set early */}
-        <SessionProgressRail
+        {/* The overture — one cinematic title card, no reading wall */}
+        <OvertureScene
           steps={plan.steps}
-          cursor={-1}
-          keystoneIndex={pickKeystoneIndex(plan.steps)}
+          totalMin={totalMin}
+          title={(themeData as { theme?: { title?: string } } | undefined)?.theme?.title || humanIntent(plan.intent)}
+          intro={plan.intro}
+          invocation={invocation.invocation}
+          gateLine={invocation.gateLine}
+          angle={sessionAngle}
+          whisperText={whisper?.whisper ?? null}
+          meta={plan._meta}
           seed={plan.id}
-          tone={currentSlot}
-          showPeek={false}
-          className="shrink-0"
+          onBegin={beginFromAgenda}
         />
-
-        {/* Scrollable agenda */}
-        <div className="relative z-10 flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-xl px-4 sm:px-6 pt-6 pb-32 lg:max-w-3xl xl:max-w-4xl">
-            <AgendaThemeHeader fallbackTitle={humanIntent(plan.intent)} fallbackIntro={plan.intro} sessionAngle={sessionAngle} />
-
-
-            <AgendaRevolution
-              steps={plan.steps}
-              totalMin={totalMin}
-              onBegin={beginFromAgenda}
-              whisperText={whisper?.whisper ?? null}
-              ladderRung={ladderRung}
-              meta={plan._meta}
-            />
-
-          </div>
-        </div>
       </div>
     );
   }
 
+  // ── V3 CROSSING BEAT — the frame between thresholds ────────────────────────
+  if (crossing) {
+    const crossedStep = plan.steps[crossing.index];
+    const crossedThreshold = crossedStep ? getStepThreshold(crossedStep, crossing.index) : null;
+    return (
+      <div className="fixed inset-0 z-[60] flex flex-col bg-background/75 text-foreground backdrop-blur-[2px]">
+        <CinematicStage kind={crossedStep?.kind} slot={currentSlot} paused={paused} />
+        <main className="relative z-10 flex-1">
+          <CrossingBeat
+            roman={crossedThreshold?.roman ?? String(crossing.index + 1)}
+            outcome={crossing.outcome}
+            capture={crossing.capture}
+            onDone={() => setCrossing(null)}
+          />
+        </main>
+      </div>
+    );
+  }
+
+  // ── V3 LIVE STEP STAGE — the widget owns the viewport ──────────────────────
+  if (activeWidget && activeWidget.catalog && plan.steps[activeWidget.stepIndex]) {
+    const stageIndex = activeWidget.stepIndex;
+    const stageStep = plan.steps[stageIndex];
+    const stageThreshold = getStepThreshold(stageStep, stageIndex);
+    const stageMaster = getStepMaster(stageStep.kind, plan.id);
+    const stageCatalog = activeWidget.catalog;
+    const frozenElapsedMs =
+      paused && pausedAtRef.current != null
+        ? pausedAtRef.current - startedAtMs - pausedTotalMs
+        : null;
+    const elapsedMs = Math.max(
+      0,
+      frozenElapsedMs != null ? frozenElapsedMs : stageNow - startedAtMs - pausedTotalMs,
+    );
+    const clockLabel = `${String(Math.floor(elapsedMs / 60000)).padStart(2, "0")}:${String(
+      Math.floor(elapsedMs / 1000) % 60,
+    ).padStart(2, "0")}`;
+    const stageLabels = plan.steps.map((s, i) => {
+      const t = getStepThreshold(s, i);
+      return `Threshold ${t.roman}, ${t.name}`;
+    });
+    const frameLabel = stepFrame(stageStep.kind).label;
+    const stagePrompt =
+      stageStep.prompt ||
+      stageThreshold.essence ||
+      (stageStep.script?.length ? stageStep.script[0] : undefined);
+
+    return (
+      <div className="fixed inset-0 z-[60] flex flex-col bg-background/75 text-foreground backdrop-blur-[2px]">
+        <CinematicStage kind={stageStep.kind} slot={currentSlot} paused={paused} />
+
+        {!paused && stageChapterOpen && (
+          <CinematicChapterCard
+            key={`stage-chapter-${stageIndex}`}
+            eyebrow={totalSteps > 1 ? `Threshold ${stageThreshold.roman} of ${lastRoman}` : "Today's threshold"}
+            title={stageThreshold.name}
+            essence={stageThreshold.essence}
+            meta={stageMaster ? `held by ${stageMaster.name}` : null}
+            kind={stageStep.kind}
+            holdMs={CHAPTER_MS}
+          />
+        )}
+
+        <SessionPresence
+          paused={paused}
+          stepId={typeof stageStep.params?.widgetId === "string" ? String(stageStep.params.widgetId) : null}
+          onResume={handleResumeClick}
+          onLeave={() => navigate("/app")}
+          onBreath={handleResumeClick}
+        />
+
+        <main className="relative z-10 flex-1 overflow-y-auto">
+          <StepStageV3
+            index={stageIndex}
+            total={totalSteps}
+            eyebrow={`${frameLabel} · ${
+              totalSteps > 1 ? `Threshold ${stageThreshold.roman} of ${lastRoman}` : "Today's threshold"
+            }`}
+            title={getImperativeTitle(stageStep)}
+            line={stagePrompt}
+            beats={stageStep.script}
+            seed={plan.id}
+            masterName={stageMaster?.name}
+            kind={stageStep.kind}
+            family={stageCatalog.definition.family}
+            clock={clockLabel}
+            paused={paused}
+            onPause={handlePauseClick}
+            onResume={handleResumeClick}
+            onOverflow={() => setStageOverflowOpen(true)}
+            completed={Array.from(completedWidgetIndices)}
+            skipped={skippedSteps
+              .map((s) => s.stepIndex)
+              .filter((i): i is number => typeof i === "number")}
+            labels={stageLabels}
+          >
+            <StepWidget
+              stageMode
+              definition={stageCatalog.definition}
+              title={stageStep.title}
+              prompt={stageStep.script?.length ? stageStep.script.join(" ") : stageStep.prompt}
+              whyForYou={stageStep.whyForYou}
+              overrides={stageCatalog.overrides}
+              onComplete={(r) => {
+                const written = [
+                  ...(Array.isArray(r.data?.responses) ? (r.data.responses as string[]) : []),
+                  typeof r.data?.text === "string" ? (r.data.text as string) : "",
+                  ...(Array.isArray(r.data?.stages)
+                    ? (r.data.stages as unknown[]).flatMap((stage) => {
+                        if (typeof stage === "string") return [stage];
+                        if (stage && typeof stage === "object") {
+                          const { dataUrl: _dataUrl, ...rest } = stage as Record<string, unknown>;
+                          const summary = JSON.stringify(rest);
+                          return summary && summary !== "{}" ? [summary] : [];
+                        }
+                        return [];
+                      })
+                    : []),
+                ]
+                  .map((line) => line.trim())
+                  .filter((line) => line.length > 0)
+                  .join("\n\n");
+                if (written) {
+                  addObservation.mutate({ text: written, methodId: r.widgetId });
+                }
+                handleStepDone(stageIndex, r.summary, {
+                  ...r.data,
+                  widgetId: r.widgetId,
+                  widgetEngine: r.engine,
+                });
+              }}
+            />
+          </StepStageV3>
+        </main>
+
+        <WidgetChooser
+          open={chooserStep !== null}
+          currentId={
+            chooserStep !== null
+              ? chosenWidgets[chooserStep] ??
+                (typeof plan.steps[chooserStep]?.params?.widgetId === "string"
+                  ? String(plan.steps[chooserStep].params.widgetId)
+                  : null)
+              : null
+          }
+          onClose={() => setChooserStep(null)}
+          onPick={handlePickWidget}
+        />
+
+        <SessionSheet
+          open={stageOverflowOpen}
+          onClose={() => setStageOverflowOpen(false)}
+          label={`Threshold ${stageThreshold.roman} · ${stageThreshold.name}`}
+        >
+          {(stageStep.script?.length || stageStep.prompt || stageStep.whyForYou || stageMaster?.quote) ? (
+            <div className="space-y-2 border-b border-border/30 pb-3">
+              {stageStep.script?.length ? (
+                <ol className="list-decimal space-y-1 pl-4 text-[13px] leading-relaxed text-foreground/85">
+                  {stageStep.script.slice(0, 5).map((line, k) => (
+                    <li key={k}>{line}</li>
+                  ))}
+                </ol>
+              ) : stageStep.prompt ? (
+                <p className="text-[13px] leading-relaxed text-foreground/85">{stageStep.prompt}</p>
+              ) : null}
+              {stageStep.whyForYou ? (
+                <p className="text-[12px] italic leading-relaxed text-muted-foreground">{stageStep.whyForYou}</p>
+              ) : null}
+              {stageMaster?.quote ? (
+                <p className="border-l border-primary/25 pl-2 text-[12px] italic leading-snug text-muted-foreground/85">
+                  “{stageMaster.quote}” <span className="not-italic opacity-70">— {stageMaster.name}</span>
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          <div className="mt-3 space-y-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setStageOverflowOpen(false);
+                requestSkip(stageIndex);
+              }}
+              className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border/50 bg-card/40 px-3 text-left text-sm text-foreground/90 transition-colors hover:border-primary/40 hover:bg-primary/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/60"
+            >
+              Skip this step
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStageOverflowOpen(false);
+                setChooserStep(stageIndex);
+              }}
+              className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border/50 bg-card/40 px-3 text-left text-sm text-foreground/90 transition-colors hover:border-primary/40 hover:bg-primary/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/60"
+            >
+              Change practice
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStageOverflowOpen(false);
+                handleEndClick();
+              }}
+              className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border/50 bg-card/40 px-3 text-left text-sm text-foreground/90 transition-colors hover:border-destructive/40 hover:bg-destructive/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-destructive/60"
+            >
+              End sitting
+              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </button>
+          </div>
+          <div className="mt-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <AmbientSessionToggle />
+              <AgendaMuteButton />
+            </div>
+            <Button variant="ghost" onClick={() => setStageOverflowOpen(false)} className="rounded-full">
+              Close
+            </Button>
+          </div>
+        </SessionSheet>
+
+        <SessionSheet
+          open={skipTarget !== null}
+          onClose={() => setSkipTarget(null)}
+          label="Leave this threshold for now?"
+        >
+          <p className="text-sm leading-relaxed text-foreground/85">
+            A reason helps the next sitting meet you better. The door stays open either way.
+          </p>
+          <div className="mt-4 space-y-1.5">
+            {SKIP_REASONS.map((r) => (
+              <button
+                key={r.value}
+                type="button"
+                onClick={() => confirmSkip(r.value)}
+                className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border/50 bg-card/40 px-3 text-left text-sm text-foreground/90 transition-colors hover:border-primary/40 hover:bg-primary/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/60"
+              >
+                {r.label}
+                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+              </button>
+            ))}
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <Button variant="ghost" onClick={() => setSkipTarget(null)} className="rounded-full">
+              Keep going
+            </Button>
+            <Button variant="ghost" onClick={() => confirmSkip(null)} className="rounded-full text-muted-foreground">
+              Skip quietly
+            </Button>
+          </div>
+        </SessionSheet>
+
+        <SessionSheet
+          open={endConfirmOpen}
+          onClose={() => setEndConfirmOpen(false)}
+          label="End this sitting?"
+        >
+          <p className="text-sm leading-relaxed text-foreground/85">
+            Your progress is saved. Ending now seals the sitting and keeps the receipt of what happened —
+            you can still return Home and begin again later.
+          </p>
+          <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <Button variant="ghost" onClick={() => setEndConfirmOpen(false)} className="rounded-full">
+              Keep sitting
+            </Button>
+            <Button onClick={confirmEndNow} className="rounded-full">
+              End &amp; seal
+            </Button>
+          </div>
+        </SessionSheet>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-background/75 text-foreground backdrop-blur-[2px]">
@@ -1466,7 +1769,7 @@ function AmbientSessionToggle() {
   );
 }
 
-function AgendaThemeHeader({
+export function AgendaThemeHeader({
   fallbackTitle,
   fallbackIntro,
   sessionAngle,
@@ -1569,7 +1872,7 @@ function AgendaThemeHeader({
 }
 
 // ── AgendaRevolution — Council + dissection + master-attributed steps ───────
-function AgendaRevolution({
+export function AgendaRevolution({
   steps,
   totalMin,
   onBegin,

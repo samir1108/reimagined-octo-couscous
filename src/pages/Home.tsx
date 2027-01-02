@@ -47,6 +47,7 @@ import PwaInstallCard from "@/components/pwa/PwaInstallCard";
 import PureConsciousnessMeditation from "@/components/home/PureConsciousnessMeditation";
 import SessionOrbStage from "@/components/home/SessionOrbStage";
 import LastSessionResultCard from "@/components/home/LastSessionResultCard";
+import UniverseStrip from "@/components/home/UniverseStrip";
 import { clearLastSessionResult, loadTodaysSessionResult } from "@/lib/lastSessionResult";
 import type { DayItemStartRequest } from "@/lib/dayPlan";
 import { CountUp } from "@/design-system";
@@ -420,6 +421,9 @@ export default function Home() {
                 Continue your session
               </motion.button>
             )}
+
+            {/* ─── PROGRAM UNIVERSE STRIP (resume · program of the day · suggested) ─── */}
+            <UniverseStrip />
 
             {/* ─── THE ORB ─── */}
             <motion.div

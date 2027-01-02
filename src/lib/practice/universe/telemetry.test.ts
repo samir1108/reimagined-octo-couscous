@@ -11,24 +11,24 @@ describe("practice telemetry", () => {
   });
 
   it("maps selected to practice_selected", () => {
-    trackPracticeEvent("selected", { practiceId: "observation:L0:1", domainId: "observation" });
+    trackPracticeEvent("selected", { practiceId: "ramana:L0:1", domainId: "ramana" });
     expect(trackMock).toHaveBeenCalledWith("practice_selected", {
       surface: "practice_universe",
-      practice_id: "observation:L0:1",
-      domain_id: "observation",
+      practice_id: "ramana:L0:1",
+      domain_id: "ramana",
     });
   });
 
   it("maps started to session_started with filtered props", () => {
     trackPracticeEvent("started", {
-      practiceId: "observation:L0:1",
+      practiceId: "ramana:L0:1",
       mode: "guided",
       minutes: 2,
       unlockedLevel: null,
     });
     expect(trackMock).toHaveBeenCalledWith("session_started", {
       surface: "practice_universe",
-      practice_id: "observation:L0:1",
+      practice_id: "ramana:L0:1",
       mode: "guided",
       minutes: 2,
     });
@@ -36,7 +36,7 @@ describe("practice telemetry", () => {
 
   it("sends both practice_completed and session_completed on seal", () => {
     trackPracticeEvent("completed", {
-      practiceId: "observation:L0:1",
+      practiceId: "ramana:L0:1",
       selfReport: 8,
       confidence: 7,
       durationSec: 120,
@@ -55,10 +55,10 @@ describe("practice telemetry", () => {
   });
 
   it("maps abandoned to session_abandoned", () => {
-    trackPracticeEvent("abandoned", { practiceId: "observation:L0:1", minutes: 1 });
+    trackPracticeEvent("abandoned", { practiceId: "ramana:L0:1", minutes: 1 });
     expect(trackMock).toHaveBeenCalledWith(
       "session_abandoned",
-      expect.objectContaining({ practice_id: "observation:L0:1", minutes: 1 }),
+      expect.objectContaining({ practice_id: "ramana:L0:1", minutes: 1 }),
     );
   });
 

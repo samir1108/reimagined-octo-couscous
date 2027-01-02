@@ -17,7 +17,12 @@ import { CinematicStage } from "./CinematicStage";
 import { SessionCompleteScreen } from "./SessionCompleteScreen";
 import StepKindIntro from "./StepKindIntro";
 import { SessionProgressRail } from "./SessionProgressRail";
+import { CinematicSessionProgress } from "./CinematicSessionProgress";
+import { CinematicTransition, transitionForKind } from "./CinematicTransition";
+import { CinematicOrb, type OrbState } from "./CinematicOrb";
 import { StepTransition } from "./StepTransition";
+import { useCinematicSessionFlow } from "@/lib/session-shell/featureFlags";
+import { useControlIdle } from "@/lib/session-shell/useControlIdle";
 import { pickKeystoneIndex } from "./stepRevolution";
 import { completeGenerativeSession } from "@/lib/session-shell/api";
 import { getCurrentTimeSlot } from "@/lib/timeSlots";
@@ -59,6 +64,8 @@ export function UniversalSessionShell() {
   const [ending, setEnding] = useState(false);
   const [result, setResult] = useState<SessionCompleteResult | null>(null);
   const closingRef = useRef(false);
+  const cinematic = useCinematicSessionFlow();
+  const controlsIdle = useControlIdle(cinematic);
 
   async function endNow(opts: { silent?: boolean } = {}) {
     if (closingRef.current) return;
@@ -165,10 +172,19 @@ export function UniversalSessionShell() {
     .map((step) => step.stepIndex)
     .filter((index): index is number => typeof index === "number");
   const keystoneIndex = pickKeystoneIndex(plan.steps);
+  const orbState: OrbState = isAgenda
+    ? "idle"
+    : (() => {
+        const kind = plan.steps[cursor]?.kind;
+        if (kind === "breathwork") return "step-breath";
+        if (kind === "journal" || kind === "free_write" || kind === "reflection") return "step-writing";
+        return "step-stillness";
+      })();
 
   return (
     <div className="dark fixed inset-0 z-[60] flex flex-col bg-background/75 text-foreground backdrop-blur-[2px]">
       <CinematicStage kind={plan.steps[cursor]?.kind} slot={getCurrentTimeSlot()} />
+      {cinematic ? <CinematicOrb state={orbState} /> : null}
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between border-b border-border/40 bg-background/60 px-4 py-3 backdrop-blur-md sm:px-6">
         <div className="min-w-0">
@@ -186,10 +202,17 @@ export function UniversalSessionShell() {
             </p>
           )}
         </div>
-        <div className="flex items-center gap-3">
-          <span className="hidden text-xs text-muted-foreground sm:inline">
-            {isAgenda ? "Agenda" : `${stepNum} / ${totalSteps}`}
-          </span>
+        <div
+          className={
+            "flex items-center gap-3 transition-opacity duration-300 focus-within:opacity-100 hover:opacity-100 " +
+            (cinematic && controlsIdle ? "opacity-30" : "opacity-100")
+          }
+        >
+          {!cinematic ? (
+            <span className="hidden text-xs text-muted-foreground sm:inline">
+              {isAgenda ? "Agenda" : `${stepNum} / ${totalSteps}`}
+            </span>
+          ) : null}
           <Button
             size="sm"
             variant="ghost"
@@ -213,20 +236,37 @@ export function UniversalSessionShell() {
       </header>
 
       {/* Progress rail */}
-      {!isAgenda && (
-        <SessionProgressRail
-          steps={plan.steps}
-          cursor={cursor}
-          completedIndices={completedIndices}
-          skippedIndices={skippedIndices}
-          keystoneIndex={keystoneIndex}
-        />
-      )}
+      {!isAgenda &&
+        (cinematic ? (
+          <CinematicSessionProgress
+            steps={plan.steps}
+            cursor={cursor}
+            completedIndices={completedIndices}
+            skippedIndices={skippedIndices}
+          />
+        ) : (
+          <SessionProgressRail
+            steps={plan.steps}
+            cursor={cursor}
+            completedIndices={completedIndices}
+            skippedIndices={skippedIndices}
+            keystoneIndex={keystoneIndex}
+          />
+        ))}
 
       {/* Body */}
       <main className="relative z-10 flex-1 overflow-y-auto py-6">
         {isAgenda ? (
           <AgendaCard />
+        ) : cinematic ? (
+          <CinematicTransition
+            sceneKey={`step-${cursor}`}
+            transition={transitionForKind(plan.steps[cursor]?.kind)}
+            announce={`Step ${stepNum} of ${totalSteps}: ${plan.steps[cursor]?.title ?? ""}`}
+          >
+            <StepKindIntroForCurrent />
+            <StepRenderer />
+          </CinematicTransition>
         ) : (
           <StepTransition stepKey={cursor}>
             <StepKindIntroForCurrent />

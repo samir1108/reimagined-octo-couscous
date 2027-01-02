@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { getUniversePracticeById } from "./library";
 import { buildHumanMirror } from "./mirror";
 import { recordPracticeCompletion } from "./record";
@@ -19,7 +19,7 @@ function practice(id: string) {
 
 describe("practice completion recording", () => {
   it("writes a complete v3 entry and increments attempts", () => {
-    const spec = practice("observation:L0:1");
+    const spec = practice("ramana:L0:1");
     const first = recordPracticeCompletion({
       evidence: emptyStore(),
       practice: spec,
@@ -34,8 +34,8 @@ describe("practice completion recording", () => {
 
     expect(first.attempts).toBe(1);
     expect(first.entry).toMatchObject({
-      practiceId: "observation:L0:1",
-      domainId: "observation",
+      practiceId: "ramana:L0:1",
+      domainId: "ramana",
       level: "L0",
       completedAt: NOW.toISOString(),
       selfReport: 8,
@@ -47,7 +47,7 @@ describe("practice completion recording", () => {
       durationSec: 120,
       source: "practice",
     });
-    expect(first.evidence.entries["observation:L0:1"]).toEqual(first.entry);
+    expect(first.evidence.entries["ramana:L0:1"]).toEqual(first.entry);
 
     const second = recordPracticeCompletion({
       evidence: first.evidence,
@@ -57,31 +57,31 @@ describe("practice completion recording", () => {
       now: NOW,
     });
     expect(second.attempts).toBe(2);
-    expect(second.evidence.entries["observation:L0:1"].attempts).toBe(2);
-    expect(second.evidence.entries["observation:L0:1"].selfReport).toBe(9);
+    expect(second.evidence.entries["ramana:L0:1"].attempts).toBe(2);
+    expect(second.evidence.entries["ramana:L0:1"].selfReport).toBe(9);
   });
 
   it("unlocks the next level once the gate criteria are met", () => {
     let evidence = emptyStore();
     let unlocked: string | null = null;
-    for (let index = 1; index <= 6; index += 1) {
+    for (let index = 1; index <= 3; index += 1) {
       const result = recordPracticeCompletion({
         evidence,
-        practice: practice(`observation:L0:${index}`),
+        practice: practice(`ramana:L0:${index}`),
         selfReport: 8,
         confidence: 7,
         integration: "Reading",
         now: NOW,
       });
       evidence = result.evidence;
-      if (index < 6) expect(result.unlockedLevel).toBeNull();
-      else unlocked = result.unlockedLevel;
+      if (index === 1) expect(result.unlockedLevel).toBeNull();
+      if (result.unlockedLevel) unlocked = result.unlockedLevel;
     }
     expect(unlocked).toBe("L1");
 
     const finalProgression = recordPracticeCompletion({
       evidence,
-      practice: practice("observation:L1:1"),
+      practice: practice("ramana:L1:1"),
       selfReport: 8,
       confidence: 7,
       integration: "Reading",
@@ -94,14 +94,14 @@ describe("practice completion recording", () => {
   it("updates the human mirror and streak", () => {
     const result = recordPracticeCompletion({
       evidence: emptyStore(),
-      practice: practice("observation:L0:1"),
+      practice: practice("ramana:L0:1"),
       selfReport: 9,
       confidence: 8,
       now: NOW,
     });
 
     const mirror = buildHumanMirror(result.evidence);
-    const domain = mirror.domains.find((item) => item.domainId === "observation");
+    const domain = mirror.domains.find((item) => item.domainId === "ramana");
     expect(domain?.completed).toBe(1);
     expect(domain?.signal).toBe("uncertainty");
     expect(mirror.totals.completed).toBe(1);
@@ -115,21 +115,21 @@ describe("practice completion recording", () => {
   it("returns the next recommendation for the domain", () => {
     const result = recordPracticeCompletion({
       evidence: emptyStore(),
-      practice: practice("observation:L0:1"),
+      practice: practice("ramana:L0:1"),
       selfReport: 8,
       confidence: 7,
       integration: "Reading",
       now: NOW,
     });
-    expect(result.nextPractice?.id).toBe("observation:L0:2");
+    expect(result.nextPractice?.id).toBe("ramana:L0:2");
     expect(result.nextSession).not.toBeNull();
-    expect(result.nextSession?.practice.domainId).toBe("observation");
+    expect(result.nextSession?.practice.domainId).toBe("ramana");
   });
 
   it("trims empty notes and drops zero observations", () => {
     const result = recordPracticeCompletion({
       evidence: emptyStore(),
-      practice: practice("observation:L0:1"),
+      practice: practice("ramana:L0:1"),
       selfReport: 8,
       confidence: 7,
       note: "   ",

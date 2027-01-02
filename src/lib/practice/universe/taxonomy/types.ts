@@ -1,16 +1,22 @@
 export type PracticeFamilyId =
-  | "spiritual-yogic"
-  | "consciousness-awareness"
-  | "psychological-emotional"
-  | "brain-cognitive"
-  | "body-biological"
-  | "social-relationship"
-  | "life-intelligence"
-  | "energy-nature-sensory"
-  | "ethical-human"
-  | "creative-expressive"
-  | "existential-philosophical"
-  | "advanced-integration";
+  | "classical-yoga"
+  | "kriya-pranayama"
+  | "meditation-mindfulness"
+  | "self-inquiry-vedanta"
+  | "bhakti-devotion"
+  | "tantra-energy"
+  | "nath-siddha"
+  | "karma-seva"
+  | "psychology-neuroscience"
+  | "philosophy-wisdom"
+  | "lost-ancient-arts"
+  | "modern-therapy"
+  | "occult-mystic-arts"
+  | "ai-channeled"
+  | "loop-master"
+  | "life-domain"
+  | "youth-modern"
+  | "sacred-feminine-masculine";
 
 export interface PracticeTaxonomyFamily {
   id: PracticeFamilyId;

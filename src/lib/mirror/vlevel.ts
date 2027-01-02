@@ -13,18 +13,23 @@ import { bandPosterior, readVLevelChange } from "@/lib/intelligence/vlevelRecord
 import type { EvidenceRef, MicroLevel, VLevelBandInfo, VLevelReading } from "./types";
 import { clamp01 } from "./types";
 
+/**
+ * The original 11-band V-Level architecture (Band 0–10), shared with the
+ * consciousness engine and the Band Guidebook. Bands 0–6 are the human
+ * journey the product coaches; bands 7–10 are acknowledged, not trained.
+ */
 export const V_BANDS: VLevelBandInfo[] = [
-  { band: 0, name: "Unconscious Reactivity", coreState: "I am my reactions.", blurb: "Life happens to you; patterns run unnoticed." },
-  { band: 1, name: "Survival", coreState: "I must get through this.", blurb: "Safety and stability take most of the attention." },
-  { band: 2, name: "Identification", coreState: "I am my story.", blurb: "Thoughts and roles feel like who you are." },
-  { band: 3, name: "Emotional Awareness", coreState: "I notice what I feel.", blurb: "Feelings become visible instead of automatic." },
-  { band: 4, name: "Self-Observation", coreState: "I can watch myself.", blurb: "You begin to see the pattern while it runs." },
-  { band: 5, name: "Self-Regulation", coreState: "I can choose my response.", blurb: "A pause appears between trigger and action." },
-  { band: 6, name: "Inner Inquiry", coreState: "I ask who is reacting.", blurb: "You question the beliefs behind the pattern." },
-  { band: 7, name: "Integration", coreState: "All of me is included.", blurb: "The inner work begins to show up in daily life." },
-  { band: 8, name: "Compassionate Awareness", coreState: "I hold it all kindly.", blurb: "Understanding softens into compassion." },
-  { band: 9, name: "Deep Witnessing", coreState: "I am the seeing itself.", blurb: "Stability in pure observation, beyond reaction." },
-  { band: 10, name: "Transpersonal Awareness", coreState: "Awareness is not mine alone.", blurb: "Identity relaxes into something wider." },
+  { band: 0, name: "The Sleeper", coreState: "I AM my thoughts.", blurb: "Reactive, victim mindset — life happens to you; patterns run unnoticed." },
+  { band: 1, name: "The Questioner", coreState: "Maybe I'm NOT my thoughts.", blurb: "Frustration loop — something is seen, but it does not yet hold." },
+  { band: 2, name: "The Observer", coreState: "I CAN be the observer.", blurb: "Sustainability — you can watch a reaction without being it." },
+  { band: 3, name: "The Alchemist", coreState: "Pain is a teacher.", blurb: "Purge phase — old material comes up to be metabolised." },
+  { band: 4, name: "The Navigator", coreState: "I can choose.", blurb: "Fear of freedom — the pause between trigger and action becomes a real choice." },
+  { band: 5, name: "The Architect", coreState: "I create my reality.", blurb: "Final control struggle — the shift from controlling to co-creating." },
+  { band: 6, name: "The Channel", coreState: "Life lives ME.", blurb: "Flow state maintenance — less doing, more allowing." },
+  { band: 7, name: "The Rishi", coreState: "Turiya — 24/7 awareness.", blurb: "Pure being — peer-level presence, not teaching." },
+  { band: 8, name: "The Jagadguru", coreState: "Universal compassion.", blurb: "Compassion without a centre; silent presence." },
+  { band: 9, name: "The Avatar", coreState: "Cosmic consciousness.", blurb: "Acknowledged — beyond app scope." },
+  { band: 10, name: "The Absolute", coreState: "Shunya — Only ONE exists.", blurb: "Acknowledged — beyond app scope." },
 ];
 
 export function bandInfo(band: number): VLevelBandInfo {

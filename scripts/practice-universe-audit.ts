@@ -6,17 +6,20 @@ import {
   getUniverseStats,
 } from "../src/lib/practice/universe/library";
 import { TAXONOMY_DOMAINS, TAXONOMY_FAMILIES } from "../src/lib/practice/universe/taxonomy";
-import type { PracticeLevel, PracticeSpec } from "../src/lib/practice/universe/types";
+import { MASTER_PROFILES } from "../src/lib/practice/universe/masters/roster";
+import type { PracticeLevel } from "../src/lib/practice/universe/types";
 
 const TARGETS = {
-  minFamilies: 12,
-  minDomains: 160,
-  minPracticesPerLevel: 10,
-  minTotalPractices: 9600,
+  families: 18,
+  masters: 300,
+  totalPractices: 3000,
+  minPracticesPerMaster: 5,
+  minCoAttributedPercent: 25,
 };
 
 const practices = getUniversePractices();
 const stats = getUniverseStats();
+const masterIds = new Set(TAXONOMY_DOMAINS.map((domain) => domain.id));
 
 const duplicateIds = new Set<string>();
 const seenIds = new Set<string>();
@@ -25,33 +28,28 @@ for (const practice of practices) {
   seenIds.add(practice.id);
 }
 
-const duplicateTitles: { domainId: string; level: PracticeLevel; title: string; count: number }[] = [];
+const duplicateTitles: { masterId: string; level: PracticeLevel; title: string; count: number }[] = [];
 const missingFields: string[] = [];
-const levelsBelowMinimum: { domainId: string; level: PracticeLevel; count: number }[] = [];
-const domainsBelowMinimum: { domainId: string; total: number }[] = [];
+const unresolvedMasterIds: string[] = [];
+const mastersBelowMinimum: { masterId: string; total: number }[] = [];
 
 for (const domain of TAXONOMY_DOMAINS) {
-  const domainPractices = practices.filter((practice) => practice.domainId === domain.id);
-  if (domainPractices.length < 60) {
-    domainsBelowMinimum.push({ domainId: domain.id, total: domainPractices.length });
+  const masterPractices = practices.filter((practice) => practice.domainId === domain.id);
+  if (masterPractices.length < TARGETS.minPracticesPerMaster) {
+    mastersBelowMinimum.push({ masterId: domain.id, total: masterPractices.length });
   }
-
   for (const level of UNIVERSE_LEVELS) {
-    const levelPractices = domainPractices.filter((practice) => practice.level === level);
-    if (levelPractices.length < TARGETS.minPracticesPerLevel) {
-      levelsBelowMinimum.push({ domainId: domain.id, level, count: levelPractices.length });
-    }
+    const levelPractices = masterPractices.filter((practice) => practice.level === level);
     const titles = new Map<string, number>();
     for (const practice of levelPractices) {
       const key = practice.name.trim().toLowerCase();
       titles.set(key, (titles.get(key) ?? 0) + 1);
     }
     for (const [title, count] of titles) {
-      if (count > 1) duplicateTitles.push({ domainId: domain.id, level, title, count });
+      if (count > 1) duplicateTitles.push({ masterId: domain.id, level, title, count });
     }
   }
-
-  for (const practice of domainPractices) {
+  for (const practice of masterPractices) {
     const complete =
       practice.name.trim().length > 0 &&
       practice.objective.trim().length > 10 &&
@@ -62,41 +60,61 @@ for (const domain of TAXONOMY_DOMAINS) {
       practice.durationSec > 0 &&
       practice.progression.unlockCondition.trim().length > 5;
     if (!complete) missingFields.push(practice.id);
+    const owners = practice.masterIds ?? [];
+    if (owners.length === 0 || !owners.includes(practice.domainId)) {
+      unresolvedMasterIds.push(practice.id);
+    }
+    for (const id of owners) {
+      if (!masterIds.has(id)) unresolvedMasterIds.push(`${practice.id}->${id}`);
+    }
   }
 }
 
+const coAttributed = practices.filter((practice) => (practice.masterIds?.length ?? 0) > 1).length;
+const coAttributedPercent = practices.length > 0 ? Math.round((coAttributed / practices.length) * 100) : 0;
+
 const perFamily = TAXONOMY_FAMILIES.map((family) => {
-  const familyDomains = TAXONOMY_DOMAINS.filter((domain) => domain.familyId === family.id);
+  const familyMasters = TAXONOMY_DOMAINS.filter((domain) => domain.familyId === family.id);
   return {
     id: family.id,
     name: family.name,
-    domains: familyDomains.length,
-    practices: practices.filter((practice: PracticeSpec) => practice.category === family.name).length,
+    masters: familyMasters.length,
+    practices: practices.filter((practice) => practice.category === family.name).length,
   };
 });
 
+const perMaster = MASTER_PROFILES.map((profile) => ({
+  id: profile.id,
+  name: profile.name,
+  category: profile.category,
+  tier: profile.tier,
+  practices: practices.filter((practice) => practice.domainId === profile.id).length,
+}));
+
 const meetsTargets =
-  stats.families >= TARGETS.minFamilies &&
-  stats.domains >= TARGETS.minDomains &&
-  stats.practices >= TARGETS.minTotalPractices &&
+  stats.families === TARGETS.families &&
+  stats.domains === TARGETS.masters &&
+  stats.practices === TARGETS.totalPractices &&
   duplicateIds.size === 0 &&
   duplicateTitles.length === 0 &&
-  levelsBelowMinimum.length === 0 &&
-  domainsBelowMinimum.length === 0 &&
-  missingFields.length === 0;
+  missingFields.length === 0 &&
+  unresolvedMasterIds.length === 0 &&
+  mastersBelowMinimum.length === 0 &&
+  coAttributedPercent >= TARGETS.minCoAttributedPercent;
 
 const report = {
   generatedAt: new Date().toISOString(),
-  totals: { families: stats.families, domains: stats.domains, practices: stats.practices },
+  totals: { families: stats.families, masters: stats.domains, practices: stats.practices, coAttributed },
   targets: TARGETS,
   perLevel: stats.perLevel,
   perFamily,
+  perMaster,
   issues: {
     duplicateIds: [...duplicateIds],
     duplicateTitles,
-    levelsBelowMinimum,
-    domainsBelowMinimum,
+    mastersBelowMinimum,
     missingFields,
+    unresolvedMasterIds,
   },
   meetsTargets,
 };
@@ -112,11 +130,12 @@ if (writePath) {
   console.log(`Report written: ${writePath}`);
 }
 
-console.log("Practice Universe audit (v3)");
-console.log("============================");
-console.log(`Families : ${stats.families} (target >= ${TARGETS.minFamilies})`);
-console.log(`Domains  : ${stats.domains} (target >= ${TARGETS.minDomains})`);
-console.log(`Practices: ${stats.practices} (target >= ${TARGETS.minTotalPractices})`);
+console.log("Master Practice Universe audit (3K)");
+console.log("===================================");
+console.log(`Families : ${stats.families} (target = ${TARGETS.families})`);
+console.log(`Masters  : ${stats.domains} (target = ${TARGETS.masters})`);
+console.log(`Practices: ${stats.practices} (target = ${TARGETS.totalPractices})`);
+console.log(`Co-taught: ${coAttributed} (${coAttributedPercent}%, target >= ${TARGETS.minCoAttributedPercent}%)`);
 console.log("");
 console.log("Per level:");
 for (const level of UNIVERSE_LEVELS) {
@@ -126,16 +145,16 @@ console.log("");
 console.log("Per family:");
 for (const family of perFamily) {
   console.log(
-    `  ${family.id.padEnd(24)} ${String(family.domains).padStart(3)} domains  ${String(family.practices).padStart(5)} practices`,
+    `  ${family.id.padEnd(26)} ${String(family.masters).padStart(3)} masters  ${String(family.practices).padStart(5)} practices`,
   );
 }
 console.log("");
 console.log("Issues:");
-console.log(`  duplicate ids             : ${duplicateIds.size}`);
-console.log(`  duplicate titles          : ${duplicateTitles.length}`);
-console.log(`  levels below ${TARGETS.minPracticesPerLevel}            : ${levelsBelowMinimum.length}`);
-console.log(`  domains below 60 practices: ${domainsBelowMinimum.length}`);
-console.log(`  incomplete practice fields: ${missingFields.length}`);
+console.log(`  duplicate ids               : ${duplicateIds.size}`);
+console.log(`  duplicate titles            : ${duplicateTitles.length}`);
+console.log(`  masters below ${TARGETS.minPracticesPerMaster} practices     : ${mastersBelowMinimum.length}`);
+console.log(`  incomplete practice fields  : ${missingFields.length}`);
+console.log(`  unresolved master ids       : ${unresolvedMasterIds.length}`);
 console.log("");
 console.log(`Meets targets: ${meetsTargets ? "YES" : "NO"}`);
 

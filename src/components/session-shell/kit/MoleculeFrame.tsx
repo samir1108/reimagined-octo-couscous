@@ -18,6 +18,8 @@ export interface KitShellProps {
   progress?: number;
   children: ReactNode;
   footer?: ReactNode;
+  /** Stage mode: the sitting stage already owns title, cue and why. */
+  bare?: boolean;
 }
 
 export function MoleculeFrame({
@@ -29,7 +31,9 @@ export function MoleculeFrame({
   progress,
   children,
   footer,
+  bare,
 }: KitShellProps) {
+  if (bare) return <>{children}</>;
   const minutes = Math.max(1, Math.round(durationSeconds / 60));
   const eyebrow = `${definition.family.replace(/_/g, " ")} · ${minutes} min`;
   const cue = prompt || (definition.script?.[0] ?? "") || undefined;

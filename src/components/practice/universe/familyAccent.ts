@@ -7,67 +7,34 @@ export interface FamilyAccent {
   glow: string;
 }
 
+function accent(hue: number, saturation: number, lightness: number): FamilyAccent {
+  const base = `hsl(${hue} ${saturation}% ${lightness}%)`;
+  return {
+    color: base,
+    soft: `hsl(${hue} ${saturation}% ${lightness}% / 0.14)`,
+    glow: `hsl(${hue} ${saturation}% ${lightness}% / 0.35)`,
+  };
+}
+
 const FAMILY_ACCENTS: Record<string, FamilyAccent> = {
-  "spiritual-yogic": {
-    color: "hsl(42 92% 58%)",
-    soft: "hsl(42 92% 58% / 0.14)",
-    glow: "hsl(42 92% 58% / 0.35)",
-  },
-  "consciousness-awareness": {
-    color: "hsl(190 85% 55%)",
-    soft: "hsl(190 85% 55% / 0.14)",
-    glow: "hsl(190 85% 55% / 0.35)",
-  },
-  "psychological-emotional": {
-    color: "hsl(340 82% 62%)",
-    soft: "hsl(340 82% 62% / 0.14)",
-    glow: "hsl(340 82% 62% / 0.35)",
-  },
-  "brain-cognitive": {
-    color: "hsl(262 80% 66%)",
-    soft: "hsl(262 80% 66% / 0.14)",
-    glow: "hsl(262 80% 66% / 0.35)",
-  },
-  "body-biological": {
-    color: "hsl(150 72% 50%)",
-    soft: "hsl(150 72% 50% / 0.14)",
-    glow: "hsl(150 72% 50% / 0.35)",
-  },
-  "social-relationship": {
-    color: "hsl(14 88% 60%)",
-    soft: "hsl(14 88% 60% / 0.14)",
-    glow: "hsl(14 88% 60% / 0.35)",
-  },
-  "life-intelligence": {
-    color: "hsl(210 88% 58%)",
-    soft: "hsl(210 88% 58% / 0.14)",
-    glow: "hsl(210 88% 58% / 0.35)",
-  },
-  "energy-nature-sensory": {
-    color: "hsl(105 62% 52%)",
-    soft: "hsl(105 62% 52% / 0.14)",
-    glow: "hsl(105 62% 52% / 0.35)",
-  },
-  "ethical-human": {
-    color: "hsl(285 72% 62%)",
-    soft: "hsl(285 72% 62% / 0.14)",
-    glow: "hsl(285 72% 62% / 0.35)",
-  },
-  "creative-expressive": {
-    color: "hsl(315 84% 62%)",
-    soft: "hsl(315 84% 62% / 0.14)",
-    glow: "hsl(315 84% 62% / 0.35)",
-  },
-  "existential-philosophical": {
-    color: "hsl(230 78% 66%)",
-    soft: "hsl(230 78% 66% / 0.14)",
-    glow: "hsl(230 78% 66% / 0.35)",
-  },
-  "advanced-integration": {
-    color: "hsl(172 72% 48%)",
-    soft: "hsl(172 72% 48% / 0.14)",
-    glow: "hsl(172 72% 48% / 0.35)",
-  },
+  "classical-yoga": accent(42, 92, 58),
+  "kriya-pranayama": accent(190, 85, 55),
+  "meditation-mindfulness": accent(262, 80, 66),
+  "self-inquiry-vedanta": accent(230, 78, 66),
+  "bhakti-devotion": accent(340, 82, 62),
+  "tantra-energy": accent(14, 88, 60),
+  "nath-siddha": accent(285, 72, 62),
+  "karma-seva": accent(150, 72, 50),
+  "psychology-neuroscience": accent(315, 84, 62),
+  "philosophy-wisdom": accent(210, 88, 58),
+  "lost-ancient-arts": accent(105, 62, 52),
+  "modern-therapy": accent(172, 72, 48),
+  "occult-mystic-arts": accent(270, 70, 60),
+  "loop-master": accent(20, 80, 58),
+  "life-domain": accent(200, 80, 56),
+  "youth-modern": accent(330, 78, 62),
+  "sacred-feminine-masculine": accent(300, 70, 60),
+  "ai-channeled": accent(180, 60, 55),
 };
 
 const DEFAULT_ACCENT: FamilyAccent = {

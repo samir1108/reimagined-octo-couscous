@@ -141,12 +141,12 @@ function buildSession(
 }
 
 const FOUNDATION_ORDER = [
-  "observation",
-  "breath-awareness",
-  "present-moment-awareness",
-  "body-awareness",
-  "gratitude",
-  "discipline",
+  "ramana",
+  "buddha",
+  "patanjali",
+  "krishna",
+  "vivekananda",
+  "epictetus",
 ];
 
 function pickWeakest(progressions: DomainProgression[]): DomainProgression | null {

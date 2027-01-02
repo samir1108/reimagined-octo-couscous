@@ -43,7 +43,18 @@ export type ProductEvent =
   | "crisis_resources_opened"
   | "notifications_enabled"
   | "share_completed"
-  | "error_boundary_shown";
+  | "error_boundary_shown"
+  | "orb_hold_started"
+  | "orb_hold_cancelled"
+  | "session_composed"
+  | "session_another_requested"
+  | "session_entered"
+  | "step_completed"
+  | "step_skipped"
+  | "session_left"
+  | "session_resumed"
+  | "widget_skipped"
+  | "end_early";
 
 export interface ObservedEvent {
   id: string;

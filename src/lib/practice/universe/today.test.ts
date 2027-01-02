@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { parsePracticeId } from "./ids";
 import {
   buildTodayModel,
@@ -60,7 +60,7 @@ describe("today model", () => {
     expect(model.continuation).toBeNull();
     expect(model.recommended?.reason).toBe("foundation");
     expect(model.primary).toBe(model.recommended);
-    expect(model.primary?.practice.id).toBe("observation:L0:1");
+    expect(model.primary?.practice.id).toBe("ramana:L0:1");
     expect(model.rhythm.currentStreak).toBe(0);
     expect(model.availableMinutes).toBeNull();
   });
@@ -68,10 +68,10 @@ describe("today model", () => {
   it("puts an in-progress practice first", () => {
     const model = buildTodayModel(emptyStore(), {
       now: NOW,
-      continuePracticeId: "hatha-yoga:L1:1",
+      continuePracticeId: "swatmarama:L1:1",
     });
     expect(model.continuation?.reason).toBe("continue");
-    expect(model.continuation?.practice.id).toBe("hatha-yoga:L1:1");
+    expect(model.continuation?.practice.id).toBe("swatmarama:L1:1");
     expect(model.primary).toBe(model.continuation);
     expect(model.recommended?.reason).toBe("foundation");
     expect(model.headline).toBe("Continue where you left off.");
@@ -79,8 +79,8 @@ describe("today model", () => {
 
   it("surfaces the due review count", () => {
     const evidence = storeWith([
-      makeEntry("observation:L0:1", new Date(NOW.getTime() - 5 * DAY).toISOString()),
-      makeEntry("hatha-yoga:L0:1", new Date(NOW.getTime() - 2 * DAY).toISOString()),
+      makeEntry("ramana:L0:1", new Date(NOW.getTime() - 5 * DAY).toISOString()),
+      makeEntry("swatmarama:L0:1", new Date(NOW.getTime() - 2 * DAY).toISOString()),
     ]);
     const model = buildTodayModel(evidence, { now: NOW });
     expect(model.dueCount).toBe(2);
@@ -91,7 +91,7 @@ describe("today model", () => {
 
   it("shows a single review in the singular", () => {
     const evidence = storeWith([
-      makeEntry("observation:L0:1", new Date(NOW.getTime() - 5 * DAY).toISOString()),
+      makeEntry("ramana:L0:1", new Date(NOW.getTime() - 5 * DAY).toISOString()),
     ]);
     const model = buildTodayModel(evidence, { now: NOW });
     expect(model.headline).toBe("1 review ready.");
@@ -99,8 +99,8 @@ describe("today model", () => {
 
   it("shows the streak when neither review nor continuation is waiting", () => {
     const evidence = storeWith([
-      makeEntry("observation:L0:1", new Date(NOW.getTime() - 1 * HOUR).toISOString()),
-      makeEntry("observation:L0:2", new Date(NOW.getTime() - 23 * HOUR).toISOString()),
+      makeEntry("ramana:L0:1", new Date(NOW.getTime() - 1 * HOUR).toISOString()),
+      makeEntry("ramana:L0:2", new Date(NOW.getTime() - 23 * HOUR).toISOString()),
     ]);
     const model = buildTodayModel(evidence, { now: NOW });
     expect(model.rhythm.currentStreak).toBe(2);

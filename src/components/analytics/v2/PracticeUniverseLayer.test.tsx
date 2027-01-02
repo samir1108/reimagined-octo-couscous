@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+﻿import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,18 +15,18 @@ function seedEvidence() {
     version: 3,
     updatedAt: now,
     entries: {
-      "observation:L0:1": {
-        practiceId: "observation:L0:1",
-        domainId: "observation",
+      "ramana:L0:1": {
+        practiceId: "ramana:L0:1",
+        domainId: "ramana",
         level: "L0",
         completedAt: now,
         selfReport: 8,
         confidence: 7,
         attempts: 1,
       },
-      "hatha-yoga:L0:1": {
-        practiceId: "hatha-yoga:L0:1",
-        domainId: "hatha-yoga",
+      "swatmarama:L0:1": {
+        practiceId: "swatmarama:L0:1",
+        domainId: "swatmarama",
         level: "L0",
         completedAt: now,
         selfReport: 6,
@@ -51,22 +51,22 @@ describe("PracticeUniverseLayer", () => {
     expect(await screen.findByText("LEGACY_FALLBACK")).toBeTruthy();
   });
 
-  it("drills down from a family to its domain rows", async () => {
+  it("drills down from a category to its master rows", async () => {
     seedEvidence();
     render(
       <MemoryRouter>
         <PracticeUniverseLayer />
       </MemoryRouter>,
     );
-    expect(await screen.findByText(/12 families · 160 domains/)).toBeTruthy();
+    expect(await screen.findByText(/18 categories · 300 masters/)).toBeTruthy();
 
-    const familyButton = screen.getByText("Consciousness & Awareness").closest("button");
+    const familyButton = screen.getByText("Self-Inquiry & Vedanta").closest("button");
     expect(familyButton).toBeTruthy();
     fireEvent.click(familyButton!);
 
-    expect((await screen.findAllByText("Observation")).length).toBeGreaterThan(0);
-    expect(document.querySelector('a[href="/app/practice?domain=observation"]')).toBeTruthy();
-    expect(screen.getByText(/Level L0 · 1\/90/)).toBeTruthy();
+    expect((await screen.findAllByText("Ramana Maharshi")).length).toBeGreaterThan(0);
+    expect(document.querySelector('a[href="/app/practice?domain=ramana"]')).toBeTruthy();
+    expect(screen.getByText(/Level L0 · 1\/14/)).toBeTruthy();
     expect(screen.getByText("Weekly practice report")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Export CSV" })).toBeTruthy();
     expect(screen.getByText("Practice timeline")).toBeTruthy();

@@ -348,13 +348,13 @@ export function PracticeUniverseTab() {
                 Adaptive Practice
               </h1>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                {stats.domains} domains across {stats.families} families, six levels each. Every
+                {stats.domains} masters across {stats.families} categories, six levels each. Every
                 session adapts to your evidence, energy and available time.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-3">
-              <Stat label="Families" value={String(stats.families)} />
-              <Stat label="Domains" value={String(stats.domains)} />
+              <Stat label="Categories" value={String(stats.families)} />
+              <Stat label="Masters" value={String(stats.domains)} />
               <Stat label="Practices" value={stats.practices.toLocaleString()} />
             </div>
           </div>
@@ -362,7 +362,7 @@ export function PracticeUniverseTab() {
           <div className="flex flex-col gap-3 border-t border-border/30 pt-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground/70">
-                Explore families
+                Explore categories
               </span>
               <span className="text-xs text-muted-foreground">
                 <span className="text-foreground">{rhythm.totalEntries}</span> completions recorded
@@ -537,7 +537,7 @@ export function PracticeUniverseTab() {
           <input
             value={queryInput}
             onChange={(event) => setQueryInput(event.target.value)}
-            placeholder="Search practices, domains, qualities..."
+            placeholder="Search practices, masters, qualities..."
             className="w-full rounded-xl border border-border/40 bg-background/50 py-2.5 pl-9 pr-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50"
           />
           {queryInput && (
@@ -560,7 +560,7 @@ export function PracticeUniverseTab() {
             value={filterFamily}
             onChange={(value) => updateSearchParam("family", value)}
           >
-            <option value="">All families</option>
+            <option value="">All categories</option>
             {TAXONOMY_FAMILIES.map((entry) => (
               <option key={entry.id} value={entry.id}>
                 {entry.shortName}
@@ -728,7 +728,7 @@ export function PracticeUniverseTab() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[10px] uppercase tracking-[0.28em] text-primary/70">
-                {family.name} · {familyDomains.length} domains ·{" "}
+                {family.name} · {familyDomains.length} masters ·{" "}
                 {familyPractices.toLocaleString()} practices
               </p>
               <h2 className="mt-0.5 font-display text-lg font-semibold text-foreground">
@@ -762,8 +762,8 @@ export function PracticeUniverseTab() {
       )}
 
       <section className="rounded-2xl border border-border/30 bg-background/20 px-4 py-3 text-[10px] leading-relaxed text-muted-foreground/75">
-        {stats.practices.toLocaleString()} structured practices across {stats.domains} domains and{" "}
-        {stats.families} families. Practice level is independent of V-Level and IQ. Evidence is
+        {stats.practices.toLocaleString()} structured practices across {stats.domains} masters and{" "}
+        {stats.families} categories. Practice level is independent of V-Level and IQ. Evidence is
         self-reported or observed — never a clinical diagnosis or validated psychological
         measurement.
       </section>

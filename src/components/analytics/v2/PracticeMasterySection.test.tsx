@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+﻿import { act, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { PracticeMasterySection } from "./PracticeMasterySection";
@@ -11,9 +11,9 @@ function seedEvidence() {
     version: 3,
     updatedAt: new Date().toISOString(),
     entries: {
-      "observation:L0:1": {
-        practiceId: "observation:L0:1",
-        domainId: "observation",
+      "ramana:L0:1": {
+        practiceId: "ramana:L0:1",
+        domainId: "ramana",
         level: "L0",
         completedAt: new Date().toISOString(),
         selfReport: 8,
@@ -59,7 +59,7 @@ describe("PracticeMasterySection", () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText("Family mastery")).toBeTruthy();
-    expect(screen.getByText("Consciousness & Awareness")).toBeTruthy();
+    expect(screen.getByText("Self-Inquiry & Vedanta")).toBeTruthy();
 
     rerender(
       <MemoryRouter>
@@ -78,7 +78,7 @@ describe("PracticeMasterySection", () => {
       .getAllByRole("link")
       .find((anchor) => (anchor.getAttribute("href") ?? "").startsWith("/app/practice?"));
     expect(link).toBeTruthy();
-    expect(link?.getAttribute("href")).toContain("practice=observation");
+    expect(link?.getAttribute("href")).toContain("practice=ramana");
   });
 
   it("builds practice insight routes", () => {
@@ -89,10 +89,10 @@ describe("PracticeMasterySection", () => {
         priority: 1,
         title: "t",
         body: "b",
-        domainId: "observation",
-        practiceId: "observation:L0:1",
+        domainId: "ramana",
+        practiceId: "ramana:L0:1",
       }),
-    ).toBe("/app/practice?domain=observation&practice=observation%3AL0%3A1");
+    ).toBe("/app/practice?domain=ramana&practice=ramana%3AL0%3A1");
     expect(
       practiceInsightRoute({ id: "y", kind: "momentum", priority: 1, title: "t", body: "b" }),
     ).toBe("/app/practice");

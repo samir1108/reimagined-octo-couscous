@@ -51,10 +51,18 @@ const KIND_META: Record<
 
 const SILENCE_MS = 5000;
 
+export interface CompletionCredit {
+  roman: string;
+  name: string;
+  title: string;
+  crossed: boolean;
+}
+
 export function SessionCompleteScreen({
   result,
   completedSteps = [],
   syncError = false,
+  credits = [],
   onHome,
   onAnalytics,
 }: {
@@ -62,6 +70,8 @@ export function SessionCompleteScreen({
   completedSteps?: CompletedStepRecord[];
   /** True when the completion API failed — the sitting is saved locally. */
   syncError?: boolean;
+  /** Closing credits — one row per threshold the sitter met. */
+  credits?: CompletionCredit[];
   onHome: () => void;
   onAnalytics: () => void;
 }) {
@@ -264,6 +274,32 @@ export function SessionCompleteScreen({
               {shiftLine}
             </p>
           </div>
+
+          {credits.length > 0 && (
+            <ul aria-label="Closing credits" className="mt-6 space-y-1.5">
+              {credits.map((credit, i) => (
+                <li
+                  key={`${credit.roman}-${i}`}
+                  className="flex items-center gap-3 text-sm text-foreground/80"
+                >
+                  <span className="w-6 shrink-0 text-right font-display text-[11px] uppercase tracking-[0.18em] text-primary/80">
+                    {credit.roman}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words leading-snug">{credit.name}</span>
+                    <span className="block break-words text-[11px] italic text-muted-foreground/70">{credit.title}</span>
+                  </span>
+                  <span
+                    className={`shrink-0 text-[10px] uppercase tracking-[0.16em] ${
+                      credit.crossed ? "text-primary/80" : "text-muted-foreground/60"
+                    }`}
+                  >
+                    {credit.crossed ? "crossed" : "not taken"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {syncError && (
             <div className="mt-5 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs leading-relaxed text-foreground/85">

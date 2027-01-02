@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { getUniversePractices, getUniversePracticesByDomain, getUniversePracticeById } from "./library";
 import { searchPractices } from "./search";
 
@@ -8,7 +8,7 @@ describe("practice performance guards", () => {
     const second = getUniversePractices();
     expect(second).toBe(first);
     expect(getUniversePracticesByDomain()).toBe(getUniversePracticesByDomain());
-    expect(getUniversePracticeById("observation:L0:1")).toBeTruthy();
+    expect(getUniversePracticeById("ramana:L0:1")).toBeTruthy();
   });
 
   it("answers 20 search queries quickly after indexing", () => {

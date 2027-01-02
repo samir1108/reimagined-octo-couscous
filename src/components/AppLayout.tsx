@@ -1,6 +1,6 @@
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { Home, Flame, BookOpen, PenLine, BarChart3, Settings, ChevronLeft, ChevronRight, Building2, Users, Library as LibraryIcon } from "lucide-react";
+import { Home, Flame, BookOpen, PenLine, BarChart3, Settings, ChevronLeft, ChevronRight, Building2, Users, Library } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useTheme } from "@/contexts/ThemeContext";
 import { applyDesignTokens } from "@/design-system/tokens/apply";
@@ -37,8 +37,8 @@ const tabs = [
   { title: "Practice", path: "/app/practice", icon: Flame },
   { title: "Guide", path: "/app/guide", icon: BookOpen },
   { title: "Life", path: "/app/journal", icon: PenLine },
+  { title: "Library", path: "/app/library", icon: Library },
   { title: "Analytics", path: "/app/analytics", icon: BarChart3 },
-  { title: "Library", path: "/app/library", icon: LibraryIcon },
 ];
 
 const settingsTab = { title: "Settings", path: "/app/settings", icon: Settings };
@@ -57,6 +57,7 @@ const EXTRA_PAGE_LABELS: Record<string, string> = {
 // here.
 const IMMERSIVE_ROUTE_PREFIXES = [
   "/app/session/",
+  "/app/library-games/",
 ];
 
 function isImmersiveRoute(pathname: string) {

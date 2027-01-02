@@ -128,6 +128,11 @@ export interface StepWidgetProps {
   onSkip?: () => void;
   /** Render engine only — for embedding inside an existing card. */
   bare?: boolean;
+  /**
+   * V3 stage mode — the stage owns the surface, title and chrome.
+   * Hides the chip row, the inner card, the title block and the skip button.
+   */
+  stageMode?: boolean;
 }
 
 export function StepWidget({
@@ -140,6 +145,7 @@ export function StepWidget({
   onComplete,
   onSkip,
   bare,
+  stageMode,
 }: StepWidgetProps) {
   const applied = applyVariant(
     cfg(definition, overrides),
@@ -276,6 +282,7 @@ export function StepWidget({
     registerSeal,
     onReadyChange: setSealReady,
     requestSkip: skip,
+    stageMode,
   });
 
   // Kit engines already render their own molecule frame, so the shell must not
@@ -285,7 +292,7 @@ export function StepWidget({
     return (
       <>
         {engine}
-        {onSkip && !done && (
+        {onSkip && !done && !stageMode && (
           <div className="mt-5 flex justify-start">
             <Button variant="ghost" size="sm" onClick={skip} className="rounded-full text-muted-foreground hover:text-foreground">
               Skip this practice
@@ -298,7 +305,8 @@ export function StepWidget({
 
   const body = (
     <>
-      <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">        <span className="inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-background/40 px-2.5 py-1">
+      {!stageMode && (
+        <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">        <span className="inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-background/40 px-2.5 py-1">
           <Icon className="h-3 w-3" />
           {meta.label}
         </span>
@@ -313,8 +321,9 @@ export function StepWidget({
         </span>
         {done && <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-primary">Complete</span>}
       </div>
+      )}
 
-      {!bare && (
+      {!bare && !stageMode && (
         <>
           <h2 className="mt-5 font-serif text-2xl leading-tight tracking-tight sm:text-3xl">
             {title ?? definition.label}
@@ -324,7 +333,15 @@ export function StepWidget({
         </>
       )}
 
-      <div className={bare ? "mt-3" : "mt-6 rounded-3xl border border-border/40 bg-card/80 p-5 shadow-[0_18px_60px_-28px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:p-7"}>
+      <div
+        className={
+          bare || stageMode
+            ? stageMode
+              ? "mt-1"
+              : "mt-3"
+            : "mt-6 rounded-3xl border border-border/40 bg-card/80 p-5 shadow-[0_18px_60px_-28px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:p-7"
+        }
+      >
         <SilenceBeat seconds={copy.silenceSeconds ?? 2} label="Settle" onDone={() => setIntro(false)} className={intro ? "" : "hidden"} />
 
         {engine}
@@ -342,7 +359,7 @@ export function StepWidget({
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground/70">Note — {definition.note}</p>
       )}
 
-      {onSkip && !done && (
+      {onSkip && !done && !stageMode && (
         <div className="mt-5 flex justify-start">
           <Button variant="ghost" size="sm" onClick={skip} className="rounded-full text-muted-foreground hover:text-foreground">
             Skip this practice
@@ -352,7 +369,7 @@ export function StepWidget({
     </>
   );
 
-  if (bare) return body;
+  if (bare || stageMode) return body;
 
   return (
     <div className="relative mx-auto w-full max-w-2xl px-6 pb-10 lg:max-w-3xl xl:max-w-4xl">
@@ -391,6 +408,7 @@ function renderEngine({
   registerSeal,
   onReadyChange,
   requestSkip,
+  stageMode,
 }: {
   engine: WidgetEngine;
   config: Config;
@@ -404,6 +422,7 @@ function renderEngine({
   registerSeal?: (complete: (() => void) | null) => void;
   onReadyChange?: (ready: boolean) => void;
   requestSkip: () => void;
+  stageMode?: boolean;
 }): ReactNode {
   // Flagship rich experiences replace their generic engine renderers.
   // Keyed on CORE catalog ids (the live 300): legacy rows route to core
@@ -512,6 +531,7 @@ function renderEngine({
     case "observation":
       return (
         <KitObservation
+          bare={stageMode}
           definition={definition}
           durationSeconds={duration}
           title={title}
@@ -557,6 +577,7 @@ function renderEngine({
     case "selection":
       return (
         <KitSelection
+          bare={stageMode}
           definition={definition}
           durationSeconds={duration}
           title={title}
@@ -723,6 +744,7 @@ function renderEngine({
     case "writing":
       return (
         <KitWriting
+          bare={stageMode}
           definition={definition}
           durationSeconds={duration}
           title={title}
@@ -752,6 +774,7 @@ function renderEngine({
     case "guided":
       return (
         <KitGuided
+          bare={stageMode}
           definition={definition}
           durationSeconds={duration}
           title={title}

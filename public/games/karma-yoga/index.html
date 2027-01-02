@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Karma Yoga · Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div id="start">
+  <div class="start-card">
+    <div class="om">ॐ</div>
+    <h1 class="start-title">Karma Yoga</h1>
+    <div class="start-tag">Arjuna · Krishna · Kurukshetra</div>
+    <p class="start-copy">You are Arjuna. The two armies stand ready.<br>Your hands shake. The bow falls.<br>Krishna is beside you.</p>
+    <div class="start-actions">
+      <button class="btn-gold" id="start-btn" onclick="KY.startGame()">Enter Kurukshetra</button>
+      <button class="btn-ghost" id="continue-btn" onclick="KY.continueGame()" style="display:none">Continue</button>
+    </div>
+    <div class="start-meta" id="start-meta"></div>
+  </div>
+</div>
+
+<div id="journey" aria-hidden="true"><div id="journey-fill"></div></div>
+<div id="curtain" aria-hidden="true"></div>
+
+<div id="debug">
+  <button class="close" onclick="KY.closeDebug()">Close</button>
+  <h2>Scene Graph Debug</h2>
+  <div id="debug-content"></div>
+</div>
+
+<div id="codex-modal" class="modal-layer">
+  <div class="modal-card">
+    <button class="modal-close" onclick="KY.closeCodex()">✕</button>
+    <div id="codex-tabs" class="codex-tabs"></div>
+    <div id="codex-content"></div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="main">
+    <header>
+      <div class="brand">
+        <div class="brand-om">ॐ</div>
+        <div class="brand-title">
+          <h1>Karma Yoga</h1>
+          <span id="brand-sub">The Field and the Seeing</span>
+        </div>
+      </div>
+      <div class="tools">
+        <button id="audio-btn" onclick="KY.toggleAudio()">Audio ○</button>
+        <button id="hints-btn" onclick="KY.toggleHints()">Hints ●</button>
+        <button onclick="KY.openCodex()">Codex</button>
+        <button onclick="KY.saveGame()">Save</button>
+        <button onclick="KY.loadGame()">Load</button>
+        <button onclick="KY.resetGame()">Reset</button>
+        <button onclick="KY.openDebug()">Debug</button>
+      </div>
+    </header>
+
+    <div id="chapter-bar"></div>
+
+    <div id="chapter-head">
+      <div id="chapter-kicker"></div>
+      <h2 id="chapter-title"></h2>
+    </div>
+
+    <div id="voice"></div>
+    <h2 id="title"></h2>
+    <div id="text"></div>
+    <div id="choices"></div>
+    <div id="end"></div>
+  </div>
+
+  <aside id="side">
+    <div id="handle" onclick="KY.toggleDrawer()"></div>
+
+    <div class="panel">
+      <h3>Mind Trace</h3>
+      <div id="state-bars"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Guna Balance</h3>
+      <div id="guna-bars"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Witness Log</h3>
+      <div id="witness-log"></div>
+    </div>
+
+    <div class="panel karma-box">
+      <h3>Karma Balance</h3>
+      <div id="karma-num">0</div>
+      <div id="karma-word">Equilibrium</div>
+      <div id="karma-bar"><div id="karma-bar-fill"></div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Path</h3>
+      <div id="path-stamps"></div>
+    </div>
+  </aside>
+</div>
+
+<div id="chapter-intro" class="chapter-intro">
+  <div class="chapter-intro-inner">
+    <div class="chapter-intro-num" id="ci-num"></div>
+    <div class="chapter-intro-sanskrit" id="ci-sanskrit"></div>
+    <h2 class="chapter-intro-name" id="ci-name"></h2>
+    <p class="chapter-intro-question" id="ci-question"></p>
+    <div class="chapter-intro-vignette" id="ci-vignette"></div>
+    <button class="btn-gold" id="ci-btn" onclick="KY.beginChapterIntro()">Begin</button>
+  </div>
+</div>
+
+<div id="summary-layer" class="modal-layer">
+  <div class="modal-card" id="summary-card"></div>
+</div>
+
+<footer id="field-footer">
+  <span>1–4 choose</span>
+  <span>·</span>
+  <span>Space skips the fade</span>
+  <span>·</span>
+  <span>Esc closes panels</span>
+  <span>·</span>
+  <span>Progress saves on this device</span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="fx.js"></script>
+<script src="audio.js"></script>
+<script src="engine.js"></script>
+<script src="content/extras.js"></script>
+<script src="content/ch1a.js"></script>
+<script src="content/ch1b.js"></script>
+<script src="content/ch2a.js"></script>
+<script src="content/ch2b.js"></script>
+<script src="content/ch3a.js"></script>
+<script src="content/ch3b.js"></script>
+<script src="content/ch4a.js"></script>
+<script src="content/ch4b.js"></script>
+<script src="content/ch5a.js"></script>
+<script src="content/ch5b.js"></script>
+<script src="content/ch6a.js"></script>
+<script src="content/ch6b.js"></script>
+<script src="content/interludes-a.js"></script>
+<script src="content/interludes-b.js"></script>
+<script src="content/verses.js"></script>
+<script src="content/verses2.js"></script>
+<script src="content/vignettes.js"></script>
+<script src="content/practices.js"></script>
+<script src="content/commentary.js"></script>
+<script src="content/commentary2.js"></script>
+<script src="content/commentary3.js"></script>
+<script src="content/codex2.js"></script>
+<script src="content/extras2.js"></script>
+<script src="content/achievements.js"></script>
+<script>KY.boot();</script>
+</body>
+</html>

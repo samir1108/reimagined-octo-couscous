@@ -1072,6 +1072,10 @@ const mirrorCalibrationBlock = mirrorCalibration && Number(mirrorCalibration.cou
 
 
     let plan: Plan | null = null;
+    // The model occasionally returns empty, malformed or off-contract JSON.
+    // One retry costs a few seconds and turns a 500 into a sitting.
+    let parseNote = "";
+    for (let attempt = 0; attempt < 2 && !plan; attempt++) {
     try {
       const r = await aiGatewayFetchWithLang(
         req,
@@ -1080,6 +1084,12 @@ const mirrorCalibrationBlock = mirrorCalibration && Number(mirrorCalibration.cou
           messages: [
             { role: "system", content: composerSys },
             { role: "user",   content: composerUser },
+            ...(attempt > 0
+              ? [{
+                  role: "system",
+                  content: "Your previous answer could not be used. Return ONLY the JSON object described, with at least one step whose kind is from the allowed list.",
+                }]
+              : []),
           ],
           response_format: { type: "json_object" },
         },
@@ -1088,9 +1098,8 @@ const mirrorCalibrationBlock = mirrorCalibration && Number(mirrorCalibration.cou
       );
       if (r.ok) {
         const j = await r.json();
-        const parsed = safeJSON<{ intent: string; intro: string; steps: Step[] }>(
-          j?.choices?.[0]?.message?.content,
-        );
+        const content = j?.choices?.[0]?.message?.content;
+        const parsed = safeJSON<{ intent: string; intro: string; steps: Step[] }>(content);
         if (parsed?.steps?.length) {
           const cleaned = parsed.steps
             .filter((s) => s && ALLOWED_KINDS.includes(s.kind))
@@ -1116,7 +1125,11 @@ const mirrorCalibrationBlock = mirrorCalibration && Number(mirrorCalibration.cou
               intro:  String(parsed.intro  || "A session shaped by where you are right now.").slice(0, 400),
               steps:  cleaned,
             };
+          } else {
+            parseNote = `every step kind was rejected (got: ${[...new Set(parsed.steps.map((s) => String((s as Step)?.kind)))].join(", ").slice(0, 160)})`;
           }
+        } else {
+          parseNote = `model returned no steps (content ${String(content ?? "").slice(0, 160)})`;
         }
       } else {
         await noteFailure("composer", r);
@@ -1125,12 +1138,13 @@ const mirrorCalibrationBlock = mirrorCalibration && Number(mirrorCalibration.cou
       console.warn("[v3] composer failed:", (e as Error).message);
       await noteFailure("composer-threw", null, e);
     }
+    }
 
     // No usable AI plan Ã¢â‚¬â€ hand control back to the client engine rather than
     // substituting a fixed authored shape.
 if (!plan) {
       throw new Error(
-        `composer returned no usable plan${aiFailures.length ? ` â€” ${aiFailures.join(" | ")}` : ""}`,
+        `composer returned no usable plan${[parseNote, ...aiFailures].filter(Boolean).length ? ` â€” ${[parseNote, ...aiFailures].filter(Boolean).join(" | ")}` : ""}`,
       );
     }
 

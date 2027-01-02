@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { parsePracticeId } from "./ids";
 import {
   buildPracticeTimeline,
@@ -41,10 +41,10 @@ function storeWith(entries: PracticeEvidenceEntryV3[]): PracticeEvidenceV3 {
 describe("weekly practice report", () => {
   it("summarises the last seven days only", () => {
     const evidence = storeWith([
-      makeEntry("observation:L0:1", 0, { durationSec: 600, selfReport: 8, confidence: 7 }),
-      makeEntry("hatha-yoga:L0:1", 2, { durationSec: 300, selfReport: 6, confidence: 5 }),
-      makeEntry("observation:L0:2", 3, { selfReport: 7, confidence: 7 }),
-      makeEntry("bhakti-yoga:L0:1", 10, { durationSec: 600 }),
+      makeEntry("ramana:L0:1", 0, { durationSec: 600, selfReport: 8, confidence: 7 }),
+      makeEntry("swatmarama:L0:1", 2, { durationSec: 300, selfReport: 6, confidence: 5 }),
+      makeEntry("ramana:L0:2", 3, { selfReport: 7, confidence: 7 }),
+      makeEntry("chaitanya:L0:1", 10, { durationSec: 600 }),
     ]);
     const report = buildWeeklyPracticeReport(evidence, NOW);
 
@@ -57,12 +57,12 @@ describe("weekly practice report", () => {
     expect(report.averageConfidence).toBe(6.33);
     expect(report.byLevel).toEqual({ L0: 3, L1: 0, L2: 0, L3: 0, L4: 0, L5: 0 });
     expect(report.byFamily[0]).toMatchObject({
-      familyId: "consciousness-awareness",
+      familyId: "self-inquiry-vedanta",
       count: 2,
       minutes: 10,
     });
-    expect(report.byFamily[1]).toMatchObject({ familyId: "spiritual-yogic", count: 1 });
-    expect(report.topDomainId).toBe("observation");
+    expect(report.byFamily[1]).toMatchObject({ familyId: "classical-yoga", count: 1 });
+    expect(report.topDomainId).toBe("ramana");
   });
 
   it("handles empty evidence", () => {
@@ -81,30 +81,30 @@ describe("weekly practice report", () => {
 describe("practice timeline", () => {
   it("lists events newest first with names and respects the limit", () => {
     const evidence = storeWith([
-      makeEntry("bhakti-yoga:L0:1", 10),
-      makeEntry("observation:L0:1", 0, { durationSec: 600 }),
-      makeEntry("hatha-yoga:L0:1", 2, { durationSec: 300 }),
+      makeEntry("chaitanya:L0:1", 10),
+      makeEntry("ramana:L0:1", 0, { durationSec: 600 }),
+      makeEntry("swatmarama:L0:1", 2, { durationSec: 300 }),
     ]);
     const timeline = buildPracticeTimeline(evidence);
     expect(timeline).toHaveLength(3);
-    expect(timeline[0].practiceId).toBe("observation:L0:1");
-    expect(timeline[0].practiceName).toBe("30-second surroundings observation");
-    expect(timeline[0].domainName).toBe("Observation");
+    expect(timeline[0].practiceId).toBe("ramana:L0:1");
+    expect(timeline[0].practiceName).toBe("First taste of Ramana Maharshi's jnana practice");
+    expect(timeline[0].domainName).toBe("Ramana Maharshi");
     expect(timeline[0].minutes).toBe(10);
-    expect(timeline[1].practiceId).toBe("hatha-yoga:L0:1");
+    expect(timeline[1].practiceId).toBe("swatmarama:L0:1");
     expect(buildPracticeTimeline(evidence, 2)).toHaveLength(2);
   });
 });
 
 describe("practice evidence export", () => {
   const evidence = storeWith([
-    makeEntry("observation:L0:1", 0, {
+    makeEntry("ramana:L0:1", 0, {
       note: 'He said "wow", then left',
       integration: "Morning routine",
       durationSec: 600,
       observations: 3,
     }),
-    makeEntry("hatha-yoga:L0:1", 2),
+    makeEntry("swatmarama:L0:1", 2),
   ]);
 
   it("exports valid JSON round-trip", () => {
@@ -119,6 +119,6 @@ describe("practice evidence export", () => {
       "practice_id,domain_id,level,completed_at,self_report,confidence,attempts,observations,note,integration,duration_sec,source",
     );
     expect(csv).toContain('"He said ""wow"", then left"');
-    expect(csv).toContain("observation:L0:1,observation,L0");
+    expect(csv).toContain("ramana:L0:1,ramana,L0");
   });
 });

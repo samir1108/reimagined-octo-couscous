@@ -181,7 +181,7 @@ export function CinematicChapterCard({
       {show && (
         <motion.div
           key="cinematic-chapter"
-          className="fixed inset-0 z-[68] flex items-center justify-center px-8"
+          className="fixed inset-0 z-[68] flex items-center justify-center bg-background/92 px-8 backdrop-blur-xl"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: reduce ? 0.1 : 0.6, ease: "easeOut" } }}
           onClick={dismiss}

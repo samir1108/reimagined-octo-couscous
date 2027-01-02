@@ -135,4 +135,6 @@ export interface PracticeSpec {
   };
   widget: PracticeWidgetKind;
   tags?: string[];
+  masterIds?: string[];
+  source?: string;
 }

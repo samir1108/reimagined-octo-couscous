@@ -52,11 +52,14 @@ export function PracticeUniverseLayer() {
       <section className="glass-card rounded-3xl border border-border/40 p-5">
         <p className="eyebrow text-muted-foreground/80">Practice Universe</p>
         <h2 className="mt-1.5 font-editorial text-[24px] leading-tight text-foreground">
-          12 families · 160 domains · 6 levels
+          {analytics.totals.families} categories · {analytics.totals.domains} masters · 6 levels
         </h2>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <Metric label="Practices" value={analytics.totals.completedPractices.toLocaleString()} />
-          <Metric label="Domains started" value={`${analytics.totals.startedDomains}/160`} />
+          <Metric
+            label="Masters started"
+            value={`${analytics.totals.startedDomains}/${analytics.totals.domains}`}
+          />
           <Metric label="Streak" value={`${momentum.currentStreak}d`} />
           <Metric label="Minutes" value={momentum.totalMinutes.toLocaleString()} />
         </div>
@@ -64,9 +67,9 @@ export function PracticeUniverseLayer() {
 
       <section className="glass-card rounded-3xl border border-border/40 p-5">
         <div className="flex items-center justify-between gap-2">
-          <p className="eyebrow text-muted-foreground/80">Families</p>
+          <p className="eyebrow text-muted-foreground/80">Categories</p>
           <span className="text-[10.5px] text-muted-foreground/60">
-            pick a family to open its domains
+            pick a category to open its masters
           </span>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -117,7 +120,7 @@ export function PracticeUniverseLayer() {
                 {activeFamily.emoji} {activeFamily.familyName}
               </p>
               <h3 className="mt-1 font-editorial text-[20px] leading-tight text-foreground">
-                {activeDomains.length} domains · {activeFamily.completedPractices}/
+                {activeDomains.length} masters · {activeFamily.completedPractices}/
                 {activeFamily.totalPractices} practices
               </h3>
             </div>
@@ -126,7 +129,7 @@ export function PracticeUniverseLayer() {
               onClick={() => setFamilyId(null)}
               className="inline-flex items-center gap-1 text-[11px] font-display text-primary/85 hover:text-primary"
             >
-              <ChevronLeft className="h-3 w-3" /> All families
+              <ChevronLeft className="h-3 w-3" /> All categories
             </button>
           </div>
 
@@ -218,7 +221,7 @@ export function PracticeUniverseLayer() {
           <Metric label="Active days" value={`${weeklyReport.activeDays}/7`} />
           <Metric label="Avg self-report" value={`${weeklyReport.averageSelfReport}/10`} />
           <Metric label="Avg confidence" value={`${weeklyReport.averageConfidence}/10`} />
-          <Metric label="Top domain" value={topDomainName ?? "—"} />
+          <Metric label="Top master" value={topDomainName ?? "—"} />
         </div>
         {weeklyReport.byFamily.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">

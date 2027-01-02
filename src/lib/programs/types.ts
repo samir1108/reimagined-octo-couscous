@@ -62,6 +62,28 @@ export const ATOM_CATEGORIES: AtomCategory[] = [
   "ai-mirror","loop-confront","ritual",
 ];
 
+// ─── Program domains (the 16 families every program belongs to) ───
+export const PROGRAM_DOMAINS = [
+  "meditation",
+  "breathwork",
+  "body",
+  "energy",
+  "mind-focus",
+  "emotional",
+  "shadow",
+  "heart-relationships",
+  "purpose-dharma",
+  "wisdom-texts",
+  "devotion-mantra",
+  "sleep-rest",
+  "lifestyle",
+  "resilience",
+  "realization",
+  "integration",
+] as const;
+
+export type ProgramDomain = (typeof PROGRAM_DOMAINS)[number];
+
 // ─── Multipliers ─────────────────────────────────────────────────
 export type AtomIntensity = "gentle" | "balanced" | "fierce";
 export type AtomModality = "read" | "listen" | "move" | "speak" | "write" | "sit";

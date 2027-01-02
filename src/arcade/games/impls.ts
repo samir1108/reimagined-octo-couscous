@@ -1,4 +1,4 @@
-import type { ArcadeImplFactory } from "../kernel/types";
+import type { ArcadeImplFactory, ArcadeInput } from "../kernel/types";
 import { clamp } from "../kernel/prng";
 import { glow, noGlow, rr } from "../kernel/kit";
 import { gameSlugId } from "../catalog";
@@ -521,8 +521,127 @@ const openHand: ArcadeImplFactory = (c) => {
   return impl;
 };
 
+/* 002 — Thread of Light (Drishti) */
+const threadOfLight: ArcadeImplFactory = (c) => {
+  const DURATION = 42;
+  const GRAB = Math.min(52, c.w * 0.12);
+  let slip = 0;
+  let streak = 0;
+  let best = 0;
+
+  // The thread is a curve in time: x is a function of y and t, so the player
+  // drags along it rather than chasing it.
+  const threadX = (y: number, t: number) => {
+    const u = y / c.h;
+    return (
+      c.w / 2 +
+      Math.sin(t * 0.85 + u * 5.4) * c.w * 0.2 +
+      Math.sin(t * 1.6 + u * 10.7) * c.w * 0.06
+    );
+  };
+
+  // A fork opens every 11s for 4s: two strands, one lit. Follow the lit one.
+  const forkAt = (t: number) => {
+    const phase = t % 11;
+    return phase > 7 && phase < 10.6;
+  };
+
+  const strand = (t: number) => (Math.floor(t / 11) % 2 === 0 ? 1 : -1);
+
+  const litX = (y: number, t: number) => {
+    const base = threadX(y, t);
+    if (!forkAt(t)) return base;
+    const u = y / c.h;
+    return base + strand(t) * Math.sin(u * Math.PI) * c.w * 0.09;
+  };
+
+  const impl = {
+    score: 0,
+    t: 0,
+    done: false,
+    step(dt: number, inp: ArcadeInput) {
+      impl.t += dt;
+      const target = litX(inp.py, impl.t);
+      const d = Math.abs(inp.px - target);
+      const on = d < GRAB;
+      if (on) {
+        slip = 0;
+        streak += dt;
+        best = Math.max(best, streak);
+        impl.score += dt * (16 + Math.min(18, streak * 2.2));
+      } else {
+        slip += dt;
+        streak = 0;
+      }
+      if (slip > 1.6 || impl.t >= DURATION) impl.done = true;
+    },
+    draw(g: CanvasRenderingContext2D) {
+      const t = impl.t;
+      const step = 8;
+
+      // Unlit strand (only while forked) — a faint whisper of the other path.
+      if (forkAt(t)) {
+        g.strokeStyle = "rgba(255,255,255,0.1)";
+        g.lineWidth = 2;
+        g.beginPath();
+        for (let y = 0; y <= c.h; y += step) {
+          const base = threadX(y, t);
+          const u = y / c.h;
+          const x = base - strand(t) * Math.sin(u * Math.PI) * c.w * 0.09;
+          if (y === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.stroke();
+      }
+
+      // The lit thread.
+      glow(g, c.accent, 26);
+      g.strokeStyle = c.accent;
+      g.lineWidth = 4;
+      g.beginPath();
+      for (let y = 0; y <= c.h; y += step) {
+        const x = litX(y, t);
+        if (y === 0) g.moveTo(x, y);
+        else g.lineTo(x, y);
+      }
+      g.stroke();
+      noGlow(g);
+
+      // A travelling pulse of light down the thread.
+      const pulseY = ((t * 160) % (c.h + 60)) - 30;
+      glow(g, c.bright, 30);
+      g.fillStyle = c.bright;
+      g.beginPath();
+      g.arc(litX(Math.max(0, Math.min(c.h, pulseY)), t), pulseY, 7, 0, Math.PI * 2);
+      g.fill();
+      noGlow(g);
+
+      // Progress of the run (the thread burns down as time passes).
+      g.fillStyle = "rgba(255,255,255,0.08)";
+      rr(g, c.w * 0.2, c.h - 16, c.w * 0.6, 4, 2);
+      g.fill();
+      g.fillStyle = c.accent;
+      rr(g, c.w * 0.2, c.h - 16, c.w * 0.6 * Math.min(1, t / DURATION), 4, 2);
+      g.fill();
+
+      g.fillStyle = "rgba(255,255,255,0.65)";
+      g.font = "500 12px ui-sans-serif, system-ui, sans-serif";
+      g.textAlign = "center";
+      g.fillText("Drag along the thread · follow the lit strand", c.w / 2, 24);
+
+      if (forkAt(t)) {
+        g.fillStyle = c.bright;
+        g.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+        g.fillText("FORK — follow the light", c.w / 2, 42);
+      }
+    },
+  };
+  return impl;
+};
+
 export const IMPLS: Record<string, ArcadeImplFactory> = {
   [gameSlugId(1, "The One Flame")]: oneFlameFlagship,
+  [gameSlugId(2, "Thread of Light")]: threadOfLight,
   [gameSlugId(301, "The Vanishing List")]: vanishingList,
   [gameSlugId(326, "Closing the Gates")]: closingGates,
   [gameSlugId(351, "The Unbroken Stream")]: unbrokenStream,

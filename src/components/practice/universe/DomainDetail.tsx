@@ -52,7 +52,7 @@ export function DomainDetail({
         onClick={onBack}
         className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ChevronLeft className="h-3.5 w-3.5" /> All {familyName} domains
+        <ChevronLeft className="h-3.5 w-3.5" /> All {familyName} masters
       </button>
 
       <section
@@ -69,7 +69,7 @@ export function DomainDetail({
             </span>
             <div className="min-w-0">
               <p className="text-[10px] uppercase tracking-[0.26em] text-primary/75">
-                Domain {domain.number} · {familyName}
+                Master {domain.number} · {familyName}
               </p>
               <h2 className="mt-1 font-display text-xl font-semibold text-foreground">
                 {domain.name}

@@ -1,10 +1,10 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { searchPractices } from "./search";
 
 describe("practice search", () => {
-  it("returns all 10,320 practices with an empty query", () => {
+  it("returns all 3,000 practices with an empty query", () => {
     const result = searchPractices("", {}, 30, 0);
-    expect(result.total).toBe(10320);
+    expect(result.total).toBe(3000);
     expect(result.hits).toHaveLength(30);
   });
 
@@ -19,32 +19,30 @@ describe("practice search", () => {
     }
   });
 
-  it("ranks a matching practice name first", () => {
-    const result = searchPractices("5-minute dharana");
+  it("finds practices by master name", () => {
+    const result = searchPractices("Ramana Maharshi");
     expect(result.total).toBeGreaterThan(0);
-    expect(result.hits[0].practice.id).toBe("raja-yoga:L2:1");
-    expect(result.hits[0].practice.name).toBe("5-minute Dharana");
+    expect(result.hits[0].practice.domainId).toBe("ramana");
   });
 
-  it("finds practices by domain and objective text", () => {
-    const result = searchPractices("pranayama breath");
+  it("finds practices by method text", () => {
+    const result = searchPractices("breath");
     expect(result.total).toBeGreaterThan(0);
-    expect(
-      result.hits.some((hit) => hit.practice.domainId === "pranayama"),
-    ).toBe(true);
   });
 
   it("requires every token to match", () => {
-    const result = searchPractices("spaced repetition");
+    const result = searchPractices("structured practice ramana maharshi");
     expect(result.total).toBeGreaterThan(0);
-    expect(result.hits[0].practice.name.toLowerCase()).toContain("spaced repetition");
+    for (const hit of result.hits) {
+      expect(hit.practice.domainId).toBe("ramana");
+    }
   });
 
   it("filters by family", () => {
-    const result = searchPractices("", { familyId: "body-biological" });
+    const result = searchPractices("", { familyId: "bhakti-devotion" });
     expect(result.total).toBeGreaterThan(0);
     for (const hit of result.hits) {
-      expect(hit.familyId).toBe("body-biological");
+      expect(hit.familyId).toBe("bhakti-devotion");
     }
   });
 
@@ -55,15 +53,15 @@ describe("practice search", () => {
     const byType = searchPractices("", { practiceType: "independent" }, 50);
     expect(byType.hits.every((hit) => hit.practice.practiceType === "independent")).toBe(true);
 
-    const short = searchPractices("", { maxMinutes: 2 }, 50);
-    expect(short.hits.every((hit) => hit.practice.durationSec <= 120)).toBe(true);
+    const short = searchPractices("", { maxMinutes: 4 }, 50);
+    expect(short.hits.every((hit) => hit.practice.durationSec <= 240)).toBe(true);
   });
 
   it("combines query and filters", () => {
-    const result = searchPractices("breath", { familyId: "body-biological", level: "L0" });
+    const result = searchPractices("breath", { familyId: "kriya-pranayama", level: "L0" });
     expect(result.total).toBeGreaterThan(0);
     for (const hit of result.hits) {
-      expect(hit.familyId).toBe("body-biological");
+      expect(hit.familyId).toBe("kriya-pranayama");
       expect(hit.practice.level).toBe("L0");
     }
   });

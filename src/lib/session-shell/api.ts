@@ -61,7 +61,7 @@ import { retrieveKnowledge } from "@/lib/knowledge/universalGraph";
 import { shapeBrainLock, trimToCeiling } from "@/supabase/_shared/brain-lock";
 import { WIDGET_CATALOG_VERSION, isCurrentPlan } from "./planVersion";
 import { clampStepsToMode, deriveSessionMode } from "./sessionMode";
-import { applyPreflightRepair, preflightSessionPlan } from "./preflight";
+import { repairSessionPlan } from "./preflight";
 import {
   DEFAULT_AMBIENT_VOLUME,
   isAmbientPreset,
@@ -706,16 +706,9 @@ export async function startGenerativeSession(args: {
     });
     const budgetSeconds =
       args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined);
-    let localMode: SessionMode = decision.mode;
-    let preflight = preflightSessionPlan(plan, { mode: localMode, budgetSeconds });
-    for (let attempt = 0; !preflight.ok && attempt < 3; attempt += 1) {
-      const repair = preflight.repairs[0];
-      if (!repair) break;
-      const applied = applyPreflightRepair(plan, repair.id, { mode: localMode, budgetSeconds });
-      plan = applied.plan;
-      localMode = applied.mode;
-      preflight = preflightSessionPlan(plan, { mode: localMode, budgetSeconds });
-    }
+    const repairedLocal = repairSessionPlan(plan, { mode: decision.mode, budgetSeconds });
+    plan = repairedLocal.plan;
+    const preflight = repairedLocal.preflight;
     if (!preflight.ok) {
       console.warn("[session] local sitting failed preflight; nothing composed:", preflight.issues.slice(0, 5));
       throw new Error("session_compose_failed: preflight");
@@ -928,24 +921,20 @@ export async function startGenerativeSession(args: {
       const budgetSeconds =
         args.budgetSeconds ?? (args.timeBudgetMin ? Math.round(args.timeBudgetMin * 60) : undefined);
 
-      // Shape to the chosen mode, preflight it, then take the least invasive
-      // repair. A sitting that cannot be repaired still ships nothing.
+      // Shape to the chosen mode, then drive it through the full repair
+      // pipeline: ordered repairs that only keep progress, and a minimal safe
+      // fallback so a sitting is never lost to a stuck preflight.
+      // A crisis plan is the server's grounding response: shape, budget and
+      // mode judgments never rewrite it — only a safety violation may.
       let plan: SessionPlan = { ...guard.plan, steps: clampStepsToMode(guard.plan.steps, mode) };
-      let preflight = preflightSessionPlan(plan, { mode, budgetSeconds });
-      for (let attempt = 0; !preflight.ok && attempt < 3; attempt += 1) {
-        // A crisis plan is the server's grounding response: shape, budget and
-        // mode judgments never rewrite it, but a safety violation (a step that
-        // is not gentle grounding) is repaired before anything ships.
-        if (isCrisisPlan && !preflight.issues.some((issue) => issue.code.startsWith("safety_"))) break;
-        const repair = preflight.repairs[0];
-        if (!repair) break;
-        const applied = applyPreflightRepair(plan, repair.id, { mode, budgetSeconds });
-        plan = applied.plan;
-        // Repairs can change the shape (single → sequence becomes single); the
-        // next preflight must judge the plan by its new mode, not the old one.
-        mode = applied.mode;
-        preflight = preflightSessionPlan(plan, { mode, budgetSeconds });
-      }
+      const shipped = repairSessionPlan(plan, {
+        mode,
+        budgetSeconds,
+        safetyOnly: isCrisisPlan,
+      });
+      plan = shipped.plan;
+      mode = shipped.mode;
+      const preflight = shipped.preflight;
       if (plan._meta) {
         plan._meta.contentQuality = guard.quality;
         plan._meta.framework = decision.framework.id;

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+﻿import { beforeEach, describe, expect, it } from "vitest";
 import { readFavorites, writeFavorites } from "./favorites";
 
 describe("practice favorites", () => {
@@ -11,8 +11,8 @@ describe("practice favorites", () => {
   });
 
   it("writes and reads unique ids", () => {
-    writeFavorites(["observation:L0:1", "bhakti-yoga:L2:1", "observation:L0:1"]);
-    expect(readFavorites()).toEqual(["observation:L0:1", "bhakti-yoga:L2:1"]);
+    writeFavorites(["ramana:L0:1", "chaitanya:L2:1", "ramana:L0:1"]);
+    expect(readFavorites()).toEqual(["ramana:L0:1", "chaitanya:L2:1"]);
   });
 
   it("ignores corrupt data", () => {

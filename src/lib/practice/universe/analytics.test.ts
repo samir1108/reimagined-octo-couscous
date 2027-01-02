@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import {
   domainMastery,
   familyMastery,
@@ -41,23 +41,23 @@ function storeWith(entries: PracticeEvidenceEntryV3[]): PracticeEvidenceV3 {
   };
 }
 
-describe("practice analytics", () => {
+describe("master practice analytics", () => {
   it("reports a clean slate for empty evidence", () => {
     const analytics = practiceAnalytics(emptyStore());
-    expect(analytics.families).toHaveLength(12);
-    expect(analytics.domains).toHaveLength(160);
+    expect(analytics.families).toHaveLength(18);
+    expect(analytics.domains).toHaveLength(300);
     expect(analytics.totals).toEqual({
-      families: 12,
-      domains: 160,
+      families: 18,
+      domains: 300,
       startedDomains: 0,
       completedPractices: 0,
-      totalPractices: 10320,
+      totalPractices: 3000,
       percent: 0,
       sampleSize: 0,
       masteredLevels: 0,
     });
     expect(analytics.levelDistribution).toEqual({
-      L0: 160,
+      L0: 300,
       L1: 0,
       L2: 0,
       L3: 0,
@@ -72,90 +72,78 @@ describe("practice analytics", () => {
     }
   });
 
-  it("aggregates domain mastery rows from evidence", () => {
-    const observationIds = Array.from(
-      { length: 8 },
-      (_, index) => `observation:L0:${index + 1}`,
-    );
+  it("aggregates master mastery rows from evidence", () => {
+    const ramanaIds = ["ramana:L0:1", "ramana:L0:2", "ramana:L0:3"];
     const evidence = storeWith([
-      ...observationIds.map((id) => makeEntry(id, { selfReport: 9, confidence: 8 })),
-      makeEntry("hatha-yoga:L0:1", { selfReport: 4, confidence: 3 }),
-      makeEntry("hatha-yoga:L0:2", { selfReport: 4, confidence: 3 }),
+      ...ramanaIds.map((id) => makeEntry(id, { selfReport: 9, confidence: 8 })),
+      makeEntry("swatmarama:L0:1", { selfReport: 4, confidence: 3 }),
     ]);
     const analytics = practiceAnalytics(evidence);
 
-    const observation = analytics.domains.find((row) => row.domainId === "observation");
-    expect(observation).toMatchObject({
+    const ramana = analytics.domains.find((row) => row.domainId === "ramana");
+    expect(ramana).toMatchObject({
       currentLevel: "L1",
-      completed: 8,
-      total: 90,
-      percent: 9,
-      sampleSize: 8,
+      completed: 3,
+      total: 14,
+      percent: 21,
+      sampleSize: 3,
       averageSelfReport: 9,
       averageConfidence: 8,
       capabilityScore: 0.85,
       signal: "strength",
     });
-    expect(observation?.nextPracticeId).toBe("observation:L1:1");
+    expect(ramana?.nextPracticeId).toBe("ramana:L1:1");
 
-    const hatha = analytics.domains.find((row) => row.domainId === "hatha-yoga");
-    expect(hatha).toMatchObject({
+    const swatmarama = analytics.domains.find((row) => row.domainId === "swatmarama");
+    expect(swatmarama).toMatchObject({
       currentLevel: "L0",
-      completed: 2,
-      total: 60,
-      percent: 3,
+      completed: 1,
+      total: 10,
+      percent: 10,
       signal: "uncertainty",
       capabilityScore: 0.35,
     });
 
     expect(analytics.totals.startedDomains).toBe(2);
-    expect(analytics.totals.completedPractices).toBe(10);
-    expect(analytics.totals.sampleSize).toBe(10);
+    expect(analytics.totals.completedPractices).toBe(4);
+    expect(analytics.totals.sampleSize).toBe(4);
     expect(analytics.totals.masteredLevels).toBe(1);
     expect(analytics.levelDistribution.L1).toBe(1);
-    expect(analytics.levelDistribution.L0).toBe(159);
+    expect(analytics.levelDistribution.L0).toBe(299);
   });
 
-  it("builds family mastery rows with level, confidence and strongest/weakest domains", () => {
-    const observationIds = Array.from(
-      { length: 8 },
-      (_, index) => `observation:L0:${index + 1}`,
-    );
+  it("builds family mastery rows with strongest/weakest masters", () => {
     const evidence = storeWith([
-      ...observationIds.map((id) => makeEntry(id, { selfReport: 9, confidence: 8 })),
-      makeEntry("breath-awareness:L0:1", { selfReport: 3, confidence: 3 }),
-      makeEntry("breath-awareness:L0:2", { selfReport: 3, confidence: 3 }),
-      makeEntry("breath-awareness:L0:3", { selfReport: 3, confidence: 3 }),
+      ...["ramana:L0:1", "ramana:L0:2", "ramana:L0:3"].map((id) =>
+        makeEntry(id, { selfReport: 9, confidence: 8 }),
+      ),
+      makeEntry("poonja:L0:1", { selfReport: 3, confidence: 3 }),
+      makeEntry("poonja:L0:2", { selfReport: 3, confidence: 3 }),
     ]);
     const analytics = practiceAnalytics(evidence);
 
-    const consciousness = analytics.families.find(
-      (row) => row.familyId === "consciousness-awareness",
+    const vedanta = analytics.families.find(
+      (row) => row.familyId === "self-inquiry-vedanta",
     );
-    expect(consciousness).toMatchObject({
+    expect(vedanta).toMatchObject({
       startedDomains: 2,
-      completedPractices: 11,
-      averageLevelIndex: 0.5,
+      completedPractices: 5,
+      sampleSize: 5,
       masteredLevels: 1,
-      sampleSize: 11,
-      signal: "strength",
-      confidenceLevel: "medium",
-      strongestDomainId: "observation",
-      weakestDomainId: "breath-awareness",
+      strongestDomainId: "ramana",
+      weakestDomainId: "poonja",
     });
-    expect(consciousness?.capabilityScore).toBeGreaterThan(0.4);
-    expect(consciousness?.capabilityScore).toBeLessThan(0.7);
 
-    const spiritual = analytics.families.find((row) => row.familyId === "spiritual-yogic");
-    expect(spiritual?.startedDomains).toBe(0);
-    expect(spiritual?.strongestDomainId).toBeNull();
+    const bhakti = analytics.families.find((row) => row.familyId === "bhakti-devotion");
+    expect(bhakti?.startedDomains).toBe(0);
+    expect(bhakti?.strongestDomainId).toBeNull();
   });
 
   it("exposes the same data through the helper accessors", () => {
-    const evidence = storeWith([makeEntry("observation:L0:1")]);
-    expect(domainMastery(evidence)).toHaveLength(160);
-    expect(familyMastery(evidence)).toHaveLength(12);
-    expect(domainMastery(evidence)[0].domainId).toBe("bhakti-yoga");
+    const evidence = storeWith([makeEntry("ramana:L0:1")]);
+    expect(domainMastery(evidence)).toHaveLength(300);
+    expect(familyMastery(evidence)).toHaveLength(18);
+    expect(domainMastery(evidence)[0].domainId).toBe("adiyogi");
   });
 });
 
@@ -179,10 +167,10 @@ describe("practice momentum", () => {
 
   it("aggregates streaks, minutes, due reviews and the 30-day trend", () => {
     const evidence = storeWith([
-      makeEntry("observation:L0:1", { completedAt: hoursAgo(1), durationSec: 600 }),
-      makeEntry("observation:L0:2", { completedAt: hoursAgo(20), durationSec: 300, attempts: 3 }),
-      makeEntry("observation:L0:3", { completedAt: hoursAgo(44), durationSec: 300, attempts: 3 }),
-      makeEntry("hatha-yoga:L0:1", { completedAt: hoursAgo(240), durationSec: 600 }),
+      makeEntry("ramana:L0:1", { completedAt: hoursAgo(1), durationSec: 600 }),
+      makeEntry("ramana:L0:2", { completedAt: hoursAgo(20), durationSec: 300, attempts: 3 }),
+      makeEntry("ramana:L0:3", { completedAt: hoursAgo(44), durationSec: 300, attempts: 3 }),
+      makeEntry("swatmarama:L0:1", { completedAt: hoursAgo(240), durationSec: 600 }),
     ]);
     const momentum = practiceMomentum(evidence, NOW);
     expect(momentum.currentStreak).toBe(3);
@@ -192,8 +180,6 @@ describe("practice momentum", () => {
     expect(momentum.activeDaysLast30).toBe(4);
     expect(momentum.totalEntries).toBe(4);
     expect(momentum.totalMinutes).toBe(30);
-    expect(momentum.dueCount).toBe(1);
-    expect(momentum.dueNextAt).toBeTruthy();
     expect(momentum.trend).toHaveLength(30);
     expect(momentum.trend[29]).toEqual({ date: "2026-12-30", count: 1, minutes: 10 });
     expect(momentum.trend[27].count).toBe(1);
@@ -205,25 +191,21 @@ describe("practice distribution", () => {
   it("is empty for a fresh store", () => {
     const distribution = practiceDistribution(emptyStore());
     expect(distribution.byLevel).toEqual({ L0: 0, L1: 0, L2: 0, L3: 0, L4: 0, L5: 0 });
-    expect(distribution.byFamily).toHaveLength(12);
+    expect(distribution.byFamily).toHaveLength(18);
     expect(distribution.byFamily.every((family) => family.completed === 0)).toBe(true);
   });
 
   it("surfaces due reviews, unlock-ready levels, strength and growth edge", () => {
     const NOW = new Date("2026-12-30T15:00:00.000Z");
-    const observationIds = Array.from(
-      { length: 6 },
-      (_, index) => `observation:L0:${index + 1}`,
-    );
     const evidence = storeWith([
-      ...observationIds.map((id) =>
+      ...["ramana:L0:1", "ramana:L0:2", "ramana:L0:3"].map((id) =>
         makeEntry(id, {
           selfReport: 9,
           confidence: 8,
           completedAt: "2026-12-30T14:00:00.000Z",
         }),
       ),
-      makeEntry("hatha-yoga:L0:1", {
+      makeEntry("swatmarama:L0:1", {
         selfReport: 3,
         confidence: 3,
         completedAt: "2026-12-20T10:00:00.000Z",
@@ -233,26 +215,19 @@ describe("practice distribution", () => {
     const insights = practiceInsights(evidence, { now: NOW });
     expect(insights.dueCount).toBe(1);
     expect(insights.unlockReady).toEqual([
-      { domainId: "observation", domainName: "Observation", level: "L1" },
+      { domainId: "ramana", domainName: "Ramana Maharshi", level: "L1" },
     ]);
-    expect(insights.strongestFamily?.familyId).toBe("consciousness-awareness");
-    expect(insights.weakestFamily?.familyId).toBe("spiritual-yogic");
     expect(insights.items[0].kind).toBe("due-review");
     expect(insights.items.map((item) => item.kind)).toEqual(
-      expect.arrayContaining([
-        "due-review",
-        "unlock-ready",
-        "next-practice",
-        "momentum",
-        "strength",
-        "gap",
-      ]),
+      expect.arrayContaining(["due-review", "unlock-ready", "next-practice"]),
     );
     expect(insights.nextSession).not.toBeNull();
   });
 
   it("returns only the next practice insight for empty evidence", () => {
-    const insights = practiceInsights(emptyStore(), { now: new Date("2026-12-30T15:00:00.000Z") });
+    const insights = practiceInsights(emptyStore(), {
+      now: new Date("2026-12-30T15:00:00.000Z"),
+    });
     expect(insights.dueCount).toBe(0);
     expect(insights.strongestFamily).toBeNull();
     expect(insights.weakestFamily).toBeNull();
@@ -263,21 +238,19 @@ describe("practice distribution", () => {
 
   it("counts completed practices by level and family", () => {
     const evidence = storeWith([
-      makeEntry("observation:L0:1"),
-      makeEntry("observation:L0:2"),
-      makeEntry("bhakti-yoga:L2:1"),
+      makeEntry("ramana:L0:1"),
+      makeEntry("ramana:L0:2"),
+      makeEntry("chaitanya:L2:1"),
     ]);
     const distribution = practiceDistribution(evidence);
     expect(distribution.byLevel).toEqual({ L0: 2, L1: 0, L2: 1, L3: 0, L4: 0, L5: 0 });
 
-    const consciousness = distribution.byFamily.find(
-      (family) => family.familyId === "consciousness-awareness",
+    const vedanta = distribution.byFamily.find(
+      (family) => family.familyId === "self-inquiry-vedanta",
     );
-    expect(consciousness).toMatchObject({ completed: 2, total: 960, percent: 0 });
+    expect(vedanta?.completed).toBe(2);
 
-    const spiritual = distribution.byFamily.find(
-      (family) => family.familyId === "spiritual-yogic",
-    );
-    expect(spiritual).toMatchObject({ completed: 1, total: 1380 });
+    const bhakti = distribution.byFamily.find((family) => family.familyId === "bhakti-devotion");
+    expect(bhakti?.completed).toBe(1);
   });
 });

@@ -20,6 +20,8 @@ interface BaseProps {
   title?: string;
   prompt?: string;
   whyForYou?: string;
+  /** Stage mode: the sitting stage owns the frame, so skip the molecule one. */
+  bare?: boolean;
 }
 
 export function KitGuided({
@@ -28,6 +30,7 @@ export function KitGuided({
   title,
   prompt,
   whyForYou,
+  bare,
   phases,
   autoStart = false,
   onComplete,
@@ -44,6 +47,7 @@ export function KitGuided({
         title={title}
         prompt={prompt}
         whyForYou={whyForYou}
+        bare={bare}
       >
         <GuidedPracticeWidget bare phases={phases} autoStart={autoStart} onComplete={onComplete} />
       </MoleculeFrame>
@@ -57,6 +61,7 @@ export function KitObservation({
   title,
   prompt,
   whyForYou,
+  bare,
   focus,
   allowLogging,
   categories,
@@ -79,6 +84,7 @@ export function KitObservation({
         title={title}
         prompt={prompt}
         whyForYou={whyForYou}
+        bare={bare}
       >
         <ObservationScreen
           bare
@@ -101,6 +107,7 @@ export function KitWriting({
   title,
   prompt,
   whyForYou,
+  bare,
   prompts,
   placeholder,
   minChars,
@@ -127,6 +134,7 @@ export function KitWriting({
         title={title}
         prompt={prompt}
         whyForYou={whyForYou}
+        bare={bare}
       >
         <WritingWidget
           bare
@@ -156,6 +164,7 @@ export function KitSelection({
   title,
   prompt,
   whyForYou,
+  bare,
   options,
   allowMultiple,
   showAsCards,
@@ -180,6 +189,7 @@ export function KitSelection({
         title={title}
         prompt={prompt}
         whyForYou={whyForYou}
+        bare={bare}
       >
         <SelectionCards
           bare

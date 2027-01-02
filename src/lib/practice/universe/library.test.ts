@@ -1,8 +1,5 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_PRACTICES_PER_LEVEL,
-  PRIORITY_DOMAIN_IDS,
-  PRIORITY_PRACTICES_PER_LEVEL,
   UNIVERSE_LEVELS,
   getDomainPractices,
   getLevelPractices,
@@ -12,25 +9,31 @@ import {
 } from "./library";
 import { parsePracticeId } from "./ids";
 import { TAXONOMY_DOMAINS } from "./taxonomy";
+import { FLAGSHIP_MASTER_IDS, LIGHT_MASTER_IDS } from "./masters/roster";
 
-describe("practice universe library", () => {
-  it("reports the full universe: 12 families, 160 domains, 10,320 practices", () => {
+describe("master practice universe library", () => {
+  it("reports the full universe: 18 categories, 300 masters, 3,000 practices", () => {
     const stats = getUniverseStats();
-    expect(stats.families).toBe(12);
-    expect(stats.domains).toBe(160);
-    expect(stats.practices).toBe(24 * 6 * 15 + 136 * 6 * 10);
-    expect(stats.practices).toBe(10320);
-    for (const level of UNIVERSE_LEVELS) {
-      expect(stats.perLevel[level]).toBe(24 * 15 + 136 * 10);
-    }
+    expect(stats.families).toBe(18);
+    expect(stats.domains).toBe(300);
+    expect(stats.practices).toBe(3000);
+    expect(stats.practices).toBe(
+      FLAGSHIP_MASTER_IDS.length * 14 +
+        (300 - FLAGSHIP_MASTER_IDS.length - LIGHT_MASTER_IDS.length) * 10 +
+        LIGHT_MASTER_IDS.length * 6,
+    );
+    const totalPerLevel = UNIVERSE_LEVELS.reduce((sum, level) => sum + stats.perLevel[level], 0);
+    expect(totalPerLevel).toBe(3000);
   });
 
-  it("gives priority domains 15 practices per level and the rest 10", () => {
-    expect(PRIORITY_DOMAIN_IDS.size).toBe(24);
-    expect(getDomainPractices("observation")).toHaveLength(6 * PRIORITY_PRACTICES_PER_LEVEL);
-    expect(getDomainPractices("hatha-yoga")).toHaveLength(6 * DEFAULT_PRACTICES_PER_LEVEL);
-    expect(getLevelPractices("observation", "L2")).toHaveLength(15);
-    expect(getLevelPractices("hatha-yoga", "L2")).toHaveLength(10);
+  it("gives flagship masters 14, standard masters 10 and light masters 6 practices", () => {
+    expect(FLAGSHIP_MASTER_IDS).toHaveLength(40);
+    expect(LIGHT_MASTER_IDS).toHaveLength(40);
+    expect(getDomainPractices("ramana")).toHaveLength(14);
+    expect(getDomainPractices("swatmarama")).toHaveLength(10);
+    expect(getDomainPractices("mirror-maya")).toHaveLength(6);
+    expect(getLevelPractices("ramana", "L0")).toHaveLength(3);
+    expect(getLevelPractices("swatmarama", "L0")).toHaveLength(2);
   });
 
   it("has globally unique, valid practice ids", () => {
@@ -44,26 +47,35 @@ describe("practice universe library", () => {
       expect(parsed?.domainId).toBe(spec.domainId);
       expect(parsed?.level).toBe(spec.level);
     }
-    expect(ids.size).toBe(10320);
+    expect(ids.size).toBe(3000);
   });
 
-  it("has at least 10 unique titles per level for all 160 domains", () => {
+  it("has unique titles per master and at least one practice per level", () => {
     for (const domain of TAXONOMY_DOMAINS) {
       const practices = getDomainPractices(domain.id);
-      expect(practices.length, domain.id).toBeGreaterThanOrEqual(60);
+      expect(practices.length, domain.id).toBeGreaterThanOrEqual(6);
       for (const level of UNIVERSE_LEVELS) {
         const levelPractices = practices.filter((spec) => spec.level === level);
-        expect(levelPractices.length, `${domain.id} ${level}`).toBeGreaterThanOrEqual(10);
+        expect(levelPractices.length, `${domain.id} ${level}`).toBeGreaterThanOrEqual(1);
         const names = levelPractices.map((spec) => spec.name.toLowerCase());
         expect(new Set(names).size, `${domain.id} ${level}`).toBe(names.length);
       }
     }
   });
 
-  it("resolves practices by id and keeps curated anchors", () => {
-    const spec = getUniversePracticeById("observation:L0:1");
+  it("attributes some practices to several masters", () => {
+    const all = getUniversePractices();
+    const coAttributed = all.filter((spec) => (spec.masterIds?.length ?? 0) > 1);
+    expect(coAttributed.length).toBeGreaterThanOrEqual(750);
+    for (const spec of all) {
+      expect(spec.masterIds?.includes(spec.domainId), spec.id).toBe(true);
+    }
+  });
+
+  it("resolves practices by id", () => {
+    const spec = getUniversePracticeById("ramana:L0:1");
     expect(spec).toBeDefined();
-    expect(spec?.name).toBe("30-second surroundings observation");
+    expect(spec?.masterIds?.includes("ramana")).toBe(true);
     expect(spec?.instructions.length).toBeGreaterThanOrEqual(3);
     expect(getUniversePracticeById("missing:L0:1")).toBeUndefined();
   });

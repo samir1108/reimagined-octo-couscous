@@ -11,10 +11,10 @@
  * structured, non-chat widgets.
  */
 
-import { getStepWidget } from "./widgets/catalog";
+import { getStepWidget, STEP_WIDGETS } from "./widgets/catalog";
 import { getV2BridgeDefinition } from "./widgets/v2Bridge";
 import { parseWidgetSpec, specSummary } from "./widgets/spec";
-import type { StepWidgetDefinition, WidgetFamily } from "./widgets/types";
+import type { StepWidgetDefinition, WidgetEngine, WidgetFamily } from "./widgets/types";
 import type { SessionStep, StepKind } from "./types";
 
 export type StepWidgetSource = "explicit" | "kind" | "family" | "fallback";
@@ -203,6 +203,99 @@ function buildOverrides(
   return overrides;
 }
 
+/**
+ * Engine↔kind fit gate — a breath step must never resolve a writing form.
+ * Kinds absent from this table are not gated (chat / read-only steps).
+ */
+export const KIND_ENGINE_FIT: Partial<Record<StepKind, WidgetEngine[]>> = {
+  breathwork: ["breath", "breath_hold", "guided", "timer", "audio", "ambient"],
+  silent_sit: ["timer", "observation", "guided", "audio", "ambient"],
+  witness: ["observation", "timer", "guided"],
+  body_scan: ["body_map", "guided", "timer", "audio"],
+  yoga_asana: ["body_map", "guided", "timer", "audio"],
+  stretching: ["body_map", "guided", "timer"],
+  tai_chi: ["guided", "timer", "walk"],
+  balance: ["guided", "timer", "selection"],
+  movement: ["guided", "timer", "walk"],
+  walking: ["walk", "guided", "timer"],
+  journal: ["writing", "reflection", "intention"],
+  free_write: ["writing", "reflection"],
+  gratitude: ["writing", "reflection", "emotion", "guided", "selection", "checklist", "intention"],
+  loving_kindness: ["guided", "emotion", "visualization", "timer", "writing"],
+  forgiveness: ["guided", "emotion", "writing", "visualization", "reflection"],
+  sound_bath: ["audio", "ambient", "observation", "timer", "guided"],
+  mantra: ["jap", "guided", "timer", "audio", "ambient"],
+  visualization: ["visualization", "guided", "audio"],
+  affirmation: ["jap", "intention", "writing", "guided"],
+  contemplation: ["inquiry", "reflection", "timer", "writing"],
+  noticing: ["observation", "timer", "guided"],
+  reflection: ["reflection", "writing", "inquiry", "selection", "intention", "timer"],
+  "micro-act": ["intention", "checklist", "selection", "writing"],
+  plan: ["intention", "checklist", "selection", "writing"],
+  "wisdom-read": ["reflection", "writing", "selection", "timer", "observation"],
+  scripture: ["reflection", "writing", "selection", "timer", "observation"],
+};
+
+/** Practice steps fit by their family instead of by kind. */
+export const FAMILY_ENGINE_FIT: Record<string, WidgetEngine[]> = {
+  breath: ["breath", "breath_hold", "guided", "timer", "audio", "ambient"],
+  breath_awareness: ["breath", "breath_hold", "guided", "timer", "audio", "ambient"],
+  body: ["body_map", "guided", "timer", "audio"],
+  body_awareness: ["body_map", "guided", "timer", "audio"],
+  witness: ["observation", "timer", "guided"],
+  observation: ["observation", "timer", "guided"],
+  witnessing: ["observation", "timer", "guided"],
+  inquiry: ["inquiry", "reflection", "writing"],
+  self_inquiry: ["inquiry", "reflection", "writing"],
+  neti_neti: ["inquiry", "observation", "timer"],
+  contemplation: ["inquiry", "reflection", "writing"],
+  mantra: ["jap", "guided", "timer", "audio", "ambient"],
+  bhakti: ["jap", "guided", "timer", "audio", "ambient"],
+  devotion: ["jap", "guided", "timer", "audio", "ambient"],
+  loving_kindness: ["guided", "emotion", "visualization", "timer"],
+  gratitude: ["writing", "reflection", "emotion", "guided", "selection", "checklist"],
+  movement: ["guided", "timer", "walk"],
+  walking: ["walk", "guided", "timer"],
+  karma: ["intention", "checklist", "selection", "writing"],
+  selfless_action: ["intention", "checklist", "selection", "writing"],
+  trataka: ["visualization", "guided", "observation", "timer"],
+  kapalbhati: ["breath", "breath_hold", "guided", "timer"],
+  kriya: ["breath", "breath_hold", "guided", "timer"],
+  raja: ["observation", "timer", "guided", "body_map"],
+};
+
+function stepFamily(step: SessionStep): string {
+  const params = (step.params ?? {}) as Record<string, unknown>;
+  return familyKey(params.family);
+}
+
+/** Engines allowed for a step, or null when the step is not gated. */
+export function allowedEnginesFor(step: SessionStep): WidgetEngine[] | null {
+  if (step.kind === "practice") {
+    const family = stepFamily(step);
+    if (family && FAMILY_ENGINE_FIT[family]) return FAMILY_ENGINE_FIT[family];
+    return null;
+  }
+  return KIND_ENGINE_FIT[step.kind] ?? null;
+}
+
+function engineFits(step: SessionStep, definition: StepWidgetDefinition): boolean {
+  const allowed = allowedEnginesFor(step);
+  return !allowed || allowed.includes(definition.engine);
+}
+
+/** Deterministic fallback: first catalog widget whose engine fits the step. */
+function bestFitFor(step: SessionStep): StepWidgetDefinition | undefined {
+  const allowed = allowedEnginesFor(step);
+  if (allowed) {
+    const match = STEP_WIDGETS.find(
+      (widget) => allowed.includes(widget.engine) && widget.engine !== "custom" && widget.engine !== "v2",
+    );
+    if (match) return match;
+  }
+  return getStepWidget("session_reflection_choice");
+}
+
 export function resolveStepWidget(step: SessionStep, forcedWidgetId?: string | null): ResolvedStepWidget | null {
   const params = (step.params ?? {}) as Record<string, unknown>;
 
@@ -246,11 +339,11 @@ export function resolveStepWidget(step: SessionStep, forcedWidgetId?: string | n
   const explicitId = typeof params.widgetId === "string" ? params.widgetId : null;
   if (explicitId) {
     const named = getStepWidget(explicitId);
-    if (named) {
+    if (named && engineFits(step, named)) {
       return { definition: named, overrides: buildOverrides(step, named), source: "explicit" };
     }
     const namedV2 = getV2BridgeDefinition(explicitId);
-    if (namedV2) {
+    if (namedV2 && engineFits(step, namedV2)) {
       return { definition: namedV2, overrides: buildOverrides(step, namedV2), source: "explicit" };
     }
   }
@@ -258,7 +351,7 @@ export function resolveStepWidget(step: SessionStep, forcedWidgetId?: string | n
   const kindId = KIND_DEFAULT_WIDGET[step.kind];
   if (kindId) {
     const definition = getStepWidget(kindId);
-    if (definition) {
+    if (definition && engineFits(step, definition)) {
       return { definition, overrides: buildOverrides(step, definition), source: "kind" };
     }
   }
@@ -268,13 +361,15 @@ export function resolveStepWidget(step: SessionStep, forcedWidgetId?: string | n
     const familyId = FAMILY_DEFAULT_WIDGET[family];
     if (familyId) {
       const definition = getStepWidget(familyId);
-      if (definition) {
+      if (definition && engineFits(step, definition)) {
         return { definition, overrides: buildOverrides(step, definition), source: "family" };
       }
     }
   }
 
-  const fallback = getStepWidget("session_reflection_choice");
+  // Fit gate: the last resort is the first catalog practice whose engine
+  // actually matches the step — never a wrong form for the wrong kind.
+  const fallback = bestFitFor(step);
   return fallback
     ? { definition: fallback, overrides: buildOverrides(step, fallback), source: "fallback" }
     : null;

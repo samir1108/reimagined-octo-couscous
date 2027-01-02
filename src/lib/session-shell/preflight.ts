@@ -437,3 +437,177 @@ export function applyPreflightRepair(
   };
   return { plan: next, mode: nextMode };
 }
+/* ────────────────────────── FULL REPAIR PIPELINE ────────────────────────── */
+
+const REPAIR_ORDER: PreflightRepair["id"][] = [
+  "simplify_spec",
+  "drop_invalid",
+  "ambient_default",
+  "clean_copy",
+  "shorten",
+  "trim",
+  "single",
+];
+
+const SAFE_FALLBACK_STEP: SessionStep = {
+  kind: "breathwork",
+  title: "One natural breath",
+  prompt: "Let the breath move on its own - in, and out.",
+  script: ["Breathe in slowly.", "Let the exhale be longer.", "Rest."],
+  durationSeconds: 60,
+  est_minutes: 1,
+  params: {},
+};
+
+function errorCountOf(result: PreflightResult): number {
+  return result.issues.filter((issue) => issue.severity === "error").length;
+}
+
+function stripUnfaithfulNaming(step: SessionStep): SessionStep {
+  const params = { ...((step.params ?? {}) as Record<string, unknown>) };
+  delete params.widgetSpec;
+  delete params.spec;
+  if (typeof params.widgetId === "string") {
+    const resolved = resolveStepWidget({ ...step, params });
+    if (!(resolved && resolved.source === "explicit" && resolved.definition.id === params.widgetId)) {
+      delete params.widgetId;
+    }
+  }
+  if (typeof params.family === "string") {
+    const resolved = resolveStepWidget({ ...step, params });
+    if (!(resolved && resolved.definition.family === params.family)) {
+      delete params.family;
+    }
+  }
+  return { ...step, params };
+}
+
+function forceMinimalSafePlan(
+  plan: SessionPlan,
+  mode: SessionMode,
+  budgetSeconds?: number,
+): SessionPlan {
+  const verdict = plan._meta?.safety;
+  const blocked =
+    verdict === "hold" || verdict === "refer" || verdict === "rest_only" || verdict === "crisis";
+
+  let steps = (plan.steps ?? []).map(stripUnfaithfulNaming);
+
+  steps = steps.map((step) => {
+    const seconds = Math.min(
+      MAX_STEP_SECONDS,
+      Math.max(MIN_STEP_SECONDS, Math.round(secondsOf(step))),
+    );
+    return { ...step, durationSeconds: seconds, est_minutes: Math.max(1, Math.round(seconds / 60)) };
+  });
+
+  steps = steps.map((step) => ({
+    ...step,
+    title: CLEAN_COPY(step.title ?? "Settle"),
+    prompt: step.prompt ? CLEAN_COPY(step.prompt) : step.prompt,
+    script: step.script ? step.script.map(CLEAN_COPY) : step.script,
+  }));
+
+  if (blocked || steps.length === 0) {
+    steps = [SAFE_FALLBACK_STEP];
+  }
+  if (mode === "single" && steps.length > 1) steps = steps.slice(0, 1);
+  if (mode === "sequence" && steps.length < 2) {
+    steps = [steps[0] ?? SAFE_FALLBACK_STEP, SAFE_FALLBACK_STEP];
+  }
+  if (steps.length > MAX_STEPS) steps = steps.slice(0, MAX_STEPS);
+
+  let next: SessionPlan = {
+    ...plan,
+    intent: CLEAN_COPY(plan.intent ?? "Sitting"),
+    intro: plan.intro ? CLEAN_COPY(plan.intro) : plan.intro,
+    steps,
+    _meta: {
+      ...(plan._meta ?? {}),
+      mode: deriveSessionMode(steps.length),
+      ambient: {
+        preset: isAmbientPreset(plan._meta?.ambient?.preset ?? "")
+          ? plan._meta!.ambient!.preset
+          : resolveAmbientPreset(null),
+        volume: plan._meta?.ambient?.volume ?? 0.35,
+        muted: plan._meta?.ambient?.muted ?? false,
+      },
+    },
+  };
+
+  if (typeof budgetSeconds === "number" && budgetSeconds > 0) {
+    const max = budgetWindow(budgetSeconds).max;
+    if (planSeconds(steps) > max) {
+      const shortened = applyPreflightRepair(next, "shorten", {
+        mode: next._meta?.mode,
+        budgetSeconds,
+      });
+      next = shortened.plan;
+    }
+  }
+  return next;
+}
+
+export interface RepairedPlan {
+  plan: SessionPlan;
+  mode: SessionMode;
+  preflight: PreflightResult;
+  repaired: boolean;
+}
+
+/**
+ * Drive a plan to a shippable state.
+ *
+ * `preflightSessionPlan` reports issues and repairs; this runs them in order,
+ * only keeps a repair that actually reduces errors, and — if the plan still
+ * cannot pass — ships a minimal safe sitting rather than nothing at all.
+ * Pass `safetyOnly: true` for a crisis plan: only a safety violation may
+ * rewrite it.
+ */
+export function repairSessionPlan(
+  initial: SessionPlan,
+  opts: { mode?: SessionMode; budgetSeconds?: number; safetyOnly?: boolean } = {},
+): RepairedPlan {
+  let plan = initial;
+  let mode = opts.mode ?? initial._meta?.mode ?? deriveSessionMode(initial.steps?.length ?? 0);
+  const budgetSeconds = opts.budgetSeconds ?? initial._meta?.budgetSeconds;
+  let result = preflightSessionPlan(plan, { mode, budgetSeconds });
+  let repaired = false;
+
+  for (let attempt = 0; !result.ok && attempt < 8; attempt += 1) {
+    const allIds = Array.from(new Set(result.repairs.map((repair) => repair.id))).sort(
+      (a, b) => REPAIR_ORDER.indexOf(a) - REPAIR_ORDER.indexOf(b),
+    );
+    const hasSafetyIssue = result.issues.some((issue) => issue.code.startsWith("safety_"));
+    const ids = opts.safetyOnly ? (hasSafetyIssue ? (["single"] as PreflightRepair["id"][]) : []) : allIds;
+
+    let progressed = false;
+    for (const id of ids) {
+      const applied = applyPreflightRepair(plan, id, { mode, budgetSeconds });
+      const next = preflightSessionPlan(applied.plan, { mode: applied.mode, budgetSeconds });
+      if (next.ok || errorCountOf(next) < errorCountOf(result)) {
+        plan = applied.plan;
+        mode = applied.mode;
+        result = next;
+        repaired = true;
+        progressed = true;
+        break;
+      }
+    }
+    if (!progressed) break;
+  }
+
+  if (!result.ok && !opts.safetyOnly) {
+    const fallback = forceMinimalSafePlan(plan, mode, budgetSeconds);
+    const fallbackMode = deriveSessionMode(fallback.steps.length);
+    const fallbackResult = preflightSessionPlan(fallback, { mode: fallbackMode, budgetSeconds });
+    if (fallbackResult.ok || errorCountOf(fallbackResult) < errorCountOf(result)) {
+      plan = fallback;
+      mode = fallbackMode;
+      result = fallbackResult;
+      repaired = true;
+    }
+  }
+
+  return { plan, mode, preflight: result, repaired };
+}

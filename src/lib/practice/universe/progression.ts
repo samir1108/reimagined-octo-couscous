@@ -9,10 +9,14 @@ import type {
 } from "./types";
 
 export const LEVEL_GATE_CRITERIA = {
-  requiredCompleted: 6,
   minAverageSelfReport: 6,
   minIntegrations: 1,
+  completionRatio: 0.6,
 } as const;
+
+export function requiredCompletedForLevel(levelTotal: number): number {
+  return Math.max(1, Math.ceil(levelTotal * LEVEL_GATE_CRITERIA.completionRatio));
+}
 
 export type DomainMasteryStatus =
   | "not_started"
@@ -56,7 +60,10 @@ export interface DomainProgression {
   nextLevelUnlockHint: string;
 }
 
-function buildCriteria(levelEntries: PracticeEvidenceEntryV3[]): LevelGateCriterion[] {
+function buildCriteria(
+  levelEntries: PracticeEvidenceEntryV3[],
+  requiredCompleted: number,
+): LevelGateCriterion[] {
   const completed = levelEntries.length;
   const average =
     completed === 0
@@ -69,9 +76,9 @@ function buildCriteria(levelEntries: PracticeEvidenceEntryV3[]): LevelGateCriter
   return [
     {
       id: "completion",
-      label: `Complete ${LEVEL_GATE_CRITERIA.requiredCompleted} practices`,
-      met: completed >= LEVEL_GATE_CRITERIA.requiredCompleted,
-      detail: `${Math.min(completed, LEVEL_GATE_CRITERIA.requiredCompleted)}/${LEVEL_GATE_CRITERIA.requiredCompleted}`,
+      label: `Complete ${requiredCompleted} practices`,
+      met: completed >= requiredCompleted,
+      detail: `${Math.min(completed, requiredCompleted)}/${requiredCompleted}`,
     },
     {
       id: "self_report",
@@ -119,7 +126,8 @@ function buildDomainProgression(
 
   for (const level of UNIVERSE_LEVELS) {
     const levelEntries = entriesByLevel.get(level) ?? [];
-    const criteria = buildCriteria(levelEntries);
+    const levelTotal = (specsByLevel.get(level) ?? []).length;
+    const criteria = buildCriteria(levelEntries, requiredCompletedForLevel(levelTotal));
     criteriaByLevel.set(level, criteria);
     criteriaMetByLevel.set(
       level,
@@ -201,12 +209,13 @@ function buildDomainProgression(
 
   const nextLevel = nextLevelOf(currentLevel);
   const currentCriteriaMet = Boolean(criteriaMetByLevel.get(currentLevel));
+  const currentRequired = requiredCompletedForLevel(currentSpecs.length);
   const nextLevelUnlockHint =
     nextLevel === null
-      ? "Mastery level: complete all practices to finish this domain."
+      ? "Mastery level: complete all practices to finish this master."
       : currentCriteriaMet
         ? `Level ${nextLevel} is unlocked.`
-        : `Complete ${LEVEL_GATE_CRITERIA.requiredCompleted} ${currentLevel} practices with self-report ${LEVEL_GATE_CRITERIA.minAverageSelfReport}+ and one integration to unlock ${nextLevel}.`;
+        : `Complete ${currentRequired} ${currentLevel} practices with self-report ${LEVEL_GATE_CRITERIA.minAverageSelfReport}+ and one integration to unlock ${nextLevel}.`;
 
   return {
     domainId: domain.id,

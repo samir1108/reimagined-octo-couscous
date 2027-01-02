@@ -6,6 +6,7 @@ import { GuidedFlowShell } from "@/components/session-shell/GuidedFlowShell";
 import { PreflightCard } from "@/components/session-shell/PreflightCard";
 import { applyPreflightRepair, preflightSessionPlan, type PreflightRepair } from "@/lib/session-shell/preflight";
 import HomeOrb from "@/components/orb/HomeOrb";
+import { ComposeScene } from "@/components/session-shell/v3/ComposeScene";
 import { Button } from "@/design-system";
 import { toast } from "sonner";
 import type { SessionPlan } from "@/lib/session-shell/types";
@@ -115,16 +116,11 @@ export default function GenerativeSessionPage() {
     // Seamless continuation of the cosmic orb shown on Home while the
     // generated session plan loads — never a blank black screen.
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-background px-6 text-center">
-        <div className="h-32 w-32">
-          <HomeOrb className="h-full w-full" />
-        </div>
-        <div>
-          <p className="text-sm font-display italic text-foreground/80">Preparing your sitting…</p>
-          <p className="mt-1.5 text-[10px] uppercase tracking-[0.28em] text-muted-foreground/80">
-            Gathering the threads
-          </p>
-        </div>
+      <div className="fixed inset-0 z-[60] flex flex-col bg-background">
+        <ComposeScene
+          stageLine="Gathering the threads…"
+          onCancel={() => navigate("/app")}
+        />
       </div>
     );
   }

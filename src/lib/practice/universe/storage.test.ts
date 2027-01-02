@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+﻿import { beforeEach, describe, expect, it } from "vitest";
 import {
   EVIDENCE_V3_STORAGE_KEY,
   LEGACY_EVIDENCE_V1_STORAGE_KEY,
@@ -29,9 +29,9 @@ describe("practice evidence v3 migration", () => {
   it("migrates legacy v1 evidence to taxonomy ids", () => {
     const store = migrateLegacyEvidenceV1ToV3({ "cognitive_051_L0_1": legacyEntry() });
     expect(store.version).toBe(3);
-    const entry = store.entries["neuroscience:L0:1"];
+    const entry = store.entries["carl-jung:L0:1"];
     expect(entry).toBeDefined();
-    expect(entry.domainId).toBe("neuroscience");
+    expect(entry.domainId).toBe("carl-jung");
     expect(entry.level).toBe("L0");
     expect(entry.selfReport).toBe(7);
     expect(entry.attempts).toBe(2);
@@ -39,10 +39,10 @@ describe("practice evidence v3 migration", () => {
     expect(entry.note).toBe("felt clear");
   });
 
-  it("merges collisions when two legacy domains map to one taxonomy domain", () => {
+  it("merges collisions when two legacy domains map to one master", () => {
     const store = migrateLegacyEvidenceV1ToV3({
-      "mind-thought_012_L0_1": legacyEntry({
-        domainId: "mind-thought_012",
+      "cognitive_051_L0_1": legacyEntry({
+        domainId: "cognitive_051",
         completedAt: "2026-01-01T10:00:00.000Z",
         selfReport: 4,
         confidence: 3,
@@ -56,7 +56,7 @@ describe("practice evidence v3 migration", () => {
         attempts: 2,
       }),
     });
-    const entry = store.entries["focus:L0:1"];
+    const entry = store.entries["carl-jung:L0:1"];
     expect(entry).toBeDefined();
     expect(entry.attempts).toBe(3);
     expect(entry.selfReport).toBe(8);
@@ -88,7 +88,7 @@ describe("practice evidence v3 sanitising", () => {
     ).toBeNull();
     expect(
       sanitizeEvidenceEntryV3({
-        practiceId: "observation:L0:1",
+        practiceId: "ramana:L0:1",
         completedAt: "not-a-date",
       }),
     ).toBeNull();
@@ -102,8 +102,8 @@ describe("practice evidence v3 sanitising", () => {
 
   it("clamps numbers and normalises values", () => {
     const entry = sanitizeEvidenceEntryV3({
-      practiceId: "observation:L0:1",
-      domainId: "observation",
+      practiceId: "ramana:L0:1",
+      domainId: "ramana",
       completedAt: "2026-01-01T10:00:00.000Z",
       selfReport: "12",
       confidence: -5,
@@ -128,8 +128,8 @@ describe("practice evidence v3 sanitising", () => {
       updatedAt: "2026-01-01T00:00:00.000Z",
       entries: {
         valid: {
-          practiceId: "observation:L0:1",
-          domainId: "observation",
+          practiceId: "ramana:L0:1",
+          domainId: "ramana",
           completedAt: "2026-01-01T10:00:00.000Z",
           selfReport: 5,
           confidence: 5,
@@ -138,7 +138,7 @@ describe("practice evidence v3 sanitising", () => {
       },
     });
     expect(store.version).toBe(3);
-    expect(Object.keys(store.entries)).toEqual(["observation:L0:1"]);
+    expect(Object.keys(store.entries)).toEqual(["ramana:L0:1"]);
   });
 });
 
@@ -153,7 +153,7 @@ describe("practice evidence v3 storage", () => {
       JSON.stringify({ "cognitive_051_L0_1": legacyEntry() }),
     );
     const store = readEvidenceV3();
-    expect(store.entries["neuroscience:L0:1"]).toBeDefined();
+    expect(store.entries["carl-jung:L0:1"]).toBeDefined();
     expect(window.localStorage.getItem(EVIDENCE_V3_STORAGE_KEY)).toBeTruthy();
   });
 
@@ -164,9 +164,9 @@ describe("practice evidence v3 storage", () => {
         version: 3,
         updatedAt: "2026-01-01T00:00:00.000Z",
         entries: {
-          "observation:L0:1": {
-            practiceId: "observation:L0:1",
-            domainId: "observation",
+          "ramana:L0:1": {
+            practiceId: "ramana:L0:1",
+            domainId: "ramana",
             completedAt: "2026-01-01T10:00:00.000Z",
             selfReport: 6,
             confidence: 6,
@@ -176,14 +176,14 @@ describe("practice evidence v3 storage", () => {
       }),
     );
     const store = readEvidenceV3();
-    expect(Object.keys(store.entries)).toEqual(["observation:L0:1"]);
+    expect(Object.keys(store.entries)).toEqual(["ramana:L0:1"]);
   });
 
   it("writes and reads back evidence", () => {
     const store = emptyEvidenceV3();
-    store.entries["observation:L1:2"] = {
-      practiceId: "observation:L1:2",
-      domainId: "observation",
+    store.entries["ramana:L1:2"] = {
+      practiceId: "ramana:L1:2",
+      domainId: "ramana",
       level: "L1",
       completedAt: "2026-01-01T10:00:00.000Z",
       selfReport: 8,
@@ -192,7 +192,7 @@ describe("practice evidence v3 storage", () => {
     };
     writeEvidenceV3(store);
     const read = readEvidenceV3();
-    expect(read.entries["observation:L1:2"]?.selfReport).toBe(8);
+    expect(read.entries["ramana:L1:2"]?.selfReport).toBe(8);
   });
 
   it("returns an empty store on corrupt storage", () => {

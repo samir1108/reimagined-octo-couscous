@@ -815,6 +815,7 @@ function ProgramsView({ navigate }: any) {
           { name: "First Eleven", desc: "The gateway mirrors", icon: <Sparkles className="w-5 h-5" />, path: "/app/first-eleven" },
           { name: "Awakening Journey", desc: "60-session deep dive", icon: <ZapIcon className="w-5 h-5" />, path: "/app/awakening" },
           { name: "Programs V3", desc: "Structured transformation arcs", icon: <Repeat className="w-5 h-5" />, path: "/app/programs-v3" },
+          { name: "Program Universe", desc: "10,000 programs · every path, place, language, age", icon: <Sparkles className="w-5 h-5" />, path: "/app/programs-universe" },
         ].map((p) => (
           <motion.button
             key={p.name}

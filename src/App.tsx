@@ -39,6 +39,7 @@ const Home = lazy(() => import("./pages/Home"));
 const lazyImporters = {
   HopeLanding:               () => import("./pages/hope/HopeLanding"),
   Practice:                  () => import("./pages/Practice"),
+  CinematicSessionPage:      () => import("./pages/CinematicSessionPage"),
   Guide:                     () => import("./pages/Guide"),
   AppGuide:                  () => import("./pages/AppGuide"),
   LifeHome:                  () => import("./pages/life/LifeHome"),
@@ -79,6 +80,8 @@ const lazyImporters = {
   Explore:                   () => import("./pages/Explore"),
   TheMirrorPage:             () => import("./pages/TheMirrorPage"),
   Library:                   () => import("./pages/Library"),
+  GameLibrary:               () => import("./pages/GameLibrary"),
+  GameLibraryPlayer:         () => import("./pages/GameLibraryPlayer"),
   SessionUniverse:           () => import("./pages/SessionUniverse"),
   ConsciousnessMapPage:      () => import("./pages/ConsciousnessMapPage"),
   HumanMirror:               () => import("./pages/HumanMirror"),
@@ -167,6 +170,7 @@ const HopeLanding               = lazy(lazyImporters.HopeLanding);
 const Bience                   = lazy(() => import("./pages/Bience"));
 const Practice                  = lazy(lazyImporters.Practice);
 const OrbPractice               = lazy(lazyImporters.OrbPractice);
+const CinematicSessionPage      = lazy(lazyImporters.CinematicSessionPage);
 const ArcsPage                  = lazy(() => import("./pages/ArcsPage"));
 const ArcRunPage                = lazy(() => import("./pages/ArcRunPage"));
 const HumanModelPage            = lazy(() => import("./pages/HumanModelPage"));
@@ -212,6 +216,8 @@ const JourneyPickerPage         = lazy(lazyImporters.JourneyPickerPage);
   const Explore                   = lazy(lazyImporters.Explore);
   const TheMirrorPage             = lazy(lazyImporters.TheMirrorPage);
 const Library                   = lazy(lazyImporters.Library);
+const GameLibrary               = lazy(lazyImporters.GameLibrary);
+const GameLibraryPlayer         = lazy(lazyImporters.GameLibraryPlayer);
 const SessionUniverse           = lazy(lazyImporters.SessionUniverse);
 const ConsciousnessMapPage      = lazy(lazyImporters.ConsciousnessMapPage);
 const HumanMirror               = lazy(lazyImporters.HumanMirror);
@@ -321,6 +327,8 @@ const AdminSEO                  = lazy(lazyImporters.AdminSEO);
 const Games                     = lazy(lazyImporters.Games);
 const ArcadeHomePage            = lazy(() => import("@/arcade/ArcadeHome"));
 const ArcadePlayerPage          = lazy(() => import("@/arcade/ArcadePlayer"));
+const WitnessEntryPage          = lazy(() => import("@/games/witness/ui/WitnessEntry"));
+const WitnessPathPage           = lazy(() => import("@/games/witness/ui/WitnessPath"));
 const DesignSystemPage          = lazy(() => import("@/design-system/DesignSystemCatalog"));
 const GameRoute                 = lazy(lazyImporters.GameRoute);
 const GamesPage                 = lazy(lazyImporters.GamesPage);
@@ -335,6 +343,8 @@ const GenerativeSession         = lazy(lazyImporters.GenerativeSession);
 const FrameworkLibrary          = lazy(lazyImporters.FrameworkLibrary);
 const FrameworkSession          = lazy(lazyImporters.FrameworkSession);
 const ProgramsV3                = lazy(() => import("./pages/ProgramsV3"));
+const ProgramUniverseV3         = lazy(() => import("./pages/ProgramUniverseV3"));
+const ProgramSessionV3          = lazy(() => import("./pages/ProgramSessionV3"));
 const Dictionary                = lazy(() => import("./pages/Dictionary"));
 const StageHandbook             = lazy(() => import("./pages/StageHandbook"));
 const Launch                    = lazy(() => import("./pages/Launch"));
@@ -551,6 +561,7 @@ const App = () => (
                     <Route path="temple" element={<Navigate to="/temple" replace />} />
                     <Route path="practice" element={<Practice />} />
                     <Route path="practice/orb" element={<OrbPractice />} />
+                    <Route path="cinematic-session" element={<CinematicSessionPage />} />
                     <Route path="observer" element={<ArcRunPage arcId="observer" />} />
                     <Route path="arcs" element={<ArcsPage />} />
                     <Route path="arcs/:arcId" element={<ArcRunPage />} />
@@ -605,6 +616,8 @@ const App = () => (
                      <Route path="meet-yourself" element={<MeetYourself />} />
                      <Route path="yourself" element={<YourSelf />} />
 <Route path="library" element={<Library />} />
+                     <Route path="library-games" element={<GameLibrary />} />
+                     <Route path="library-games/:gameId" element={<GameLibraryPlayer />} />
                       <Route path="universe" element={<SessionUniverse />} />
                       <Route path="consciousness-map" element={<ConsciousnessMapPage />} />
                       <Route path="human-mirror" element={<HumanMirror />} />
@@ -626,6 +639,8 @@ const App = () => (
                      <Route path="games" element={<GamesPage />} />
                      <Route path="arcade" element={<ArcadeHomePage />} />
                      <Route path="arcade/:gameId" element={<ArcadePlayerPage />} />
+                     <Route path="games/witness" element={<WitnessEntryPage />} />
+                     <Route path="games/witness/path" element={<WitnessPathPage />} />
                      <Route path="design-system" element={<DesignSystemPage />} />
                      <Route path="games/:gameId" element={<GameRoute />} />
                      <Route path="games-insights" element={<GameInsights />} />
@@ -638,6 +653,8 @@ const App = () => (
                      <Route path="programs" element={<ProgramsPage />} />
                      <Route path="programs/:slug" element={<ProgramDetailPage />} />
                      <Route path="programs-v3" element={<ProgramsV3 />} />
+                     <Route path="programs-universe" element={<ProgramUniverseV3 />} />
+                     <Route path="programs-universe/:programId/:sessionIndex" element={<ProgramSessionV3 />} />
                      <Route path="cinematic-journey" element={<CinematicJourney />} />
                    </Route>
                   <Route path="/journey" element={<JourneyProgressOutside />} />

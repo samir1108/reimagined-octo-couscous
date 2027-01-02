@@ -52,7 +52,7 @@ export const DomainCard = memo(function DomainCard({
           </span>
           <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-[0.24em] text-primary/70">
-              Domain {domain.number} · {levelName}
+              Master {domain.number} · {levelName}
             </p>
             <h3 className="mt-0.5 font-display text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
               {domain.name}

@@ -1,0 +1,696 @@
+{
+  "total": 63,
+  "chats": [
+    {
+      "id": "W-01",
+      "phase": "A — Audit & architecture",
+      "phaseKey": "A",
+      "title": "Repository & engine audit",
+      "goal": "Audit auth, profile, karma, v-level, h-level, mirrors, analytics, session engine, orb, nav, arcade kernel, three layer.",
+      "scope": "docs/games/THE-WITNESS/AUDIT.md",
+      "dependsOn": []
+    },
+    {
+      "id": "W-02",
+      "phase": "A — Audit & architecture",
+      "phaseKey": "A",
+      "title": "Game module architecture",
+      "goal": "Create src/games/witness/ module tree and public API.",
+      "scope": "src/games/witness/",
+      "dependsOn": [
+        "W-01"
+      ]
+    },
+    {
+      "id": "W-03",
+      "phase": "A — Audit & architecture",
+      "phaseKey": "A",
+      "title": "Data model & migrations",
+      "goal": "game_witness_* tables, RLS, idempotent reward keys, migrations.",
+      "scope": "supabase/migrations/",
+      "dependsOn": [
+        "W-02"
+      ]
+    },
+    {
+      "id": "W-04",
+      "phase": "A — Audit & architecture",
+      "phaseKey": "A",
+      "title": "Kernel",
+      "goal": "deterministic rng, tick loop, input abstraction, reduced-motion hook, audio bus.",
+      "scope": "src/games/witness/engine/",
+      "dependsOn": [
+        "W-03"
+      ]
+    },
+    {
+      "id": "W-05",
+      "phase": "B — Entry & shell",
+      "phaseKey": "B",
+      "title": "Route & discovery card",
+      "goal": "Route /app/games/witness, arcade-style discovery card linking to it.",
+      "scope": "src/App.tsx",
+      "dependsOn": [
+        "W-04"
+      ]
+    },
+    {
+      "id": "W-06",
+      "phase": "B — Entry & shell",
+      "phaseKey": "B",
+      "title": "Screen state machine",
+      "goal": "intro → world select → level select → play → complete → reflect.",
+      "scope": "src/games/witness/state/",
+      "dependsOn": [
+        "W-05"
+      ]
+    },
+    {
+      "id": "W-07",
+      "phase": "B — Entry & shell",
+      "phaseKey": "B",
+      "title": "Persistence store & sync",
+      "goal": "Local progress store with Supabase sync and conflict policy.",
+      "scope": "src/games/witness/state/",
+      "dependsOn": [
+        "W-06"
+      ]
+    },
+    {
+      "id": "W-08",
+      "phase": "B — Entry & shell",
+      "phaseKey": "B",
+      "title": "World map shell",
+      "goal": "The map of 7 worlds with unlock states.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-07"
+      ]
+    },
+    {
+      "id": "W-09",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "3D world layer",
+      "goal": "R3F canvas, camera drift, lights, particle weather per world.",
+      "scope": "src/games/witness/worlds/",
+      "dependsOn": [
+        "W-08"
+      ]
+    },
+    {
+      "id": "W-10",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "Object & spawner system",
+      "goal": "Objects with lifetimes, motion curves, tracking and hit tests.",
+      "scope": "src/games/witness/engine/",
+      "dependsOn": [
+        "W-09"
+      ]
+    },
+    {
+      "id": "W-11",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "Observation task framework",
+      "goal": "Task definition → validation → feedback contract shared by all 12 mechanics.",
+      "scope": "src/games/witness/engine/",
+      "dependsOn": [
+        "W-10"
+      ]
+    },
+    {
+      "id": "W-12",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "Hint system",
+      "goal": "Progressive hints with cost-free access and telemetry.",
+      "scope": "src/games/witness/engine/",
+      "dependsOn": [
+        "W-11"
+      ]
+    },
+    {
+      "id": "W-13",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "Scoring & completion",
+      "goal": "Completion conditions, attempts, stars, replay scoring.",
+      "scope": "src/games/witness/engine/",
+      "dependsOn": [
+        "W-12"
+      ]
+    },
+    {
+      "id": "W-14",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "Adaptive difficulty",
+      "goal": "Signal → adjustment rules, manual override, never feels unfair.",
+      "scope": "src/games/witness/engine/",
+      "dependsOn": [
+        "W-13"
+      ]
+    },
+    {
+      "id": "W-15",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "Level schema & validator",
+      "goal": "Typed level definition, validator and 105-level content contract.",
+      "scope": "src/games/witness/levels/",
+      "dependsOn": [
+        "W-14"
+      ]
+    },
+    {
+      "id": "W-16",
+      "phase": "C — Gameplay engine",
+      "phaseKey": "C",
+      "title": "Telemetry events",
+      "goal": "Typed event set: starts, completions, abandon, retry, hints, replays.",
+      "scope": "src/games/witness/integrate/",
+      "dependsOn": [
+        "W-15"
+      ]
+    },
+    {
+      "id": "W-17",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M01 Moving thoughts",
+      "goal": "Direction, speed, repetition, appearance, disappearance.",
+      "scope": "src/games/witness/mechanics/m01.ts",
+      "dependsOn": [
+        "W-16"
+      ]
+    },
+    {
+      "id": "W-18",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M02 Pattern observation",
+      "goal": "Changes in multi-object patterns.",
+      "scope": "src/games/witness/mechanics/m02.ts",
+      "dependsOn": [
+        "W-17"
+      ]
+    },
+    {
+      "id": "W-19",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M03 Distraction resistance",
+      "goal": "Relevant vs irrelevant signals.",
+      "scope": "src/games/witness/mechanics/m03.ts",
+      "dependsOn": [
+        "W-18"
+      ]
+    },
+    {
+      "id": "W-20",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M04 Emotional weather",
+      "goal": "Atmosphere transitions and noticing them.",
+      "scope": "src/games/witness/mechanics/m04.ts",
+      "dependsOn": [
+        "W-19"
+      ]
+    },
+    {
+      "id": "W-21",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M05 Perspective shift",
+      "goal": "Same scene from different viewpoints.",
+      "scope": "src/games/witness/mechanics/m05.ts",
+      "dependsOn": [
+        "W-20"
+      ]
+    },
+    {
+      "id": "W-22",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M06 Memory observation",
+      "goal": "Remember then compare the environment.",
+      "scope": "src/games/witness/mechanics/m06.ts",
+      "dependsOn": [
+        "W-21"
+      ]
+    },
+    {
+      "id": "W-23",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M07 Silent discovery",
+      "goal": "Find hidden objects through subtle clues.",
+      "scope": "src/games/witness/mechanics/m07.ts",
+      "dependsOn": [
+        "W-22"
+      ]
+    },
+    {
+      "id": "W-24",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M08 Multi-object tracking",
+      "goal": "Follow several moving objects.",
+      "scope": "src/games/witness/mechanics/m08.ts",
+      "dependsOn": [
+        "W-23"
+      ]
+    },
+    {
+      "id": "W-25",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M09 Change detection",
+      "goal": "Notice gradual change and name what changed.",
+      "scope": "src/games/witness/mechanics/m09.ts",
+      "dependsOn": [
+        "W-24"
+      ]
+    },
+    {
+      "id": "W-26",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M10 Reaction vs response",
+      "goal": "Choose pause vs immediate action.",
+      "scope": "src/games/witness/mechanics/m10.ts",
+      "dependsOn": [
+        "W-25"
+      ]
+    },
+    {
+      "id": "W-27",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M11 Attention switching",
+      "goal": "Alternate between two observation objectives.",
+      "scope": "src/games/witness/mechanics/m11.ts",
+      "dependsOn": [
+        "W-26"
+      ]
+    },
+    {
+      "id": "W-28",
+      "phase": "D — 12 observation mechanics",
+      "phaseKey": "D",
+      "title": "M12 Meta-observation",
+      "goal": "Reflect on how attention shifted during the level.",
+      "scope": "src/games/witness/mechanics/m12.ts",
+      "dependsOn": [
+        "W-27"
+      ]
+    },
+    {
+      "id": "W-29",
+      "phase": "E — 7 worlds (visual builds)",
+      "phaseKey": "E",
+      "title": "World 01 — The Arrival",
+      "goal": "Celestial landscape, first discoveries.",
+      "scope": "src/games/witness/worlds/arrival.tsx",
+      "dependsOn": [
+        "W-28"
+      ]
+    },
+    {
+      "id": "W-30",
+      "phase": "E — 7 worlds (visual builds)",
+      "phaseKey": "E",
+      "title": "World 02 — The Thought Garden",
+      "goal": "Floating garden with thought particles.",
+      "scope": "src/games/witness/worlds/garden.tsx",
+      "dependsOn": [
+        "W-29"
+      ]
+    },
+    {
+      "id": "W-31",
+      "phase": "E — 7 worlds (visual builds)",
+      "phaseKey": "E",
+      "title": "World 03 — The Emotion Sea",
+      "goal": "Ocean with changing weather.",
+      "scope": "src/games/witness/worlds/sea.tsx",
+      "dependsOn": [
+        "W-30"
+      ]
+    },
+    {
+      "id": "W-32",
+      "phase": "E — 7 worlds (visual builds)",
+      "phaseKey": "E",
+      "title": "World 04 — The Distraction Maze",
+      "goal": "Geometric moving labyrinth.",
+      "scope": "src/games/witness/worlds/maze.tsx",
+      "dependsOn": [
+        "W-31"
+      ]
+    },
+    {
+      "id": "W-33",
+      "phase": "E — 7 worlds (visual builds)",
+      "phaseKey": "E",
+      "title": "World 05 — The Mirror Chamber",
+      "goal": "Reflective architecture.",
+      "scope": "src/games/witness/worlds/mirror.tsx",
+      "dependsOn": [
+        "W-32"
+      ]
+    },
+    {
+      "id": "W-34",
+      "phase": "E — 7 worlds (visual builds)",
+      "phaseKey": "E",
+      "title": "World 06 — The Silence Valley",
+      "goal": "Minimal landscape with sound discovery.",
+      "scope": "src/games/witness/worlds/valley.tsx",
+      "dependsOn": [
+        "W-33"
+      ]
+    },
+    {
+      "id": "W-35",
+      "phase": "E — 7 worlds (visual builds)",
+      "phaseKey": "E",
+      "title": "World 07 — The Witness Sanctuary",
+      "goal": "Golden celestial sanctuary.",
+      "scope": "src/games/witness/worlds/sanctuary.tsx",
+      "dependsOn": [
+        "W-34"
+      ]
+    },
+    {
+      "id": "W-36",
+      "phase": "F — Level content — 105 levels",
+      "phaseKey": "F",
+      "title": "World 01 levels (15)",
+      "goal": "Write 15 handcrafted levels: intro → skill → mastery.",
+      "scope": "src/games/witness/levels/world01.ts",
+      "dependsOn": [
+        "W-35"
+      ]
+    },
+    {
+      "id": "W-37",
+      "phase": "F — Level content — 105 levels",
+      "phaseKey": "F",
+      "title": "World 02 levels (15)",
+      "goal": "15 levels built on M01/M02/M08.",
+      "scope": "src/games/witness/levels/world02.ts",
+      "dependsOn": [
+        "W-36"
+      ]
+    },
+    {
+      "id": "W-38",
+      "phase": "F — Level content — 105 levels",
+      "phaseKey": "F",
+      "title": "World 03 levels (15)",
+      "goal": "15 levels built on M04/M09/M12.",
+      "scope": "src/games/witness/levels/world03.ts",
+      "dependsOn": [
+        "W-37"
+      ]
+    },
+    {
+      "id": "W-39",
+      "phase": "F — Level content — 105 levels",
+      "phaseKey": "F",
+      "title": "World 04 levels (15)",
+      "goal": "15 levels built on M03/M11/M05.",
+      "scope": "src/games/witness/levels/world04.ts",
+      "dependsOn": [
+        "W-38"
+      ]
+    },
+    {
+      "id": "W-40",
+      "phase": "F — Level content — 105 levels",
+      "phaseKey": "F",
+      "title": "World 05 levels (15)",
+      "goal": "15 levels built on M05/M06/M07.",
+      "scope": "src/games/witness/levels/world05.ts",
+      "dependsOn": [
+        "W-39"
+      ]
+    },
+    {
+      "id": "W-41",
+      "phase": "F — Level content — 105 levels",
+      "phaseKey": "F",
+      "title": "World 06 levels (15)",
+      "goal": "15 levels built on M07/M09/M10.",
+      "scope": "src/games/witness/levels/world06.ts",
+      "dependsOn": [
+        "W-40"
+      ]
+    },
+    {
+      "id": "W-42",
+      "phase": "F — Level content — 105 levels",
+      "phaseKey": "F",
+      "title": "World 07 levels (15)",
+      "goal": "15 combined mastery levels across all mechanics.",
+      "scope": "src/games/witness/levels/world07.ts",
+      "dependsOn": [
+        "W-41"
+      ]
+    },
+    {
+      "id": "W-43",
+      "phase": "G — Progression",
+      "phaseKey": "G",
+      "title": "Path of the Witness",
+      "goal": "7 progression dimensions and unlock rules.",
+      "scope": "src/games/witness/state/progression.ts",
+      "dependsOn": [
+        "W-42"
+      ]
+    },
+    {
+      "id": "W-44",
+      "phase": "G — Progression",
+      "phaseKey": "G",
+      "title": "Unlocks & gating",
+      "goal": "World gates, mechanic gating, no streak punishment.",
+      "scope": "src/games/witness/state/",
+      "dependsOn": [
+        "W-43"
+      ]
+    },
+    {
+      "id": "W-45",
+      "phase": "G — Progression",
+      "phaseKey": "G",
+      "title": "Collectibles & story fragments",
+      "goal": "Environmental collectibles and fragments.",
+      "scope": "src/games/witness/levels/",
+      "dependsOn": [
+        "W-44"
+      ]
+    },
+    {
+      "id": "W-46",
+      "phase": "G — Progression",
+      "phaseKey": "G",
+      "title": "Cosmetic variations & replay modes",
+      "goal": "World variants and replay rules.",
+      "scope": "src/games/witness/worlds/",
+      "dependsOn": [
+        "W-45"
+      ]
+    },
+    {
+      "id": "W-47",
+      "phase": "H — UX screens",
+      "phaseKey": "H",
+      "title": "Discovery + introduction + cinematic opening",
+      "goal": "03 screens.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-46"
+      ]
+    },
+    {
+      "id": "W-48",
+      "phase": "H — UX screens",
+      "phaseKey": "H",
+      "title": "World select + world intro",
+      "goal": "02 screens.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-47"
+      ]
+    },
+    {
+      "id": "W-49",
+      "phase": "H — UX screens",
+      "phaseKey": "H",
+      "title": "Level select",
+      "goal": "Level grid with states and mastery marks.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-48"
+      ]
+    },
+    {
+      "id": "W-50",
+      "phase": "H — UX screens",
+      "phaseKey": "H",
+      "title": "Gameplay HUD + pause",
+      "goal": "Minimal HUD overlays, pause menu.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-49"
+      ]
+    },
+    {
+      "id": "W-51",
+      "phase": "H — UX screens",
+      "phaseKey": "H",
+      "title": "Completion + reward reveal",
+      "goal": "Completion card and reward ceremony.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-50"
+      ]
+    },
+    {
+      "id": "W-52",
+      "phase": "H — UX screens",
+      "phaseKey": "H",
+      "title": "Reflection screen",
+      "goal": "Optional reflection, skippable.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-51"
+      ]
+    },
+    {
+      "id": "W-53",
+      "phase": "H — UX screens",
+      "phaseKey": "H",
+      "title": "Progression map + stats + settings",
+      "goal": "03 screens.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-52"
+      ]
+    },
+    {
+      "id": "W-54",
+      "phase": "I — Audio & animation",
+      "phaseKey": "I",
+      "title": "Ambience & cue engine",
+      "goal": "Per-world sound palette and feedback cues.",
+      "scope": "src/games/witness/audio/",
+      "dependsOn": [
+        "W-53"
+      ]
+    },
+    {
+      "id": "W-55",
+      "phase": "I — Audio & animation",
+      "phaseKey": "I",
+      "title": "Motion system",
+      "goal": "Camera drift, transitions, particle motion, reduced-motion states.",
+      "scope": "src/games/witness/worlds/",
+      "dependsOn": [
+        "W-54"
+      ]
+    },
+    {
+      "id": "W-56",
+      "phase": "I — Audio & animation",
+      "phaseKey": "I",
+      "title": "Audio/motion settings",
+      "goal": "Volume, ambience toggle, reduced motion control.",
+      "scope": "src/games/witness/ui/",
+      "dependsOn": [
+        "W-55"
+      ]
+    },
+    {
+      "id": "W-57",
+      "phase": "J — ConsciousOS integration",
+      "phaseKey": "J",
+      "title": "Karma adapter",
+      "goal": "Idempotent karma awards through existing service.",
+      "scope": "src/games/witness/integrate/karma.ts",
+      "dependsOn": [
+        "W-56"
+      ]
+    },
+    {
+      "id": "W-58",
+      "phase": "J — ConsciousOS integration",
+      "phaseKey": "J",
+      "title": "V-level & H-level evidence",
+      "goal": "Evidence records with confidence; never write official level.",
+      "scope": "src/games/witness/integrate/",
+      "dependsOn": [
+        "W-57"
+      ]
+    },
+    {
+      "id": "W-59",
+      "phase": "J — ConsciousOS integration",
+      "phaseKey": "J",
+      "title": "Mirrors adapter",
+      "goal": "Map observations to existing mirror categories/IDs.",
+      "scope": "src/games/witness/integrate/",
+      "dependsOn": [
+        "W-58"
+      ]
+    },
+    {
+      "id": "W-60",
+      "phase": "J — ConsciousOS integration",
+      "phaseKey": "J",
+      "title": "Analytics & reflection bridge",
+      "goal": "Analytics events + hand-off into Session engine reflection.",
+      "scope": "src/games/witness/integrate/",
+      "dependsOn": [
+        "W-59"
+      ]
+    },
+    {
+      "id": "W-61",
+      "phase": "K — QA, accessibility, release",
+      "phaseKey": "K",
+      "title": "Accessibility pass",
+      "goal": "Text size, colour-independent signals, keyboard, no mandatory timers.",
+      "scope": "src/games/witness/",
+      "dependsOn": [
+        "W-60"
+      ]
+    },
+    {
+      "id": "W-62",
+      "phase": "K — QA, accessibility, release",
+      "phaseKey": "K",
+      "title": "Test suites & performance",
+      "goal": "Schema validation tests, mechanic logic tests, perf budget.",
+      "scope": "src/test/",
+      "dependsOn": [
+        "W-61"
+      ]
+    },
+    {
+      "id": "W-63",
+      "phase": "K — QA, accessibility, release",
+      "phaseKey": "K",
+      "title": "Release & post-launch",
+      "goal": "Production deploy, smoke test, telemetry check.",
+      "scope": "docs/games/THE-WITNESS/",
+      "dependsOn": [
+        "W-62"
+      ]
+    }
+  ]
+}

@@ -62,6 +62,30 @@ export default function GamesPage() {
           >
             Open the Arcade — 450 games across 18 universes →
           </Link>
+
+          <Link
+            to="/app/games/witness"
+            className="mt-5 flex items-center gap-4 rounded-2xl border border-amber-300/25 bg-gradient-to-r from-amber-300/[0.09] to-transparent p-4 transition hover:border-amber-300/40 hover:from-amber-300/[0.14]"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber-300/15 text-amber-200">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-6 w-6" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[10px] uppercase tracking-[0.28em] text-amber-200/75">
+                Original Game 01 / 11
+              </span>
+              <span className="mt-0.5 block font-display text-xl tracking-tight text-white">
+                The Witness
+              </span>
+              <span className="block text-[12px] text-white/50">
+                Learn to see without becoming everything you see. 7 worlds, 105 levels.
+              </span>
+            </span>
+            <span className="shrink-0 text-xs text-amber-200/80" aria-hidden="true">Enter &rarr;</span>
+          </Link>
         </div>
       </header>
 

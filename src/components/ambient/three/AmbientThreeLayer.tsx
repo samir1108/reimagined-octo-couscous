@@ -26,7 +26,7 @@ export interface AmbientContextValue {
   pointer: MutableRefObject<AmbientPointer>;
 }
 
-const AmbientContext = createContext<AmbientContextValue | null>(null);
+export const AmbientContext = createContext<AmbientContextValue | null>(null);
 
 /** Canvas-wide lifecycle: pauses when off-screen or tab is hidden. */
 function useAmbientActive(ref: RefObject<HTMLDivElement | null>) {

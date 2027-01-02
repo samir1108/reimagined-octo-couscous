@@ -1,0 +1,4698 @@
+{
+  "total": 260,
+  "phases": [
+    "Foundation & repo hygiene",
+    "Data model & migrations",
+    "Session composer & brain",
+    "Widgets & practice engines",
+    "Cinematic 3D stage",
+    "Journal & life domain",
+    "Knowledge, library & content",
+    "Programs, paths & journeys",
+    "Guide, chat & voice",
+    "Mirror, analytics & insights",
+    "Arcade & games",
+    "Enterprise & admin",
+    "QA, security, ops & growth"
+  ],
+  "chats": [
+    {
+      "id": "C-001",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "AGENTS.md refresh",
+      "goal": "Write the project conventions file: app goal, scripts, test command, deploy path.",
+      "scope": "docs/AGENTS.md",
+      "prd": "§0–§2, §7",
+      "deliverable": "docs/AGENTS.md",
+      "dependsOn": [],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-002",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Env & secrets audit",
+      "goal": "List every env var the client and edge functions read; fail builds on missing required keys.",
+      "scope": "docs/env-inventory.md",
+      "prd": "§0–§2, §7",
+      "deliverable": "docs/env-inventory.md",
+      "dependsOn": [
+        "C-001"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-003",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Build pipeline guardrails",
+      "goal": "Guard the 5-minute build: cache, chunk budget, fail on regression.",
+      "scope": "vite.config.ts",
+      "prd": "§0–§2, §7",
+      "deliverable": "vite.config.ts",
+      "dependsOn": [
+        "C-002"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-004",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Test harness baseline",
+      "goal": "Make `vitest run` deterministic; measure suite time; quarantine flaky tests.",
+      "scope": "src/test/setup.ts",
+      "prd": "§0–§2, §7",
+      "deliverable": "src/test/setup.ts",
+      "dependsOn": [
+        "C-003"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-005",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Design tokens audit",
+      "goal": "Audit CSS variables, spacing and colour scales; document the token contract.",
+      "scope": "src/index.css",
+      "prd": "§0–§2, §7",
+      "deliverable": "src/index.css",
+      "dependsOn": [
+        "C-004"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-006",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Route map integrity",
+      "goal": "Generate a route table from App.tsx and fail on dead or duplicate paths.",
+      "scope": "scripts/route-map.mjs",
+      "prd": "§0–§2, §7",
+      "deliverable": "scripts/route-map.mjs",
+      "dependsOn": [
+        "C-005"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-007",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Error boundaries & telemetry",
+      "goal": "One boundary per route area; errors carry route + stage.",
+      "scope": "src/components/ErrorBoundary.tsx",
+      "prd": "§0–§2, §7",
+      "deliverable": "src/components/ErrorBoundary.tsx",
+      "dependsOn": [
+        "C-006"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-008",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Feature flags registry",
+      "goal": "Single typed registry for flags with defaults and owners.",
+      "scope": "src/lib/session-shell/featureFlags.ts",
+      "prd": "§0–§2, §7",
+      "deliverable": "src/lib/session-shell/featureFlags.ts",
+      "dependsOn": [
+        "C-007"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-009",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Service worker & offline",
+      "goal": "Make the PWA shell predictable; stale cache busting on deploy.",
+      "scope": "public/sw.js",
+      "prd": "§0–§2, §7",
+      "deliverable": "public/sw.js",
+      "dependsOn": [
+        "C-008"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-010",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Bundle budget",
+      "goal": "Set per-chunk budgets for three, vendor and app bundles.",
+      "scope": "scripts/bundle-budget.mjs",
+      "prd": "§0–§2, §7",
+      "deliverable": "scripts/bundle-budget.mjs",
+      "dependsOn": [
+        "C-009"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-011",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Accessibility baseline",
+      "goal": "Audit landmarks, headings and contrast on the top 20 routes.",
+      "scope": "docs/a11y-baseline.md",
+      "prd": "§0–§2, §7",
+      "deliverable": "docs/a11y-baseline.md",
+      "dependsOn": [
+        "C-010"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-012",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Motion system",
+      "goal": "Document motion durations and reduced-motion policy for every animated component.",
+      "scope": "docs/motion.md",
+      "prd": "§0–§2, §7",
+      "deliverable": "docs/motion.md",
+      "dependsOn": [
+        "C-011"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-013",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "i18n scaffold",
+      "goal": "Extract strings from the session shell and composer into one dictionary.",
+      "scope": "src/lib/i18n/",
+      "prd": "§0–§2, §7",
+      "deliverable": "src/lib/i18n/",
+      "dependsOn": [
+        "C-012"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-014",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Analytics client v2",
+      "goal": "Typed event schema for the whole funnel.",
+      "scope": "src/lib/analytics/",
+      "prd": "§0–§2, §7",
+      "deliverable": "src/lib/analytics/",
+      "dependsOn": [
+        "C-013"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-015",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Dev tooling index",
+      "goal": "One page listing every script in scripts/ with purpose and usage.",
+      "scope": "docs/SCRIPTS.md",
+      "prd": "§0–§2, §7",
+      "deliverable": "docs/SCRIPTS.md",
+      "dependsOn": [
+        "C-014"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-016",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Commit & PR conventions",
+      "goal": "Commit message grammar and PR template with test evidence.",
+      "scope": ".github/",
+      "prd": "§0–§2, §7",
+      "deliverable": ".github/",
+      "dependsOn": [
+        "C-015"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-017",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Dependency upgrade pass",
+      "goal": "Bring three/fiber/drei and supabase-js to supported versions.",
+      "scope": "package.json",
+      "prd": "§0–§2, §7",
+      "deliverable": "package.json",
+      "dependsOn": [
+        "C-016"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-018",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Dead code pruning",
+      "goal": "Remove unused legacy components flagged by the type checker.",
+      "scope": "src/components/",
+      "prd": "§0–§2, §7",
+      "deliverable": "src/components/",
+      "dependsOn": [
+        "C-017"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-019",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Docs index",
+      "goal": "Index every doc with owner and freshness date.",
+      "scope": "docs/README.md",
+      "prd": "§0–§2, §7",
+      "deliverable": "docs/README.md",
+      "dependsOn": [
+        "C-018"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-020",
+      "phase": "Foundation & repo hygiene",
+      "phaseKey": "FND",
+      "title": "Release checklist automation",
+      "goal": "One script that runs lint, tests, build and prints the deploy checklist.",
+      "scope": "scripts/release-check.mjs",
+      "prd": "§0–§2, §7",
+      "deliverable": "scripts/release-check.mjs",
+      "dependsOn": [
+        "C-019"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-021",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Profile table hardening",
+      "goal": "Re-verify every column read by user-context exists and has safe defaults.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-020"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-022",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Sessions ledger normalisation",
+      "goal": "One canonical sessions schema with lifecycle timestamps.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-021"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-023",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Step telemetry schema",
+      "goal": "Per-step records: kind, widget, seconds, outcome, skip reason.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-022"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-024",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Memory graph audit",
+      "goal": "Verify memory tables, embeddings and match_user_memories RPC.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-023"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-025",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "RLS policy matrix",
+      "goal": "Prove every user table is owner-scoped with tests.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-024"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-026",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Migration idempotency",
+      "goal": "Every migration re-runnable with IF NOT EXISTS guards.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-025"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-027",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Hot-path indexes",
+      "goal": "Indexes for composer reads: profile, loops, recent sessions.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-026"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-028",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Retention & deletion",
+      "goal": "Define and implement delete/archive policy per table.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-027"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-029",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Outbox scheduler tables",
+      "goal": "Apply and verify the pending outbox migration.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-028"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-030",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "State snapshots",
+      "goal": "Apply and verify the pending state snapshot migration.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-029"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-031",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Rate limit counters",
+      "goal": "Apply and verify rate-limit counter migration.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-030"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-032",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Mirror states",
+      "goal": "Apply and verify mirror state migration.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-031"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-033",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Behavioural loops & karma",
+      "goal": "Apply and verify the loops migration and wire readers.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-032"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-034",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Corrections & consent",
+      "goal": "Apply and verify the consent migration.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-033"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-035",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Experience sessions",
+      "goal": "Apply and verify the experience session table.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-034"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-036",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Widget telemetry rollups",
+      "goal": "Hourly rollup view for widget completions.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-035"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-037",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Chakra & loop dimensions",
+      "goal": "Normalise dimension tables and seed values.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-036"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-038",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Programs & curriculum",
+      "goal": "Program, day, task tables with progress constraints.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-037"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-039",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Enterprise tenant isolation",
+      "goal": "Tenant column, policy and cross-tenant deny tests.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-038"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-040",
+      "phase": "Data model & migrations",
+      "phaseKey": "DB",
+      "title": "Analytics materialised views",
+      "goal": "MVs for retention, completion and cost dashboards.",
+      "scope": "supabase/migrations/",
+      "prd": "§3, §7.6",
+      "deliverable": "supabase/migrations/",
+      "dependsOn": [
+        "C-039"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-041",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Composer contract tests",
+      "goal": "Pin the response shape and fail loudly on drift.",
+      "scope": "supabase/functions/compose-session-v3/",
+      "prd": "§5.4",
+      "deliverable": "supabase/functions/compose-session-v3/",
+      "dependsOn": [
+        "C-040"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-042",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Schema-drift guardrails",
+      "goal": "Fail compose with a named missing-column error message.",
+      "scope": "supabase/functions/_shared/user-context.ts",
+      "prd": "§5.4",
+      "deliverable": "supabase/functions/_shared/user-context.ts",
+      "dependsOn": [
+        "C-041"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-043",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Skeleton lock contract",
+      "goal": "Engine skeleton wins over model output; test step count restoration.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-042"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-044",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Council selection quality",
+      "goal": "Council voices must be grounded in signals, not random.",
+      "scope": "src/lib/composer/",
+      "prd": "§5.4",
+      "deliverable": "src/lib/composer/",
+      "dependsOn": [
+        "C-043"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-045",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Need engine & prescription",
+      "goal": "Wire need → dose → protocol into the composer prompt.",
+      "scope": "src/lib/needEngine/",
+      "prd": "§5.4",
+      "deliverable": "src/lib/needEngine/",
+      "dependsOn": [
+        "C-044"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-046",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Novelty filter tuning",
+      "goal": "Threshold and window; measure repeat rate in production.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-045"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-047",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Retry & backoff policy",
+      "goal": "One corrective retry, then surface the reason.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-046"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-048",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Prompt budget accounting",
+      "goal": "Token ceilings per block and truncation rules.",
+      "scope": "src/lib/composer/",
+      "prd": "§5.4",
+      "deliverable": "src/lib/composer/",
+      "dependsOn": [
+        "C-047"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-049",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Composer telemetry dashboard",
+      "goal": "Latency, failure reason and cost per compose.",
+      "scope": "Admin dashboard",
+      "prd": "§5.4",
+      "deliverable": "Admin dashboard",
+      "dependsOn": [
+        "C-048"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-050",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Step kind coverage",
+      "goal": "Every kind in ALLOWED_KINDS resolves a widget in all paths.",
+      "scope": "src/lib/session-shell/stepWidgets.ts",
+      "prd": "§5.4",
+      "deliverable": "src/lib/session-shell/stepWidgets.ts",
+      "dependsOn": [
+        "C-049"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-051",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Fit gate regression",
+      "goal": "Kinds never resolve a mismatched engine.",
+      "scope": "src/test/widgetFit.test.ts",
+      "prd": "§5.4",
+      "deliverable": "src/test/widgetFit.test.ts",
+      "dependsOn": [
+        "C-050"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-052",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Widget spec v1 validation",
+      "goal": "Reject invalid specs before render.",
+      "scope": "src/lib/session-shell/widgets/spec.ts",
+      "prd": "§5.4",
+      "deliverable": "src/lib/session-shell/widgets/spec.ts",
+      "dependsOn": [
+        "C-051"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-053",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "No-AI fallback path",
+      "goal": "Deterministic plan when the model is down.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-052"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-054",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Multi-language compose",
+      "goal": "Language directive reaches every text field.",
+      "scope": "supabase/functions/_shared/language.ts",
+      "prd": "§5.4",
+      "deliverable": "supabase/functions/_shared/language.ts",
+      "dependsOn": [
+        "C-053"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-055",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Time budget scaling",
+      "goal": "Minute budget drives step count and durations.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-054"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-056",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Intent parsing & crisis gate",
+      "goal": "Crisis intent short-circuits before any model call.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-055"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-057",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Memory callback quality",
+      "goal": "Intro references the last sitting without quoting it.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-056"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-058",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Theme honouring",
+      "goal": "Today's living theme constrains the composed arc.",
+      "scope": "compose-session-v3/index.ts",
+      "prd": "§5.4",
+      "deliverable": "compose-session-v3/index.ts",
+      "dependsOn": [
+        "C-057"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-059",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Golden eval harness",
+      "goal": "12 golden prompts with assertions, run in CI.",
+      "scope": "scripts/eval-composer.mjs",
+      "prd": "§5.4",
+      "deliverable": "scripts/eval-composer.mjs",
+      "dependsOn": [
+        "C-058"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-060",
+      "phase": "Session composer & brain",
+      "phaseKey": "CMP",
+      "title": "Cost & latency budget",
+      "goal": "Enforce and report per-compose cost ceilings.",
+      "scope": "supabase/functions/_shared/ai-billing.ts",
+      "prd": "§5.4",
+      "deliverable": "supabase/functions/_shared/ai-billing.ts",
+      "dependsOn": [
+        "C-059"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-061",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Catalog integrity",
+      "goal": "Every catalog row resolves; no orphan widget ids.",
+      "scope": "src/lib/session-shell/widgets/catalog.ts",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/lib/session-shell/widgets/catalog.ts",
+      "dependsOn": [
+        "C-060"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-062",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Breath engine polish",
+      "goal": "3D breathing orb inside the stage, phase text on the voice.",
+      "scope": "src/components/session-shell/widgets/BreathingOrb.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/BreathingOrb.tsx",
+      "dependsOn": [
+        "C-061"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-063",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Japa counter polish",
+      "goal": "Mala counter with haptics and progress ring.",
+      "scope": "src/components/session-shell/widgets/JapCounter.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/JapCounter.tsx",
+      "dependsOn": [
+        "C-062"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-064",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Writing surface polish",
+      "goal": "Distraction-free writing with seal dock inside the instrument.",
+      "scope": "src/components/session-shell/widgets/WritingWidget.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/WritingWidget.tsx",
+      "dependsOn": [
+        "C-063"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-065",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Observation engine polish",
+      "goal": "Tap-to-log attention counter styled for the stage.",
+      "scope": "src/components/session-shell/widgets/ObservationScreen.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/ObservationScreen.tsx",
+      "dependsOn": [
+        "C-064"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-066",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Body map engine polish",
+      "goal": "Interactive body map, region hover and selection.",
+      "scope": "src/components/session-shell/widgets/BodyMapWidget.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/BodyMapWidget.tsx",
+      "dependsOn": [
+        "C-065"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-067",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Timer & seal polish",
+      "goal": "Hold-to-seal timer with calm countdown.",
+      "scope": "src/components/session-shell/widgets/TimerWidget.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/TimerWidget.tsx",
+      "dependsOn": [
+        "C-066"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-068",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Selection & reflection polish",
+      "goal": "Option cards and reflection input inside the instrument.",
+      "scope": "src/components/session-shell/widgets/SelectionCards.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/SelectionCards.tsx",
+      "dependsOn": [
+        "C-067"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-069",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Audio & ambient polish",
+      "goal": "Tone player with volume fades and a stop affordance.",
+      "scope": "src/components/session-shell/widgets/AmbientToneWidget.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/AmbientToneWidget.tsx",
+      "dependsOn": [
+        "C-068"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-070",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Visualization polish",
+      "goal": "Guided visualisation script with timed beats.",
+      "scope": "src/components/session-shell/widgets/VisualizationCanvas.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/VisualizationCanvas.tsx",
+      "dependsOn": [
+        "C-069"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-071",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Movement & walk polish",
+      "goal": "Step counter and pace cues for walking engines.",
+      "scope": "src/components/session-shell/widgets-rich/WalkWidget.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets-rich/WalkWidget.tsx",
+      "dependsOn": [
+        "C-070"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-072",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Emotion & gratitude polish",
+      "goal": "Emotion wheel, gratitude entries with edit.",
+      "scope": "src/components/session-shell/widgets/EmotionWheel.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/EmotionWheel.tsx",
+      "dependsOn": [
+        "C-071"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-073",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Inquiry polish",
+      "goal": "Self-inquiry chain with neti-neti flow.",
+      "scope": "src/components/session-shell/widgets/InquiryScreen.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/InquiryScreen.tsx",
+      "dependsOn": [
+        "C-072"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-074",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "GenericStepWidget parity",
+      "goal": "Every spec block renders identically to catalog engines.",
+      "scope": "src/components/session-shell/widgets/GenericStepWidget.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/GenericStepWidget.tsx",
+      "dependsOn": [
+        "C-073"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-075",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Stage mode chrome parity",
+      "goal": "No widget re-introduces a card or duplicate title in stage mode.",
+      "scope": "src/components/session-shell/widgets/StepWidget.tsx",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/StepWidget.tsx",
+      "dependsOn": [
+        "C-074"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-076",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Completion & telemetry",
+      "goal": "Completion callbacks carry duration, quality and summary.",
+      "scope": "src/lib/session-shell/widgets/telemetry.ts",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/lib/session-shell/widgets/telemetry.ts",
+      "dependsOn": [
+        "C-075"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-077",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Widget accessibility",
+      "goal": "Roles, labels and keyboard for every engine.",
+      "scope": "src/components/session-shell/widgets/",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/",
+      "dependsOn": [
+        "C-076"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-078",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Widget reduced motion",
+      "goal": "Every animated engine collapses under reduced motion.",
+      "scope": "src/components/session-shell/widgets/",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/components/session-shell/widgets/",
+      "dependsOn": [
+        "C-077"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-079",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Widget copy audit",
+      "goal": "No scores, no streaks, imperative titles.",
+      "scope": "src/lib/session-shell/widgets/copy.ts",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/lib/session-shell/widgets/copy.ts",
+      "dependsOn": [
+        "C-078"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-080",
+      "phase": "Widgets & practice engines",
+      "phaseKey": "WGT",
+      "title": "Widget QA matrix",
+      "goal": "One test per engine: mount, complete, skip, unmount.",
+      "scope": "src/test/",
+      "prd": "§5.1–§5.3",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-079"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-081",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "World mapping coverage",
+      "goal": "Every kind and family resolves a registered world.",
+      "scope": "src/components/session-shell/v3/stageWorlds.ts",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/stageWorlds.ts",
+      "dependsOn": [
+        "C-080"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-082",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "World crossfade",
+      "goal": "Scene changes crossfade between thresholds.",
+      "scope": "src/components/session-shell/v3/StageWorld.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/StageWorld.tsx",
+      "dependsOn": [
+        "C-081"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-083",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "SceneVoice pacing",
+      "goal": "Beat timing scales with step duration; tap to advance.",
+      "scope": "src/components/session-shell/v3/SceneVoice.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/SceneVoice.tsx",
+      "dependsOn": [
+        "C-082"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-084",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "GlassInstrument polish",
+      "goal": "Tilt, bevel and legibility in all themes.",
+      "scope": "src/components/session-shell/v3/GlassInstrument.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/GlassInstrument.tsx",
+      "dependsOn": [
+        "C-083"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-085",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Film strip & dock",
+      "goal": "Label-free dots with accessible names; idle fade.",
+      "scope": "src/components/session-shell/v3/FilmStrip.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/FilmStrip.tsx",
+      "dependsOn": [
+        "C-084"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-086",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Crossing beat polish",
+      "goal": "A short breath between thresholds; skip on tap.",
+      "scope": "src/components/session-shell/v3/CrossingBeat.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/CrossingBeat.tsx",
+      "dependsOn": [
+        "C-085"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-087",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Closing scene credits",
+      "goal": "Credits list every crossed threshold.",
+      "scope": "src/components/session-shell/v3/ClosingScene.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/ClosingScene.tsx",
+      "dependsOn": [
+        "C-086"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-088",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Overture polish",
+      "goal": "Title card, path film-strip, one Begin.",
+      "scope": "src/components/session-shell/v3/OvertureScene.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/OvertureScene.tsx",
+      "dependsOn": [
+        "C-087"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-089",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Chapter card",
+      "goal": "Full-cover threshold card with letterbox.",
+      "scope": "src/components/session-shell/CinematicStage.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/CinematicStage.tsx",
+      "dependsOn": [
+        "C-088"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-090",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Hold-to-begin gesture",
+      "goal": "Seal control with progress ring and keyboard path.",
+      "scope": "src/components/session-shell/v3/HoldToSeal.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/HoldToSeal.tsx",
+      "dependsOn": [
+        "C-089"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-091",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage audio cues",
+      "goal": "Optional soft cue on threshold open and seal.",
+      "scope": "src/lib/session-shell/ambientSession.ts",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/lib/session-shell/ambientSession.ts",
+      "dependsOn": [
+        "C-090"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-092",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Mobile stage layout",
+      "goal": "Safe areas, thumb reach and no scroll traps at 360px.",
+      "scope": "src/components/session-shell/v3/StepStageV3.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/v3/StepStageV3.tsx",
+      "dependsOn": [
+        "C-091"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-093",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage performance budget",
+      "goal": "Frame budget for the 3D world; pause when hidden.",
+      "scope": "StageWorld.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "StageWorld.tsx",
+      "dependsOn": [
+        "C-092"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-094",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage 3D fallbacks",
+      "goal": "Gradient fallback on GPU error or reduced motion.",
+      "scope": "StageWorld.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "StageWorld.tsx",
+      "dependsOn": [
+        "C-093"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-095",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage reduced motion",
+      "goal": "Static still states for every scene.",
+      "scope": "src/components/session-shell/",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/components/session-shell/",
+      "dependsOn": [
+        "C-094"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-096",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage keyboard navigation",
+      "goal": "HUD, instrument and dock reachable by keyboard.",
+      "scope": "StepStageV3.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "StepStageV3.tsx",
+      "dependsOn": [
+        "C-095"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-097",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage focus order",
+      "goal": "Heading focus on threshold open; no focus traps.",
+      "scope": "StepStageV3.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "StepStageV3.tsx",
+      "dependsOn": [
+        "C-096"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-098",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage error states",
+      "goal": "Compose timeout and failure screens with retry.",
+      "scope": "ComposeScene.tsx",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "ComposeScene.tsx",
+      "dependsOn": [
+        "C-097"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-099",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Stage resume",
+      "goal": "Reload mid-sitting restores the same world and step.",
+      "scope": "src/lib/session-shell/sessionContinuity.ts",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "src/lib/session-shell/sessionContinuity.ts",
+      "dependsOn": [
+        "C-098"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-100",
+      "phase": "Cinematic 3D stage",
+      "phaseKey": "STG",
+      "title": "Visual regression harness",
+      "goal": "Screenshot the stage at three breakpoints in CI.",
+      "scope": "scripts/visual-regression.mjs",
+      "prd": "§6, §7.1–§7.3",
+      "deliverable": "scripts/visual-regression.mjs",
+      "dependsOn": [
+        "C-099"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-101",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal capture",
+      "goal": "Quick capture with offline queue.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-100"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-102",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Diary timeline",
+      "goal": "Diary list with day grouping and filters.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-101"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-103",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Inner explorer",
+      "goal": "Method-based exploration across observations.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-102"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-104",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Emotion landscape",
+      "goal": "Emotion trends over time.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-103"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-105",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Thought patterns",
+      "goal": "Recurring thought detection and display.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-104"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-106",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Memories",
+      "goal": "Memory graph browsing from a journal entry.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-105"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-107",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Insights",
+      "goal": "Insight cards derived from entries.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-106"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-108",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Letter to future self",
+      "goal": "Write and schedule a whisper.",
+      "scope": "src/lib/whisperChain.ts",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/lib/whisperChain.ts",
+      "dependsOn": [
+        "C-107"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-109",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Life ask",
+      "goal": "Ask questions over your own journal.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-108"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-110",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Calendar",
+      "goal": "Practice calendar with completion density.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-109"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-111",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Graph view",
+      "goal": "Life map of people, themes and entries.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-110"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-112",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Entry detail",
+      "goal": "Read, edit, tag and link an entry.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-111"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-113",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal search",
+      "goal": "Full-text + semantic search.",
+      "scope": "src/lib/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/lib/journal/",
+      "dependsOn": [
+        "C-112"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-114",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal analytics",
+      "goal": "Time-in-practice, mood and themes.",
+      "scope": "src/pages/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/",
+      "dependsOn": [
+        "C-113"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-115",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal exports",
+      "goal": "JSON/Markdown export of all entries.",
+      "scope": "src/lib/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/lib/journal/",
+      "dependsOn": [
+        "C-114"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-116",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal privacy",
+      "goal": "Lock screen and per-entry visibility.",
+      "scope": "src/lib/privacy/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/lib/privacy/",
+      "dependsOn": [
+        "C-115"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-117",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal search keyboard UX",
+      "goal": "Command palette navigation.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-116"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-118",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal empty states",
+      "goal": "First-run journal guidance.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-117"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-119",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal performance",
+      "goal": "Virtualised lists for long diaries.",
+      "scope": "src/pages/journal/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/pages/journal/",
+      "dependsOn": [
+        "C-118"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-120",
+      "phase": "Journal & life domain",
+      "phaseKey": "JRN",
+      "title": "Journal tests",
+      "goal": "One test per journal screen path.",
+      "scope": "src/test/",
+      "prd": "§6 (journal routes)",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-119"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-121",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Knowledge home",
+      "goal": "Category grid with search.",
+      "scope": "src/pages/Knowledge.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/Knowledge.tsx",
+      "dependsOn": [
+        "C-120"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-122",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Knowledge category",
+      "goal": "Category page with essay list.",
+      "scope": "src/pages/KnowledgeCategory.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/KnowledgeCategory.tsx",
+      "dependsOn": [
+        "C-121"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-123",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Knowledge essay",
+      "goal": "Reading view with related links.",
+      "scope": "src/pages/KnowledgeEssay.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/KnowledgeEssay.tsx",
+      "dependsOn": [
+        "C-122"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-124",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Knowledge graph explorer",
+      "goal": "Interactive graph of concepts.",
+      "scope": "src/pages/KnowledgeGraphExplorer.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/KnowledgeGraphExplorer.tsx",
+      "dependsOn": [
+        "C-123"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-125",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Knowledge search",
+      "goal": "RAG-backed search answers with citations.",
+      "scope": "supabase/functions/knowledge-retrieval/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "supabase/functions/knowledge-retrieval/",
+      "dependsOn": [
+        "C-124"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-126",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Loops atlas",
+      "goal": "Loop definitions with practice links.",
+      "scope": "src/pages/Loops.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/Loops.tsx",
+      "dependsOn": [
+        "C-125"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-127",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Loop detail",
+      "goal": "Loop page with map and practices.",
+      "scope": "src/pages/LoopDetail.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/LoopDetail.tsx",
+      "dependsOn": [
+        "C-126"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-128",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Library catalog",
+      "goal": "Unified library with filters.",
+      "scope": "src/pages/Library.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/Library.tsx",
+      "dependsOn": [
+        "C-127"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-129",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Library item detail",
+      "goal": "Item page with actions.",
+      "scope": "src/pages/ItemDetailPage.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/ItemDetailPage.tsx",
+      "dependsOn": [
+        "C-128"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-130",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Content review tools",
+      "goal": "Review queue for unpublished content.",
+      "scope": "src/pages/ContentReviewPage.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/ContentReviewPage.tsx",
+      "dependsOn": [
+        "C-129"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-131",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Blog",
+      "goal": "Blog index and post reader.",
+      "scope": "src/pages/Blog.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/Blog.tsx",
+      "dependsOn": [
+        "C-130"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-132",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Glossary",
+      "goal": "Terms with inline tooltips.",
+      "scope": "src/pages/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/",
+      "dependsOn": [
+        "C-131"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-133",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Masters",
+      "goal": "Master profiles and attributions.",
+      "scope": "src/pages/Masters",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/Masters",
+      "dependsOn": [
+        "C-132"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-134",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Frameworks library",
+      "goal": "Framework catalog and detail.",
+      "scope": "src/pages/FrameworkLibrary.tsx",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/FrameworkLibrary.tsx",
+      "dependsOn": [
+        "C-133"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-135",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Wisdom hub",
+      "goal": "Daily wisdom with lineage tags.",
+      "scope": "src/pages/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/",
+      "dependsOn": [
+        "C-134"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-136",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Content SEO metadata",
+      "goal": "Per-page titles and structured data.",
+      "scope": "scripts/seo/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "scripts/seo/",
+      "dependsOn": [
+        "C-135"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-137",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Content a11y",
+      "goal": "Reading typography and keyboard nav.",
+      "scope": "src/pages/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/",
+      "dependsOn": [
+        "C-136"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-138",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Content i18n",
+      "goal": "Translate the knowledge core.",
+      "scope": "src/lib/i18n/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/lib/i18n/",
+      "dependsOn": [
+        "C-137"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-139",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Content tests",
+      "goal": "Search + citation tests.",
+      "scope": "src/test/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-138"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-140",
+      "phase": "Knowledge, library & content",
+      "phaseKey": "KNW",
+      "title": "Content performance",
+      "goal": "Lazy-load heavy knowledge views.",
+      "scope": "src/pages/",
+      "prd": "§6 (knowledge routes)",
+      "deliverable": "src/pages/",
+      "dependsOn": [
+        "C-139"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-141",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Programs catalog",
+      "goal": "List programs with duration and level.",
+      "scope": "src/pages/experience/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/experience/",
+      "dependsOn": [
+        "C-140"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-142",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Program day view",
+      "goal": "Day page with tasks and progress.",
+      "scope": "src/pages/experience/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/experience/",
+      "dependsOn": [
+        "C-141"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-143",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Day session",
+      "goal": "Run a program day as a composed sitting.",
+      "scope": "src/pages/experience/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/experience/",
+      "dependsOn": [
+        "C-142"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-144",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Foundation path",
+      "goal": "118-day foundation path shell.",
+      "scope": "src/pages/FoundationPath.tsx",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/FoundationPath.tsx",
+      "dependsOn": [
+        "C-143"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-145",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Foundation course",
+      "goal": "Course lesson player.",
+      "scope": "src/pages/FoundationCourse.tsx",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/FoundationCourse.tsx",
+      "dependsOn": [
+        "C-144"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-146",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Journey picker",
+      "goal": "Choose a journey from the map.",
+      "scope": "src/pages/JourneyPickerPage.tsx",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/JourneyPickerPage.tsx",
+      "dependsOn": [
+        "C-145"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-147",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Journey progress",
+      "goal": "Progress rings and milestones.",
+      "scope": "src/lib/programs/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/lib/programs/",
+      "dependsOn": [
+        "C-146"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-148",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Arcs",
+      "goal": "Arc list and arc run page.",
+      "scope": "src/pages/ArcsPage.tsx",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/ArcsPage.tsx",
+      "dependsOn": [
+        "C-147"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-149",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Arc run",
+      "goal": "Step through an arc with state.",
+      "scope": "src/pages/ArcRunPage.tsx",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/ArcRunPage.tsx",
+      "dependsOn": [
+        "C-148"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-150",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Practice path",
+      "goal": "Guided practice path detail.",
+      "scope": "src/pages/experience/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/experience/",
+      "dependsOn": [
+        "C-149"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-151",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Path level session",
+      "goal": "Run a level's session.",
+      "scope": "src/pages/experience/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/experience/",
+      "dependsOn": [
+        "C-150"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-152",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Showroom",
+      "goal": "Showroom catalog and program pages.",
+      "scope": "src/pages/showroom/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/pages/showroom/",
+      "dependsOn": [
+        "C-151"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-153",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Programs personalization",
+      "goal": "Generate a personal program from state.",
+      "scope": "supabase/functions/generate-personal-program/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "supabase/functions/generate-personal-program/",
+      "dependsOn": [
+        "C-152"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-154",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Rhythm generation",
+      "goal": "Personal daily rhythm plan.",
+      "scope": "supabase/functions/generate-personal-rhythm/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "supabase/functions/generate-personal-rhythm/",
+      "dependsOn": [
+        "C-153"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-155",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Program progress persistence",
+      "goal": "Persist day completion and streak-free progress.",
+      "scope": "src/lib/programs/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/lib/programs/",
+      "dependsOn": [
+        "C-154"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-156",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Program scheduling",
+      "goal": "Suggest next day and time.",
+      "scope": "src/lib/programs/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/lib/programs/",
+      "dependsOn": [
+        "C-155"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-157",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Program types & validation",
+      "goal": "Types for program, day, task.",
+      "scope": "src/lib/programs/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/lib/programs/",
+      "dependsOn": [
+        "C-156"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-158",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Program tests",
+      "goal": "Program flow tests.",
+      "scope": "src/test/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-157"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-159",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Program SEO pages",
+      "goal": "Static program pages.",
+      "scope": "scripts/seo/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "scripts/seo/",
+      "dependsOn": [
+        "C-158"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-160",
+      "phase": "Programs, paths & journeys",
+      "phaseKey": "PRG",
+      "title": "Program analytics",
+      "goal": "Completion by program.",
+      "scope": "src/lib/analytics/",
+      "prd": "§6 (experience routes)",
+      "deliverable": "src/lib/analytics/",
+      "dependsOn": [
+        "C-159"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-161",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide chat contract",
+      "goal": "Typed request/response for guide-chat.",
+      "scope": "supabase/functions/guide-chat/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "supabase/functions/guide-chat/",
+      "dependsOn": [
+        "C-160"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-162",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide context assembly",
+      "goal": "Memory graph + profile into prompt.",
+      "scope": "guide-chat/index.ts",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "guide-chat/index.ts",
+      "dependsOn": [
+        "C-161"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-163",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide safety",
+      "goal": "Crisis detection in chat.",
+      "scope": "guide-chat/index.ts",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "guide-chat/index.ts",
+      "dependsOn": [
+        "C-162"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-164",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide voice",
+      "goal": "Speech input and TTS playback.",
+      "scope": "supabase/functions/tts-speak/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "supabase/functions/tts-speak/",
+      "dependsOn": [
+        "C-163"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-165",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide memory write-back",
+      "goal": "Extract durable memories from chat.",
+      "scope": "supabase/functions/memory-extract/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "supabase/functions/memory-extract/",
+      "dependsOn": [
+        "C-164"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-166",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide streaming",
+      "goal": "Stream tokens to the client.",
+      "scope": "guide-chat/index.ts",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "guide-chat/index.ts",
+      "dependsOn": [
+        "C-165"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-167",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide rate limits",
+      "goal": "Per-user limits and cooldowns.",
+      "scope": "supabase/functions/_shared/rate-limit.ts",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "supabase/functions/_shared/rate-limit.ts",
+      "dependsOn": [
+        "C-166"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-168",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide tests",
+      "goal": "Chat path tests with fixtures.",
+      "scope": "src/test/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-167"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-169",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide UI",
+      "goal": "Chat screen with thread list.",
+      "scope": "src/pages/Guide.tsx",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/Guide.tsx",
+      "dependsOn": [
+        "C-168"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-170",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide voice UI",
+      "goal": "Voice-first guide screen.",
+      "scope": "src/pages/AppGuide.tsx",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/AppGuide.tsx",
+      "dependsOn": [
+        "C-169"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-171",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Team chat",
+      "goal": "Support channel with history.",
+      "scope": "src/pages/TeamChat.tsx",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/TeamChat.tsx",
+      "dependsOn": [
+        "C-170"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-172",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide analytics",
+      "goal": "Conversation metrics.",
+      "scope": "src/lib/analytics/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/lib/analytics/",
+      "dependsOn": [
+        "C-171"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-173",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide language",
+      "goal": "Respond in user's language.",
+      "scope": "supabase/functions/_shared/language.ts",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "supabase/functions/_shared/language.ts",
+      "dependsOn": [
+        "C-172"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-174",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide persona",
+      "goal": "Guide voice per archetype.",
+      "scope": "src/lib/guide/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/lib/guide/",
+      "dependsOn": [
+        "C-173"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-175",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide onboarding",
+      "goal": "First-run guide intro.",
+      "scope": "src/pages/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/",
+      "dependsOn": [
+        "C-174"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-176",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide error states",
+      "goal": "Offline and failure states.",
+      "scope": "src/pages/Guide.tsx",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/Guide.tsx",
+      "dependsOn": [
+        "C-175"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-177",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide exports",
+      "goal": "Export conversation.",
+      "scope": "src/pages/Guide.tsx",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/Guide.tsx",
+      "dependsOn": [
+        "C-176"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-178",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide a11y",
+      "goal": "Screen-reader chat transcript.",
+      "scope": "src/pages/Guide.tsx",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/Guide.tsx",
+      "dependsOn": [
+        "C-177"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-179",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide tests (UI)",
+      "goal": "Chat UI tests.",
+      "scope": "src/test/",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-178"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-180",
+      "phase": "Guide, chat & voice",
+      "phaseKey": "GDE",
+      "title": "Guide performance",
+      "goal": "Lazy-load chat module.",
+      "scope": "src/pages/Guide.tsx",
+      "prd": "§4 (guide-chat, team-chat), §6",
+      "deliverable": "src/pages/Guide.tsx",
+      "dependsOn": [
+        "C-179"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-181",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Mirror page",
+      "goal": "Mirror reading from profile signals.",
+      "scope": "src/pages/TheMirrorPage.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/TheMirrorPage.tsx",
+      "dependsOn": [
+        "C-180"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-182",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Mirror engines",
+      "goal": "Mirror computation and caching.",
+      "scope": "src/lib/mirror/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/lib/mirror/",
+      "dependsOn": [
+        "C-181"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-183",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Mirror calibration",
+      "goal": "Calibrate mirror with feedback.",
+      "scope": "src/lib/mirror/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/lib/mirror/",
+      "dependsOn": [
+        "C-182"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-184",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "V-level computation",
+      "goal": "Level model, lockstep trigger and reads.",
+      "scope": "src/lib/mirror/vlevel.ts",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/lib/mirror/vlevel.ts",
+      "dependsOn": [
+        "C-183"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-185",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Analytics page",
+      "goal": "Personal analytics dashboard.",
+      "scope": "src/pages/Analytics.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/Analytics.tsx",
+      "dependsOn": [
+        "C-184"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-186",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Analytics events schema",
+      "goal": "Typed events and validation.",
+      "scope": "src/lib/analytics/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/lib/analytics/",
+      "dependsOn": [
+        "C-185"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-187",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Analytics privacy",
+      "goal": "No PII in event payloads.",
+      "scope": "src/lib/analytics/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/lib/analytics/",
+      "dependsOn": [
+        "C-186"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-188",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Personal analytics",
+      "goal": "Per-user insights page.",
+      "scope": "src/pages/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/",
+      "dependsOn": [
+        "C-187"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-189",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Intelligence interpret",
+      "goal": "Interpret signals into insight.",
+      "scope": "supabase/functions/intelligence-interpret/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "supabase/functions/intelligence-interpret/",
+      "dependsOn": [
+        "C-188"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-190",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Predictive insights",
+      "goal": "Next-week prediction cards.",
+      "scope": "supabase/functions/predictive-insights/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "supabase/functions/predictive-insights/",
+      "dependsOn": [
+        "C-189"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-191",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Consciousness map",
+      "goal": "Map visualisation of state.",
+      "scope": "src/pages/ConsciousnessMapPage.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/ConsciousnessMapPage.tsx",
+      "dependsOn": [
+        "C-190"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-192",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Kosha scanner",
+      "goal": "Kosha scan results view.",
+      "scope": "src/pages/KoshaScanner.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/KoshaScanner.tsx",
+      "dependsOn": [
+        "C-191"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-193",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Dharma oracle",
+      "goal": "Oracle page and output.",
+      "scope": "src/pages/DharmaOracle.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/DharmaOracle.tsx",
+      "dependsOn": [
+        "C-192"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-194",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Council page",
+      "goal": "Council voices and verdicts.",
+      "scope": "src/pages/Council.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/Council.tsx",
+      "dependsOn": [
+        "C-193"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-195",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Human mirror",
+      "goal": "Human mirror page.",
+      "scope": "src/pages/HumanMirror.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/HumanMirror.tsx",
+      "dependsOn": [
+        "C-194"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-196",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Self model",
+      "goal": "Self model page.",
+      "scope": "src/pages/HumanModelPage.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/HumanModelPage.tsx",
+      "dependsOn": [
+        "C-195"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-197",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Dreams log",
+      "goal": "Dream capture and patterns.",
+      "scope": "src/pages/DreamLogPage.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/DreamLogPage.tsx",
+      "dependsOn": [
+        "C-196"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-198",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Analytics tests",
+      "goal": "Event schema tests.",
+      "scope": "src/test/",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-197"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-199",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Analytics dashboard perf",
+      "goal": "Cache heavy queries.",
+      "scope": "src/pages/Analytics.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/Analytics.tsx",
+      "dependsOn": [
+        "C-198"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-200",
+      "phase": "Mirror, analytics & insights",
+      "phaseKey": "MRR",
+      "title": "Analytics exports",
+      "goal": "Export insights.",
+      "scope": "src/pages/Analytics.tsx",
+      "prd": "§6 (mirror routes), §7.4",
+      "deliverable": "src/pages/Analytics.tsx",
+      "dependsOn": [
+        "C-199"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-201",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Arcade home",
+      "goal": "Catalog home with 450 games.",
+      "scope": "src/pages/Games.tsx",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/pages/Games.tsx",
+      "dependsOn": [
+        "C-200"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-202",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game kernel",
+      "goal": "Shared game state kernel.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-201"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-203",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game route player",
+      "goal": "Play a game by route.",
+      "scope": "src/pages/GameRoute.tsx",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/pages/GameRoute.tsx",
+      "dependsOn": [
+        "C-202"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-204",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game library",
+      "goal": "Saved and unlocked games.",
+      "scope": "src/pages/GameLibrary.tsx",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/pages/GameLibrary.tsx",
+      "dependsOn": [
+        "C-203"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-205",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game library player",
+      "goal": "Player for library entries.",
+      "scope": "src/pages/GameLibraryPlayer.tsx",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/pages/GameLibraryPlayer.tsx",
+      "dependsOn": [
+        "C-204"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-206",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game insights",
+      "goal": "Post-game insights.",
+      "scope": "src/pages/GameInsights.tsx",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/pages/GameInsights.tsx",
+      "dependsOn": [
+        "C-205"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-207",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game persistence",
+      "goal": "Save scores and progress.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-206"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-208",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game accessibility",
+      "goal": "Keyboard + screen reader play.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-207"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-209",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game tests",
+      "goal": "Kernel unit tests.",
+      "scope": "src/test/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-208"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-210",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game catalog integrity",
+      "goal": "Validate 450 entries.",
+      "scope": "scripts/",
+      "prd": "§6 (games routes)",
+      "deliverable": "scripts/",
+      "dependsOn": [
+        "C-209"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-211",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game 3D visuals",
+      "goal": "Three.js visuals for flagship games.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-210"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-212",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game telemetry",
+      "goal": "Completion and time per game.",
+      "scope": "src/lib/telemetry/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/telemetry/",
+      "dependsOn": [
+        "C-211"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-213",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game onboarding",
+      "goal": "How to play sheet.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-212"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-214",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game sharing",
+      "goal": "Share result card.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-213"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-215",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game daily challenge",
+      "goal": "One game per day.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-214"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-216",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game performance",
+      "goal": "Frame budget for 3D games.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-215"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-217",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game reduced motion",
+      "goal": "Fallback for motion-heavy games.",
+      "scope": "src/lib/games/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/games/",
+      "dependsOn": [
+        "C-216"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-218",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game localization",
+      "goal": "Strings for game UI.",
+      "scope": "src/lib/i18n/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/i18n/",
+      "dependsOn": [
+        "C-217"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-219",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game content review",
+      "goal": "Review queue for new games.",
+      "scope": "src/pages/ContentReviewPage.tsx",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/pages/ContentReviewPage.tsx",
+      "dependsOn": [
+        "C-218"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-220",
+      "phase": "Arcade & games",
+      "phaseKey": "ARC",
+      "title": "Game analytics",
+      "goal": "Engagement dashboard.",
+      "scope": "src/lib/analytics/",
+      "prd": "§6 (games routes)",
+      "deliverable": "src/lib/analytics/",
+      "dependsOn": [
+        "C-219"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-221",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise dashboard",
+      "goal": "Org overview.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-220"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-222",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise employees",
+      "goal": "People list and detail.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-221"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-223",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise teams",
+      "goal": "Team management.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-222"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-224",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise managers",
+      "goal": "Manager coaching view.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-223"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-225",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise reports",
+      "goal": "Aggregate wellbeing reports.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-224"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-226",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise challenges",
+      "goal": "Team challenges.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-225"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-227",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise privacy",
+      "goal": "Consent and aggregate-only policy.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-226"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-228",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise org mirror",
+      "goal": "Org-level mirror.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-227"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-229",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise board",
+      "goal": "Board view.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-228"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-230",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise peer circles",
+      "goal": "Peer circles.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-229"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-231",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise program designer",
+      "goal": "Design org programs.",
+      "scope": "src/pages/enterprise/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/enterprise/",
+      "dependsOn": [
+        "C-230"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-232",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise people intelligence",
+      "goal": "People insights function.",
+      "scope": "supabase/functions/enterprise-people-intelligence/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "supabase/functions/enterprise-people-intelligence/",
+      "dependsOn": [
+        "C-231"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-233",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Enterprise insights",
+      "goal": "Insights function.",
+      "scope": "supabase/functions/enterprise-insights/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "supabase/functions/enterprise-insights/",
+      "dependsOn": [
+        "C-232"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-234",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Admin dashboard",
+      "goal": "Admin overview.",
+      "scope": "src/pages/admin/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/admin/",
+      "dependsOn": [
+        "C-233"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-235",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Admin users",
+      "goal": "User search and detail.",
+      "scope": "src/pages/admin/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/admin/",
+      "dependsOn": [
+        "C-234"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-236",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Admin sessions",
+      "goal": "Session inspection.",
+      "scope": "src/pages/admin/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/admin/",
+      "dependsOn": [
+        "C-235"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-237",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Admin costs",
+      "goal": "AI cost dashboard.",
+      "scope": "src/pages/admin/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/admin/",
+      "dependsOn": [
+        "C-236"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-238",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Admin health",
+      "goal": "System health view.",
+      "scope": "src/pages/admin/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/admin/",
+      "dependsOn": [
+        "C-237"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-239",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Admin support",
+      "goal": "Support queue.",
+      "scope": "src/pages/admin/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/pages/admin/",
+      "dependsOn": [
+        "C-238"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-240",
+      "phase": "Enterprise & admin",
+      "phaseKey": "ENT",
+      "title": "Admin tests",
+      "goal": "Admin route tests.",
+      "scope": "src/test/",
+      "prd": "§6 (enterprise, admin routes)",
+      "deliverable": "src/test/",
+      "dependsOn": [
+        "C-239"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-241",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Security review",
+      "goal": "Auth, RLS and secret handling audit.",
+      "scope": "supabase/functions/",
+      "prd": "§7",
+      "deliverable": "supabase/functions/",
+      "dependsOn": [
+        "C-240"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-242",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Penetration checklist",
+      "goal": "OWASP checklist for the app.",
+      "scope": "docs/security/",
+      "prd": "§7",
+      "deliverable": "docs/security/",
+      "dependsOn": [
+        "C-241"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-243",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Privacy program",
+      "goal": "Data map, consent, deletion flow.",
+      "scope": "src/lib/privacy/",
+      "prd": "§7",
+      "deliverable": "src/lib/privacy/",
+      "dependsOn": [
+        "C-242"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-244",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Rate limiting",
+      "goal": "Per-user AI rate limits.",
+      "scope": "supabase/functions/_shared/rate-limit.ts",
+      "prd": "§7",
+      "deliverable": "supabase/functions/_shared/rate-limit.ts",
+      "dependsOn": [
+        "C-243"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-245",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Cost monitoring",
+      "goal": "Per-function cost alerting.",
+      "scope": "supabase/functions/_shared/ai-billing.ts",
+      "prd": "§7",
+      "deliverable": "supabase/functions/_shared/ai-billing.ts",
+      "dependsOn": [
+        "C-244"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-246",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Error monitoring",
+      "goal": "Client error reporting with route tags.",
+      "scope": "src/lib/observability/",
+      "prd": "§7",
+      "deliverable": "src/lib/observability/",
+      "dependsOn": [
+        "C-245"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-247",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Log dashboards",
+      "goal": "Queries for log analytics endpoints.",
+      "scope": "scripts/logs.mjs",
+      "prd": "§7",
+      "deliverable": "scripts/logs.mjs",
+      "dependsOn": [
+        "C-246"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-248",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Load testing",
+      "goal": "Compose and session load test script.",
+      "scope": "scripts/load-test.mjs",
+      "prd": "§7",
+      "deliverable": "scripts/load-test.mjs",
+      "dependsOn": [
+        "C-247"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-249",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Backup & restore",
+      "goal": "Document and test restore.",
+      "scope": "docs/ops/",
+      "prd": "§7",
+      "deliverable": "docs/ops/",
+      "dependsOn": [
+        "C-248"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-250",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Incident runbooks",
+      "goal": "Compose 500, DB drift, deploy rollback.",
+      "scope": "docs/ops/",
+      "prd": "§7",
+      "deliverable": "docs/ops/",
+      "dependsOn": [
+        "C-249"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-251",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Deploy automation",
+      "goal": "One command: test, build, deploy frontend + functions.",
+      "scope": "scripts/deploy.mjs",
+      "prd": "§7",
+      "deliverable": "scripts/deploy.mjs",
+      "dependsOn": [
+        "C-250"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-252",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Smoke tests post-deploy",
+      "goal": "Preflight and compose probe.",
+      "scope": "scripts/smoke.mjs",
+      "prd": "§7",
+      "deliverable": "scripts/smoke.mjs",
+      "dependsOn": [
+        "C-251"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-253",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "SEO growth",
+      "goal": "Static pages, sitemap and blog pipeline.",
+      "scope": "scripts/seo/",
+      "prd": "§7",
+      "deliverable": "scripts/seo/",
+      "dependsOn": [
+        "C-252"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-254",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Landing pages",
+      "goal": "Homepage, hope, launch pages.",
+      "scope": "src/pages/ConsciousOSLandingPage.tsx",
+      "prd": "§7",
+      "deliverable": "src/pages/ConsciousOSLandingPage.tsx",
+      "dependsOn": [
+        "C-253"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-255",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Onboarding funnel",
+      "goal": "First-run experience and prologue.",
+      "scope": "src/components/onboarding/",
+      "prd": "§7",
+      "deliverable": "src/components/onboarding/",
+      "dependsOn": [
+        "C-254"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-256",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "PWA install",
+      "goal": "Install prompt and manifest.",
+      "scope": "public/manifest.json",
+      "prd": "§7",
+      "deliverable": "public/manifest.json",
+      "dependsOn": [
+        "C-255"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-257",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Content safety",
+      "goal": "Moderation for user content.",
+      "scope": "supabase/functions/",
+      "prd": "§7",
+      "deliverable": "supabase/functions/",
+      "dependsOn": [
+        "C-256"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-258",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Test coverage report",
+      "goal": "Coverage report and thresholds.",
+      "scope": "vitest.config.ts",
+      "prd": "§7",
+      "deliverable": "vitest.config.ts",
+      "dependsOn": [
+        "C-257"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-259",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Performance audit",
+      "goal": "Core web vitals on key routes.",
+      "scope": "scripts/perf-audit.mjs",
+      "prd": "§7",
+      "deliverable": "scripts/perf-audit.mjs",
+      "dependsOn": [
+        "C-258"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    },
+    {
+      "id": "C-260",
+      "phase": "QA, security, ops & growth",
+      "phaseKey": "OPS",
+      "title": "Roadmap review",
+      "goal": "Update docs/ROADMAP.md from completed chats.",
+      "scope": "docs/ROADMAP.md",
+      "prd": "§7",
+      "deliverable": "docs/ROADMAP.md",
+      "dependsOn": [
+        "C-259"
+      ],
+      "acceptance": [
+        "lint + targeted tests green",
+        "no regression in the previous chat's acceptance",
+        "docs/progress-chats.md updated"
+      ]
+    }
+  ]
+}

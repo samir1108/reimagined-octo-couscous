@@ -88,6 +88,7 @@ export function WidgetHost({
   embedded = false,
   onAftercare,
   showSummary = false,
+  chrome = true,
 }: {
   def: WidgetDef;
   onEvent?: (event: WidgetEvent) => void;
@@ -97,6 +98,8 @@ export function WidgetHost({
   embedded?: boolean;
   onAftercare?: (widgetId: string) => void;
   showSummary?: boolean;
+  /** Set false to hide the host's own header/footer/card chrome (cinematic steps). Default true. */
+  chrome?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
   const onEventRef = useRef(onEvent);
@@ -220,6 +223,26 @@ export function WidgetHost({
         animate: { opacity: 1, y: 0 },
         transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
       };
+
+  if (!chrome) {
+    return (
+      <motion.div
+        {...entrance}
+        className={cn("relative", className)}
+        data-widget-id={def.id}
+        data-widget-family={def.family}
+        onKeyDown={handleKeyDown}
+      >
+        <div className="relative" aria-live="polite" ref={contentRef}>
+          <WidgetErrorBoundary resetKey={def.id} onSkip={() => emit("skip")}>
+            <Suspense fallback={<div className="h-24 animate-pulse rounded-2xl bg-border/20" aria-hidden />}>
+              <WidgetImplRenderer def={def} emit={emit} compact={compact} events={events} />
+            </Suspense>
+          </WidgetErrorBoundary>
+        </div>
+      </motion.div>
+    );
+  }
 
   if (embedded) {
     return (

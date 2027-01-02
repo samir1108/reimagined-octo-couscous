@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Clock, ChevronRight, CheckCircle2, BookOpen, Compass, Gamepad2, Play, Layers, Flame, Search, Loader2, X } from "lucide-react";
+import { Sparkles, Clock, ChevronRight, CheckCircle2, BookOpen, Compass, Play, Layers, Flame, Search, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { startGenerativeSession } from "@/lib/session-shell/api";
 import type { SessionProgramV3 } from "@/lib/programs/types";
@@ -25,7 +25,6 @@ import type { Atom, AtomCategory } from "@/lib/programs/types";
 import { MIRROR_CHECKPOINTS } from "@/data/pre-journey/mirrors";
 import { MIRROR_BANKS } from "@/data/mirrors/registry";
 import AudienceSpectrumSection from "@/components/programs/AudienceSpectrumSection";
-import GamesTab from "@/components/library/GamesTab";
 import { useConsciousnessEngine } from "@/hooks/useConsciousnessEngine";
 import { PersonalPracticeConstellation } from "@/components/library/PersonalPracticeConstellation";
 import { MirrorCompletionMap } from "@/components/library/MirrorCompletionMap";
@@ -59,7 +58,7 @@ interface CompletionRow {
   evidence?: string | null;
 }
 
-type TabKey = "programs" | "micro" | "practices" | "assessments" | "games";
+type TabKey = "programs" | "micro" | "practices" | "assessments";
 
 /**
  * Programs divided into SYSTEMS: raw catalog categories grouped into named
@@ -118,12 +117,56 @@ function systemOfCategory(category: string): string {
   return PROGRAM_SYSTEMS.find((s) => s.categories.includes(category))?.id ?? "more";
 }
 
-/** Programs minus the generated variants — the authored one per system. */
-type ProgramSection = {
+type ProgramSubsystem = {
+  id: string;
+  label: string;
+  items: SessionProgramV3[];
+};
+
+type ProgramSystemNode = {
   system: string;
   items: SessionProgramV3[];
-  subsections: Array<{ category: string; label: string; items: SessionProgramV3[] }>;
+  subsections: ProgramSubsystem[];
 };
+
+/**
+ * The Yoga system is one catalog category covering many classical limbs, so
+ * its subsystems are derived from each program's tags (asana, pranayama,
+ * shatkarma, texts, …). Rule order is priority order — text lineages win over
+ * generic tags like "asana" so Gheranda stays a text, not an asana.
+ */
+const YOGA_SUBSYSTEM_RULES: Array<{ id: string; label: string; match: string[] }> = [
+  { id: "texts", label: "Texts & Lineages", match: ["upanishad", "gita", "yoga-sutras", "gheranda", "shiva-samhita", "shiva-sutras", "hatha", "pradipika", "kashmir-shaivism", "pratyabhijna", "spanda", "vijnana-bhairava", "recognition"] },
+  { id: "shatkarma", label: "Shatkarma & Cleansing", match: ["shatkarma", "neti", "dhauti", "nauli", "basti", "cleansing", "purification"] },
+  { id: "asana", label: "Asana", match: ["asana", "surya-namaskar", "standing", "forward-bend", "back-bend", "inversion", "balancing", "restorative", "twist"] },
+  { id: "pranayama", label: "Pranayama", match: ["pranayama", "kumbhaka", "bhramari", "ujjayi", "nadi-shodhana", "bhastrika", "sitali", "sitkari", "viloma", "pratiloma", "plavini", "murcha", "chandra-bhedana", "surya-bhedana"] },
+  { id: "bandha", label: "Bandha", match: ["bandha", "jalandhara", "uddiyana", "mula", "maha"] },
+  { id: "mudra", label: "Mudra", match: ["mudra", "anjali", "chin", "shunya", "dhyana"] },
+  { id: "mantra", label: "Mantra, Nada & Yantra", match: ["mantra", "japa", "nada", "bija", "yantra", "om", "pranava"] },
+  { id: "kriya", label: "Kriya, Chakra & Kundalini", match: ["kriya-yoga", "kundalini", "chakra", "granthi", "klesha", "guna"] },
+  { id: "kosha", label: "Kosha, Prana & Bhuta", match: ["kosha", "prana", "vayu", "bhuta"] },
+  { id: "samadhi", label: "Meditation & Samadhi", match: ["samadhi", "dhyana", "meditation", "absorption", "laya"] },
+  { id: "ayurveda", label: "Ayurveda", match: ["ayurveda", "dosha", "agni", "panchakarma", "dinacharya", "ritucharya", "marma", "vata", "pitta", "kapha"] },
+  { id: "darshana", label: "Darshana & Philosophy", match: ["darshana", "philosophy", "samkhya", "nyaya", "vaisheshika", "mimamsa", "vedanta"] },
+];
+
+const YOGA_SUBSYSTEM_ORDER = new Map<string, number>(
+  [...YOGA_SUBSYSTEM_RULES.map((r, i) => [r.id, i] as const), ["yoga-foundations", YOGA_SUBSYSTEM_RULES.length]],
+);
+
+function subsystemOf(program: SessionProgramV3): { id: string; label: string } {
+  if (systemOfCategory(program.category) === "yoga") {
+    const tags = (program.tags ?? []).map((t) => t.toLowerCase());
+    for (const rule of YOGA_SUBSYSTEM_RULES) {
+      const hit = tags.some((tag) =>
+        rule.match.some((m) => tag === m || (m.length > 3 && tag.includes(m))),
+      );
+      if (hit) return { id: rule.id, label: rule.label };
+    }
+    return { id: "yoga-foundations", label: "Yoga Foundations" };
+  }
+  return { id: program.category, label: categoryLabel(program.category) };
+}
 
 /**
  * Atom practices grouped into families for the Practices tab. Every atom is
@@ -188,7 +231,6 @@ export default function Library() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabFromParams = (params: URLSearchParams): TabKey => {
     const t = params.get("tab");
-    if (t === "games") return "games";
     if (t === "micro" || t === "micro-programs") return "micro";
     if (t === "mirrors" || t === "assessments") return "assessments";
     if (t === "practices") return "practices";
@@ -378,51 +420,61 @@ export default function Library() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aboutProgram, startingProgramId]);
 
-  // Programs by system (category groups), level-filtered, difficulty-ordered.
+  // Programs in three levels: System → Subsystem → program cards.
   const [activeSystem, setActiveSystem] = useState<string>("all");
+  const [activeSubsystem, setActiveSubsystem] = useState<string>("all");
   const [activeLevel, setActiveLevel] = useState<string>("all");
-  const [expandedSystems, setExpandedSystems] = useState<Record<string, boolean>>({});
-  const programSystemCounts = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const p of ALL_PROGRAMS_V3) {
+  const [expandedSubsections, setExpandedSubsections] = useState<Record<string, boolean>>({});
+  const selectSystem = (id: string) => {
+    setActiveSystem(id);
+    setActiveSubsystem("all");
+  };
+  const levelFilteredPrograms = useMemo(
+    () => ALL_PROGRAMS_V3.filter((p) => activeLevel === "all" || p.difficulty === activeLevel),
+    [activeLevel],
+  );
+  const programTree = useMemo<ProgramSystemNode[]>(() => {
+    const systemOrder = new Map(PROGRAM_SYSTEMS.map((s, i) => [s.id, i] as const));
+    const bySystem = new Map<string, Map<string, { label: string; items: SessionProgramV3[] }>>();
+    for (const p of levelFilteredPrograms) {
       const sys = systemOfCategory(p.category);
-      counts.set(sys, (counts.get(sys) ?? 0) + 1);
-    }
-    return counts;
-  }, []);
-  const programSections = useMemo<ProgramSection[]>(() => {
-    const order = new Map(PROGRAM_SYSTEMS.map((s, i) => [s.id, i] as const));
-    const bySystem = new Map<string, typeof ALL_PROGRAMS_V3>();
-    for (const p of ALL_PROGRAMS_V3) {
-      const sys = systemOfCategory(p.category);
-      const list = bySystem.get(sys) ?? [];
-      list.push(p);
-      bySystem.set(sys, list);
+      const sub = subsystemOf(p);
+      let subs = bySystem.get(sys);
+      if (!subs) {
+        subs = new Map();
+        bySystem.set(sys, subs);
+      }
+      let node = subs.get(sub.id);
+      if (!node) {
+        node = { label: sub.label, items: [] };
+        subs.set(sub.id, node);
+      }
+      node.items.push(p);
     }
     return [...bySystem.entries()]
-      .filter(([sys]) => activeSystem === "all" || sys === activeSystem)
-      .map(([sys, items]) => {
-        const filtered = items
-          .filter((p) => activeLevel === "all" || p.difficulty === activeLevel)
-          .sort((a, b) => (LEVEL_ORDER[a.difficulty] ?? 9) - (LEVEL_ORDER[b.difficulty] ?? 9));
-        const byCategory = new Map<string, typeof filtered>();
-        for (const p of filtered) {
-          const list = byCategory.get(p.category) ?? [];
-          list.push(p);
-          byCategory.set(p.category, list);
-        }
-        const subsections = [...byCategory.entries()]
-          .map(([category, subItems]) => ({
-            category,
-            label: categoryLabel(category),
-            items: subItems,
-          }))
-          .sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label));
-        return { system: sys, items: filtered, subsections };
+      .map(([system, subs]) => {
+        const orderItems = (list: SessionProgramV3[]) =>
+          [...list].sort((a, b) => (LEVEL_ORDER[a.difficulty] ?? 9) - (LEVEL_ORDER[b.difficulty] ?? 9));
+        const subsections: ProgramSubsystem[] = [...subs.entries()]
+          .map(([id, node]) => ({ id, label: node.label, items: orderItems(node.items) }))
+          .sort((a, b) => {
+            if (system === "yoga") {
+              return (YOGA_SUBSYSTEM_ORDER.get(a.id) ?? 99) - (YOGA_SUBSYSTEM_ORDER.get(b.id) ?? 99);
+            }
+            return b.items.length - a.items.length || a.label.localeCompare(b.label);
+          });
+        return {
+          system,
+          items: orderItems(subsections.flatMap((s) => s.items)),
+          subsections,
+        };
       })
       .filter((s) => s.items.length > 0)
-      .sort((a, b) => (order.get(a.system) ?? 99) - (order.get(b.system) ?? 99));
-  }, [activeSystem, activeLevel]);
+      .sort((a, b) => (systemOrder.get(a.system) ?? 99) - (systemOrder.get(b.system) ?? 99));
+  }, [levelFilteredPrograms]);
+  const selectedSystemNode = activeSystem === "all"
+    ? null
+    : programTree.find((node) => node.system === activeSystem) ?? null;
 
   // Practices developed this week (V3 atoms)
   const atomCategories = useMemo(() => {
@@ -527,7 +579,7 @@ export default function Library() {
           </span>
         </div>
         <p className="text-sm text-muted-foreground font-body max-w-xl">
-          Programs, practices, mirrors, micro-practices &amp; games — built for your journey.
+          Programs, practices, mirrors &amp; micro-practices — built for your journey.
         </p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3">
           {[
@@ -619,21 +671,6 @@ export default function Library() {
             Micro
             <span className={`text-[10px] ${tab === "micro" ? "opacity-80" : "opacity-50"}`}>{MICRO_PRACTICE_COUNT}</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "games"}
-            onClick={() => selectTab("games")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 ${
-              tab === "games"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-            }`}
-          >
-            <Gamepad2 className="w-3.5 h-3.5" />
-            Games
-            <span className={`text-[10px] ${tab === "games" ? "opacity-80" : "opacity-50"}`}>{FLAGSHIP_GAMES.length}</span>
-          </button>
         </div>
 
       {/* Programs tab — divided into systems, filterable by system + level */}
@@ -653,10 +690,10 @@ export default function Library() {
                 Every system has its sections, and every section holds its programs.
               </p>
             </div>
-            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Filter by system">
+            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Level 1 — filter by system">
               <button
                 type="button"
-                onClick={() => setActiveSystem("all")}
+                onClick={() => selectSystem("all")}
                 aria-pressed={activeSystem === "all"}
                 className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-display transition-colors ${
                   activeSystem === "all"
@@ -664,16 +701,16 @@ export default function Library() {
                     : "bg-muted text-muted-foreground hover:bg-accent"
                 }`}
               >
-                All systems · {ALL_PROGRAMS_V3.length}
+                All systems · {levelFilteredPrograms.length}
               </button>
               {PROGRAM_SYSTEMS.map((s) => {
-                const count = programSystemCounts.get(s.id) ?? 0;
-                if (count === 0) return null;
+                const node = programTree.find((n) => n.system === s.id);
+                if (!node) return null;
                 return (
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => setActiveSystem(activeSystem === s.id ? "all" : s.id)}
+                    onClick={() => selectSystem(activeSystem === s.id ? "all" : s.id)}
                     aria-pressed={activeSystem === s.id}
                     className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-display transition-colors ${
                       activeSystem === s.id
@@ -681,7 +718,7 @@ export default function Library() {
                         : "bg-muted text-muted-foreground hover:bg-accent"
                     }`}
                   >
-                    {s.label} · {count}
+                    {s.label} · {node.items.length}
                   </button>
                 );
               })}
@@ -710,100 +747,192 @@ export default function Library() {
             </div>
           </div>
 
-          {programSections.map(({ system, items, subsections }) => {
-            const meta = PROGRAM_SYSTEMS.find((s) => s.id === system);
-            const expanded = Boolean(expandedSystems[system]);
-            const visibleItems = expanded ? items : items.slice(0, 12);
-            const visibleIds = new Set(visibleItems.map((p) => p.id));
-            const visibleSubsections = subsections
-              .map((sub) => ({
-                ...sub,
-                items: sub.items.filter((p) => visibleIds.has(p.id)),
-              }))
-              .filter((sub) => sub.items.length > 0);
-            return (
-              <section key={system} className="space-y-4" aria-label={meta?.label ?? system}>
-                <header className="px-1 border-l-2 border-primary/50 pl-3">
-                  <h2 className="font-display text-lg font-semibold text-foreground">{meta?.label ?? system}</h2>
-                  <p className="text-[0.72rem] text-muted-foreground font-body mt-0.5">
-                    {meta?.blurb} · {items.length} program{items.length === 1 ? "" : "s"} · {subsections.length} section{subsections.length === 1 ? "" : "s"}
-                  </p>
-                </header>
-
-                <div className="space-y-5">
-                  {visibleSubsections.map((sub) => (
-                    <div key={sub.category} className="space-y-2.5">
-                      <div className="flex items-center justify-between px-1">
-                        <h3 className="font-display text-[11px] uppercase tracking-widest text-muted-foreground">
-                          {sub.label}
-                        </h3>
-                        <span className="text-[10px] text-muted-foreground/70">
-                          {sub.items.length} program{sub.items.length === 1 ? "" : "s"}
-                        </span>
-                      </div>
-                      <div className="grid gap-3 sm:grid-cols-2">
-                        {sub.items.map((p, idx) => (
-                          <motion.button
-                            key={p.id}
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: Math.min(idx, 12) * 0.03 }}
-                            whileHover={{ scale: 1.005 }}
-                            whileTap={{ scale: 0.99 }}
-                            onClick={() => { setAboutProgram(p); setStartError(null); }}
-                            aria-label={`About ${p.title} and begin in the orb session`}
-                            className="w-full text-left disabled:opacity-60"
-                          >
-                            <Card className="p-4 hover:border-primary/40 transition-all duration-200 group hover:shadow-md hover:shadow-primary/5">
-                              <div className="flex items-center justify-between gap-3">
-                                <div className="min-w-0 flex-1">
-                                  <div className="font-display text-base font-semibold truncate group-hover:text-primary transition-colors">{p.title}</div>
-                                  <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5 leading-relaxed">{p.subtitle}</p>
-                                  <div className="text-[10px] text-muted-foreground/70 mt-1.5 capitalize flex items-center gap-1.5">
-                                    <span className="px-1.5 py-0.5 rounded-md bg-muted/50">{categoryLabel(p.category)}</span>
-                                    <span>·</span>
-                                    <span>{p.difficulty}</span>
-                                  </div>
-                                </div>
-                                <div className="flex flex-col items-end gap-1 shrink-0">
-                                  <Badge variant="secondary" className="text-[10px]">
-                                    {startingProgramId === p.id ? (
-                                      <span className="inline-flex items-center gap-1">
-                                        <Loader2 className="h-3 w-3 animate-spin" /> Beginning…
-                                      </span>
-                                    ) : (
-                                      `${p.totalSessions} sessions`
-                                    )}
-                                  </Badge>
-                                </div>
-                                <ChevronRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition-colors shrink-0" />
-                              </div>
-                            </Card>
-                          </motion.button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {items.length > 12 && (
-                  <button
+          {activeSystem === "all" ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {programTree.map(({ system, items, subsections }) => {
+                const meta = PROGRAM_SYSTEMS.find((s) => s.id === system);
+                return (
+                  <motion.button
+                    key={system}
                     type="button"
-                    onClick={() => setExpandedSystems((prev) => ({ ...prev, [system]: !prev[system] }))}
-                    className="mx-auto block text-xs font-display text-primary hover:underline"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    whileHover={{ scale: 1.005 }}
+                    whileTap={{ scale: 0.99 }}
+                    onClick={() => selectSystem(system)}
+                    aria-label={`Open ${meta?.label ?? system} — ${items.length} programs across ${subsections.length} subsystems`}
+                    className="text-left"
                   >
-                    {expanded ? "Show fewer" : `Show all ${items.length} programs`}
-                  </button>
-                )}
-              </section>
-            );
-          })}
+                    <Card className="p-4 h-full hover:border-primary/40 transition-all duration-200 group hover:shadow-md hover:shadow-primary/5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h3 className="font-display text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                            {meta?.label ?? system}
+                          </h3>
+                          <p className="text-xs text-muted-foreground font-body mt-1">{meta?.blurb}</p>
+                        </div>
+                        <Badge variant="secondary" className="shrink-0 text-[10px]">
+                          {items.length} programs
+                        </Badge>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 mt-3">
+                        {subsections.slice(0, 5).map((sub) => (
+                          <span
+                            key={sub.id}
+                            className="px-2 py-0.5 rounded-full bg-muted/60 text-[10px] text-muted-foreground"
+                          >
+                            {sub.label} · {sub.items.length}
+                          </span>
+                        ))}
+                        {subsections.length > 5 && (
+                          <span className="px-2 py-0.5 text-[10px] text-muted-foreground/70">
+                            +{subsections.length - 5} more
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-3 flex items-center gap-1 text-xs font-display text-primary">
+                        Explore {subsections.length} subsystem{subsections.length === 1 ? "" : "s"}
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </div>
+                    </Card>
+                  </motion.button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="space-y-5">
+              <button
+                type="button"
+                onClick={() => selectSystem("all")}
+                className="inline-flex items-center gap-1 text-xs font-display text-muted-foreground hover:text-primary transition-colors"
+              >
+                <ChevronRight className="w-3.5 h-3.5 rotate-180" /> All systems
+              </button>
+              {selectedSystemNode && (() => {
+                const meta = PROGRAM_SYSTEMS.find((s) => s.id === selectedSystemNode.system);
+                const visibleSubs = activeSubsystem === "all"
+                  ? selectedSystemNode.subsections
+                  : selectedSystemNode.subsections.filter((s) => s.id === activeSubsystem);
+                return (
+                  <>
+                    <header className="px-1 border-l-2 border-primary/50 pl-3">
+                      <h2 className="font-display text-lg font-semibold text-foreground">{meta?.label ?? selectedSystemNode.system}</h2>
+                      <p className="text-[0.72rem] text-muted-foreground font-body mt-0.5">
+                        {meta?.blurb} · {selectedSystemNode.items.length} program{selectedSystemNode.items.length === 1 ? "" : "s"} · {selectedSystemNode.subsections.length} subsystem{selectedSystemNode.subsections.length === 1 ? "" : "s"}
+                      </p>
+                    </header>
 
-          {programSections.length === 0 && (
+                    <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Level 2 — filter by subsystem">
+                      <button
+                        type="button"
+                        onClick={() => setActiveSubsystem("all")}
+                        aria-pressed={activeSubsystem === "all"}
+                        className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-display transition-colors ${
+                          activeSubsystem === "all"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted text-muted-foreground hover:bg-accent"
+                        }`}
+                      >
+                        All {meta?.label ?? selectedSystemNode.system} · {selectedSystemNode.items.length}
+                      </button>
+                      {selectedSystemNode.subsections.map((sub) => (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          onClick={() => setActiveSubsystem(activeSubsystem === sub.id ? "all" : sub.id)}
+                          aria-pressed={activeSubsystem === sub.id}
+                          className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-display transition-colors ${
+                            activeSubsystem === sub.id
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-muted text-muted-foreground hover:bg-accent"
+                          }`}
+                        >
+                          {sub.label} · {sub.items.length}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="space-y-7">
+                      {visibleSubs.map((sub) => {
+                        const key = `${selectedSystemNode.system}:${sub.id}`;
+                        const expanded = Boolean(expandedSubsections[key]);
+                        const visible = expanded ? sub.items : sub.items.slice(0, 12);
+                        return (
+                          <div key={sub.id} className="space-y-2.5">
+                            <div className="flex items-center justify-between px-1">
+                              <h3 className="font-display text-[11px] uppercase tracking-widest text-muted-foreground">
+                                {sub.label}
+                              </h3>
+                              <span className="text-[10px] text-muted-foreground/70">
+                                {sub.items.length} program{sub.items.length === 1 ? "" : "s"}
+                              </span>
+                            </div>
+                            <div className="grid gap-3 sm:grid-cols-2">
+                              {visible.map((p, idx) => (
+                                <motion.button
+                                  key={p.id}
+                                  initial={{ opacity: 0, y: 8 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  transition={{ delay: Math.min(idx, 12) * 0.03 }}
+                                  whileHover={{ scale: 1.005 }}
+                                  whileTap={{ scale: 0.99 }}
+                                  onClick={() => { setAboutProgram(p); setStartError(null); }}
+                                  aria-label={`About ${p.title} and begin in the orb session`}
+                                  className="w-full text-left disabled:opacity-60"
+                                >
+                                  <Card className="p-4 hover:border-primary/40 transition-all duration-200 group hover:shadow-md hover:shadow-primary/5">
+                                    <div className="flex items-center justify-between gap-3">
+                                      <div className="min-w-0 flex-1">
+                                        <div className="font-display text-base font-semibold truncate group-hover:text-primary transition-colors">{p.title}</div>
+                                        <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5 leading-relaxed">{p.subtitle}</p>
+                                        <div className="text-[10px] text-muted-foreground/70 mt-1.5 capitalize flex items-center gap-1.5">
+                                          <span className="px-1.5 py-0.5 rounded-md bg-muted/50">{sub.label}</span>
+                                          <span>·</span>
+                                          <span>{p.difficulty}</span>
+                                        </div>
+                                      </div>
+                                      <div className="flex flex-col items-end gap-1 shrink-0">
+                                        <Badge variant="secondary" className="text-[10px]">
+                                          {startingProgramId === p.id ? (
+                                            <span className="inline-flex items-center gap-1">
+                                              <Loader2 className="h-3 w-3 animate-spin" /> Beginning…
+                                            </span>
+                                          ) : (
+                                            `${p.totalSessions} sessions`
+                                          )}
+                                        </Badge>
+                                      </div>
+                                      <ChevronRight className="w-4 h-4 text-muted-foreground/40 group-hover:text-primary transition-colors shrink-0" />
+                                    </div>
+                                  </Card>
+                                </motion.button>
+                              ))}
+                            </div>
+                            {sub.items.length > 12 && (
+                              <button
+                                type="button"
+                                onClick={() => setExpandedSubsections((prev) => ({ ...prev, [key]: !prev[key] }))}
+                                className="mx-auto block text-xs font-display text-primary hover:underline"
+                              >
+                                {expanded ? "Show fewer" : `Show all ${sub.items.length} programs`}
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          )}
+
+          {programTree.length === 0 && (
             <div className="py-14 text-center px-6">
               <p className="text-sm text-muted-foreground font-body">No programs match these filters.</p>
               <button
                 type="button"
-                onClick={() => { setActiveSystem("all"); setActiveLevel("all"); }}
+                onClick={() => { selectSystem("all"); setActiveLevel("all"); }}
                 className="mt-3 text-xs font-display text-primary hover:underline"
               >
                 Clear filters
@@ -1271,10 +1400,6 @@ export default function Library() {
           })()}
         </>
       )}
-
-      {/* Games tab */}
-      {tab === "games" && <GamesTab profile={engineData?.profile} />}
-
 
       {/* Master profile drawer */}
       <AnimatePresence>

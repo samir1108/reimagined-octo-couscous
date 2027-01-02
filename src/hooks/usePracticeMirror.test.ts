@@ -9,9 +9,9 @@ function evidenceWithOnePractice(): PracticeEvidenceV3 {
     version: 3,
     updatedAt: new Date().toISOString(),
     entries: {
-      "observation:L0:1": {
-        practiceId: "observation:L0:1",
-        domainId: "observation",
+      "ramana:L0:1": {
+        practiceId: "ramana:L0:1",
+        domainId: "ramana",
         level: "L0",
         completedAt: new Date().toISOString(),
         selfReport: 8,
